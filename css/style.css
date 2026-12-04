@@ -11,6 +11,18 @@
   font-weight: 600 900;
   font-display: swap;
 }
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-Medium.woff2") format("woff2");
+  font-weight: 100 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/Archivo-Bold.woff2") format("woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
 
 /* ============================================================
    ojimpo music
@@ -29,7 +41,8 @@
   --font: "Archivo Expanded", "Zen Kaku Gothic Antique", system-ui, sans-serif;
   --jp: "Zen Kaku Gothic Antique", system-ui, sans-serif;
   --body: "Zen Kaku Gothic New", "Zen Kaku Gothic Antique", system-ui, sans-serif;   /* 解説の地の文だけ New（見出し・リードは Antique のまま、2026-12-04 本人決定） */
-  --track: "Archivo Expanded", "Zen Kaku Gothic New", sans-serif;   /* 曲名・歌手名の欧文（Expanded 500＋平体.85、2026-12-04 本人決定） */
+  --track: "Archivo Expanded", "Zen Kaku Gothic New", sans-serif;
+  --text: "Archivo", "Zen Kaku Gothic New", sans-serif;   /* 情報行など地の文まわりの欧文（通常幅） */   /* 曲名・歌手名の欧文（Expanded 500＋平体.85、2026-12-04 本人決定） */
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -442,10 +455,10 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; white-space: nowrap;
   background: rgba(255,255,255,.10); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); color: var(--ink);
 }
-.info-l .y { font-family: var(--font); font-weight: 700; letter-spacing: .02em; }
+.info-l .y { font-family: var(--text); font-weight: 700; letter-spacing: .02em; }
 .info-l .y.na { background: none; color: var(--ink-3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); font-family: var(--jp); font-weight: 500; }
-.info-l .c { font-family: var(--track); font-weight: 500; letter-spacing: -.036em; }
-.info-l .x.al { font-family: var(--track); font-style: italic; letter-spacing: -.036em; color: var(--ink-2); }   /* 欧文だけの一言＝アルバム名としてイタリックに */
+.info-l .c { font-family: var(--text); font-weight: 500; letter-spacing: -.015em; }
+.info-l .x.al { font-family: var(--text); font-style: italic; letter-spacing: -.015em; color: var(--ink-2); }   /* 欧文だけの一言＝アルバム名としてイタリックに */
 .info-l .x { color: var(--ink-3); min-width: 0; flex-basis: 100%; }   /* 一言は独立した1行を丸ごと使う */
 
 /* ---------- 聴取進捗（プレイリスト全体） ---------- */
