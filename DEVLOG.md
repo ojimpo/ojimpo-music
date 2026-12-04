@@ -198,3 +198,11 @@
 
 ## 2026-12-04 23:08 JST — 訂正：ジャケットは Spotify 登録カバーと同一
 - ユーザー指摘：サイトに表示するジャケは Spotify に登録したもの（と同じもの）であり、サイト用に違うものを表示するつもりはない。ザックの「発行フロー側で別途適用」という整理は誤り
+
+## 2026-12-04 23:12 JST — Garamond 案は見本で不採用（未デプロイのまま撤回）
+- ユーザー確認：フォントの話はジャケだけでなくカタログの見出しフォント全体を含む
+- EB Garamond（800/500/600、Cormorant 含む）は「どれも違う」と不採用。本人の参照は Nothing と Mercedes：どちらも軽く細身でコントラストのあるエディトリアル・セリフ（Nothing 見出しはウェイト400級、代替に Libre Caslon が挙がる系統）
+
+## 2026-12-04 23:17 JST — 見出し系の欧文を Spectral 600 に確定
+- Garamond 系は不採用。本人の参照（Nothing／Mercedes）に近い Caslon 系から、N2（Libre Caslon 400＋scaleX .9）が一番近い→太さの選べる Spectral で M2=600 を採用
+- 実装：Spectral SemiBold（latin／latin-ext）を自己ホストし全ウェイトに割当、--serif 先頭に追加。.cnd の scaleX は .82→.9、letter-spacing は -.06em→-.08em（欧文の字間を詰める指定）
