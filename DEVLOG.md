@@ -32,3 +32,20 @@
   - 5号の描画、フィルタ、聴取記録、盤のスライド、Guest Selector のダミー送信
   - 横はみ出し（`scrollWidth`）、reduced-motion
 - 挿絵 `assets/art/vinyl.png` は 1600px・約1MB のまま。表示は 56〜60px なので 120px 前後への縮小が要る（画像処理を実行できなかったので未実施）
+
+## 2026-12-04 21:34 JST — バグ修正：解説アコーディオンを開くと本文がピル型に押し込まれる
+
+### 症状
+- 解説を開くと、本文が差し色グラデーションの巨大なピルの中に入り、途中で切れて重なる（iPhone 実機・390px で再現）
+
+### 原因
+- 依頼書の推定（トグルが本文を含んでいる）とは違った。HTML の構造は元から「トグル（`.more-btn`）」と「本文（`.more-body`）」が兄弟で正しい
+- 開いた状態を表すクラス名が `open` で、これが「プレイリストを開く」ボタン用の `.open` スタイルと衝突していた。`<section class="more open">` が `.open` の高さ 58px・`border-radius: 999px`・`overflow: hidden`・差し色グラデーション・影・`.open span { position: relative }` を丸ごと受けていた（初期状態で開く1号目と、開いた全カードで発生。閉じている間は `open` が付かないので出ない）
+
+### 直し方
+- 状態クラスを `open` → `is-open` に改名（`js/app.js` の生成部と開閉ハンドラ、`css/style.css` の `.more.is-open` 2か所）。構造・見た目の CSS は変えていない
+- `.open` を使う他の箇所（プレイリストを開く、光の追従の pointermove）は `.more` と無関係なので影響なし。聴取進捗・Guest Selector は無変更
+
+### 確認できていないこと
+- この環境では node／ブラウザの実行が承認待ちで通らず、再現スクショでの修正後確認ができていない。コードの読み返しと `open` クラスの残存 grep のみ
+- 確認用スクリプトは `~/workspace/tools/screenshot/verify-more.mjs`（390px・PC で開閉の高さ・border-radius・横はみ出しを測り、スクショを `ojimpo-music-mocks/round2/fix-*.png` に出す）。実行して見てほしい

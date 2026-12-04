@@ -310,11 +310,11 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 }
 .more-btn:active .chev { transform: translateY(1px) scale(.95); }
 .more-btn .chev svg { width: 16px; height: 16px; transition: transform .35s var(--ease); }
-.more.open .chev svg { transform: rotate(180deg); }
+.more.is-open .chev svg { transform: rotate(180deg); }
 
 /* 開閉：行の高さを 0fr → 1fr で動かす。閉じている間は inert でタブ移動からも外す */
 .more-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
-.more.open .more-body { grid-template-rows: 1fr; }
+.more.is-open .more-body { grid-template-rows: 1fr; }
 .more-in { min-height: 0; overflow: hidden; padding: 0 8px; }
 .essay { font-family: var(--jp); font-size: 15px; line-height: 2.05; color: var(--ink); max-width: 38em; padding-top: 10px; letter-spacing: .015em; }
 .essay p + p { margin-top: 1.3em; }

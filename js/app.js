@@ -142,7 +142,7 @@ ISSUES.forEach((it, i) => {
           <ol class="tracks">${trackRows(it)}</ol>
         </div>
       </div>
-      <section class="more${i === 0 ? " open" : ""}" aria-label="解説">
+      <section class="more${i === 0 ? " is-open" : ""}" aria-label="解説">
         <button class="more-btn" type="button" aria-expanded="${i === 0}" aria-controls="m${i}">
           <span><span class="kk">解説</span><span class="tt">${esc(it.more.title)}</span><span class="ex">${esc(it.more.intro)}</span></span>
           <span class="chev" aria-hidden="true">${ICON.chev}</span>
@@ -204,8 +204,8 @@ feed.addEventListener("click", e => {
 /* ---------- 解説の開閉 ---------- */
 feed.addEventListener("click", e => {
   const b = e.target.closest(".more-btn"); if (!b) return;
-  const sec = b.closest(".more"), open = !sec.classList.contains("open");
-  sec.classList.toggle("open", open);
+  const sec = b.closest(".more"), open = !sec.classList.contains("is-open");
+  sec.classList.toggle("is-open", open);
   b.setAttribute("aria-expanded", open);
   sec.querySelector(".more-body").inert = !open;
 });
