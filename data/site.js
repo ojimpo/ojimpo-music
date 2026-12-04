@@ -3,8 +3,9 @@ window.OJIMPO_SITE = {
   // 種別。key は issues.js の kind、label は表示名。並び順がそのままフィルタの並び順
   kinds: [
     { key: "listening", label: "聞く" },
+    { key: "deepen",    label: "深掘り" },
     { key: "news",      label: "ニュース" },
-    { key: "review",    label: "振り返り" },
+    { key: "throwback", label: "聴き返し" },
     { key: "feature",   label: "特集" },
     { key: "request",   label: "番外編" }
   ],

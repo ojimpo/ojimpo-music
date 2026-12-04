@@ -18,141 +18,157 @@
 window.OJIMPO_ISSUES = [
   {
     date: "2026-12-04", kind: "feature", title: "アナドル・ロック",
-    heard: [0, 1],
-    art: "assets/covers/cover-2026-12-04.png",
-    bg: { wide: "assets/bg/bg-anadolu.jpg", tall: "assets/bg/bg-anadolu.jpg" },
-    ornament: "assets/art/vinyl.png",
-    lead: "1960年代から70年代のトルコで生まれたアナトリアン・ロックを、当時の録音と現代のバンドの両方から4曲で辿る。",
+    art: "assets/covers/art-2026-12-04.png",
+    jacket: "assets/covers/jacket-2026-12-04.jpg",
+    bg: { wide: "assets/bg/bg-2026-12-04.jpg", tall: "assets/bg/bg-2026-12-04.jpg" },
+    url: "https://open.spotify.com/playlist/4jYkiMgQ8IJc5GmoW2JoNm",
+    lead: "同じ民謡が、違うバンドの音になるまで。1970年代トルコの録音と、現代のアムステルダムとハンブルクのバンドを、10曲で行き来する。",
     tracks: [
       { title: "Cemalim", artist: "Erkin Koray", year: 1974, country: "Turkey", note: "Elektronik Türküler" },
-      { title: "Cemalım", artist: "Altın Gün", year: null, country: "Netherlands", note: "アムステルダム拠点のバンド" },
-      { title: "Haliç'te Gün Batışı", artist: "Moğollar", year: null, country: "Turkey", note: "1967年結成" },
-      { title: "Resimdeki Gözyaşları", artist: "Cem Karaca", year: null, country: "Turkey", note: "ソロ名義" }
+      { title: "Cemalım", artist: "Altın Gün", year: 2018, country: "Netherlands", note: "On" },
+      { title: "Haliç'te Gün Batışı", artist: "Moğollar", year: null, country: "Turkey", note: "Anadolu Pop" },
+      { title: "Resimdeki Gözyaşları", artist: "Cem Karaca", year: null, country: "Turkey", note: "Resimdeki Gözyaşları" },
+      { title: "Dağlar Dağlar - 1. Versiyon", artist: "Barış Manço", year: null, country: "Turkey", note: "Dağlar Dağlar" },
+      { title: "İnce İnce Bir Kar Yağar", artist: "Selda Bağcan", year: 1976, country: "Turkey", note: "Türkülerimiz 2" },
+      { title: "Şaşkın", artist: "Erkin Koray", year: null, country: "Turkey", note: "Şaşkın" },
+      { title: "Goca Dünya", artist: "Altın Gün", year: 2018, country: "Netherlands", note: "On" },
+      { title: "Nem Kaldi", artist: "Derya Yıldırım & Grup Şimşek", year: null, country: "Germany", note: "Nem Kaldi" },
+      { title: "Hop Bico", artist: "Derya Yıldırım & Grup Şimşek", year: null, country: "Germany", note: "Yarın Yoksa" }
     ],
     more: {
-      title: "サズの旋律とエレキギターが出会う場所",
-      intro: "トルコの民謡とロックがどう混ざったかを、4曲の順に読む。",
+      title: "アナドル・ロック——同じ民謡が、違うバンドの音になるまで",
+      intro: "同じ旋律の聴き比べから、イスタンブールのバンドの編み直し、再発盤の棚の先にある現代のバンドまで。",
       body: [
-        "アナドル・ロック（アナトリアン・ロック）は、トルコの民謡や大衆音楽の旋律を、エレキギターとドラム、ベースの編成に移して生まれたロックの流れです。英語圏のロックをそのまま真似るのではなく、自分たちの足元にある音階や歌い回しを、新しい楽器で鳴らし直した。その発想が、1960年代後半から70年代のトルコで少しずつ形になっていきました。",
-        "## 旋律が先にあって、ギターが後から来た",
-        "トルコの民謡は、サズ（バーラマ）という長い棹の弦楽器と、西洋の音階にはない細かな音程の揺れを土台にしています。アナドル・ロックの面白さは、その揺れをギターのチョーキングやディストーションで再現しようとしたところにあります。最初の{0}は、その入口にふさわしい一曲です。エルキン・コライは、この流れを切り開いた代表的なギタリストの一人で、うねる旋律の上に歪んだギターが乗ります。民謡の節回しがロックの音色で鳴ると、こうなるのかと分かる曲です。",
-        "{2}を作ったモゴラールは、1967年に結成されたバンドです。アナトリアの旋律にサイケデリックな音色を持ち込み、長く伸びる演奏を得意としました。この曲は、夕暮れの景色を思わせる旋律が少しずつ膨らんでいくので、通して聴くほど印象が変わります。",
-        "## 半世紀後の聴き手へつながる",
-        "アナドル・ロックは、一度は途切れたように見えた時期もありましたが、近年になって再発見が進みました。{1}は、その流れの先にいるバンドの曲です。アルトゥン・ギュンはアムステルダムを拠点に、トルコの民謡をサイケデリックなサウンドで演奏しています。当時の録音と聴き比べると、同じ旋律が、半世紀の時間をまたいで別の楽器で鳴っていることがはっきり分かります。",
-        "最後は、歌が前に出る{3}で閉じます。チェム・カラジャは、モゴラールと組んだ時期もあるロック歌手で、太く張りのある声が特徴です。ここまでの3曲では楽器の旋律が主役でしたが、最後に人の声が来ることで、この音楽が「歌の国」の音楽でもあったことを思い出させてくれます。",
-        "順番通りに通して聴いてもいいですし、気に入った一曲から入って、その前後の曲へ広げても楽しめます。アナドル・ロックは入口が狭く見えて、掘るほどに人名とバンド名がつながっていく分野です。まずは4曲、耳を慣らしてみてください。"
+        "## 同じ旋律を、二つのバンドで",
+        "草野マサムネさんの番組は、2021年4月の「トルコのロックで漫遊記」で Erkin Koray の「Cemalım」と Altın Gün を紹介していました。今日はその Koray の曲{0}を借りて、次に Altın Gün の同じ題材{1}を置きます。Koray の『Elektronik Türküler』（1974年）版は約7分40秒。歌の節が戻ってくる間に、弦の音が横へ伸び、低音が足元を押します。Altın Gün の『On』（2018年）版は、耳に残る旋律を約4分にまとめ、ベースと打楽器の刻みが体の揺れを早めに決めます。二つは同じ録音の別マスターではなく、別の演奏です。まず歌を口ずさめそうな箇所を拾って、次は歌が切れたところのベースを追うと、曲の骨格と編曲の仕事を分けて聴けます。",
+        "## イスタンブールのバンドが民謡を編み直す",
+        "アナドル・ロックが形になったのは1960年代後半のトルコの都市部です。民謡の節回しやサズ系の弦を、エレキギター、ベース、ドラムの編成へ持ち込むことで、旋律の輪郭を保ちながら、反復の長さや音の重心を組み直せるようになりました。イスタンブールで1967年に出発した Moğollar は、その音楽を「Anadolu Pop」と呼んだ初期の中心格です。{2}は、歌がなくても旋律の輪郭が見える入口。上の旋律が反復のどこで少しずつ姿を変えるかに耳を置くと面白いです。続く Cem Karaca の{3}は、歌の語尾が伸びたあと、伴奏がどう間を埋めるかを聴いてください。{4}は弓で伸びる音の導入から息の長い歌へ。{5}まで来ると、真っすぐ届く歌と、背後で反復する電気楽器の緊張が前に出ます。",
+        "## 再発盤の棚から、アムステルダムとハンブルクへ",
+        "{6}は、冒頭の長尺版より短い単位でリフが回り、旋律の粘りと拍の切れ味を一緒に味わえます。{7}は、そこからファンク寄りの足取りへ。『On』の公式解説は、Manço、Bağcan、Koray から受けた影響と、民謡の担い手 Neşet Ertaş への敬意を明記しています。Derya Yıldırım & Grup Şimşek の出発点は、2014年のハンブルクの演劇祭。{8}では、声と弦が間を広く取り、低音はその隙間を埋め切りません。締めの{9}は、同じバンドが Leon Michels の制作で録った『Yarın Yoksa』から。声を前に置いたまま、ドラムとベースが曲をせかさずに進めます。聴き終わったら{0}に戻って、同じ節が二度目に来たとき、背後で何が変わったかを追うと、選曲全体がつながります。"
       ]
     }
   },
 
   {
-    date: "2026-12-03", kind: "review", title: "11月の振り返り",
-    art: "assets/covers/cover-2026-12-03.png",
-    bg: { wide: "assets/bg/bg-november.jpg", tall: "assets/bg/bg-november.jpg" },
-    ornament: "assets/art/vinyl.png",
-    lead: "11月に聴いた中から、夜が長くなる時期に合う4曲を選んだ。静かなものから、拍のはっきりしたものまで。",
+    date: "2026-12-03", kind: "throwback", title: "静かな揺れ、ほどけるギター",
+    art: "assets/covers/art-2026-12-03.png",
+    jacket: "assets/covers/jacket-2026-12-03.jpg",
+    bg: { wide: "assets/bg/bg-2026-12-03.jpg", tall: "assets/bg/bg-2026-12-03.jpg" },
+    url: "https://open.spotify.com/playlist/4WifgxzCltIp3qtTjDgEMx",
+    lead: "この30日間は聴いていないのに、その前は幾度も戻っていた曲を5曲。静かな揺れから始めて、ギターがほどけていくまで。",
     tracks: [
-      { title: "No Ordinary Love", artist: "Sade", year: 1992, country: "UK", note: "Love Deluxe" },
-      { title: "Rydeen", artist: "Yellow Magic Orchestra", year: 1979, country: "Japan", note: "Solid State Survivor" },
-      { title: "Aruarian Dance", artist: "Nujabes", year: 2004, country: "Japan", note: "Samurai Champloo Music Record: Departure" },
-      { title: "Pink Moon", artist: "Nick Drake", year: 1972, country: "UK", note: "Pink Moon" }
+      { title: "slowboat", artist: "Homecomings", year: null, country: "Japan", note: "92回・73日" },
+      { title: "セゾン", artist: "カネコアヤノ", year: 2019, country: "Japan", note: "燦々" },
+      { title: "カプチーノ", artist: "椎名林檎", year: 2014, country: "Japan", note: "逆輸入 ～港湾局～" },
+      { title: "クラシック", artist: "JUDY AND MARY", year: 1997, country: "Japan", note: "THE POWER SOURCE" },
+      { title: "桜が咲く前に", artist: "きのこ帝国", year: 2015, country: "Japan", note: "猫とアレルギー" }
     ],
     more: {
-      title: "11月の4曲を、聴いた順ではなく温度で並べる",
-      intro: "低い声の曲から始めて、機械的な拍、ヒップホップ、弾き語りへと進む。",
+      title: "静かな揺れから、ギターがほどけるまで",
+      intro: "30日以上再生がなく、それ以前に複数日にわたって聴いていた5曲を、静かな曲から順に並べる。",
       body: [
-        "11月は日が短くなり、帰り道がすぐ夜になる月でした。そうなると、聴きたい曲の基準も変わってきます。にぎやかさよりも、部屋の明かりを落としたときにちょうどいい温度かどうか。今回は、その温度で4曲を並べ直しました。",
-        "## 低い声から、機械の拍へ",
-        "始まりは{0}。シャーデーの低く落ち着いた声が、ゆっくりした拍の上に置かれます。声を張らず、感情を抑えたまま歌うので、聴き手が曲の中に入っていく余白が残ります。この曲を一曲目に置くと、その後の曲の聴こえ方も静かに整います。",
-        "{1}は一転して、機械的な拍の曲です。イエロー・マジック・オーケストラが1979年に出した曲で、反復する旋律が耳に残ります。ただ、冷たい曲かというとそうではなく、規則正しい拍の上で旋律が少しずつ熱を持っていきます。夜の電車の窓を流れる街の明かりのような、機械と人の体温が同居した音です。",
-        "## 夜の終わりに、声と弦だけで",
-        "{2}はヌジャベスの曲で、ヒップホップのビートに楽器の響きが重なります。ビートは一定なのに、上に乗る音がやわらかいので、落ち着いて聴けます。作業の合間に流しても邪魔にならず、集中して聴くと音の重なりの細かさに気づく、二通りの聴き方ができる曲です。",
-        "締めは{3}。ニック・ドレイクの1972年の曲で、ギターと声だけに近い構成です。ここまでの3曲で少しずつ削ぎ落としてきた音を、最後にほぼ素の形まで戻しています。短い曲なので、終わったあとに残る静けさまでが、この4曲の一部です。",
-        "聴いた順ではなく、温度の順に並べるとどうなるか。それを試したのが今回の振り返りです。12月に入っても使える並びなので、夜の時間のお供にしてみてください。"
+        "選曲の基準は、11月3日から12月3日までの30日間に同じ曲の再生記録がなく、その前に複数日に再訪していたことです。回数は採用した録音だけで数え直し、ライブ版やベスト盤の表記は除きました。再生の記録は2021年1月からの Last.fm の履歴に基づきます。",
+        "入口は{0}。92回・73日聴いてきて、最後は11月3日でした。声と伴奏の隙間が広く、次の音までの間合いを聴ける曲です。",
+        "## 声の輪郭が近づく",
+        "{1}は117回・107日、最後は7月24日。声の輪郭が一歩近づく曲で、ギターと歌の間に残る余白を1曲目と比べられます。{2}は107回・91日。言葉を置く位置と伴奏の跳ね方に耳を移すと、流れが明るく切り替わります。",
+        "## ギターがほどけるまで",
+        "{3}は11回・11日と回数こそ少ないものの、ギターが前へ出てくるところと、伸びる歌の釣り合いが印象に残る曲です。締めは{4}、110回・101日。歌の周りにギターが広がる余韻で終わります。"
       ]
     }
   },
 
   {
-    date: "2026-12-02", kind: "news", title: "今週のニュースから",
-    art: "assets/covers/cover-2026-12-02.png",
-    ornament: "assets/art/vinyl.png",
-    lead: "今週の話題をきっかけに、90年代のヒップホップと、その元になった曲を4曲で並べる。",
+    date: "2026-12-02", kind: "news", title: "路面電車から生まれたジャズ",
+    art: "assets/covers/art-2026-12-02.png",
+    jacket: "assets/covers/jacket-2026-12-02.jpg",
+    bg: { wide: "assets/bg/bg-2026-12-02.jpg", tall: "assets/bg/bg-2026-12-02.jpg" },
+    url: "https://open.spotify.com/playlist/3ZiNJR0mIW7SEWWO9AU8yc",
+    lead: "11月25日朝から12月2日朝までのニュースから、国内3件・海外3件。宇多田ヒカルの共作、舐達麻の新曲、路面電車の運転席から生まれたアルバムなど、6曲で追う。",
     tracks: [
-      { title: "Gangsta's Paradise", artist: "Coolio feat. L.V.", year: 1995, country: "USA", note: "映画『Dangerous Minds』の曲" },
-      { title: "Pastime Paradise", artist: "Stevie Wonder", year: 1976, country: "USA", note: "Songs in the Key of Life" },
-      { title: "Fantastic Voyage", artist: "Coolio", year: 1994, country: "USA", note: "It Takes a Thief" },
-      { title: "California Love", artist: "2Pac feat. Dr. Dre", year: 1995, country: "USA", note: "シングル" }
+      { title: "Intentions", artist: "宇多田ヒカル", year: 2026, country: "Japan", note: "Floating Pointsと共作" },
+      { title: "ONE DAY (feat. VIGORMAN)", artist: "舐達麻", year: 2026, country: "Japan", note: "ビートはUyama Hiroto" },
+      { title: "City Zen", artist: "Double Virgo", year: 2026, country: "UK", note: "bar italiaの2人" },
+      { title: "Riviera", artist: "Erica Tucceri", year: 2026, country: "Australia", note: "Route 96" },
+      { title: "昨日のつづき", artist: "H ZETTRIO", year: 2026, country: "Japan", note: "連続配信96曲目" },
+      { title: "Where Is the Line - Live at Harpa Hall, Reykjavík", artist: "Björk", year: 2026, country: "Iceland", note: "2021年Harpa公演" }
     ],
     more: {
-      title: "話題の曲の背後にある元ネタ",
-      intro: "曲どうしのつながりを、聴く順に追う。",
+      title: "路面電車から生まれたジャズ、ラップをつなぐ歌声",
+      intro: "先週の音楽ニュース6件と、それぞれの入口になる曲。前回（11月25日朝）からの1週間分。",
       body: [
-        "今週のニュースで、90年代のヒップホップの名曲がまた話題になりました。ヒップホップには、過去の曲の一部を取り出して新しい曲の骨組みにする作り方があります。話題をきっかけに、その「元ネタ」と「作り直された曲」を並べて聴いてみましょう。",
-        "## 元の曲と、作り直された曲",
-        "{0}は、スティーヴィー・ワンダーの曲を下敷きにしています。その元の曲が{1}です。続けて聴くと、旋律の骨組みが同じだと分かります。ただ、受ける印象はまったく違います。元の曲は、穏やかな旋律の中に、現状への皮肉が隠れています。クーリオの曲では、同じ旋律が重い影を帯びて、暴力の中で生きる人の語りになります。同じ素材から、別の物語が立ち上がるのが面白いところです。",
-        "## 同じ人の、別の顔",
-        "{2}は、同じクーリオの、もう少し明るい側の曲です。重い曲で知られるアーティストにも、肩の力が抜けた曲があります。先に聴いた{0}との落差で、ひとりのラッパーが持つ幅が見えてきます。",
-        "締めは{3}。西海岸のヒップホップの空気が、一曲に詰まっています。ここまでの曲が「過去の曲との関係」を聴かせるものだったのに対して、この曲は、その場の空気を前に出して終わります。",
-        "元ネタを知ってから聴くと、曲が一つ増えたような気持ちになります。気に入った曲があれば、その元になった曲までさかのぼってみてください。"
+        "## 宇多田ヒカル、Floating Pointsとの共作を配信",
+        "JR東海のCMで先に使われていた{0}が、フル尺で公開されました。共同制作は Floating Points。保存済みの「Electricity」から入って、歌の後ろで拍がどう進むかを比べるのが入口です。CMの断片から、フル尺で聴ける段階へ移ったニュースです。",
+        "## 舐達麻 × VIGORMAN、ビートはUyama Hiroto",
+        "{1}は、G PLANTS の脱退公表後のリリース。ビートは Uyama Hiroto が担当し、元になったのは自身の「One Day」（2014年）です。編成の変化を、新曲の声の配置から聴けます。最近話していた、ラップと歌の交代に注目を。",
+        "## Double Virgo、ギターの間にシタール",
+        "bar italia のメンバー2人によるロンドンのデュオが、『Shakedown』以降初の新曲{2}を配信しました。同じ奏者が別名義で違う編成を試している1曲。シタールとギターの輪郭を、低音がまとめるところが聴きどころです。",
+        "## Erica Tucceri、運転席のメモから初アルバム",
+        "メルボルン出身・ロンドン拠点のフルート奏者。路面電車を運転する仕事の合間に浮かんだ旋律を、勤務後にスマホへ歌って残したのが制作の出発点で、初アルバム『Route 96』が配信されました。{3}は、フルートを聴きながら、ダブ寄りの低音と空間にも耳を移せる曲です。",
+        "## H ZETTRIO、連続配信の96曲目",
+        "ピアノ・ベース・ドラムのトリオが、公式の100か月連続シングル企画の第96弾{4}を公開しました。アルバム周期とは違う、毎月の発表で変化を追える取り組みです。柔らかいピアノの旋律に、ベースがどの位置で返すかを聴いてください。",
+        "## Björk、レイキャビクの合唱公演をアルバム化",
+        "2021年の Harpa 公演が、50人の Hamrahlíð Choir とオルガンを迎えたライブアルバムになりました。『Medúlla』中心の公演を、現地の合唱団との録音で残した作品です。{5}では、合唱が和声と打楽器的なリズムの両方に聞こえる場面があります。"
       ]
     }
   },
 
   {
-    date: "2026-12-01", kind: "listening", title: "先週の再生から",
-    heard: [0, 1, 2, 3],
-    art: "assets/covers/cover-2026-12-01.png",
-    ornament: "assets/art/vinyl.png",
-    lead: "先週よく再生した曲から、聴き心地の違う4曲を選んだ。",
+    date: "2026-12-01", kind: "deepen", title: "声と伴奏の距離",
+    heard: [0, 1, 2, 3, 4],
+    art: "assets/covers/art-2026-12-01.png",
+    jacket: "assets/covers/jacket-2026-12-01.jpg",
+    bg: { wide: "assets/bg/bg-2026-12-01.jpg", tall: "assets/bg/bg-2026-12-01.jpg" },
+    url: "https://open.spotify.com/playlist/3a2ixFXehZHPhKNLONKci9",
+    lead: "月曜便で取り上げた「無添加」を起点に、同じアルバムの曲と別のバンドの曲で、歌と伴奏の距離を聴き比べる5曲。5曲とも既知の曲から選んだ。",
     tracks: [
-      { title: "Star Fruits Surf Rider", artist: "Cornelius", year: 2001, country: "Japan", note: "Point" },
-      { title: "Maria También", artist: "Khruangbin", year: 2018, country: "USA", note: "Con Todo El Mundo" },
-      { title: "Let It Happen", artist: "Tame Impala", year: 2015, country: "Australia", note: "Currents" },
-      { title: "いかれたBaby", artist: "Fishmans", year: null, country: "Japan", note: "1987年結成" }
+      { title: "無添加", artist: "エルスウェア紀行", year: null, country: "Japan", note: "起点・保存済み" },
+      { title: "温度と一部", artist: "エルスウェア紀行", year: null, country: "Japan", note: "朝に続けて流れた曲" },
+      { title: "ひかりの国", artist: "エルスウェア紀行", year: null, country: "Japan", note: "同じアルバムから" },
+      { title: "あなたを踊らせたい", artist: "エルスウェア紀行", year: null, country: "Japan", note: "保存済み" },
+      { title: "透明", artist: "Laura day romance", year: null, country: "Japan", note: "別のバンドで比較" }
     ],
     more: {
-      title: "再生回数の多かった4曲を、聴き心地で並べる",
-      intro: "軽快なものから、ゆるい拍のものまで、同じ週に並んだ曲。",
+      title: "「無添加」から、声と伴奏の距離を聴く",
+      intro: "週末の実際の再生順から始め、同じアルバムの2曲に戻り、最後は別のバンドで比べる。",
       body: [
-        "先週の再生履歴を見返すと、ジャンルも年代もばらばらの曲が並んでいました。共通点を探すなら、どれも「聴き流せるのに、ふと耳を引く」曲だということです。そこで今回は、軽快なものからゆるいものへ、聴き心地の順に並べました。",
-        "## 軽さから、すき間へ",
-        "{0}は、コーネリアスの軽快な一曲です。波の上を滑るような反復する音が、短い時間の中で次々に表情を変えます。1曲目に置くと、聴く側の頭がすっと切り替わります。",
-        "{1}はクルアンビンの曲。ギター、ベース、ドラムのすき間が広く、聴き流しにも向きます。音数が少ないぶん、一音ずつの粒立ちが際立ち、気づくと体が小さく揺れています。",
-        "## 長い曲の中で、少しずつ変わる",
-        "{2}はテーム・インパラ。シンセサイザーと重ねたギターが、長い曲の中で少しずつ形を変えていきます。前半と後半で別の曲のように聴こえるので、途中で止めずに最後まで聴くのがおすすめです。",
-        "最後の{3}は、フィッシュマンズ。ゆるい拍と低い声で、週の終わりに合います。ここまでの3曲で少しずつ速度を落としてきて、最後に一番ゆっくりした場所へ着地します。",
-        "ばらばらに聴いていた曲でも、並べ方を変えると一つの流れになります。先週の自分の耳が選んだ4曲を、もう一度順番に聴いてみてください。"
+        "起点は{0}。昨年の12月から聴いていて、これまでに73回・58日。11月30日の月曜便で採用し、Spotify でも保存済みでした。音数よりも、歌い出しの間と声の終わりに耳を置く曲です。11月28日と29日の朝は、どちらも{0}の直後に{1}が流れました。実際の並びを、そのまま今日の入口にします。{1}では、伸ばした声のあと、伴奏が何を置くかを聴き比べてください。",
+        "## 同じアルバムの中で",
+        "{2}は、声の奥にある音にも耳を向けて、歌が前に来る瞬間との距離の変化を聴く曲です。{3}で少し体を動かす側へ。歌に続いて、拍の輪郭に注意を移します。",
+        "## 別のバンドで比べる",
+        "最後は別のバンドの{4}。Laura day romance でも、歌を追うときとギターを追うときで、同じ箇所の聴こえ方が変わります。今回の5曲はすべて既知の曲です。アーティスト全体の好みを決めるものではなく、耳の置き方を変えるための5曲として並べました。"
       ]
     }
   },
 
   {
-    date: "2026-11-30", kind: "request", title: "Gangsta's Paradiseから聴く90年代ヒップホップ",
-    heard: [0, 1, 2, 3],
-    art: "assets/covers/cover-gangsta.png",
-    jacket: "assets/covers/cover-gangsta.png",
-    bg: { wide: "assets/bg/bg-hiphop.jpg", tall: "assets/bg/bg-hiphop.jpg" },
-    ornament: "assets/art/vinyl.png",
-    lead: "リクエストのあった「Gangsta's Paradise」を起点に、90年代のヒップホップを4曲で辿る。",
+    date: "2026-11-30", kind: "listening", title: "スピッツの新作のあとで",
+    art: "assets/covers/art-2026-11-30.png",
+    jacket: "assets/covers/jacket-2026-11-30.jpg",
+    bg: { wide: "assets/bg/bg-2026-11-30.jpg", tall: "assets/bg/bg-2026-11-30.jpg" },
+    url: "https://open.spotify.com/playlist/5JjS8D2rVWoCyvFLuKsrT5",
+    lead: "先週の再生記録を集計すると、全体の件数が減るなかでスピッツの比率が上がっていた。新作を一周したあと、どの曲に戻ったかを、履歴にない7曲と一緒に辿る。",
     tracks: [
-      { title: "Gangsta's Paradise", artist: "Coolio feat. L.V.", year: 1995, country: "USA", note: "映画『Dangerous Minds』の曲" },
-      { title: "Nuthin' but a 'G' Thang", artist: "Dr. Dre feat. Snoop Dogg", year: 1992, country: "USA", note: "The Chronic" },
-      { title: "California Love", artist: "2Pac feat. Dr. Dre", year: 1995, country: "USA", note: "シングル" },
-      { title: "Pastime Paradise", artist: "Stevie Wonder", year: 1976, country: "USA", note: "Songs in the Key of Life" }
+      { title: "破る歌", artist: "スピッツ", year: null, country: "Japan", note: "kettle" },
+      { title: "ペーパームーンにこしかけて", artist: "the pillows", year: 1992, country: "Japan", note: "ホワイト インカーネイション" },
+      { title: "Metal Baby", artist: "Teenage Fanclub", year: 1991, country: "UK", note: "Bandwagonesque" },
+      { title: "Nothing to Be Done", artist: "The Pastels", year: 1989, country: "UK", note: "Sittin' Pretty" },
+      { title: "Cattle And Cane", artist: "The Go-Betweens", year: 1983, country: "Australia", note: "Before Hollywood" },
+      { title: "Any Time Of Day", artist: "The Lemon Twigs", year: 2023, country: "USA", note: "Everything Harmony" },
+      { title: "Sarah", artist: "Alex G", year: 2012, country: "USA", note: "Trick" },
+      { title: "無添加", artist: "エルスウェア紀行", year: null, country: "Japan", note: "73回・58日" },
+      { title: "I Get Along Without You Very Well (Except Sometimes) - Vocal Version", artist: "チェット・ベイカー", year: 1954, country: "USA", note: "Chet Baker Sings" }
     ],
     more: {
-      title: "リクエストの曲を起点に、同時代と元ネタへ",
-      intro: "元の曲、同じ年代の定番、そして元ネタの順に聴く。",
+      title: "スピッツの新作を一周したあと、どの曲に戻ったか",
+      intro: "直近7日の再生記録の観測と、そこから選んだ9曲の並びを読む。",
       body: [
-        "リクエストをいただいたのは「Gangsta's Paradise」でした。この曲を起点にすると、90年代のヒップホップの聴き方が三方向に広がります。同じ年代の定番、同じ西海岸の空気、そして元になった曲。今回はその三つを、順に辿ります。",
-        "## 起点の曲と、同じ時代の曲",
-        "起点は{0}。1995年の曲で、スティーヴィー・ワンダーの旋律を骨組みにしています。重く沈む合唱と低い語りが特徴で、映画の一場面と結びついて記憶している人も多いはずです。",
-        "同じ90年代前半の西海岸からは{1}。ドクター・ドレーとスヌープ・ドッグの組み合わせで、1992年のアルバム『The Chronic』に入っています。こちらは、ゆったりと転がるベースの上で、言葉が気持ちよく並んでいく曲です。同じ「ギャング」の語彙を使っていても、重さではなく滑らかさで聴かせるところが対照的です。",
-        "{2}は1995年、2パックとドクター・ドレーの曲です。明るく跳ねるピアノと掛け声が、西海岸という場所そのものを歌っているように聴こえます。ここまでで、1995年前後のヒップホップが、暗さと明るさの両方を持っていたことが見えてきます。",
-        "## 最後に、元ネタへ",
-        "最後に、元になった{3}。1976年のアルバム『Songs in the Key of Life』に入っています。ここまで聴いてきた曲の骨組みが、穏やかなソウルとして最初に鳴っていたことが分かります。曲が時間をかけて形を変え、別の意味を持つようになる流れを、最後に確かめてみてください。",
-        "リクエストの一曲から、前後の時代へと広がる聴き方は、これからもやっていきたいと思っています。次に聴きたい曲があれば、Guest Selector から送ってください。"
+        "直近7日（11月23〜29日）の再生は394件で、前の7日の571件から減りました。そのなかでスピッツは28件・4.9%から108件・27.4%へ。30日で見るとスピッツ218件、米津玄師161件、エイプリルブルー119件でした。再生が減るなかで、スピッツの比率が上がった週です。",
+        "## 通し聴きと、作品を離れた再登場",
+        "新作『kettle』は、11月25日の朝に13曲が収録順に並びました。同作は54件・4日。{0}と「灯を護る」は各8件・2日で、スタジオ版とライブ版が半々でした。通しで聴いたことと、別の日・別の並びに曲が戻ってくることは分けて見たいところです。後者は、曲単位の関心を調べる候補になります。",
+        "## 朝に現れた曲",
+        "{7}は4件・3日、そのうち朝5〜9時が3件でした。直近7日の全体では、同じ時間帯は22.8%。朝の並びに馴染む曲なのかもしれません。11月28日と29日の朝は、直後にどちらも「温度と一部」が流れていました。",
+        "## 今日の9曲",
+        "冒頭は{0}。ライブ版と聴き比べられるよう、スタジオ版を置きました。既知は{0}と{7}の2曲で、残り7曲は履歴にない曲です。{1}のギターの残響と素直な旋律でスピッツからつなぎ、{2}の歪んだギター、{3}の揃いすぎないギターポップ、{4}の少し引っかかるギターの反復へ。{5}でオルガンとコーラスに音色を広げ、{6}の身近な声をはさんで、{7}で耳を声と伴奏の距離に戻し、最後は{8}で、歌と小編成の間合いを比べます。"
       ]
     }
   }
