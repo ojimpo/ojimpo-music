@@ -25,7 +25,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { overscroll-behavior: none; overflow-x: clip; max-width: 100%; }
+html, body { overscroll-behavior-x: none; overscroll-behavior-y: auto; overflow-x: clip; max-width: 100%; }
 body {
   background: var(--base);
   color: var(--ink);
@@ -528,19 +528,41 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 
 /* ============================================================
    Guest Selector（投稿は確認後に扱う前提。公開一覧は置かない）
-   下地はどの配信の画像にも寄せず、無彩色の光だまりだけを敷く
-   （ガラスが透かす相手が無いと平板に見えるため）
+   右下の円形ボタン（.gs-fab）から、下から出るシート（.gs）を開く
    ============================================================ */
-.guest {
-  position: relative; padding: 72px 12px 24px;
-  background:
-    radial-gradient(60% 50% at 22% 38%, rgba(255,255,255,.07), rgba(255,255,255,0) 70%),
-    radial-gradient(50% 45% at 80% 70%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%);
+.gs-fab {
+  position: fixed; z-index: 30;
+  right: calc(env(safe-area-inset-right) + 14px); bottom: calc(env(safe-area-inset-bottom) + 18px);
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--ink);
+  background: rgb(var(--tint, 18 18 22) / .72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.22), 0 10px 26px -10px rgba(0,0,0,.7);
+  transition: transform .2s var(--ease), background-color .25s;
 }
-.guest .box { max-width: 520px; margin: 0 auto; padding: 22px 18px 20px; }
-.guest h2 { position: relative; z-index: 1; font-size: 19px; font-weight: 700; letter-spacing: .01em; line-height: 1.2; }
-.guest form, .guest .done { position: relative; z-index: 1; margin-top: 18px; }
-.guest form[hidden], .guest .done[hidden] { display: none; }
+.gs-fab svg { width: 22px; height: 22px; }
+.gs-fab:hover { background: rgb(var(--tint, 18 18 22) / .9); transform: translateY(-2px); }
+.gs-fab:active { transform: scale(.94); }
+.gs { position: fixed; inset: 0; z-index: 40; visibility: hidden; transition: visibility 0s linear .3s; }
+.gs.is-open { visibility: visible; transition-delay: 0s; }
+.gs-back { position: absolute; inset: 0; background: rgba(0,0,0,.5); opacity: 0; transition: opacity .3s ease; }
+.gs.is-open .gs-back { opacity: 1; }
+.gs-panel {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto;
+  width: 100%; max-width: 560px; max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 18px 18px calc(env(safe-area-inset-bottom) + 20px);
+  background: rgb(var(--tint, 18 18 22) / .9);
+  transform: translateY(100%); transition: transform .32s var(--ease);
+}
+.gs.is-open .gs-panel { transform: none; }
+.gs-panel:focus { outline: none; }
+.gs-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gs-head h2 { font-size: 19px; font-weight: 700; letter-spacing: .01em; line-height: 1.2; }
+.gs-close { width: 44px; height: 44px; margin: -8px -10px -8px 0; display: grid; place-items: center; color: var(--ink-2); flex: none; }
+.gs-close:hover { color: var(--ink); }
+.gs-close svg { width: 20px; height: 20px; }
+.gs form, .gs .done { margin-top: 16px; }
+.gs form[hidden], .gs .done[hidden] { display: none; }
 .field { display: block; }
 .field + .field { margin-top: 14px; }
 .field .lb {
@@ -562,8 +584,8 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
   box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(255,255,255,.55);
 }
 .field [aria-invalid="true"] { box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1.5px #ff8f7a; }
-.guest .submit { width: 100%; margin-top: 20px; }
-.guest .submit[aria-busy="true"] { opacity: .7; pointer-events: none; }
+.gs .submit { width: 100%; margin-top: 20px; }
+.gs .submit[aria-busy="true"] { opacity: .7; pointer-events: none; }
 .done .ok { display: flex; align-items: center; gap: 12px; font-family: var(--jp); font-weight: 700; font-size: 16px; }
 .done .ok i {
   width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none;
@@ -590,14 +612,13 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 .again:hover { background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.10)); }
 .again:active { transform: translateY(1px) scale(.97); }
 
-footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 40px); color: var(--ink-3); font-size: 11px; }
+footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 96px); color: var(--ink-3); font-size: 11px; }
 
 /* ---------- 幅に応じた組み替え ---------- */
 @media (min-width: 600px) {
   header { padding-left: 24px; padding-right: 24px; }
   .issue { padding: 72px 24px 80px; }
   .panel { max-width: 520px; padding: 14px; }
-  .guest .box { max-width: 560px; }
 }
 @media (min-width: 900px) {
   .issue { padding: 13vh 40px 15vh; min-height: 86vh; display: grid; align-items: center; }
@@ -615,8 +636,8 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
   .more-btn { padding: 18px 12px; }
   .more-in { padding: 4px 12px 8px; }
   .essay { font-size: 15px; }
-  .guest { padding-top: 96px; }
-  .guest .box { max-width: 640px; padding: 28px 28px 26px; }
+  .gs-fab { right: 28px; bottom: 28px; width: 56px; height: 56px; }
+  .gs-panel { max-width: 600px; bottom: 28px; padding: 24px 28px 26px; max-height: calc(100dvh - 56px); }
 }
 @media (min-width: 1400px) {
   .panel { max-width: 1080px; }
@@ -627,4 +648,5 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
   .open:active, .heard-btn:active, .again:active, .open:hover, .ip:active, .tk:active, .more-btn:active .chev { transform: none; }
   .sleeve.out .jacket { transition: none; }
+  .gs-fab:hover, .gs-fab:active { transform: none; }
 }

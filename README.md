@@ -17,7 +17,7 @@ python3 -m http.server 8080    # http://localhost:8080/
 ## 構成
 
 ```
-index.html            骨組み（ヘッダー・フィード置き場・Guest Selector）
+index.html            骨組み（ヘッダー・フィード置き場・Guest Selector の円形ボタンとシート）
 css/style.css         見た目のすべて
 data/site.js          サイト設定（種別の一覧、保存キー、Guest Selector の送信先、サンプルの聴取済み初期値）
 data/issues.js        号のデータ（ここに足していく）

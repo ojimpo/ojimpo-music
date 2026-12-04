@@ -7,6 +7,34 @@ const gsBtn = gsForm.querySelector(".submit");
 // form.name はフォーム自身の name 属性を返すので、入力欄は elements 経由で取る
 const gsRec = gsForm.elements.rec, gsName = gsForm.elements.name;
 document.querySelector("#gs-done .ok i").innerHTML = ICON.check;
+
+// ---- 右下の円形ボタン＋下から出るシート ----
+const gsFab = document.getElementById("gs-fab"), gsSheet = document.getElementById("gs-sheet");
+gsFab.innerHTML = ICON.pen;
+document.getElementById("gs-close").innerHTML = ICON.close;
+const gsPanel = gsSheet.querySelector(".gs-panel");
+function gsOpen() {
+  gsSheet.removeAttribute("inert"); gsSheet.setAttribute("aria-hidden", "false");
+  gsSheet.classList.add("is-open"); document.documentElement.style.overflow = "hidden";
+  setTimeout(() => (gsForm.hidden ? gsDone : gsRec).focus({ preventScroll: true }), 50);
+}
+function gsClose() {
+  if (!gsSheet.classList.contains("is-open")) return;
+  gsSheet.classList.remove("is-open"); gsSheet.setAttribute("inert", ""); gsSheet.setAttribute("aria-hidden", "true");
+  document.documentElement.style.overflow = ""; gsFab.focus({ preventScroll: true });
+}
+gsFab.addEventListener("click", gsOpen);
+document.getElementById("gs-close").addEventListener("click", gsClose);
+document.getElementById("gs-back").addEventListener("click", gsClose);
+document.addEventListener("keydown", e => {
+  if (!gsSheet.classList.contains("is-open")) return;
+  if (e.key === "Escape") { gsClose(); return; }
+  if (e.key !== "Tab") return;   // シート内でフォーカスを循環させる
+  const f = [...gsPanel.querySelectorAll("button, input, textarea")].filter(x => !x.closest("[hidden]"));
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === first || document.activeElement === gsPanel)) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 gsRec.addEventListener("input", () => gsRec.removeAttribute("aria-invalid"));
 
 async function gsSend(rec, name) {
