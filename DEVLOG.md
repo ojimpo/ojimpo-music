@@ -99,3 +99,7 @@
 ## 2026-12-04 21:56 JST — 本文フォントを Zen Kaku Gothic New に分離
 - ユーザー決定：見出しとリード文は Antique のまま、解説の地の文は Zen Kaku Gothic New（Antique は字画が細く長文が読みにくいため）
 - --body 変数を追加し .essay に適用（.essay h4 は見出しとして Antique のまま）。index.html の Google Fonts に New を追加
+
+## 2026-12-04 21:58 JST — パネルの隙間をやめてボーダーだけに
+- ユーザー判断：基底色の帯（隙間）はやりすぎ。継ぎ目はボーダーがあるくらいでよい
+- --gap を 0 にし、.bg の box-shadow も外した。.bg::before の1px枠＋上端ハイライトのみ残す

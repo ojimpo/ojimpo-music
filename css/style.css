@@ -15,7 +15,7 @@
    ============================================================ */
 :root {
   --base: #0c0c0f;
-  --gap: 14px;   /* 号パネルどうしの隙間（基底色の帯） */
+  --gap: 0px;   /* 号パネルの隙間は無し（継ぎ目はボーダーだけ、2026-12-04 本人判断で帯は廃止） */
   --ink: #f5f4f2;
   --ink-2: rgba(245, 244, 242, .72);
   --ink-3: rgba(245, 244, 242, .46);
@@ -115,7 +115,6 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 .bg {
   position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none;
   background: rgb(var(--tint, 18 18 22));
-  box-shadow: 0 5px 14px rgba(0,0,0,.5);
 }
 .bg::before {   /* パネルの縁：1px の枠と上端のハイライトで「別の板」に見せる */
   content: ""; position: absolute; inset: 0; z-index: 1;
