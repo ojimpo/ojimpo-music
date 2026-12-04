@@ -230,6 +230,8 @@ function applyFilter() {
     if (!show) hideDisc(el.querySelector(".sleeve"));
   });
   document.getElementById("empty").classList.toggle("show", n === 0);
+  const first = document.querySelector(".issue:not([hidden])");
+  document.querySelectorAll(".issue").forEach(el => el.classList.toggle("first-shown", el === first));
 }
 document.getElementById("filters").addEventListener("click", e => {
   const c = e.target.closest(".chip"); if (!c) return;
@@ -240,3 +242,4 @@ document.getElementById("filters").addEventListener("click", e => {
 });
 const ut = document.getElementById("unheardOnly");
 ut.addEventListener("click", () => { unheardOnly = !unheardOnly; ut.setAttribute("aria-pressed", unheardOnly); applyFilter(); });
+applyFilter(); /* 初期表示で先頭の号に first-shown を付ける */

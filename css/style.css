@@ -118,10 +118,11 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
   position: absolute; inset: 0; display: block; width: 100%; height: 100%;
   object-fit: cover; object-position: var(--focus, 50% 50%);
 }
-/* 配信どうしの継ぎ目を地の色に溶かす */
-.bg::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, var(--base) 0, transparent 72px, transparent calc(100% - 72px), var(--base) 100%);
+/* 号どうしの継ぎ目はフェードさせず、背景がくっきり切り替わる。
+   ヘッダー下のグラデーションだけ残す：表示中で最初の号（.first-shown）の上端のみ地の色から溶かす */
+.issue.first-shown .bg::after {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 72px;
+  background: linear-gradient(180deg, var(--base) 0, transparent 100%);
 }
 
 .panel {
