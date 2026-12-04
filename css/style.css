@@ -24,7 +24,7 @@
   --font: "Suginami Sans", "Zen Kaku Gothic Antique", system-ui, sans-serif;
   --jp: "Zen Kaku Gothic Antique", system-ui, sans-serif;
   --body: "Zen Kaku Gothic New", "Zen Kaku Gothic Antique", system-ui, sans-serif;   /* 解説の地の文だけ New（見出し・リードは Antique のまま、2026-12-04 本人決定） */
-  --track: "Archivo", "Zen Kaku Gothic New", sans-serif;   /* 曲名・歌手名の欧文（Expanded 600＋平体.85、2026-12-04 本人決定） */
+  --track: "Archivo", "Zen Kaku Gothic New", sans-serif;   /* 曲名・歌手名の欧文（Expanded 500＋平体.85、2026-12-04 本人決定） */
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -331,7 +331,7 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 .essay h4 { margin-top: 2em; font-family: var(--jp); font-size: 16px; font-weight: 900; line-height: 1.5; letter-spacing: -.005em; }
 .essay h4 + p { margin-top: .5em; }
 .trk { white-space: nowrap; }
-.trk b { font-family: var(--track); font-weight: 600; font-stretch: 125%; display: inline-block; transform: scaleY(.85); }
+.trk b { font-family: var(--track); font-weight: 500; font-stretch: 125%; display: inline-block; transform: scaleY(.85); }
 /* 曲ごとの再生ボタン（本文の流れの中に置く小さな丸） */
 .ip {
   --a: var(--accent, #f2f0ec); --on: var(--on-accent, #141216);
@@ -481,7 +481,7 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 .tracks .tl:active { background: rgba(255,255,255,.11); }
 .tracks .t { min-width: 0; line-height: 1.35; padding: 3px 0; }
 .tracks .t b, .tracks .t small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tracks .t b { font-family: var(--track); font-weight: 600; font-stretch: 125%; transform: scaleY(.85); font-size: 13.5px; }
+.tracks .t b { font-family: var(--track); font-weight: 500; font-stretch: 125%; transform: scaleY(.85); font-size: 13.5px; }
 .tracks .t small { font-family: var(--track); font-weight: 500; font-stretch: 125%; transform: scaleY(.85); font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
 .tracks .go { width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-3); }
 .tracks .tl:hover .go { color: var(--ink); }

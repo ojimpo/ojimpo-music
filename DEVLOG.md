@@ -118,3 +118,7 @@
 - ユーザー決定：見本6の G1（Archivo Expanded 500）を僅かに太くしたものがよい。Suginami Sans 自体は気に入っているが、当面は文字種の多い既存フォントを使うのが安心で早い
 - 曲リストの曲名 .tracks .t b と解説中の曲名 .trk b に Archivo（wdth 125% / weight 600 / scaleY .85）、歌手名 small は weight 500 で同処理
 - Suginami Sans は日付など従来の場所に残す
+
+## 2026-12-04 22:10 JST — 曲名フォントのウェイトを 500 に戻す
+- ユーザー再判断：600より500がよい。.tracks .t b と .trk b を 500 に変更（歌手名 small は元から500）
+- 参考：Suginami の字間（平均の字間隔0.068em）を Archivo で再現するには letter-spacing −.036em（実測）。適用はユーザーの判断待ち
