@@ -262,3 +262,6 @@
 
 ## 2026-12-05 08:02
 - 本人訂正：「大きく」は小見出しでなく解説のタイトル（.tt）。h4 を 18px に戻し、.tt を 20px → 26px に拡大して大小関係を付け直した（?v=a3722d5）
+
+## 2026-12-05 08:10
+- フォント件の決着：本人訂正で事象は「明朝化」ではなく「本文が New でなく Antique で表示される」だった（ザックが Antique の字形を明朝と誤読）。本人の Mac で CDP 実測し、現行本番の本文は Zen Kaku Gothic New で描画されていることを確認（getPlatformFontsForNode）。Google Fonts 時代は New が当たらず Antique に落ちていたものが、自己ホスト化で解消。詳細は FONT-REPORT.md 追記
