@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ojimpo music</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+Antique:wght@400;500;700;900&family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <h1>ojimpo music</h1>
+    <button class="toggle" id="unheardOnly" aria-pressed="false">未聴のみ<span class="switch" aria-hidden="true"></span></button>
+  </div>
+  <div class="row2"><nav class="filters" id="filters" aria-label="種別"></nav></div>
+</header>
+
+<main id="feed"><noscript><p class="nojs glass">JavaScript を有効にしてください。</p></noscript></main>
+<p class="empty glass" id="empty">該当なし</p>
+
+<section class="guest" aria-labelledby="gs-h">
+  <div class="box glass">
+    <h2 id="gs-h">Guest Selector</h2>
+    <form id="gs-form" novalidate>
+      <label class="field"><span class="lb">おすすめ</span><textarea name="rec" rows="6" maxlength="2000" required></textarea></label>
+      <label class="field"><span class="lb">名前<small>任意</small></span><input name="name" type="text" maxlength="40" autocomplete="nickname"></label>
+      <button class="open submit" type="submit"><span>送信</span></button>
+    </form>
+    <div class="done" id="gs-done" role="status" tabindex="-1" hidden>
+      <p class="ok"><i></i>受け付けました</p>
+      <dl class="receipt">
+        <div><dt>状態</dt><dd><span class="wait">確認待ち</span></dd></div>
+        <div><dt>おすすめ</dt><dd id="gs-r-rec"></dd></div>
+        <div><dt>名前</dt><dd id="gs-r-name"></dd></div>
+      </dl>
+      <button class="again" type="button" id="gs-again">もう一件</button>
+    </div>
+  </div>
+</section>
+
+<footer>ojimpo music</footer>
+
+<!-- 通常のスクリプトだけで構成（モジュール・fetch なし）。ビルド不要で、index.html をそのまま開いても動く -->
+<script src="data/site.js"></script>
+<script src="data/issues.js"></script>
+<script src="js/util.js"></script>
+<script src="js/tone.js"></script>
+<script src="js/app.js"></script>
+<script src="js/disc.js"></script>
+<script src="js/guest.js"></script>
+</body>
+</html>

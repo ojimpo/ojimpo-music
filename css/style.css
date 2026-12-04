@@ -1,0 +1,630 @@
+@font-face {
+  font-family: "Suginami Sans";
+  src: url("../assets/fonts/SuginamiSans-ExtendedBold.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  /* 欧文・数字・記号だけをこのフォントで描く（日本語は Zen Kaku Gothic Antique へ落ちる）。収録は Bold 1 本だけ */
+  unicode-range: U+0000-024F, U+2000-206F, U+2190-21FF;
+}
+
+/* ============================================================
+   ojimpo music
+   画像に依存する色は --accent / --on-accent / --glow / --band / --band-ink /
+   --tint / --veil / --focus だけ。js/tone.js がジャケの原画から算出し、
+   取れないとき（file:// で開いたときなど）は既定値（無彩色）で成立する
+   ============================================================ */
+:root {
+  --base: #0c0c0f;
+  --ink: #f5f4f2;
+  --ink-2: rgba(245, 244, 242, .72);
+  --ink-3: rgba(245, 244, 242, .46);
+  --hair: rgba(255, 255, 255, .07);
+  --serif: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font: "Suginami Sans", "Zen Kaku Gothic Antique", system-ui, sans-serif;
+  --jp: "Zen Kaku Gothic Antique", system-ui, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overscroll-behavior: none; overflow-x: clip; max-width: 100%; }
+body {
+  background: var(--base);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+svg { display: block; }
+:focus-visible { outline: 2px solid rgba(255,255,255,.9); outline-offset: 3px; }
+
+/* ---------- ガラスの共通部品 ----------
+   平たいすりガラス。グラデーションなし。単色の半透明（地の色は画像の暗部）＋ぼかし＋細い一定の縁だけ。角丸なし */
+.glass {
+  position: relative;
+  background: rgb(var(--tint, 18 18 22) / var(--veil, .42));
+  -webkit-backdrop-filter: blur(26px) saturate(1.4);
+  backdrop-filter: blur(26px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 0;
+  box-shadow: 0 30px 70px -36px rgba(0,0,0,.6);
+  transition: background-color .8s ease;
+}
+
+/* ---------- ヘッダー ---------- */
+header {
+  position: sticky; top: 0; z-index: 20;
+  padding: calc(env(safe-area-inset-top) + 12px) 14px 10px;
+  background: rgba(10,10,13,.34);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.10), 0 10px 30px -18px rgba(0,0,0,.6);
+}
+.bar { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: nowrap; line-height: 1; }
+
+.toggle {
+  display: inline-flex; align-items: center; gap: 9px; height: 32px;
+  font-family: var(--jp); font-size: 12px; font-weight: 500; color: var(--ink-2); white-space: nowrap;
+}
+.switch {
+  width: 40px; height: 24px; border-radius: 12px; position: relative; flex: none;
+  background: rgba(255,255,255,.12);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.10);
+  transition: background .25s;
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #dcdad6);
+  box-shadow: 0 1px 1px rgba(0,0,0,.25), 0 3px 8px rgba(0,0,0,.3), inset 0 -1px 0 rgba(0,0,0,.08);
+  transition: transform .3s var(--ease);
+}
+.toggle[aria-pressed="true"] { color: var(--ink); }
+.toggle[aria-pressed="true"] .switch { background: rgba(255,255,255,.42); }
+.toggle[aria-pressed="true"] .switch::after { transform: translateX(16px); }
+
+.row2 { max-width: 1040px; margin: 10px auto 0; }
+.filters {
+  display: flex; gap: 2px; padding: 3px; width: fit-content; max-width: 100%;
+  border-radius: 999px;
+  background: rgba(255,255,255,.06);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.08);
+  overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.filters::-webkit-scrollbar { display: none; }
+.chip {
+  position: relative; flex: none;
+  height: 30px; padding: 0 10px; border-radius: 999px; white-space: nowrap;
+  font-family: var(--jp); font-size: 12.5px; font-weight: 500; color: var(--ink-2);
+  transition: color .2s, background .25s, box-shadow .25s;
+}
+.chip:hover { color: var(--ink); }
+.chip[aria-pressed="true"] {
+  color: var(--ink); font-weight: 700;
+  background: linear-gradient(180deg, rgba(255,255,255,.30), rgba(255,255,255,.14));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 0 0 1px rgba(255,255,255,.12), 0 2px 8px rgba(0,0,0,.28);
+}
+
+/* ---------- 配信：背景に画像をフル幅で敷く（静止。パララックスなし） ---------- */
+.issue { position: relative; padding: 44px 12px 52px; }
+.issue[hidden] { display: none; }
+.bg {
+  position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none;
+  background: rgb(var(--tint, 18 18 22));
+}
+.bg img {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: var(--focus, 50% 50%);
+}
+/* 配信どうしの継ぎ目を地の色に溶かす */
+.bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--base) 0, transparent 72px, transparent calc(100% - 72px), var(--base) 100%);
+}
+
+.panel {
+  position: relative; z-index: 1;
+  max-width: 460px; margin: 0 auto;
+  padding: 12px;
+}
+.inner { position: relative; z-index: 1; }
+
+/* ============================================================
+   ジャケットとビニール盤（スリーブ）
+   傾き＝ジャケ側（.jacket の transform）、スライド＝盤側（.vinyl の transform）、
+   回転＝盤の中の .platter。三つの transform を別々の要素に分けて喧嘩させない
+   ============================================================ */
+/* 通常時：ジャケが中央、盤はその真後ろに隠れている。
+   出たとき：ジャケが左へ --jsh、盤が右へ --vsh（どちらもスリーブ幅の cqw）。
+   ジャケ幅70% → 左端15%→2%、右端85%→72%。盤の直径65.8%は中心が64%まで動き、右端が約97%で止まる。
+   どちらも左右の端から出ない */
+.sleeve {
+  --jw: 70%;      /* ジャケの幅（スリーブに対して） */
+  --jsh: 13;      /* 出たときのジャケの左移動量（cqw） */
+  --vsh: 14;      /* 出たときの盤の右移動量（cqw） */
+  position: relative; container-type: inline-size;
+}
+.cv {
+  position: relative; display: block; aspect-ratio: 1; overflow: hidden;
+  container-type: inline-size;
+  background: var(--band, #ebe8e3);
+}
+.cv > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cv .band {
+  position: absolute; left: 0; right: 0; top: 0; height: 44%;
+  padding: 6.5cqw 7cqw 5cqw;
+  display: flex; flex-direction: column; justify-content: space-between;
+  color: var(--band-ink, #16141a); background: var(--band, #ebe8e3);
+  transition: background-color .8s, color .8s;
+}
+.cv .j-title {
+  font-family: var(--font); font-weight: 700; font-size: 9.6cqw; line-height: 1.12; letter-spacing: -.005em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cv .j-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 4cqw; }
+.cv .j-kind { font-family: var(--jp); font-weight: 700; font-size: 6.4cqw; line-height: 1; white-space: nowrap; }
+.cv .j-date { font-family: var(--font); font-weight: 700; font-size: 9.6cqw; line-height: .9; letter-spacing: -.01em; }
+.cv .art { position: absolute; left: 0; right: 0; bottom: 0; height: 56%; overflow: hidden; }
+.cv .art img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); display: block; }
+.cv img { -webkit-user-drag: none; pointer-events: none; }
+
+.jacket {
+  width: var(--jw); z-index: 2; margin: 0 auto;
+  border-radius: 0;   /* レコードのジャケは四角のまま */
+  transition: translate .7s cubic-bezier(.2, .75, .15, 1);   /* 移動は translate、傾きは transform。別の値なので喧嘩しない */
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.05),
+    0 2px 4px rgba(0,0,0,.2),
+    calc(var(--dx, 0) * 1px) calc(26px + var(--dy, 0) * 1px) 50px -22px rgba(0,0,0,.8);
+  touch-action: pan-y;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none;
+  transform-origin: 50% 50%;
+}
+/* ティルトの光：傾きから求めた位置に光だまり、斜めの光の帯。白の screen 合成で絵柄に依存しない */
+.jacket::after {
+  content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(farthest-corner circle at var(--gx, 50%) var(--gy, 50%),
+      rgba(255,255,255,.40) 0%, rgba(255,255,255,.12) 26%, rgba(255,255,255,0) 58%),
+    linear-gradient(112deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.30) 47%,
+      rgba(255,255,255,.08) 51%, rgba(255,255,255,0) 60%) var(--sx, 50%) 0 / 300% 100% no-repeat;
+  mix-blend-mode: screen;
+  opacity: var(--ga, 0);
+}
+
+/* 盤：ジャケの真後ろ（中央）に置く。ジャケより小さいので、収納時は完全に隠れる */
+.vinyl {
+  position: absolute; z-index: 1; top: 50%;
+  width: calc(var(--jw) * .94); aspect-ratio: 1; border-radius: 50%;
+  left: calc((100% - var(--jw) * .94) / 2);
+  transform: translate3d(0, -50%, 0);
+  transition: transform .75s cubic-bezier(.2, .75, .15, 1), box-shadow .5s;
+  box-shadow: none;   /* 収納中は影も出さない（ジャケの下にはみ出さないように） */
+  -webkit-user-drag: none;
+}
+.sleeve.out .vinyl {
+  transform: translate3d(calc(var(--vsh) * 1cqw), -50%, 0);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 18px 40px -16px rgba(0,0,0,.85);
+}
+.sleeve.out .jacket { translate: calc(var(--jsh) * -1cqw) 0; cursor: pointer; }
+
+/* 回る部分：溝（同心円）＋ラベル。溝は回しても見た目が変わらないので、回転はラベルの文字で分かる */
+.platter {
+  position: absolute; inset: 0; border-radius: 50%;
+  background:
+    var(--gaps, none),
+    repeating-radial-gradient(circle at 50% 50%, #141416 0 1px, #1d1d20 1px 2px),
+    #131315;
+  animation: spin 1.8s linear infinite;   /* 33 1/3 回転毎分 */
+  animation-play-state: paused;
+}
+.sleeve.out .platter { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.platter svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.platter text { font-family: var(--font); font-weight: 700; }
+
+/* 回らない部分：盤面の反射。光源は動かないので、回転とは切り離して静止させる */
+.gloss {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background:
+    conic-gradient(from 0deg at 50% 50%,
+      rgba(255,255,255,0) 0deg, rgba(255,255,255,0) 18deg, rgba(255,255,255,.16) 40deg, rgba(255,255,255,0) 64deg,
+      rgba(255,255,255,0) 198deg, rgba(255,255,255,.12) 220deg, rgba(255,255,255,0) 244deg, rgba(255,255,255,0) 360deg),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 60%, rgba(255,255,255,.05) 70%, rgba(255,255,255,0) 80%);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 34%, #000 35.5%, #000 98%, transparent 99%);
+  mask: radial-gradient(circle closest-side, transparent 34%, #000 35.5%, #000 98%, transparent 99%);
+  mix-blend-mode: screen;
+}
+
+/* ---------- 情報部 ---------- */
+.info { padding: 6px 8px 4px; }
+
+/* ---------- カード最上部：見出し＋概要（常時表示） ---------- */
+/* 周辺情報は2行（1行目＝日付、2行目＝特集・種別）、中央揃え。特集行だけ両脇に短い罫。
+   大小：タイトル 50 > 特集 24 > リード 15 > 日付 13（PC：74 > 30 > 16.5 > 14） */
+.meta { display: grid; width: fit-content; max-width: 100%; margin: 0 auto; row-gap: 8px; }
+.meta .row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.meta .row.k::before, .meta .row.k::after { content: ""; flex: 0 0 26px; height: 1px; background: rgba(245,244,242,.4); }
+.kind { font-family: var(--jp); font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: .14em; color: var(--ink); white-space: nowrap; }
+/* 日付：Suginami Sans（欧文・数字。収録は Bold のみなので weight 700 固定、合成ボールドは使わない） */
+.date { font-family: "Suginami Sans", var(--jp); font-weight: 700; font-synthesis: none; color: var(--ink-2); font-size: 13px; letter-spacing: .08em; white-space: nowrap; }
+
+.state {
+  display: inline-flex; align-items: center; gap: 7px; margin-bottom: 4px;
+  font-family: var(--jp); font-size: 12px; font-weight: 500; color: var(--ink);
+}
+.state i {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #f2f0ec);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / .10), 0 0 12px var(--glow, rgba(255,255,255,.6));
+}
+.issue.part .state i {   /* 聴取中：半分だけ塗った点 */
+  background: linear-gradient(90deg, var(--accent, #f2f0ec) 50%, transparent 50%);
+  box-shadow: inset 0 0 0 1.5px var(--accent, #f2f0ec);
+}
+.issue.heard .state { color: var(--ink-3); }
+.issue.heard .state i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+
+.head { padding: 6px 8px 26px; text-align: center; overflow: clip; }
+/* 見出し：縦長セリフ（Zen Old Mincho Black を scaleX で横に潰す）。
+   .cnd は幅を 1/sx に広げて scaleX で戻すので、折り返しは「広い箱」で決まり、見た目は箱の幅に収まる。
+   中央揃えなので transform-origin は中央、左を負の余白で相殺する */
+.issue h2 { --sx: .82; margin-top: 18px; }
+.issue h2 .cnd {
+  display: block; width: calc(100% / var(--sx)); margin-left: calc((1 - 1 / var(--sx)) * 50%);
+  transform: scaleX(var(--sx)); transform-origin: 50% 0;
+  font-family: var(--serif); font-size: 50px; font-weight: 900; line-height: 1.16; letter-spacing: -.02em;
+  font-feature-settings: "palt";
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+/* 挿絵（線画ヴィネット）：白線の透過PNG。そのまま置く（invert・blend なし）。56px（PC 60px）。
+   号ごとのモチーフ画像に差し替える枠（data の ornament） */
+.head .art-v {
+  display: block; width: 56px; height: 56px; margin: 16px auto 0;
+  object-fit: contain; opacity: .85;
+  pointer-events: none; -webkit-user-drag: none; user-select: none;
+}
+.head .lead {
+  margin: 16px auto 0; max-width: 30em; font-family: var(--jp); font-size: 15px; font-weight: 500; line-height: 1.95; letter-spacing: .02em;
+  color: rgba(245, 244, 242, .92);
+  text-wrap: pretty;
+}
+
+/* ---------- カード下部：解説（アコーディオン） ---------- */
+.more { position: relative; z-index: 1; margin-top: 20px; border-top: 1px solid var(--hair); }
+.more-btn {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 36px; align-items: center; gap: 12px;
+  padding: 14px 8px; text-align: left;
+  transition: background .2s;
+}
+.more-btn:hover { background: rgba(255,255,255,.05); }
+.more-btn .kk { font-family: var(--jp); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--ink-3); }
+.more-btn .tt { display: block; margin-top: 3px; font-family: var(--jp); font-size: 17px; font-weight: 900; line-height: 1.45; letter-spacing: -.01em; text-wrap: balance; }
+.more-btn .ex { display: block; margin-top: 3px; font-family: var(--jp); font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.more-btn .chev {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.14), 0 6px 14px -8px rgba(0,0,0,.6);
+  transition: transform .14s var(--ease);
+}
+.more-btn:active .chev { transform: translateY(1px) scale(.95); }
+.more-btn .chev svg { width: 16px; height: 16px; transition: transform .35s var(--ease); }
+.more.open .chev svg { transform: rotate(180deg); }
+
+/* 開閉：行の高さを 0fr → 1fr で動かす。閉じている間は inert でタブ移動からも外す */
+.more-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.more.open .more-body { grid-template-rows: 1fr; }
+.more-in { min-height: 0; overflow: hidden; padding: 0 8px; }
+.essay { font-family: var(--jp); font-size: 15px; line-height: 2.05; color: var(--ink); max-width: 38em; padding-top: 10px; letter-spacing: .015em; }
+.essay p + p { margin-top: 1.3em; }
+.essay h4 { margin-top: 2em; font-family: var(--jp); font-size: 16px; font-weight: 900; line-height: 1.5; letter-spacing: -.005em; }
+.essay h4 + p { margin-top: .5em; }
+.trk { white-space: nowrap; }
+.trk b { font-weight: 700; }
+/* 曲ごとの再生ボタン（本文の流れの中に置く小さな丸） */
+.ip {
+  --a: var(--accent, #f2f0ec); --on: var(--on-accent, #141216);
+  position: relative; display: inline-grid; place-items: center; vertical-align: -5px;
+  width: 23px; height: 23px; margin: 0 2px 0 7px; border-radius: 50%; color: var(--on);
+  background:
+    radial-gradient(120% 120% at 50% -20%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
+    var(--a);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.35), 0 5px 12px -5px var(--glow, rgba(255,255,255,.4));
+  transition: transform .14s var(--ease), filter .25s, background-color .8s;
+}
+.ip::before { content: ""; position: absolute; inset: -11px -8px; }   /* 指で押せる当たりを広げる */
+.ip svg { width: 9px; height: 9px; margin-left: 1px; }
+.ip:hover { filter: brightness(1.07); }
+.ip:active { transform: translateY(1px) scale(.92); filter: brightness(.95); box-shadow: inset 0 2px 4px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.3); }
+.more-pl { margin-top: 22px; padding-bottom: 6px; }
+.more-pl h3 { font-family: var(--jp); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--ink-3); }
+.more-pl h3 .pc { margin-left: 8px; font-family: var(--font); letter-spacing: .02em; color: var(--ink-2); }
+.more-pl .tracks { margin-top: 6px; }
+@media (min-width: 900px) { .more-pl .tracks { columns: 2; column-gap: 36px; } .more-pl .tracks li { break-inside: avoid; } }
+
+.actions { display: flex; gap: 10px; margin-top: 18px; }
+
+/* ---------- 主導線：プレイリストを開く ----------
+   色だけ画像から受け取り、質感（光沢・縁の光・影・沈み込み）は固定 */
+.open {
+  --a: var(--accent, #f2f0ec);
+  --on: var(--on-accent, #141216);
+  --mx: 50%;
+  position: relative; flex: 1; min-width: 0; height: 58px; border-radius: 999px; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  font-family: var(--jp); font-size: 15.5px; font-weight: 700; letter-spacing: .02em; color: var(--on);
+  background:
+    radial-gradient(120% 140% at var(--mx) -30%, rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 45%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,.14) 100%),
+    var(--a);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.75),
+    inset 0 0 0 1px rgba(255,255,255,.22),
+    inset 0 -2px 3px rgba(0,0,0,.16),
+    0 1px 2px rgba(0,0,0,.35),
+    0 10px 22px -8px rgba(0,0,0,.55),
+    0 18px 40px -14px var(--glow, rgba(255,255,255,.35));
+  transition: transform .14s var(--ease), box-shadow .25s ease, filter .25s ease, background-color .8s, color .8s, opacity .2s;
+}
+.open::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.1) 45%, rgba(255,255,255,.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: .7;
+}
+.open::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: skewX(-18deg); opacity: 0;
+}
+.open .disc {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: color-mix(in srgb, var(--on) 88%, transparent);
+  color: var(--a);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 1px 2px rgba(0,0,0,.25);
+}
+.open .disc svg { width: 13px; height: 13px; margin-left: 2px; }
+.open span { position: relative; }
+@media (hover: hover) {
+  .open:hover {
+    filter: brightness(1.05) saturate(1.05);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.8),
+      inset 0 0 0 1px rgba(255,255,255,.26),
+      inset 0 -2px 3px rgba(0,0,0,.16),
+      0 1px 2px rgba(0,0,0,.35),
+      0 14px 28px -10px rgba(0,0,0,.6),
+      0 22px 54px -12px var(--glow, rgba(255,255,255,.45));
+    transform: translateY(-1px);
+  }
+  .open:hover::after { animation: sheen 1.1s var(--ease); }
+}
+@keyframes sheen { 0% { left: -60%; opacity: 1; } 100% { left: 120%; opacity: 1; } }
+/* 押下：沈み込み。外の影が縮み、内側に影が回り込む */
+.open:active {
+  transform: translateY(1.5px) scale(.985);
+  filter: brightness(.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 0 0 1px rgba(255,255,255,.18),
+    inset 0 3px 8px rgba(0,0,0,.28),
+    0 0 1px rgba(0,0,0,.4),
+    0 4px 10px -6px rgba(0,0,0,.6),
+    0 8px 22px -12px var(--glow, rgba(255,255,255,.3));
+  transition-duration: .06s;
+}
+
+/* ---------- 補助ボタン：聞いた（ガラスの丸ボタン） ---------- */
+.heard-btn {
+  position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--ink);
+  background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 0 0 1px rgba(255,255,255,.16),
+    inset 0 -2px 4px rgba(0,0,0,.12),
+    0 8px 20px -10px rgba(0,0,0,.6);
+  transition: transform .14s var(--ease), background .3s, color .3s, box-shadow .25s;
+}
+.heard-btn svg { width: 22px; height: 22px; }
+.heard-btn svg path { stroke-dasharray: 24; stroke-dashoffset: 0; transition: stroke-dashoffset .4s var(--ease); }
+.heard-btn:hover { background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.10)); }
+.heard-btn:active {
+  transform: translateY(1px) scale(.96);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 1px rgba(255,255,255,.14), inset 0 3px 8px rgba(0,0,0,.3), 0 3px 8px -6px rgba(0,0,0,.6);
+}
+.heard-btn[aria-pressed="true"] {
+  color: #141216;
+  background: linear-gradient(180deg, #ffffff, #e4e2de);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(0,0,0,.10), 0 1px 2px rgba(0,0,0,.3), 0 10px 24px -10px rgba(0,0,0,.6);
+}
+.heard-btn[aria-pressed="false"] svg path { stroke-dashoffset: 24; }
+.heard-btn[aria-pressed="false"]::after {
+  content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1.6px currentColor; opacity: .7;
+}
+.heard-btn .tip {
+  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+  font-family: var(--jp); font-size: 11px; color: var(--ink-2); white-space: nowrap;
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+@media (hover: hover) { .heard-btn:hover .tip { opacity: 1; } }
+
+/* ---------- 曲行 ---------- */
+.tracks { list-style: none; margin-top: 18px; }
+.tracks li + li { border-top: 1px solid var(--hair); }
+/* 曲行：左に「聴いた／未聴」の丸ボタン、右に曲の本体（リンク）。ボタンとリンクは兄弟にして入れ子にしない */
+.tracks li { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 8px; padding: 9px 0; }
+.tracks .tl {
+  display: grid; grid-template-columns: minmax(0, 1fr) 28px; align-items: start; gap: 6px;
+  padding: 1px 4px 1px 8px; margin: -1px 0; border-radius: 0;
+  transition: background .2s, opacity .3s;
+}
+.tracks .tl:hover { background: rgba(255,255,255,.07); }
+.tracks .tl:active { background: rgba(255,255,255,.11); }
+.tracks .t { min-width: 0; line-height: 1.35; padding: 3px 0; }
+.tracks .t b, .tracks .t small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tracks .t b { font-weight: 700; font-size: 13.5px; }
+.tracks .t small { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+.tracks .go { width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-3); }
+.tracks .tl:hover .go { color: var(--ink); }
+.tracks .go svg { width: 13px; height: 13px; }
+/* 聴いた曲は一段静かにする（色だけに頼らず、左のボタンが数字→チェックへ変わる） */
+.tracks li.on .tl { opacity: .6; }
+.tracks li.on .tl:hover { opacity: 1; }
+
+/* 聴いた／未聴ボタン：未聴は輪＋曲番号、聴いたは差し色の塗り＋チェック */
+.tk {
+  position: relative; width: 30px; height: 30px; margin-top: 0; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font); font-weight: 700; font-size: 11.5px; color: var(--ink-2);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.28);
+  transition: transform .14s var(--ease), background-color .3s, color .3s, box-shadow .3s;
+}
+.tk::before { content: ""; position: absolute; inset: -7px -4px; }   /* 当たりを広げる */
+.tk svg { width: 14px; height: 14px; display: none; }
+.tk:hover { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); color: var(--ink); }
+.tk:active { transform: scale(.92); }
+.tk[aria-pressed="true"] {
+  --a: var(--accent, #f2f0ec); color: var(--on-accent, #141216);
+  background: radial-gradient(120% 120% at 50% -20%, rgba(255,255,255,.5), rgba(255,255,255,0) 60%), var(--a);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 0 0 1px rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.35), 0 4px 10px -4px var(--glow, rgba(255,255,255,.4));
+}
+.tk[aria-pressed="true"] svg { display: block; }
+.tk[aria-pressed="true"] .num { display: none; }
+
+/* 曲の素性：年・国・補足。年は数字なので欧文フォント、国と補足は日本語 */
+.info-l { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; font-family: var(--jp); font-size: 11px; line-height: 1.3; }
+.info-l .y, .info-l .c {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 10px; white-space: nowrap;
+  background: rgba(255,255,255,.10); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); color: var(--ink);
+}
+.info-l .y { font-family: var(--font); font-weight: 700; letter-spacing: .02em; }
+.info-l .y.na { background: none; color: var(--ink-3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); font-family: var(--jp); font-weight: 500; }
+.info-l .x { color: var(--ink-3); min-width: 0; }
+
+/* ---------- 聴取進捗（プレイリスト全体） ---------- */
+.prog { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+.segs { display: flex; gap: 4px; }
+.segs i {
+  flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.14);
+  box-shadow: inset 0 1px 1px rgba(0,0,0,.3);
+  transition: background-color .35s;
+}
+.segs i.on { background: var(--accent, #f2f0ec); box-shadow: 0 0 10px var(--glow, rgba(255,255,255,.4)); }
+.cnt { font-family: var(--jp); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+.cnt b { font-family: var(--font); font-weight: 700; font-size: 15px; color: var(--ink); }
+.cnt .of { font-family: var(--font); font-weight: 700; color: var(--ink-3); }
+
+.empty {
+  display: none; max-width: 460px; margin: 80px auto; padding: 28px;
+  text-align: center; color: var(--ink-2); font-family: var(--jp); font-size: 14px;
+}
+.empty.show { display: block; }
+.nojs { max-width: 460px; margin: 80px auto; padding: 28px; text-align: center; color: var(--ink-2); font-family: var(--jp); font-size: 14px; }
+
+/* ============================================================
+   Guest Selector（投稿は確認後に扱う前提。公開一覧は置かない）
+   下地はどの配信の画像にも寄せず、無彩色の光だまりだけを敷く
+   （ガラスが透かす相手が無いと平板に見えるため）
+   ============================================================ */
+.guest {
+  position: relative; padding: 72px 12px 24px;
+  background:
+    radial-gradient(60% 50% at 22% 38%, rgba(255,255,255,.07), rgba(255,255,255,0) 70%),
+    radial-gradient(50% 45% at 80% 70%, rgba(255,255,255,.05), rgba(255,255,255,0) 70%);
+}
+.guest .box { max-width: 520px; margin: 0 auto; padding: 22px 18px 20px; }
+.guest h2 { position: relative; z-index: 1; font-size: 19px; font-weight: 700; letter-spacing: .01em; line-height: 1.2; }
+.guest form, .guest .done { position: relative; z-index: 1; margin-top: 18px; }
+.guest form[hidden], .guest .done[hidden] { display: none; }
+.field { display: block; }
+.field + .field { margin-top: 14px; }
+.field .lb {
+  display: flex; align-items: baseline; gap: 8px; margin-bottom: 7px;
+  font-family: var(--jp); font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+}
+.field .lb small { font-weight: 500; font-size: 11px; color: var(--ink-3); }
+.field input, .field textarea {
+  display: block; width: 100%;
+  font-family: var(--jp); font-size: 16px; line-height: 1.6; color: var(--ink);
+  padding: 12px 14px; border: 0; border-radius: 0; resize: vertical;
+  background: rgba(0,0,0,.18);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.12);
+  transition: box-shadow .2s, background .2s;
+}
+.field textarea { min-height: 148px; }
+.field input:focus, .field textarea:focus {
+  outline: none; background: rgba(0,0,0,.26);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(255,255,255,.55);
+}
+.field [aria-invalid="true"] { box-shadow: inset 0 1px 3px rgba(0,0,0,.35), inset 0 0 0 1.5px #ff8f7a; }
+.guest .submit { width: 100%; margin-top: 20px; }
+.guest .submit[aria-busy="true"] { opacity: .7; pointer-events: none; }
+.done .ok { display: flex; align-items: center; gap: 12px; font-family: var(--jp); font-weight: 700; font-size: 16px; }
+.done .ok i {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  color: #141216; background: linear-gradient(180deg, #fff, #e4e2de);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 16px -8px rgba(0,0,0,.6);
+}
+.done .ok i svg { width: 18px; height: 18px; }
+.receipt { margin-top: 16px; border-top: 1px solid var(--hair); }
+.receipt > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.receipt dt { font-family: var(--jp); font-size: 12px; color: var(--ink-3); padding-top: 2px; }
+.receipt dd { font-family: var(--jp); font-size: 14px; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.receipt .wait {
+  display: inline-flex; align-items: center; gap: 7px; height: 24px; padding: 0 10px; border-radius: 12px;
+  font-size: 12px; font-weight: 700; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.receipt .wait::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink-2); }
+.again {
+  margin-top: 16px; height: 44px; padding: 0 18px; border-radius: 999px;
+  font-family: var(--jp); font-size: 13px; font-weight: 700;
+  background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.14), 0 6px 16px -10px rgba(0,0,0,.6);
+  transition: transform .14s var(--ease), background .25s;
+}
+.again:hover { background: linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.10)); }
+.again:active { transform: translateY(1px) scale(.97); }
+
+footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 40px); color: var(--ink-3); font-size: 11px; }
+
+/* ---------- 幅に応じた組み替え ---------- */
+@media (min-width: 600px) {
+  header { padding-left: 24px; padding-right: 24px; }
+  .issue { padding: 72px 24px 80px; }
+  .panel { max-width: 520px; padding: 14px; }
+  .guest .box { max-width: 560px; }
+}
+@media (min-width: 900px) {
+  .issue { padding: 13vh 40px 15vh; min-height: 86vh; display: grid; align-items: center; }
+  .panel { max-width: 1000px; width: 100%; padding: 22px; }
+  /* 左列はスリーブ（ジャケ＋盤が出る余地）。盤は出ると列間の余白に少し掛かる */
+  .inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .issue h2 { margin-top: 20px; }
+  .issue h2 .cnd { font-size: 74px; line-height: 1.12; letter-spacing: -.025em; }
+  .head { padding: 10px 16px 36px; }
+  .head .meta { row-gap: 10px; } .head .meta .row { gap: 18px; } .head .meta .row.k::before, .head .meta .row.k::after { flex-basis: 38px; }
+  .kind { font-size: 30px; } .date { font-size: 14px; }
+  .head .art-v { width: 60px; height: 60px; margin-top: 18px; }
+  .head .lead { font-size: 16.5px; max-width: 34em; margin-top: 18px; }
+  .info { padding: 6px 16px 8px 0; }
+  .more-btn { padding: 18px 12px; }
+  .more-in { padding: 4px 12px 8px; }
+  .essay { font-size: 15px; }
+  .guest { padding-top: 96px; }
+  .guest .box { max-width: 640px; padding: 28px 28px 26px; }
+}
+@media (min-width: 1400px) {
+  .panel { max-width: 1080px; }
+}
+
+/* ---------- 動きを減らす設定：盤のスライドと回転・ティルト・光の帯・押下をすべて止める ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
+  .open:active, .heard-btn:active, .again:active, .open:hover, .ip:active, .tk:active, .more-btn:active .chev { transform: none; }
+  .sleeve.out .jacket { transition: none; }
+}

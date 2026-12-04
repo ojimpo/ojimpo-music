@@ -1,0 +1,34 @@
+# DEVLOG
+
+開発日記。新しいものを下に足す。
+
+## 2026-12-04 21:20　実装フェーズ1：土台を作る
+
+依頼書：`ojimpo-music-mocks/round2/brief-impl1.md`。デザインは `mock-r14.html` で確定済みで、それを実サイトの形に移した。
+
+### やったこと
+- 単一HTMLのモックを、データ（`data/`）・見た目（`css/style.css`）・動き（`js/`）に分けた。ビルドは使わない
+- スクリプトは通常の `<script>` を順に読む形にした。ES モジュールや JSON の `fetch` は、`file://` で開くと CORS で止まるため避けた
+- モックの5号分を `data/issues.js` へ移した。曲は配列（`[曲名, アーティスト, 年, 国, 補足]`）から名前付きの項目にし、号ごとに `ornament`（挿絵）・`url`・曲ごとの `url` を持てるようにした
+- 種別（聞く／ニュース…）を `data/site.js` の `kinds` へ出した。フィルタのチップはそこから作る
+- `bg: { wide, tall }` は現行どおり。サンプルは 12-04 に `bg-anadolu.jpg`、12-03 に `bg-november.jpg`、11-30 に `bg-hiphop.jpg`。12-02 と 12-01 は背景画像が無いのでモック同様 `art` で代用
+- 挿絵は号ごとの `ornament` で差し替え。サンプルは全号 `ornament-vinyl-square-t.png`（`assets/art/vinyl.png`）
+- Guest Selector は送信先を `guestEndpoint` に切り出した。`null` のあいだはダミー（モックと同じ動き）
+
+### 最終調整2点
+1. **日付を Suginami Sans に戻した**：`.date` を `"Suginami Sans", var(--jp)`、weight 700。収録が Extended Bold の1本だけなので、合成ボールドは切った（`font-synthesis: none`）。欧文・数字のみ（`unicode-range`）。フォントファイルと `OFL.txt` は `assets/fonts/` にコピーした。
+   - 「通常幅でよい」の解釈：Suginami Sans には通常幅の字体が無く、Extended Bold しか存在しない。幅を変える加工（scaleX 等）はせず、字体そのままで使っている。通常幅の別字体を指す意図なら要相談
+2. **特集（種別）を拡大**：17px → 24px（PC 19px → 30px）。日付は 13px（PC 14px）のままなので約1.8〜2.1倍。タイトル（50px／PC 74px）との大小関係は保っている。罫は 22px → 26px（PC 32px → 38px）、行間と余白を少し広げた
+
+### モックからの変更点（意図したもの）
+- 曲リンクの hover 面（12px）と、Guest Selector の入力欄（16px）の角丸を 0 にした（「角丸なし」の仕様に合わせた）。ピル型のボタン・円形のボタンはモックのまま
+- モックのコメントにあった版数（r9 など）と、使っていない CSS 変数 `--noise` を削った
+- localStorage のキーを `ojimpo-r9-heard` から `ojimpo-music-heard` に変えた（モックの記録は引き継がれない）
+
+### 確認できていないこと
+- **この環境ではスクリプト・ブラウザの実行が承認待ちで通らず**、構文チェックも描画も未確認。コードの読み返しのみ。実機で 390px と PC を見て、次の点を確認したい
+  - 特集 24px／30px と日付のバランス、390px で「ニュース」「振り返り」が罫と並んでも収まるか
+  - Suginami Sans の日付が `file://` と HTTP の両方で読み込まれているか（`@font-face` は `../assets/fonts/` を相対参照）
+  - 5号の描画、フィルタ、聴取記録、盤のスライド、Guest Selector のダミー送信
+  - 横はみ出し（`scrollWidth`）、reduced-motion
+- 挿絵 `assets/art/vinyl.png` は 1600px・約1MB のまま。表示は 56〜60px なので 120px 前後への縮小が要る（画像処理を実行できなかったので未実施）
