@@ -1,22 +1,14 @@
-@font-face {
-  font-family: "Suginami Sans";
-  src: url("../assets/fonts/SuginamiSans-ExtendedBold.ttf") format("truetype");
-  font-weight: 100 900;
-  font-display: swap;
-  /* 欧文・数字・記号だけをこのフォントで描く（日本語は Zen Kaku Gothic Antique へ落ちる）。収録は Bold 1 本だけ */
-  unicode-range: U+0000-024F, U+2000-206F, U+2190-21FF;
-}
 
 @font-face {
   font-family: "Archivo Expanded";
   src: url("../assets/fonts/ArchivoExpanded-Medium.woff2") format("woff2");
-  font-weight: 500;
+  font-weight: 100 500;
   font-display: swap;
 }
 @font-face {
   font-family: "Archivo Expanded";
   src: url("../assets/fonts/ArchivoExpanded-Bold.woff2") format("woff2");
-  font-weight: 700;
+  font-weight: 600 900;
   font-display: swap;
 }
 
@@ -34,7 +26,7 @@
   --ink-3: rgba(245, 244, 242, .46);
   --hair: rgba(255, 255, 255, .07);
   --serif: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --font: "Suginami Sans", "Zen Kaku Gothic Antique", system-ui, sans-serif;
+  --font: "Archivo Expanded", "Zen Kaku Gothic Antique", system-ui, sans-serif;
   --jp: "Zen Kaku Gothic Antique", system-ui, sans-serif;
   --body: "Zen Kaku Gothic New", "Zen Kaku Gothic Antique", system-ui, sans-serif;   /* 解説の地の文だけ New（見出し・リードは Antique のまま、2026-12-04 本人決定） */
   --track: "Archivo Expanded", "Zen Kaku Gothic New", sans-serif;   /* 曲名・歌手名の欧文（Expanded 500＋平体.85、2026-12-04 本人決定） */
@@ -249,7 +241,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .meta .row { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .meta .row.k::before, .meta .row.k::after { content: ""; flex: 0 0 26px; height: 1px; background: rgba(245,244,242,.4); }
 .kind { font-family: var(--jp); font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: .14em; color: var(--ink); white-space: nowrap; }
-/* 日付：Suginami Sans（欧文・数字。収録は Bold のみなので weight 700 固定、合成ボールドは使わない） */
+/* 日付：Archivo Expanded 700（ロゴと同ファミリー、2026-12-04 統一） */
 .date { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-synthesis: none; color: var(--ink-2); font-size: 13px; letter-spacing: -.036em; white-space: nowrap; }
 
 .state {

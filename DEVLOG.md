@@ -159,3 +159,8 @@
 ## 2026-12-04 22:33 JST — ロゴと日付を Archivo Expanded 700 に
 - ユーザーが見本3の N1（Archivo Expanded 700＋字間 −.036em、平体なし）を選択。900＋平体系は見送り
 - ロゴ（header h1）と日付（.date）を Archivo Expanded 700 に変更し、Bold を自己ホストに追加。Suginami は曲番号などの数字まわりに残る
+
+## 2026-12-04 22:36 JST — 欧文を Archivo Expanded に全面統一
+- ユーザーの本来の意図は全面統一だった（ザックが数字まわりに Suginami を残すと勝手に範囲を狭めたのを訂正）
+- --font の先頭を Archivo Expanded に替え、Suginami の @font-face を撤去（参照ゼロを確認）。フェイスは Medium=100–500 / Bold=600–900 のウェイト範囲で単一ファミリー解決
+- 曲番号・年タグ・曲数・ジャケの日付など数字まわりも全て Archivo Expanded になった
