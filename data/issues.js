@@ -25,16 +25,16 @@ window.OJIMPO_ISSUES = [
     url: "https://open.spotify.com/playlist/4jYkiMgQ8IJc5GmoW2JoNm",
     lead: "同じ民謡が、違うバンドの音になるまで。1970年代トルコの録音と、現代のアムステルダムとハンブルクのバンドを、10曲で行き来する。",
     tracks: [
-      { title: "Cemalim", artist: "Erkin Koray", year: 1974, country: "Turkey", note: "Elektronik Türküler" },
-      { title: "Cemalım", artist: "Altın Gün", year: 2018, country: "Netherlands", note: "On" },
-      { title: "Haliç'te Gün Batışı", artist: "Moğollar", year: null, country: "Turkey", note: "Anadolu Pop" },
-      { title: "Resimdeki Gözyaşları", artist: "Cem Karaca", year: null, country: "Turkey", note: "Resimdeki Gözyaşları" },
-      { title: "Dağlar Dağlar - 1. Versiyon", artist: "Barış Manço", year: null, country: "Turkey", note: "Dağlar Dağlar" },
-      { title: "İnce İnce Bir Kar Yağar", artist: "Selda Bağcan", year: 1976, country: "Turkey", note: "Türkülerimiz 2" },
-      { title: "Şaşkın", artist: "Erkin Koray", year: null, country: "Turkey", note: "Şaşkın" },
-      { title: "Goca Dünya", artist: "Altın Gün", year: 2018, country: "Netherlands", note: "On" },
-      { title: "Nem Kaldi", artist: "Derya Yıldırım & Grup Şimşek", year: null, country: "Germany", note: "Nem Kaldi" },
-      { title: "Hop Bico", artist: "Derya Yıldırım & Grup Şimşek", year: null, country: "Germany", note: "Yarın Yoksa" }
+      { url: "https://open.spotify.com/track/1exhrdO2hEcQZZFfwXw8Wu", title: "Cemalim", artist: "Erkin Koray", year: 1974, country: "Turkey", note: "Elektronik Türküler" },
+      { url: "https://open.spotify.com/track/4NYQ1giz24QOgb2MYajhBi", title: "Cemalım", artist: "Altın Gün", year: 2018, country: "Netherlands", note: "On" },
+      { url: "https://open.spotify.com/track/34O420JpYalFVVbjSwEFTn", title: "Haliç'te Gün Batışı", artist: "Moğollar", year: null, country: "Turkey", note: "Anadolu Pop" },
+      { url: "https://open.spotify.com/track/41PAQYlr5EikDxgSr1rhJL", title: "Resimdeki Gözyaşları", artist: "Cem Karaca", year: null, country: "Turkey", note: "Resimdeki Gözyaşları" },
+      { url: "https://open.spotify.com/track/7iDB2RmJfPGIrgN42PBDLw", title: "Dağlar Dağlar - 1. Versiyon", artist: "Barış Manço", year: null, country: "Turkey", note: "Dağlar Dağlar" },
+      { url: "https://open.spotify.com/track/4KPatsGlhe8gB1l45dTzVW", title: "İnce İnce Bir Kar Yağar", artist: "Selda Bağcan", year: 1976, country: "Turkey", note: "Türkülerimiz 2" },
+      { url: "https://open.spotify.com/track/4gV7p4DvsWA6tymMcMPKa2", title: "Şaşkın", artist: "Erkin Koray", year: null, country: "Turkey", note: "Şaşkın" },
+      { url: "https://open.spotify.com/track/5QO3UJc1gF1ummP75n2b3R", title: "Goca Dünya", artist: "Altın Gün", year: 2018, country: "Netherlands", note: "On" },
+      { url: "https://open.spotify.com/track/5IW1jdBfYhZ8BVGGj7C8Nk", title: "Nem Kaldi", artist: "Derya Yıldırım & Grup Şimşek", year: null, country: "Germany", note: "Nem Kaldi" },
+      { url: "https://open.spotify.com/track/366cSjkLBWFLDxKRqFpioB", title: "Hop Bico", artist: "Derya Yıldırım & Grup Şimşek", year: null, country: "Germany", note: "Yarın Yoksa" }
     ],
     more: {
       title: "アナドル・ロック——同じ民謡が、違うバンドの音になるまで",
@@ -59,11 +59,11 @@ window.OJIMPO_ISSUES = [
     url: "https://open.spotify.com/playlist/4WifgxzCltIp3qtTjDgEMx",
     lead: "この30日間は聴いていないのに、その前は幾度も戻っていた曲を5曲。静かな揺れから始めて、ギターがほどけていくまで。",
     tracks: [
-      { title: "slowboat", artist: "Homecomings", year: null, country: "Japan", note: "92回・73日" },
-      { title: "セゾン", artist: "カネコアヤノ", year: 2019, country: "Japan", note: "燦々" },
-      { title: "カプチーノ", artist: "椎名林檎", year: 2014, country: "Japan", note: "逆輸入 ～港湾局～" },
-      { title: "クラシック", artist: "JUDY AND MARY", year: 1997, country: "Japan", note: "THE POWER SOURCE" },
-      { title: "桜が咲く前に", artist: "きのこ帝国", year: 2015, country: "Japan", note: "猫とアレルギー" }
+      { url: "https://open.spotify.com/track/1ZIhuqlZhs9iJGxiG66UPV", title: "slowboat", artist: "Homecomings", year: null, country: "Japan", note: "92回・73日" },
+      { url: "https://open.spotify.com/track/1GNpmBMk3MUR5uGmcEMttA", title: "セゾン", artist: "カネコアヤノ", year: 2019, country: "Japan", note: "燦々" },
+      { url: "https://open.spotify.com/track/7rWtdYFW5l5NlwocQKgoKM", title: "カプチーノ", artist: "椎名林檎", year: 2014, country: "Japan", note: "逆輸入 ～港湾局～" },
+      { url: "https://open.spotify.com/track/0WMobDsDQyLqnWg7FIQeeJ", title: "クラシック", artist: "JUDY AND MARY", year: 1997, country: "Japan", note: "THE POWER SOURCE" },
+      { url: "https://open.spotify.com/track/0Dy4xCryw1F6rO3c42gVMK", title: "桜が咲く前に", artist: "きのこ帝国", year: 2015, country: "Japan", note: "猫とアレルギー" }
     ],
     more: {
       title: "静かな揺れから、ギターがほどけるまで",
@@ -88,12 +88,12 @@ window.OJIMPO_ISSUES = [
     url: "https://open.spotify.com/playlist/3ZiNJR0mIW7SEWWO9AU8yc",
     lead: "11月25日朝から12月2日朝までのニュースから、国内3件・海外3件。宇多田ヒカルの共作、舐達麻の新曲、路面電車の運転席から生まれたアルバムなど、6曲で追う。",
     tracks: [
-      { title: "Intentions", artist: "宇多田ヒカル", year: 2026, country: "Japan", note: "Floating Pointsと共作" },
-      { title: "ONE DAY (feat. VIGORMAN)", artist: "舐達麻", year: 2026, country: "Japan", note: "ビートはUyama Hiroto" },
-      { title: "City Zen", artist: "Double Virgo", year: 2026, country: "UK", note: "bar italiaの2人" },
-      { title: "Riviera", artist: "Erica Tucceri", year: 2026, country: "Australia", note: "Route 96" },
-      { title: "昨日のつづき", artist: "H ZETTRIO", year: 2026, country: "Japan", note: "連続配信96曲目" },
-      { title: "Where Is the Line - Live at Harpa Hall, Reykjavík", artist: "Björk", year: 2026, country: "Iceland", note: "2021年Harpa公演" }
+      { url: "https://open.spotify.com/track/1xRYcOjkWUT0p9juSMqjcG", title: "Intentions", artist: "宇多田ヒカル", year: 2026, country: "Japan", note: "Floating Pointsと共作" },
+      { url: "https://open.spotify.com/track/2mMfRKpbjpZEGYtmMZdJcS", title: "ONE DAY (feat. VIGORMAN)", artist: "舐達麻", year: 2026, country: "Japan", note: "ビートはUyama Hiroto" },
+      { url: "https://open.spotify.com/track/4DwiHZHNKyd3149LYvm41v", title: "City Zen", artist: "Double Virgo", year: 2026, country: "UK", note: "bar italiaの2人" },
+      { url: "https://open.spotify.com/track/22rlnqlE2RGFwlF3mdrEah", title: "Riviera", artist: "Erica Tucceri", year: 2026, country: "Australia", note: "Route 96" },
+      { url: "https://open.spotify.com/track/71fZtcuQhLHth7mXUBJP4S", title: "昨日のつづき", artist: "H ZETTRIO", year: 2026, country: "Japan", note: "連続配信96曲目" },
+      { url: "https://open.spotify.com/track/3LnfmFuUAaz25L243npm8X", title: "Where Is the Line - Live at Harpa Hall, Reykjavík", artist: "Björk", year: 2026, country: "Iceland", note: "2021年Harpa公演" }
     ],
     more: {
       title: "路面電車から生まれたジャズ、ラップをつなぐ歌声",
@@ -125,11 +125,11 @@ window.OJIMPO_ISSUES = [
     url: "https://open.spotify.com/playlist/3a2ixFXehZHPhKNLONKci9",
     lead: "月曜便で取り上げた「無添加」を起点に、同じアルバムの曲と別のバンドの曲で、歌と伴奏の距離を聴き比べる5曲。5曲とも既知の曲から選んだ。",
     tracks: [
-      { title: "無添加", artist: "エルスウェア紀行", year: null, country: "Japan", note: "起点・保存済み" },
-      { title: "温度と一部", artist: "エルスウェア紀行", year: null, country: "Japan", note: "朝に続けて流れた曲" },
-      { title: "ひかりの国", artist: "エルスウェア紀行", year: null, country: "Japan", note: "同じアルバムから" },
-      { title: "あなたを踊らせたい", artist: "エルスウェア紀行", year: null, country: "Japan", note: "保存済み" },
-      { title: "透明", artist: "Laura day romance", year: null, country: "Japan", note: "別のバンドで比較" }
+      { url: "https://open.spotify.com/track/3eBnnXKEXXgsVIp9xhVdpR", title: "無添加", artist: "エルスウェア紀行", year: null, country: "Japan", note: "起点・保存済み" },
+      { url: "https://open.spotify.com/track/0HNUvAmscgfyIMyQfsZn5x", title: "温度と一部", artist: "エルスウェア紀行", year: null, country: "Japan", note: "朝に続けて流れた曲" },
+      { url: "https://open.spotify.com/track/6YdoLMSxmmbv8Dw5l5ENDJ", title: "ひかりの国", artist: "エルスウェア紀行", year: null, country: "Japan", note: "同じアルバムから" },
+      { url: "https://open.spotify.com/track/0O6uPtRh1zw2FsUg2gY9Uj", title: "あなたを踊らせたい", artist: "エルスウェア紀行", year: null, country: "Japan", note: "保存済み" },
+      { url: "https://open.spotify.com/track/2eJcQPq8NIdPw0ijl1lZRu", title: "透明", artist: "Laura day romance", year: null, country: "Japan", note: "別のバンドで比較" }
     ],
     more: {
       title: "「無添加」から、声と伴奏の距離を聴く",
@@ -153,15 +153,15 @@ window.OJIMPO_ISSUES = [
     url: "https://open.spotify.com/playlist/5JjS8D2rVWoCyvFLuKsrT5",
     lead: "先週の再生記録を集計すると、全体の件数が減るなかでスピッツの比率が上がっていた。新作を一周したあと、どの曲に戻ったかを、履歴にない7曲と一緒に辿る。",
     tracks: [
-      { title: "破る歌", artist: "スピッツ", year: null, country: "Japan", note: "kettle" },
-      { title: "ペーパームーンにこしかけて", artist: "the pillows", year: 1992, country: "Japan", note: "ホワイト インカーネイション" },
-      { title: "Metal Baby", artist: "Teenage Fanclub", year: 1991, country: "UK", note: "Bandwagonesque" },
-      { title: "Nothing to Be Done", artist: "The Pastels", year: 1989, country: "UK", note: "Sittin' Pretty" },
-      { title: "Cattle And Cane", artist: "The Go-Betweens", year: 1983, country: "Australia", note: "Before Hollywood" },
-      { title: "Any Time Of Day", artist: "The Lemon Twigs", year: 2023, country: "USA", note: "Everything Harmony" },
-      { title: "Sarah", artist: "Alex G", year: 2012, country: "USA", note: "Trick" },
-      { title: "無添加", artist: "エルスウェア紀行", year: null, country: "Japan", note: "73回・58日" },
-      { title: "I Get Along Without You Very Well (Except Sometimes) - Vocal Version", artist: "チェット・ベイカー", year: 1954, country: "USA", note: "Chet Baker Sings" }
+      { url: "https://open.spotify.com/track/0DgetEMM7IyRvEBv4wytZC", title: "破る歌", artist: "スピッツ", year: null, country: "Japan", note: "kettle" },
+      { url: "https://open.spotify.com/track/6RQ1lcLa3mCdnPb9fjzqAu", title: "ペーパームーンにこしかけて", artist: "the pillows", year: 1992, country: "Japan", note: "ホワイト インカーネイション" },
+      { url: "https://open.spotify.com/track/1X9ykmmV01u14Pbyn9UWnT", title: "Metal Baby", artist: "Teenage Fanclub", year: 1991, country: "UK", note: "Bandwagonesque" },
+      { url: "https://open.spotify.com/track/4iNVdv8dp78FqTR6Wn8WHf", title: "Nothing to Be Done", artist: "The Pastels", year: 1989, country: "UK", note: "Sittin' Pretty" },
+      { url: "https://open.spotify.com/track/4pwNvwPxMa0q2SbqHDJDMx", title: "Cattle And Cane", artist: "The Go-Betweens", year: 1983, country: "Australia", note: "Before Hollywood" },
+      { url: "https://open.spotify.com/track/4NT4LbSip4Es4stbiC27jT", title: "Any Time Of Day", artist: "The Lemon Twigs", year: 2023, country: "USA", note: "Everything Harmony" },
+      { url: "https://open.spotify.com/track/2Wk8vEamlVBBalBi24NnU1", title: "Sarah", artist: "Alex G", year: 2012, country: "USA", note: "Trick" },
+      { url: "https://open.spotify.com/track/3eBnnXKEXXgsVIp9xhVdpR", title: "無添加", artist: "エルスウェア紀行", year: null, country: "Japan", note: "73回・58日" },
+      { url: "https://open.spotify.com/track/4gFlHAye7To29Fs4UszQUH", title: "I Get Along Without You Very Well (Except Sometimes) - Vocal Version", artist: "チェット・ベイカー", year: 1954, country: "USA", note: "Chet Baker Sings" }
     ],
     more: {
       title: "スピッツの新作を一周したあと、どの曲に戻ったか",
