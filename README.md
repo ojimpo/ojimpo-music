@@ -19,11 +19,11 @@ python3 -m http.server 8080    # http://localhost:8080/
 ```
 index.html            骨組み（ヘッダー・フィード置き場・Guest Selector の円形ボタンとシート）
 css/style.css         見た目のすべて
-data/site.js          サイト設定（種別の一覧、保存キー、Guest Selector の送信先、サンプルの聴取済み初期値）
+data/site.js          サイト設定（種別の一覧、Guest Selector の送信先）
 data/issues.js        号のデータ（ここに足していく）
 js/util.js            共通の小道具（アイコン、エスケープ、reduced-motion 判定）
 js/tone.js            ジャケの原画から色を拾う（差し色・ガラスの色・背景の切り抜き位置）
-js/app.js             描画、聴取記録、種別フィルタ、解説の開閉
+js/app.js             描画、聴取進捗の表示、種別フィルタ、解説の開閉
 js/disc.js            ビニール盤のスライド・回転とジャケのティルト
 js/guest.js           Guest Selector
 assets/covers/        ジャケット・カバー原画
@@ -68,7 +68,7 @@ assets/fonts/         Suginami Sans（OFL.txt 同梱）
 
 | 項目 | 必須 | 内容 |
 |---|---|---|
-| `date` | 必須 | `YYYY-MM-DD`。号の ID を兼ねる（重複させない。聴取記録のキー） |
+| `date` | 必須 | `YYYY-MM-DD`。号の ID を兼ねる（重複させない） |
 | `kind` | 必須 | `data/site.js` の `kinds` の `key` |
 | `title` / `lead` | 必須 | 見出し／リード文 |
 | `art` | 必須 | ジャケット原画。色の抽出元でもある |
@@ -85,9 +85,9 @@ assets/fonts/         Suginami Sans（OFL.txt 同梱）
 
 `data/site.js` の `kinds` に `{ key, label }` を足すだけです。フィルタのチップは `kinds` から作られます。
 
-## 聴取記録
+## 聴取進捗（表示のみ）
 
-曲ごとの「聴いた」は端末の localStorage（`data/site.js` の `storageKey`）に保存します。`seedHeard` はサンプル用の初期値なので、本番では `{}` にします。
+聴取進捗（セグメントバー、「n / 全曲」、状態ラベル、曲ごとのチェック）は読み取り専用の表示です。操作用のボタンや localStorage への保存はありません（一般公開前提）。状態は `data/issues.js` の各号に任意で `heard: [聴取済みの曲番号（0始まり）]` を書いて供給します。省略した号は全曲未聴として表示します。
 
 ## Guest Selector
 

@@ -9,6 +9,7 @@
  * bg       : 背景専用画像 { wide: 横長画面用, tall: 縦長画面用 }。省略すると art で代用
  * ornament : 挿絵（線画ヴィネット）。白線の透過PNG。省略すると assets/art/vinyl.png
  * url      : Spotify のプレイリスト URL。省略すると Spotify の検索リンク
+ * heard    : 任意。聴取済みの曲番号（0始まり）の配列。表示専用（読み取り専用）で、無い号は全曲未聴。例 heard: [0, 1]
  * tracks   : [{ title, artist, year, country, note, url? }]。year が分からないときは null
  * more     : { title, intro, body: [...] }。body は段落の配列。
  *            "## " で始まる要素は小見出し、本文中の {0} {1}… は n 番目（0始まり）の曲名＋再生ボタンになる
@@ -16,6 +17,7 @@
 window.OJIMPO_ISSUES = [
   {
     date: "2026-12-04", kind: "feature", title: "アナドル・ロック",
+    heard: [0, 1],
     art: "assets/covers/cover-2026-12-04.png",
     bg: { wide: "assets/bg/bg-anadolu.jpg", tall: "assets/bg/bg-anadolu.jpg" },
     ornament: "assets/art/vinyl.png",
@@ -98,6 +100,7 @@ window.OJIMPO_ISSUES = [
 
   {
     date: "2026-12-01", kind: "listening", title: "先週の再生から",
+    heard: [0, 1, 2, 3],
     art: "assets/covers/cover-2026-12-01.png",
     ornament: "assets/art/vinyl.png",
     lead: "先週よく再生した曲から、聴き心地の違う4曲を選んだ。",
@@ -125,6 +128,7 @@ window.OJIMPO_ISSUES = [
 
   {
     date: "2026-11-30", kind: "request", title: "Gangsta's Paradiseから聴く90年代ヒップホップ",
+    heard: [0, 1, 2, 3],
     art: "assets/covers/cover-gangsta.png",
     jacket: "assets/covers/cover-gangsta.png",
     bg: { wide: "assets/bg/bg-hiphop.jpg", tall: "assets/bg/bg-hiphop.jpg" },

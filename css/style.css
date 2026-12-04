@@ -68,26 +68,6 @@ header {
 .bar { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: nowrap; line-height: 1; }
 
-.toggle {
-  display: inline-flex; align-items: center; gap: 9px; height: 32px;
-  font-family: var(--jp); font-size: 12px; font-weight: 500; color: var(--ink-2); white-space: nowrap;
-}
-.switch {
-  width: 40px; height: 24px; border-radius: 12px; position: relative; flex: none;
-  background: rgba(255,255,255,.12);
-  box-shadow: inset 0 1px 2px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.10);
-  transition: background .25s;
-}
-.switch::after {
-  content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
-  background: linear-gradient(180deg, #fff, #dcdad6);
-  box-shadow: 0 1px 1px rgba(0,0,0,.25), 0 3px 8px rgba(0,0,0,.3), inset 0 -1px 0 rgba(0,0,0,.08);
-  transition: transform .3s var(--ease);
-}
-.toggle[aria-pressed="true"] { color: var(--ink); }
-.toggle[aria-pressed="true"] .switch { background: rgba(255,255,255,.42); }
-.toggle[aria-pressed="true"] .switch::after { transform: translateX(16px); }
-
 .row2 { max-width: 1040px; margin: 10px auto 0; }
 .filters {
   display: flex; gap: 2px; padding: 3px; width: fit-content; max-width: 100%;
@@ -331,7 +311,7 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 .essay h4 { margin-top: 2em; font-family: var(--jp); font-size: 16px; font-weight: 900; line-height: 1.5; letter-spacing: -.005em; }
 .essay h4 + p { margin-top: .5em; }
 .trk { white-space: nowrap; }
-.trk b { font-family: var(--track); font-weight: 500; font-stretch: 125%; display: inline-block; transform: scaleY(.85); }
+.trk b { font-family: var(--track); font-weight: 500; font-stretch: 125%; display: inline-block; transform: scaleY(.85); letter-spacing: -.036em; }
 /* 曲ごとの再生ボタン（本文の流れの中に置く小さな丸） */
 .ip {
   --a: var(--accent, #f2f0ec); --on: var(--on-accent, #141216);
@@ -430,47 +410,10 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
   transition-duration: .06s;
 }
 
-/* ---------- 補助ボタン：聞いた（ガラスの丸ボタン） ---------- */
-.heard-btn {
-  position: relative; flex: none; width: 58px; height: 58px; border-radius: 50%;
-  display: grid; place-items: center; color: var(--ink);
-  background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.06));
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.45),
-    inset 0 0 0 1px rgba(255,255,255,.16),
-    inset 0 -2px 4px rgba(0,0,0,.12),
-    0 8px 20px -10px rgba(0,0,0,.6);
-  transition: transform .14s var(--ease), background .3s, color .3s, box-shadow .25s;
-}
-.heard-btn svg { width: 22px; height: 22px; }
-.heard-btn svg path { stroke-dasharray: 24; stroke-dashoffset: 0; transition: stroke-dashoffset .4s var(--ease); }
-.heard-btn:hover { background: linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,.10)); }
-.heard-btn:active {
-  transform: translateY(1px) scale(.96);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 1px rgba(255,255,255,.14), inset 0 3px 8px rgba(0,0,0,.3), 0 3px 8px -6px rgba(0,0,0,.6);
-}
-.heard-btn[aria-pressed="true"] {
-  color: #141216;
-  background: linear-gradient(180deg, #ffffff, #e4e2de);
-  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 3px rgba(0,0,0,.10), 0 1px 2px rgba(0,0,0,.3), 0 10px 24px -10px rgba(0,0,0,.6);
-}
-.heard-btn[aria-pressed="false"] svg path { stroke-dashoffset: 24; }
-.heard-btn[aria-pressed="false"]::after {
-  content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%;
-  box-shadow: inset 0 0 0 1.6px currentColor; opacity: .7;
-}
-.heard-btn .tip {
-  position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
-  font-family: var(--jp); font-size: 11px; color: var(--ink-2); white-space: nowrap;
-  opacity: 0; transition: opacity .2s; pointer-events: none;
-}
-@media (hover: hover) { .heard-btn:hover .tip { opacity: 1; } }
-
 /* ---------- 曲行 ---------- */
 .tracks { list-style: none; margin-top: 18px; }
 .tracks li + li { border-top: 1px solid var(--hair); }
-/* 曲行：左に「聴いた／未聴」の丸ボタン、右に曲の本体（リンク）。ボタンとリンクは兄弟にして入れ子にしない */
+/* 曲行：左に聴取状況の丸い表示（静的）、右に曲の本体（リンク） */
 .tracks li { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 8px; padding: 9px 0; }
 .tracks .tl {
   display: grid; grid-template-columns: minmax(0, 1fr) 28px; align-items: start; gap: 6px;
@@ -481,33 +424,29 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 .tracks .tl:active { background: rgba(255,255,255,.11); }
 .tracks .t { min-width: 0; line-height: 1.35; padding: 3px 0; }
 .tracks .t b, .tracks .t small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tracks .t b { font-family: var(--track); font-weight: 500; font-stretch: 125%; transform: scaleY(.85); font-size: 13.5px; }
-.tracks .t small { font-family: var(--track); font-weight: 500; font-stretch: 125%; transform: scaleY(.85); font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+.tracks .t b { font-family: var(--track); font-weight: 500; font-stretch: 125%; transform: scaleY(.85); letter-spacing: -.036em; font-size: 13.5px; }
+.tracks .t small { font-family: var(--track); font-weight: 500; font-stretch: 125%; transform: scaleY(.85); letter-spacing: -.036em; font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
 .tracks .go { width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-3); }
 .tracks .tl:hover .go { color: var(--ink); }
 .tracks .go svg { width: 13px; height: 13px; }
-/* 聴いた曲は一段静かにする（色だけに頼らず、左のボタンが数字→チェックへ変わる） */
+/* 聴いた曲は一段静かにする（色だけに頼らず、左の丸が数字→チェックへ変わる） */
 .tracks li.on .tl { opacity: .6; }
 .tracks li.on .tl:hover { opacity: 1; }
 
-/* 聴いた／未聴ボタン：未聴は輪＋曲番号、聴いたは差し色の塗り＋チェック */
+/* 聴取状況の静的な表示（操作不可）：未聴は輪＋曲番号、聴いたは差し色の塗り＋チェック */
 .tk {
-  position: relative; width: 30px; height: 30px; margin-top: 0; border-radius: 50%; display: grid; place-items: center;
+  position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
   font-family: var(--font); font-weight: 700; font-size: 11.5px; color: var(--ink-2);
   box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.28);
-  transition: transform .14s var(--ease), background-color .3s, color .3s, box-shadow .3s;
 }
-.tk::before { content: ""; position: absolute; inset: -7px -4px; }   /* 当たりを広げる */
 .tk svg { width: 14px; height: 14px; display: none; }
-.tk:hover { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); color: var(--ink); }
-.tk:active { transform: scale(.92); }
-.tk[aria-pressed="true"] {
+.tracks li.on .tk {
   --a: var(--accent, #f2f0ec); color: var(--on-accent, #141216);
   background: radial-gradient(120% 120% at 50% -20%, rgba(255,255,255,.5), rgba(255,255,255,0) 60%), var(--a);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.65), inset 0 0 0 1px rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.35), 0 4px 10px -4px var(--glow, rgba(255,255,255,.4));
 }
-.tk[aria-pressed="true"] svg { display: block; }
-.tk[aria-pressed="true"] .num { display: none; }
+.tracks li.on .tk svg { display: block; }
+.tracks li.on .tk .num { display: none; }
 
 /* 曲の素性：年・国・補足。年は数字なので欧文フォント、国と補足は日本語 */
 .info-l { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; font-family: var(--jp); font-size: 11px; line-height: 1.3; }
@@ -659,7 +598,7 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
 /* ---------- 動きを減らす設定：盤のスライドと回転・ティルト・光の帯・押下をすべて止める ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
-  .open:active, .heard-btn:active, .again:active, .open:hover, .ip:active, .tk:active, .more-btn:active .chev { transform: none; }
+  .open:active, .again:active, .open:hover, .ip:active, .more-btn:active .chev { transform: none; }
   .sleeve.out .jacket { transition: none; }
   .gs-fab:hover, .gs-fab:active { transform: none; }
 }

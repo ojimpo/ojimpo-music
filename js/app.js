@@ -1,5 +1,5 @@
 /* ============================================================
-   描画・聴取記録・フィルタ・解説の開閉
+   描画・聴取進捗の表示・フィルタ・解説の開閉
    データは data/site.js と data/issues.js。ここには号ごとの値を書かない
    読み込み順：util → tone → app → disc → guest（index.html）
    ============================================================ */
@@ -24,17 +24,8 @@ const ISSUES = window.OJIMPO_ISSUES.map(it => ({
 const feed = document.getElementById("feed");
 const issueOf = d => ISSUES.find(i => i.date === d);
 
-/* ---------- 聴取の記録：曲単位。{ 日付: [聴いた曲の番号, …] }。配信の「聞いた」は全曲が聴取済みのこと ---------- */
-const heard = (() => {
-  let o; try { o = JSON.parse(localStorage.getItem(SITE.storageKey)); } catch (e) {}
-  o = o || SITE.seedHeard || {};
-  return new Map(Object.entries(o).map(([d, a]) => [d, new Set(a)]));
-})();
-const save = () => {
-  try { localStorage.setItem(SITE.storageKey, JSON.stringify(Object.fromEntries([...heard].map(([d, s]) => [d, [...s]])))); } catch (e) {}
-};
-const heardSet = d => { if (!heard.has(d)) heard.set(d, new Set()); return heard.get(d); };
-const isDone = d => heardSet(d).size >= issueOf(d).tracks.length;
+/* ---------- 聴取の記録（表示のみ・読み取り専用）：状態は data/issues.js の各号の heard: [聴いた曲の番号, …] から読む。無い号は全曲未聴 ---------- */
+const heardSet = d => new Set((issueOf(d).heard || []).filter(k => Number.isInteger(k)));
 
 /* ---------- 種別フィルタのチップ ---------- */
 document.getElementById("filters").innerHTML =
@@ -51,11 +42,11 @@ function essayLine(it, text) {
   }).join("");
 }
 
-// 曲行：聴いた／未聴のボタン＋曲のリンク（曲名・アーティスト・年・国・補足）。中段と解説内で同じものを使い、状態は同期する
+// 曲行：左端は聴取状況の静的な表示（番号／聴取済みはチェック）＋曲のリンク。中段と解説内で同じものを使う
 function trackRows(it) {
   return it.tracks.map((t, k) => `
     <li>
-      <button class="tk" type="button" aria-pressed="false" aria-label="${esc(t.title)} を聞いた"><span class="num">${k + 1}</span>${ICON.check}</button>
+      <span class="tk" aria-hidden="true"><span class="num">${k + 1}</span>${ICON.check}</span>
       <a class="tl" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="${esc(t.title)} / ${esc(t.artist)} を開く">
         <span class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small>
           <span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">年不明</span>`}<span class="c">${esc(t.country)}</span><span class="x">${esc(t.note)}</span></span></span>
@@ -137,7 +128,6 @@ ISSUES.forEach((it, i) => {
             <span class="cnt" role="status"><b class="c-n">0</b> <span class="of">/ ${it.tracks.length}</span> 曲</span></div>
           <div class="actions">
             <a class="open" href="${esc(it.url)}" target="_blank" rel="noopener"><span class="disc">${ICON.play}</span><span>プレイリストを開く</span></a>
-            <button class="heard-btn" aria-label="聞いた" aria-pressed="false">${ICON.check}<span class="tip">聞いた</span></button>
           </div>
           <ol class="tracks">${trackRows(it)}</ol>
         </div>
@@ -165,41 +155,19 @@ ISSUES.forEach((it, i) => {
   im.src = it.jacket || it.art;
 });
 
-/* ---------- 聞いた／未聴 ---------- */
+/* ---------- 聴取進捗の表示（読み取り専用） ---------- */
 function paintHeard(el) {
   const d = el.dataset.date, set = heardSet(d), n = set.size, tr = issueOf(d).tracks;
   const done = n >= tr.length, part = n > 0 && !done;
   el.classList.toggle("heard", done);
   el.classList.toggle("part", part);
   el.querySelector(".state .lbl").textContent = done ? "聞いた" : part ? "聴取中" : "未聴";
-  el.querySelector(".heard-btn").setAttribute("aria-pressed", done);
   el.querySelectorAll(".c-n").forEach(x => (x.textContent = n));
   el.querySelectorAll(".segs i").forEach((s, k) => s.classList.toggle("on", set.has(k)));
   // 中段と解説内の曲行は同じ並び。k は各リスト内の位置
-  el.querySelectorAll(".tracks").forEach(ol => ol.querySelectorAll("li").forEach((li, k) => {
-    const on = set.has(k), b = li.querySelector(".tk");
-    li.classList.toggle("on", on);
-    b.setAttribute("aria-pressed", on);
-    b.setAttribute("aria-label", tr[k].title + (on ? " を未聴に戻す" : " を聞いた"));
-  }));
+  el.querySelectorAll(".tracks").forEach(ol => ol.querySelectorAll("li").forEach((li, k) => li.classList.toggle("on", set.has(k))));
 }
 document.querySelectorAll(".issue").forEach(paintHeard);
-
-// 曲ごと：丸ボタンで切り替え。中段と解説内のどちらを押しても両方に反映する
-feed.addEventListener("click", e => {
-  const b = e.target.closest(".tk"); if (!b) return;
-  const el = b.closest(".issue"), set = heardSet(el.dataset.date);
-  const k = [...b.closest("ol").children].indexOf(b.closest("li"));
-  set.has(k) ? set.delete(k) : set.add(k);
-  save(); paintHeard(el); applyFilter();
-});
-// 配信まるごと：全曲を聴取済みに／全部外す
-feed.addEventListener("click", e => {
-  const b = e.target.closest(".heard-btn"); if (!b) return;
-  const el = b.closest(".issue"), d = el.dataset.date, set = heardSet(d);
-  if (isDone(d)) set.clear(); else issueOf(d).tracks.forEach((_, k) => set.add(k));
-  save(); paintHeard(el); applyFilter();
-});
 
 /* ---------- 解説の開閉 ---------- */
 feed.addEventListener("click", e => {
@@ -221,11 +189,11 @@ document.addEventListener("pointerleave", e => {
 }, true);
 
 /* ---------- フィルタ ---------- */
-let kind = "all", unheardOnly = false;
+let kind = "all";
 function applyFilter() {
   let n = 0;
   document.querySelectorAll(".issue").forEach(el => {
-    const show = (kind === "all" || el.dataset.kind === kind) && (!unheardOnly || !isDone(el.dataset.date));
+    const show = (kind === "all" || el.dataset.kind === kind);
     el.hidden = !show; if (show) n++;
     if (!show) hideDisc(el.querySelector(".sleeve"));
   });
@@ -240,6 +208,4 @@ document.getElementById("filters").addEventListener("click", e => {
   c.scrollIntoView({ inline: "nearest", block: "nearest", behavior: RM.matches ? "auto" : "smooth" });
   applyFilter();
 });
-const ut = document.getElementById("unheardOnly");
-ut.addEventListener("click", () => { unheardOnly = !unheardOnly; ut.setAttribute("aria-pressed", unheardOnly); applyFilter(); });
 applyFilter(); /* 初期表示で先頭の号に first-shown を付ける */

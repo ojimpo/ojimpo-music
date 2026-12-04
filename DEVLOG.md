@@ -122,3 +122,14 @@
 ## 2026-12-04 22:10 JST — 曲名フォントのウェイトを 500 に戻す
 - ユーザー再判断：600より500がよい。.tracks .t b と .trk b を 500 に変更（歌手名 small は元から500）
 - 参考：Suginami の字間（平均の字間隔0.068em）を Archivo で再現するには letter-spacing −.036em（実測）。適用はユーザーの判断待ち
+
+## 2026-12-04 — 聴取まわりの操作系を撤去し、表示のみに
+- 本人決定：一般公開するため、聴取進捗の「表示」は残し「操作」は外す
+- 撤去：「聞いた」ボタン（.heard-btn）、曲ごとの聴いた／未聴ボタン（.tk を静的な丸表示 span に変更）、ヘッダーの「未聴のみ」トグル（.toggle/.switch の CSS 含む）、localStorage の読み書き（storageKey / seedHeard も site.js から削除）
+- 維持：セグメントバー、「n / 全曲」、状態ラベル（未聴／聴取中／聞いた）、曲ごとの聴取済みの見た目（番号→チェック）
+- 状態の供給元を data/issues.js の各号の任意項目 `heard: [曲番号]` に変更（無い号は全曲未聴）。旧 seedHeard のサンプル値（12-04／12-01／11-30）は各号の heard に移した
+- CLAUDE.md／AGENTS.md の方針行と README の「聴取記録」節を書き換え
+
+## 2026-12-04 22:14 JST — 曲名の字間に Suginami 再現の −.036em を適用
+- ユーザー決定：見本7の H2（Archivo Expanded 500＋字間 −.036em）がよい
+- .tracks .t b / small / .trk b に letter-spacing: -.036em を追加
