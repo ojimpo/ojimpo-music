@@ -445,7 +445,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .info-l .y { font-family: var(--font); font-weight: 700; letter-spacing: .02em; }
 .info-l .y.na { background: none; color: var(--ink-3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); font-family: var(--jp); font-weight: 500; }
 .info-l .c { font-family: var(--track); font-weight: 500; letter-spacing: -.036em; }
-.info-l .al { font-family: var(--track); font-style: italic; letter-spacing: -.036em; color: var(--ink-2); }
+.info-l .x.al { font-family: var(--track); font-style: italic; letter-spacing: -.036em; color: var(--ink-2); }   /* 欧文だけの一言＝アルバム名としてイタリックに */
 .info-l .x { color: var(--ink-3); min-width: 0; flex-basis: 100%; }   /* 一言は独立した1行を丸ごと使う */
 
 /* ---------- 聴取進捗（プレイリスト全体） ---------- */

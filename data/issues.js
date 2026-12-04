@@ -10,8 +10,8 @@
  * ornament : 挿絵（線画ヴィネット）。白線の透過PNG。省略すると assets/art/vinyl.png
  * url      : Spotify のプレイリスト URL。省略すると Spotify の検索リンク
  * heard    : 任意。聴取済みの曲番号（0始まり）の配列。表示専用（読み取り専用）で、無い号は全曲未聴。例 heard: [0, 1]
- * tracks   : [{ title, artist, year, country, album?, note?, url? }]。year が分からないときは null
- *            country は英語表記（Japan / USA / UK / Turkey 等）。album はイタリックで出る（『』は付けない）。note は独立した1行で出る一言
+ * tracks   : [{ title, artist, year, country, note?, url? }]。year が分からないときは null
+ *            country は英語表記（Japan / USA / UK / Turkey 等）。note は独立した1行で出る一言で、アルバム名だけの場合もある（『』は付けずそのまま書く。欧文だけの一言はイタリックで出る）
  * more     : { title, intro, body: [...] }。body は段落の配列。
  *            "## " で始まる要素は小見出し、本文中の {0} {1}… は n 番目（0始まり）の曲名＋再生ボタンになる
  */
@@ -24,7 +24,7 @@ window.OJIMPO_ISSUES = [
     ornament: "assets/art/vinyl.png",
     lead: "1960年代から70年代のトルコで生まれたアナトリアン・ロックを、当時の録音と現代のバンドの両方から4曲で辿る。",
     tracks: [
-      { title: "Cemalim", artist: "Erkin Koray", year: 1974, country: "Turkey", album: "Elektronik Türküler" },
+      { title: "Cemalim", artist: "Erkin Koray", year: 1974, country: "Turkey", note: "Elektronik Türküler" },
       { title: "Cemalım", artist: "Altın Gün", year: null, country: "Netherlands", note: "アムステルダム拠点のバンド" },
       { title: "Haliç'te Gün Batışı", artist: "Moğollar", year: null, country: "Turkey", note: "1967年結成" },
       { title: "Resimdeki Gözyaşları", artist: "Cem Karaca", year: null, country: "Turkey", note: "ソロ名義" }
@@ -52,10 +52,10 @@ window.OJIMPO_ISSUES = [
     ornament: "assets/art/vinyl.png",
     lead: "11月に聴いた中から、夜が長くなる時期に合う4曲を選んだ。静かなものから、拍のはっきりしたものまで。",
     tracks: [
-      { title: "No Ordinary Love", artist: "Sade", year: 1992, country: "UK", album: "Love Deluxe" },
-      { title: "Rydeen", artist: "Yellow Magic Orchestra", year: 1979, country: "Japan", album: "Solid State Survivor" },
-      { title: "Aruarian Dance", artist: "Nujabes", year: 2004, country: "Japan", album: "Samurai Champloo Music Record: Departure" },
-      { title: "Pink Moon", artist: "Nick Drake", year: 1972, country: "UK", album: "Pink Moon" }
+      { title: "No Ordinary Love", artist: "Sade", year: 1992, country: "UK", note: "Love Deluxe" },
+      { title: "Rydeen", artist: "Yellow Magic Orchestra", year: 1979, country: "Japan", note: "Solid State Survivor" },
+      { title: "Aruarian Dance", artist: "Nujabes", year: 2004, country: "Japan", note: "Samurai Champloo Music Record: Departure" },
+      { title: "Pink Moon", artist: "Nick Drake", year: 1972, country: "UK", note: "Pink Moon" }
     ],
     more: {
       title: "11月の4曲を、聴いた順ではなく温度で並べる",
@@ -80,8 +80,8 @@ window.OJIMPO_ISSUES = [
     lead: "今週の話題をきっかけに、90年代のヒップホップと、その元になった曲を4曲で並べる。",
     tracks: [
       { title: "Gangsta's Paradise", artist: "Coolio feat. L.V.", year: 1995, country: "USA", note: "映画『Dangerous Minds』の曲" },
-      { title: "Pastime Paradise", artist: "Stevie Wonder", year: 1976, country: "USA", album: "Songs in the Key of Life" },
-      { title: "Fantastic Voyage", artist: "Coolio", year: 1994, country: "USA", album: "It Takes a Thief" },
+      { title: "Pastime Paradise", artist: "Stevie Wonder", year: 1976, country: "USA", note: "Songs in the Key of Life" },
+      { title: "Fantastic Voyage", artist: "Coolio", year: 1994, country: "USA", note: "It Takes a Thief" },
       { title: "California Love", artist: "2Pac feat. Dr. Dre", year: 1995, country: "USA", note: "シングル" }
     ],
     more: {
@@ -106,9 +106,9 @@ window.OJIMPO_ISSUES = [
     ornament: "assets/art/vinyl.png",
     lead: "先週よく再生した曲から、聴き心地の違う4曲を選んだ。",
     tracks: [
-      { title: "Star Fruits Surf Rider", artist: "Cornelius", year: 2001, country: "Japan", album: "Point" },
-      { title: "Maria También", artist: "Khruangbin", year: 2018, country: "USA", album: "Con Todo El Mundo" },
-      { title: "Let It Happen", artist: "Tame Impala", year: 2015, country: "Australia", album: "Currents" },
+      { title: "Star Fruits Surf Rider", artist: "Cornelius", year: 2001, country: "Japan", note: "Point" },
+      { title: "Maria También", artist: "Khruangbin", year: 2018, country: "USA", note: "Con Todo El Mundo" },
+      { title: "Let It Happen", artist: "Tame Impala", year: 2015, country: "Australia", note: "Currents" },
       { title: "いかれたBaby", artist: "Fishmans", year: null, country: "Japan", note: "1987年結成" }
     ],
     more: {
@@ -137,9 +137,9 @@ window.OJIMPO_ISSUES = [
     lead: "リクエストのあった「Gangsta's Paradise」を起点に、90年代のヒップホップを4曲で辿る。",
     tracks: [
       { title: "Gangsta's Paradise", artist: "Coolio feat. L.V.", year: 1995, country: "USA", note: "映画『Dangerous Minds』の曲" },
-      { title: "Nuthin' but a 'G' Thang", artist: "Dr. Dre feat. Snoop Dogg", year: 1992, country: "USA", album: "The Chronic" },
+      { title: "Nuthin' but a 'G' Thang", artist: "Dr. Dre feat. Snoop Dogg", year: 1992, country: "USA", note: "The Chronic" },
       { title: "California Love", artist: "2Pac feat. Dr. Dre", year: 1995, country: "USA", note: "シングル" },
-      { title: "Pastime Paradise", artist: "Stevie Wonder", year: 1976, country: "USA", album: "Songs in the Key of Life" }
+      { title: "Pastime Paradise", artist: "Stevie Wonder", year: 1976, country: "USA", note: "Songs in the Key of Life" }
     ],
     more: {
       title: "リクエストの曲を起点に、同時代と元ネタへ",
