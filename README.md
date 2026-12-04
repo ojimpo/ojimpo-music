@@ -72,7 +72,7 @@ assets/fonts/         Suginami Sans（OFL.txt 同梱）
 | `kind` | 必須 | `data/site.js` の `kinds` の `key` |
 | `title` / `lead` | 必須 | 見出し／リード文 |
 | `art` | 必須 | ジャケット原画。色の抽出元でもある |
-| `tracks` | 必須 | 曲の配列。`year` が分からなければ `null`（「年不明」と出る）。曲ごとに `url` を足せば Spotify の検索リンクの代わりにその URL へ飛ぶ |
+| `tracks` | 必須 | 曲の配列。`year` が分からなければ `null`（「Unknown」と出る）。曲ごとに `url` を足せば Spotify の検索リンクの代わりにその URL へ飛ぶ |
 | `more` | 必須 | 解説。`body` の `## ` 始まりは小見出し、`{n}` は n 番目（0 始まり）の曲 |
 | `jacket` | 任意 | 完成形カバー。あればそのまま表示。無ければ色帯＋タイトル＋`art` を CSS で組む |
 | `bg` | 任意 | `{ wide, tall }`。省略時は `art` で代用 |
