@@ -326,8 +326,11 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 /* 曲ごとの再生ボタン（本文の流れの中に置く小さな丸） */
 .ip {
   --a: var(--accent, #f2f0ec); --on: var(--on-accent, #141216);
-  position: relative; display: inline-grid; place-items: center; vertical-align: -5px;
-  width: 23px; height: 23px; margin: 0 2px 0 7px; border-radius: 50%; color: var(--on);
+  /* 縦位置：中身が block の svg でベースラインを持たず、vertical-align の長さ指定だと下に垂れる。
+     middle（親のベースライン＋x高さの半分）で基準を固定し、和文の字面中心との差を top で持ち上げる。
+     top は見た目だけ動かすので行の高さには効かない。margin-block の負値で行間が広がるのも防ぐ */
+  position: relative; top: -2px; display: inline-grid; place-items: center; vertical-align: middle;
+  width: 23px; height: 23px; margin: -4px 2px -4px 7px; border-radius: 50%; color: var(--on);
   background:
     radial-gradient(120% 120% at 50% -20%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
     var(--a);
