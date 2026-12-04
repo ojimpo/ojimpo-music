@@ -13,7 +13,8 @@ window.OJIMPO_SITE = {
   storageKey: "ojimpo-music-heard",
 
   // Guest Selector の送信先。null のあいだはダミー（送信せず受付表示だけ出す）。
-  // URL を入れると JSON（{ rec, name }）を POST する。成功は 2xx。
+  // URL を入れると JSON（{ rec, name, context }）を POST する。成功は 2xx。
+  // context は書いた時に見えていた号（atOpen／atSubmit。形は js/guest.js の gsVisibleIssue）。
   guestEndpoint: null,
 
   // サンプル用の聴取済み初期値 { 日付: [曲の番号(0始まり), …] }。

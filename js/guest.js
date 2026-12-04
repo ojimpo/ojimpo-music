@@ -13,7 +13,32 @@ const gsFab = document.getElementById("gs-fab"), gsSheet = document.getElementBy
 gsFab.innerHTML = ICON.pen;
 document.getElementById("gs-close").innerHTML = ICON.close;
 const gsPanel = gsSheet.querySelector(".gs-panel");
+
+// ---- 投稿の文脈：その時いちばん画面に見えていた号（カード） ----
+// 各 .issue の矩形と画面の縦の重なりを測り、最大のものを採る。必要な瞬間（開いた時・送信時）にだけ測る。
+// フィルタで隠れたカードは高さ 0 なので自然に除外される。同点なら上（新しい号）を優先
+function gsVisibleIssue() {
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  let best = null, bestPx = 0, bestH = 0;
+  for (const el of feed.querySelectorAll(".issue")) {
+    const r = el.getBoundingClientRect();
+    const px = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    if (px > bestPx) { bestPx = px; best = el; bestH = r.height; }
+  }
+  if (!best) return null;
+  const idx = ISSUES.findIndex(i => i.date === best.dataset.date);
+  if (idx < 0) return null;
+  const it = ISSUES[idx];
+  return {
+    date: it.date, kind: it.kind, kindLabel: KIND[it.kind] || it.kind, title: it.title,
+    index: idx + 1, total: ISSUES.length,   // 通し番号（data/issues.js の並び＝新しい順、1 始まり）
+    visibleRatio: +(bestPx / Math.min(vh, bestH)).toFixed(2)   // 1 に近いほど、その号が画面を占めていた
+  };
+}
+let gsCtxOpen = null;
+
 function gsOpen() {
+  gsCtxOpen = gsVisibleIssue();
   gsSheet.removeAttribute("inert"); gsSheet.setAttribute("aria-hidden", "false");
   gsSheet.classList.add("is-open"); document.documentElement.style.overflow = "hidden";
   setTimeout(() => (gsForm.hidden ? gsDone : gsRec).focus({ preventScroll: true }), 50);
@@ -37,10 +62,10 @@ document.addEventListener("keydown", e => {
 });
 gsRec.addEventListener("input", () => gsRec.removeAttribute("aria-invalid"));
 
-async function gsSend(rec, name) {
+async function gsSend(post) {
   if (!SITE.guestEndpoint) { await new Promise(r => setTimeout(r, 600)); return true; }   // ダミー
   try {
-    const res = await fetch(SITE.guestEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ rec, name }) });
+    const res = await fetch(SITE.guestEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(post) });
     return res.ok;
   } catch (e) { return false; }
 }
@@ -50,7 +75,9 @@ gsForm.addEventListener("submit", async e => {
   const rec = gsRec.value.trim(), name = gsName.value.trim();
   if (!rec) { gsRec.setAttribute("aria-invalid", "true"); gsRec.focus(); return; }
   gsBtn.setAttribute("aria-busy", "true");
-  const ok = await gsSend(rec, name);
+  // context：開いた時点と送信時点で見えていた号。送信先や下流はこのオブジェクトをそのまま扱える
+  const post = { rec, name, context: { atOpen: gsCtxOpen, atSubmit: gsVisibleIssue(), at: new Date().toISOString() } };
+  const ok = await gsSend(post);
   gsBtn.removeAttribute("aria-busy");
   if (!ok) { alert("送信できませんでした。時間をおいてもう一度お試しください。"); return; }
   document.getElementById("gs-r-rec").textContent = rec;

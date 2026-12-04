@@ -67,3 +67,10 @@
 ## 2026-12-04 21:40 JST — 引っ張って更新が効かない問題の修正
 - ユーザー実機で pull-to-refresh が効かないと報告。原因は横バウンス防止の `html, body { overscroll-behavior: none; }` が縦の overscroll まで止めていたこと
 - `overscroll-behavior-x: none; overscroll-behavior-y: auto;` に分離（横バウンス防止は維持、縦の引っ張り更新を復活）
+
+## 2026-12-04 22:40 JST — Guest Selector の投稿に「書いた時のページ位置」を記録
+- シートを開いた時点と送信時点で、画面に最も多く見えていた号（カード）を特定し、投稿の `context` に入れる。UI の表示変更なし
+- 特定方法：`js/guest.js` の `gsVisibleIssue()`。各 `.issue` の矩形と画面の縦の重なり（px）を測り最大のものを採る（同点は上＝新しい号）。IntersectionObserver で常時監視せず、必要な瞬間にだけ測る。フィルタで隠れたカードは高さ 0 で除外される
+- 投稿の形：`{ rec, name, context: { atOpen, atSubmit, at } }`。`atOpen`／`atSubmit` は `{ date, kind, kindLabel, title, index, total, visibleRatio }`（index は issues.js の並び＝新しい順の 1 始まり）。見えるカードが無ければ null
+- `gsSend(post)` はオブジェクトをそのまま JSON で POST する（guestEndpoint は null のままダミー）。`data/site.js` のコメントも更新
+- 未確認：この環境では node／ブラウザを実行しておらず、構文チェック・動作確認ができていない。実機でスクロール位置を変えて開き、送信直前の `post` を console で見て確認してほしい
