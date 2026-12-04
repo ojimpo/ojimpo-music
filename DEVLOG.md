@@ -108,3 +108,8 @@
 - ユーザーが見本5から F2 を選択：scaleY 0.95＋字間 −.01em（Zen Kaku Gothic New）
 - .essay の letter-spacing を -.01em に、line-height は変形補正で 2.05→2.16 に。.essay p / h4 に transform: scaleY(.95)
 - リード文（Antique）には適用しない
+
+## 2026-12-04 22:04 JST — 再生ボタンの三角の偏りを修正
+- ユーザー指摘：再生ボタンの三角が時々偏って見える
+- 原因：旧パスは重心が中心より左（x≈11.3）にあり、文中の .ip（margin-left 1px）と大きな .open .disc（同2px）で補正量がバラバラだった
+- パスを重心が viewBox 中心 (12,12) に来る形（M8.5 5.5v13l11-6.5z）に描き直し、両方の margin-left 補正を撤去して統一
