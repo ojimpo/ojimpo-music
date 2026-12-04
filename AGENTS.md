@@ -24,7 +24,7 @@
 - ジャケットのホバー／タップでレコードがスライドして出る動きは残す。パララックス展開は却下済み（常時展開が正）
 - キャッチコピーは入れない（AI Slop 回避）。絵文字は使わない
 - フォントは Suginami Sans（仮）。後に太い横長ウェイトを自作する予定
-- フォント割当（2026-12-04 本人決定）：見出し・リード文は Zen Kaku Gothic Antique、解説の地の文は Zen Kaku Gothic New。曲名等の欧文は Suginami Sans（仮）
+- フォント割当（2026-12-04 本人決定）：見出し・リード文は Zen Kaku Gothic Antique、解説の地の文は Zen Kaku Gothic New＋平体（scaleY .95）＋字間 −.01em。曲名等の欧文は Suginami Sans（仮）
 
 ## 作業の進め方
 - 開発日記 DEVLOG.md に、指示がなくても随時、タイムスタンプ付きで追記する

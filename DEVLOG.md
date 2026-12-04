@@ -103,3 +103,8 @@
 ## 2026-12-04 21:58 JST — パネルの隙間をやめてボーダーだけに
 - ユーザー判断：基底色の帯（隙間）はやりすぎ。継ぎ目はボーダーがあるくらいでよい
 - --gap を 0 にし、.bg の box-shadow も外した。.bg::before の1px枠＋上端ハイライトのみ残す
+
+## 2026-12-04 22:01 JST — 本文に平体＋字詰め（F2）を適用
+- ユーザーが見本5から F2 を選択：scaleY 0.95＋字間 −.01em（Zen Kaku Gothic New）
+- .essay の letter-spacing を -.01em に、line-height は変形補正で 2.05→2.16 に。.essay p / h4 に transform: scaleY(.95)
+- リード文（Antique）には適用しない
