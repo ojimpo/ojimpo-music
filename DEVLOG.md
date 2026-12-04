@@ -155,3 +155,7 @@
 
 ## 2026-12-04 22:30 JST — ロゴは Suginami のまま確定
 - Archivo Expanded 900＋平体（.90/.85/.80、Apple Music 寄せ）を見本で比較した結果、ユーザーが「元の Suginami のロゴが一番よかった」と判断。ロゴ・日付は Suginami Sans のまま変更なし
+
+## 2026-12-04 22:33 JST — ロゴと日付を Archivo Expanded 700 に
+- ユーザーが見本3の N1（Archivo Expanded 700＋字間 −.036em、平体なし）を選択。900＋平体系は見送り
+- ロゴ（header h1）と日付（.date）を Archivo Expanded 700 に変更し、Bold を自己ホストに追加。Suginami は曲番号などの数字まわりに残る

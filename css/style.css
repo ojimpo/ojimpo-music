@@ -13,6 +13,12 @@
   font-weight: 500;
   font-display: swap;
 }
+@font-face {
+  font-family: "Archivo Expanded";
+  src: url("../assets/fonts/ArchivoExpanded-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 
 /* ============================================================
    ojimpo music
@@ -73,7 +79,7 @@ header {
   box-shadow: inset 0 -1px 0 rgba(255,255,255,.10), 0 10px 30px -18px rgba(0,0,0,.6);
 }
 .bar { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: nowrap; line-height: 1; }
+h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18px; letter-spacing: -.036em; white-space: nowrap; line-height: 1; }
 
 .row2 { max-width: 1040px; margin: 10px auto 0; }
 .filters {
@@ -244,7 +250,7 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 .meta .row.k::before, .meta .row.k::after { content: ""; flex: 0 0 26px; height: 1px; background: rgba(245,244,242,.4); }
 .kind { font-family: var(--jp); font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: .14em; color: var(--ink); white-space: nowrap; }
 /* 日付：Suginami Sans（欧文・数字。収録は Bold のみなので weight 700 固定、合成ボールドは使わない） */
-.date { font-family: "Suginami Sans", var(--jp); font-weight: 700; font-synthesis: none; color: var(--ink-2); font-size: 13px; letter-spacing: .08em; white-space: nowrap; }
+.date { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-synthesis: none; color: var(--ink-2); font-size: 13px; letter-spacing: -.036em; white-space: nowrap; }
 
 .state {
   display: inline-flex; align-items: center; gap: 7px; margin-bottom: 4px;
