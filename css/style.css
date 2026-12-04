@@ -3232,7 +3232,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .more-btn .tt .cnd {
   --sx: .82; display: block; width: calc(100% / var(--sx));
   transform: scaleX(var(--sx)); transform-origin: 0 0;
-  font-family: var(--serif); font-size: 20px; font-weight: 900; line-height: 1.45; letter-spacing: -.02em;
+  font-family: var(--serif); font-size: 26px; font-weight: 900; line-height: 1.45; letter-spacing: -.02em;
   font-feature-settings: "palt"; text-wrap: balance;
 }
 .more-btn .ex { display: block; margin-top: 3px; font-family: var(--jp); font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
@@ -3260,7 +3260,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .essay h4 .cnd {
   --sx: .82; display: block; width: calc(100% / var(--sx));
   transform: scaleX(var(--sx)); transform-origin: 0 0;
-  font-family: var(--serif); font-size: 22px; font-weight: 900; line-height: 1.5; letter-spacing: -.02em;
+  font-family: var(--serif); font-size: 18px; font-weight: 900; line-height: 1.5; letter-spacing: -.02em;
   font-feature-settings: "palt";
 }
 .essay h4 + p { margin-top: .5em; }
