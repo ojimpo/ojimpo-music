@@ -134,12 +134,12 @@ ISSUES.forEach((it, i) => {
       </div>
       <section class="more${i === 0 ? " is-open" : ""}" aria-label="解説">
         <button class="more-btn" type="button" aria-expanded="${i === 0}" aria-controls="m${i}">
-          <span><span class="kk">解説</span><span class="tt">${esc(it.more.title)}</span><span class="ex">${esc(it.more.intro)}</span></span>
+          <span><span class="kk">解説</span><span class="tt"><span class="cnd">${esc(it.more.title)}</span></span><span class="ex">${esc(it.more.intro)}</span></span>
           <span class="chev" aria-hidden="true">${ICON.chev}</span>
         </button>
         <div class="more-body" id="m${i}"${i === 0 ? "" : " inert"}>
           <div class="more-in">
-            <div class="essay">${it.more.body.map(p => p.startsWith("## ") ? "<h4>" + esc(p.slice(3)) + "</h4>" : "<p>" + essayLine(it, p) + "</p>").join("")}</div>
+            <div class="essay">${it.more.body.map(p => p.startsWith("## ") ? "<h4><span class=\"cnd\">" + esc(p.slice(3)) + "</span></h4>" : "<p>" + essayLine(it, p) + "</p>").join("")}</div>
             <div class="more-pl">
               <h3>プレイリスト<span class="pc"><span class="c-n">0</span> / ${it.tracks.length}</span></h3>
               <ol class="tracks">${trackRows(it)}</ol>

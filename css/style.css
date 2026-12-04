@@ -306,7 +306,14 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 }
 .more-btn:hover { background: rgba(255,255,255,.05); }
 .more-btn .kk { font-family: var(--jp); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--ink-3); }
-.more-btn .tt { display: block; margin-top: 3px; font-family: var(--jp); font-size: 17px; font-weight: 900; line-height: 1.45; letter-spacing: -.01em; text-wrap: balance; }
+.more-btn .tt { display: block; margin-top: 3px; line-height: 1.45; }
+/* 解説のタイトルも見出しと同じ明朝（Zen Old Mincho 900＋scaleX .82） */
+.more-btn .tt .cnd {
+  --sx: .82; display: block; width: calc(100% / var(--sx));
+  transform: scaleX(var(--sx)); transform-origin: 0 0;
+  font-family: var(--serif); font-size: 20px; font-weight: 900; line-height: 1.45; letter-spacing: -.02em;
+  font-feature-settings: "palt"; text-wrap: balance;
+}
 .more-btn .ex { display: block; margin-top: 3px; font-family: var(--jp); font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
 .more-btn .chev {
   width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
@@ -324,9 +331,17 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .more-in { min-height: 0; overflow: hidden; padding: 0 8px; }
 .essay { font-family: var(--body); font-size: 15px; line-height: 2.16; color: var(--ink); max-width: 38em; padding-top: 10px; letter-spacing: -.01em; }
 /* 本文の平体（2026-12-04 本人決定 F2）：scaleY .95＋字間 −.01em。行の高さは 2.05/.95 で補正し、ブロック単位の変形でレイアウトを崩さない */
-.essay p, .essay h4 { transform: scaleY(.95); }
+.essay p { transform: scaleY(.95); }
 .essay p + p { margin-top: 1.3em; }
-.essay h4 { margin-top: 2em; font-family: var(--jp); font-size: 16px; font-weight: 900; line-height: 1.5; letter-spacing: -.005em; }
+.essay { overflow-x: clip; }
+.essay h4 { margin-top: 2em; line-height: 1.5; }
+/* 解説の小見出しはカード見出しと同じ明朝（Zen Old Mincho 900＋scaleX .82） */
+.essay h4 .cnd {
+  --sx: .82; display: block; width: calc(100% / var(--sx));
+  transform: scaleX(var(--sx)); transform-origin: 0 0;
+  font-family: var(--serif); font-size: 18px; font-weight: 900; line-height: 1.5; letter-spacing: -.02em;
+  font-feature-settings: "palt";
+}
 .essay h4 + p { margin-top: .5em; }
 .trk { white-space: nowrap; }
 .trk b { font-family: var(--track); font-weight: 500; display: inline-block; letter-spacing: -.036em; }
