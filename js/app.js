@@ -49,7 +49,7 @@ function trackRows(it) {
       <span class="tk" aria-hidden="true"><span class="num">${k + 1}</span>${ICON.check}</span>
       <a class="tl" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="${esc(t.title)} / ${esc(t.artist)} を開く">
         <span class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small>
-          <span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">年不明</span>`}<span class="c">${esc(t.country)}</span>${t.note ? `<span class="x${/[\u3040-\u30ff\u4e00-\u9fff]/.test(t.note) ? "" : " al"}">${esc(t.note)}</span>` : ""}</span></span>
+          <span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">Unknown</span>`}<span class="c">${esc(t.country)}</span>${t.note ? `<span class="x${/[\u3040-\u30ff\u4e00-\u9fff]/.test(t.note) ? "" : " al"}">${esc(t.note)}</span>` : ""}</span></span>
         <span class="go">${ICON.out}</span></a>
     </li>`).join("");
 }
