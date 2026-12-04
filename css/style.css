@@ -15,6 +15,7 @@
    ============================================================ */
 :root {
   --base: #0c0c0f;
+  --gap: 14px;   /* 号パネルどうしの隙間（基底色の帯） */
   --ink: #f5f4f2;
   --ink-2: rgba(245, 244, 242, .72);
   --ink-3: rgba(245, 244, 242, .46);
@@ -108,11 +109,16 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 }
 
 /* ---------- 配信：背景に画像をフル幅で敷く（静止。パララックスなし） ---------- */
-.issue { position: relative; padding: 44px 12px 52px; }
+.issue { position: relative; padding: 44px 12px 52px; margin-bottom: var(--gap); }
 .issue[hidden] { display: none; }
 .bg {
   position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none;
   background: rgb(var(--tint, 18 18 22));
+  box-shadow: 0 5px 14px rgba(0,0,0,.5);
+}
+.bg::before {   /* パネルの縁：1px の枠と上端のハイライトで「別の板」に見せる */
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.20), inset 0 0 0 1px rgba(255,255,255,.12);
 }
 .bg img {
   position: absolute; inset: 0; display: block; width: 100%; height: 100%;
@@ -654,3 +660,7 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
   .sleeve.out .jacket { transition: none; }
   .gs-fab:hover, .gs-fab:active { transform: none; }
 }
+
+/* 号パネルの隙間は画面幅で少し広げる */
+@media (min-width: 600px) { :root { --gap: 18px; } }
+@media (min-width: 900px) { :root { --gap: 22px; } }
