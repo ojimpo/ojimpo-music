@@ -113,3 +113,8 @@
 - ユーザー指摘：再生ボタンの三角が時々偏って見える
 - 原因：旧パスは重心が中心より左（x≈11.3）にあり、文中の .ip（margin-left 1px）と大きな .open .disc（同2px）で補正量がバラバラだった
 - パスを重心が viewBox 中心 (12,12) に来る形（M8.5 5.5v13l11-6.5z）に描き直し、両方の margin-left 補正を撤去して統一
+
+## 2026-12-04 22:08 JST — 曲名フォントを Archivo Expanded 600 に
+- ユーザー決定：見本6の G1（Archivo Expanded 500）を僅かに太くしたものがよい。Suginami Sans 自体は気に入っているが、当面は文字種の多い既存フォントを使うのが安心で早い
+- 曲リストの曲名 .tracks .t b と解説中の曲名 .trk b に Archivo（wdth 125% / weight 600 / scaleY .85）、歌手名 small は weight 500 で同処理
+- Suginami Sans は日付など従来の場所に残す
