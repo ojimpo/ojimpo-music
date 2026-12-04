@@ -17,7 +17,8 @@
  */
 window.OJIMPO_ISSUES = [
   {
-    date: "2026-12-04", kind: "feature", title: "アナドル・ロック",
+    date: "2026-12-04",
+    ornament: "assets/art/motif-2026-12-04.png", kind: "feature", title: "アナドル・ロック",
     art: "assets/covers/art-2026-12-04.png",
     jacket: "assets/covers/jacket-2026-12-04.jpg",
     bg: { wide: "assets/bg/bg-2026-12-04.jpg", tall: "assets/bg/bg-2026-12-04.jpg" },
@@ -50,7 +51,8 @@ window.OJIMPO_ISSUES = [
   },
 
   {
-    date: "2026-12-03", kind: "throwback", title: "静かな揺れ、ほどけるギター",
+    date: "2026-12-03",
+    ornament: "assets/art/motif-2026-12-03.png", kind: "throwback", title: "静かな揺れ、ほどけるギター",
     art: "assets/covers/art-2026-12-03.png",
     jacket: "assets/covers/jacket-2026-12-03.jpg",
     bg: { wide: "assets/bg/bg-2026-12-03.jpg", tall: "assets/bg/bg-2026-12-03.jpg" },
@@ -78,7 +80,8 @@ window.OJIMPO_ISSUES = [
   },
 
   {
-    date: "2026-12-02", kind: "news", title: "路面電車から生まれたジャズ",
+    date: "2026-12-02",
+    ornament: "assets/art/motif-2026-12-02.png", kind: "news", title: "路面電車から生まれたジャズ",
     art: "assets/covers/art-2026-12-02.png",
     jacket: "assets/covers/jacket-2026-12-02.jpg",
     bg: { wide: "assets/bg/bg-2026-12-02.jpg", tall: "assets/bg/bg-2026-12-02.jpg" },
@@ -113,7 +116,8 @@ window.OJIMPO_ISSUES = [
   },
 
   {
-    date: "2026-12-01", kind: "deepen", title: "声と伴奏の距離",
+    date: "2026-12-01",
+    ornament: "assets/art/motif-2026-12-01.png", kind: "deepen", title: "声と伴奏の距離",
     heard: [0, 1, 2, 3, 4],
     art: "assets/covers/art-2026-12-01.png",
     jacket: "assets/covers/jacket-2026-12-01.jpg",
@@ -141,7 +145,8 @@ window.OJIMPO_ISSUES = [
   },
 
   {
-    date: "2026-11-30", kind: "listening", title: "スピッツの新作のあとで",
+    date: "2026-11-30",
+    ornament: "assets/art/motif-2026-11-30.png", kind: "listening", title: "スピッツの新作のあとで",
     art: "assets/covers/art-2026-11-30.png",
     jacket: "assets/covers/jacket-2026-11-30.jpg",
     bg: { wide: "assets/bg/bg-2026-11-30.jpg", tall: "assets/bg/bg-2026-11-30.jpg" },

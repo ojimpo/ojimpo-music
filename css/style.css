@@ -3247,9 +3247,9 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .more.is-open .chev svg { transform: rotate(180deg); }
 
 /* 開閉：行の高さを 0fr → 1fr で動かす。閉じている間は inert でタブ移動からも外す */
-.more-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.more-body { display: grid; grid-template-rows: 0fr; grid-template-columns: minmax(0, 1fr); transition: grid-template-rows .45s var(--ease); }
 .more.is-open .more-body { grid-template-rows: 1fr; }
-.more-in { min-height: 0; overflow: clip; padding: 0 8px; }
+.more-in { min-height: 0; min-width: 0; overflow: clip; padding: 0 8px; }
 .essay { font-family: var(--body); font-size: 15px; line-height: 2.16; color: var(--ink); max-width: 38em; padding-top: 10px; letter-spacing: -.01em; }
 /* 本文の平体（2026-12-04 本人決定 F2）：scaleY .95＋字間 −.01em。行の高さは 2.05/.95 で補正し、ブロック単位の変形でレイアウトを崩さない */
 .essay p { transform: scaleY(.95); }
@@ -3264,8 +3264,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   font-feature-settings: "palt";
 }
 .essay h4 + p { margin-top: .5em; }
-.trk { white-space: nowrap; }
-.trk b { font-family: var(--track); font-weight: 500; display: inline-block; letter-spacing: -.036em; }
+.trk b { font-family: var(--track); font-weight: 500; letter-spacing: -.036em; }
 /* 曲ごとの再生ボタン（本文の流れの中に置く小さな丸） */
 .ip {
   --a: var(--accent, #f2f0ec); --on: var(--on-accent, #141216);
