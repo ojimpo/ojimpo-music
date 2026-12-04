@@ -23,6 +23,7 @@
   --serif: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --font: "Suginami Sans", "Zen Kaku Gothic Antique", system-ui, sans-serif;
   --jp: "Zen Kaku Gothic Antique", system-ui, sans-serif;
+  --body: "Zen Kaku Gothic New", "Zen Kaku Gothic Antique", system-ui, sans-serif;   /* 解説の地の文だけ New（見出し・リードは Antique のまま、2026-12-04 本人決定） */
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -323,7 +324,7 @@ h1 { font-weight: 700; font-size: 18px; letter-spacing: .005em; white-space: now
 .more-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
 .more.is-open .more-body { grid-template-rows: 1fr; }
 .more-in { min-height: 0; overflow: hidden; padding: 0 8px; }
-.essay { font-family: var(--jp); font-size: 15px; line-height: 2.05; color: var(--ink); max-width: 38em; padding-top: 10px; letter-spacing: .015em; }
+.essay { font-family: var(--body); font-size: 15px; line-height: 2.05; color: var(--ink); max-width: 38em; padding-top: 10px; letter-spacing: .015em; }
 .essay p + p { margin-top: 1.3em; }
 .essay h4 { margin-top: 2em; font-family: var(--jp); font-size: 16px; font-weight: 900; line-height: 1.5; letter-spacing: -.005em; }
 .essay h4 + p { margin-top: .5em; }

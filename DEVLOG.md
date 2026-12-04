@@ -95,3 +95,7 @@
 - .issue に margin-bottom: var(--gap)（14px／600px以上18px／900px以上22px）で基底色の帯を見せる
 - .bg に box-shadow（0 5px 14px, 黒50%）、.bg::before に1px枠（白12%）＋上端ハイライト（白20%）
 - ヘッダー下のグラデーション（.first-shown の ::after）は維持
+
+## 2026-12-04 21:56 JST — 本文フォントを Zen Kaku Gothic New に分離
+- ユーザー決定：見出しとリード文は Antique のまま、解説の地の文は Zen Kaku Gothic New（Antique は字画が細く長文が読みにくいため）
+- --body 変数を追加し .essay に適用（.essay h4 は見出しとして Antique のまま）。index.html の Google Fonts に New を追加
