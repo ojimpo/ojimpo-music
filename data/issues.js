@@ -21,7 +21,7 @@ window.OJIMPO_ISSUES = [
     ornament: "assets/art/motif-2026-12-04.png", kind: "feature", title: "アナドル・ロック",
     art: "assets/covers/art-2026-12-04.png",
     jacket: "assets/covers/jacket-2026-12-04.jpg",
-    bg: { wide: "assets/bg/bg-2026-12-04.jpg", tall: "assets/bg/bg-2026-12-04.jpg" },
+    bg: { wide: "assets/bg/bg-2026-12-04-wide.jpg", tall: "assets/bg/bg-2026-12-04-tall.jpg" },
     url: "https://open.spotify.com/playlist/4jYkiMgQ8IJc5GmoW2JoNm",
     lead: "同じ民謡が、違うバンドの音になるまで。1970年代トルコの録音と、現代のアムステルダムとハンブルクのバンドを、10曲で行き来する。",
     tracks: [
@@ -55,7 +55,7 @@ window.OJIMPO_ISSUES = [
     ornament: "assets/art/motif-2026-12-03.png", kind: "throwback", title: "静かな揺れ、ほどけるギター",
     art: "assets/covers/art-2026-12-03.png",
     jacket: "assets/covers/jacket-2026-12-03.jpg",
-    bg: { wide: "assets/bg/bg-2026-12-03.jpg", tall: "assets/bg/bg-2026-12-03.jpg" },
+    bg: { wide: "assets/bg/bg-2026-12-03-wide.jpg", tall: "assets/bg/bg-2026-12-03-tall.jpg" },
     url: "https://open.spotify.com/playlist/4WifgxzCltIp3qtTjDgEMx",
     lead: "この30日間は聴いていないのに、その前は幾度も戻っていた曲を5曲。静かな揺れから始めて、ギターがほどけていくまで。",
     tracks: [
@@ -84,7 +84,7 @@ window.OJIMPO_ISSUES = [
     ornament: "assets/art/motif-2026-12-02.png", kind: "news", title: "路面電車から生まれたジャズ",
     art: "assets/covers/art-2026-12-02.png",
     jacket: "assets/covers/jacket-2026-12-02.jpg",
-    bg: { wide: "assets/bg/bg-2026-12-02.jpg", tall: "assets/bg/bg-2026-12-02.jpg" },
+    bg: { wide: "assets/bg/bg-2026-12-02-wide.jpg", tall: "assets/bg/bg-2026-12-02-tall.jpg" },
     url: "https://open.spotify.com/playlist/3ZiNJR0mIW7SEWWO9AU8yc",
     lead: "11月25日朝から12月2日朝までのニュースから、国内3件・海外3件。宇多田ヒカルの共作、舐達麻の新曲、路面電車の運転席から生まれたアルバムなど、6曲で追う。",
     tracks: [
@@ -121,7 +121,7 @@ window.OJIMPO_ISSUES = [
     heard: [0, 1, 2, 3, 4],
     art: "assets/covers/art-2026-12-01.png",
     jacket: "assets/covers/jacket-2026-12-01.jpg",
-    bg: { wide: "assets/bg/bg-2026-12-01.jpg", tall: "assets/bg/bg-2026-12-01.jpg" },
+    bg: { wide: "assets/bg/bg-2026-12-01-wide.jpg", tall: "assets/bg/bg-2026-12-01-tall.jpg" },
     url: "https://open.spotify.com/playlist/3a2ixFXehZHPhKNLONKci9",
     lead: "月曜便で取り上げた「無添加」を起点に、同じアルバムの曲と別のバンドの曲で、歌と伴奏の距離を聴き比べる5曲。5曲とも既知の曲から選んだ。",
     tracks: [
@@ -149,7 +149,7 @@ window.OJIMPO_ISSUES = [
     ornament: "assets/art/motif-2026-11-30.png", kind: "listening", title: "スピッツの新作のあとで",
     art: "assets/covers/art-2026-11-30.png",
     jacket: "assets/covers/jacket-2026-11-30.jpg",
-    bg: { wide: "assets/bg/bg-2026-11-30.jpg", tall: "assets/bg/bg-2026-11-30.jpg" },
+    bg: { wide: "assets/bg/bg-2026-11-30-wide.jpg", tall: "assets/bg/bg-2026-11-30-tall.jpg" },
     url: "https://open.spotify.com/playlist/5JjS8D2rVWoCyvFLuKsrT5",
     lead: "先週の再生記録を集計すると、全体の件数が減るなかでスピッツの比率が上がっていた。新作を一周したあと、どの曲に戻ったかを、履歴にない7曲と一緒に辿る。",
     tracks: [
