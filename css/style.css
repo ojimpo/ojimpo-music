@@ -3260,7 +3260,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .essay h4 .cnd {
   --sx: .82; display: block; width: calc(100% / var(--sx));
   transform: scaleX(var(--sx)); transform-origin: 0 0;
-  font-family: var(--serif); font-size: 18px; font-weight: 900; line-height: 1.5; letter-spacing: -.02em;
+  font-family: var(--serif); font-size: 22px; font-weight: 900; line-height: 1.5; letter-spacing: -.02em;
   font-feature-settings: "palt";
 }
 .essay h4 + p { margin-top: .5em; }
@@ -3291,7 +3291,8 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 @media (min-width: 900px) { .more-pl .tracks li { break-inside: avoid; } }
 /* PC：解説本文の右にプレイリストを置き、スクロールに追従させる（sticky が効くよう .more-in の overflow は clip） */
 @media (min-width: 900px) {
-  .more-in { display: grid; grid-template-columns: minmax(0, 38em) minmax(240px, 300px); column-gap: 44px; justify-content: center; }
+  .more-btn { width: min(100%, calc(38em + 344px)); margin-inline: auto; padding-left: 0; padding-right: 0; }
+  .more-in { display: grid; grid-template-columns: minmax(0, 38em) minmax(240px, 300px); column-gap: 44px; width: min(100%, calc(38em + 344px)); margin-inline: auto; padding-left: 0; padding-right: 0; }
   .more .more-pl { margin-top: 0; padding-top: 10px; position: sticky; top: 100px; align-self: start; }
 }
 
