@@ -42,6 +42,16 @@ function essayLine(it, text) {
   }).join("");
 }
 
+// 再生時間の整形（秒→m:ss）
+function fmtDur(sec) {
+  if (sec == null) return "";
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return m + ":" + String(s).padStart(2, "0");
+}
+function totalDur(it) {
+  return it.tracks.every(t => t.duration != null) ? it.tracks.reduce((a, t) => a + t.duration, 0) : null;
+}
+
 // 曲行：左端は聴取状況の静的な表示（番号／聴取済みはチェック）＋曲のリンク。中段と解説内で同じものを使う
 function trackRows(it) {
   return it.tracks.map((t, k) => `
@@ -50,7 +60,7 @@ function trackRows(it) {
       <a class="tl" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="${esc(t.title)} / ${esc(t.artist)} を開く">
         <span class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small>
           <span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">Unknown</span>`}<span class="c">${esc(t.country)}</span>${t.note ? `<span class="x${/[\u3040-\u30ff\u4e00-\u9fff]/.test(t.note) ? "" : " al"}">${esc(t.note)}</span>` : ""}</span></span>
-        <span class="go">${ICON.out}</span></a>
+        ${t.duration != null ? `<span class="dur">${fmtDur(t.duration)}</span>` : ""}<span class="go">${ICON.out}</span></a>
     </li>`).join("");
 }
 
@@ -125,7 +135,7 @@ ISSUES.forEach((it, i) => {
         <div class="info">
           <span class="state"><i></i><span class="lbl"></span></span>
           <div class="prog"><div class="segs" aria-hidden="true">${it.tracks.map(() => "<i></i>").join("")}</div>
-            <span class="cnt" role="status"><b class="c-n">0</b> <span class="of">/ ${it.tracks.length}</span> 曲</span></div>
+            <span class="cnt" role="status"><b class="c-n">0</b> <span class="of">/ ${it.tracks.length}</span> 曲</span>${totalDur(it) != null ? `<span class="tot">${fmtDur(totalDur(it))}</span>` : ""}</div>
           <div class="actions">
             <a class="open" href="${esc(it.url)}" target="_blank" rel="noopener"><span class="disc">${ICON.play}</span><span>プレイリストを開く</span></a>
           </div>
@@ -141,7 +151,7 @@ ISSUES.forEach((it, i) => {
           <div class="more-in">
             <div class="essay">${it.more.body.map(p => p.startsWith("## ") ? "<h4><span class=\"cnd\">" + esc(p.slice(3)) + "</span></h4>" : "<p>" + essayLine(it, p) + "</p>").join("")}</div>
             <div class="more-pl">
-              <h3>プレイリスト<span class="pc"><span class="c-n">0</span> / ${it.tracks.length}</span></h3>
+              <h3>プレイリスト<span class="pc"><span class="c-n">0</span> / ${it.tracks.length}${totalDur(it) != null ? ` ・ ${fmtDur(totalDur(it))}` : ""}</span></h3>
               <ol class="tracks">${trackRows(it)}</ol>
             </div>
           </div>
