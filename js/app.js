@@ -133,9 +133,9 @@ ISSUES.forEach((it, i) => {
           <a class="jacket cv" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.title)} を Spotify で開く">${cover(it, lazy)}</a>
         </div>
         <div class="info">
-          <span class="state"><i></i><span class="lbl"></span></span>
+          <span class="state"><i></i><span class="lbl"></span>${totalDur(it) != null ? `<span class="tot">${fmtDur(totalDur(it))}</span>` : ""}</span>
           <div class="prog"><div class="segs" aria-hidden="true">${it.tracks.map(() => "<i></i>").join("")}</div>
-            <span class="cnt" role="status"><b class="c-n">0</b> <span class="of">/ ${it.tracks.length}</span> 曲</span>${totalDur(it) != null ? `<span class="tot">${fmtDur(totalDur(it))}</span>` : ""}</div>
+            <span class="cnt" role="status"><b class="c-n">0</b> <span class="of">/ ${it.tracks.length}</span> 曲</span></div>
           <div class="actions">
             <a class="open" href="${esc(it.url)}" target="_blank" rel="noopener"><span class="disc">${ICON.play}</span><span>プレイリストを開く</span></a>
           </div>
