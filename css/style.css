@@ -3040,6 +3040,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .bg img {
   position: absolute; inset: 0; display: block; width: 100%; height: 100%;
   object-fit: cover; object-position: var(--focus, 50% 50%);
+  filter: blur(20px); transform: scale(1.08);   /* 背景はシャープに生成し、表示側でぼかす（圧縮ノイズを消し、強さはここで調整） */
 }
 /* 号どうしの継ぎ目はフェードさせず、背景がくっきり切り替わる。
    ヘッダー下のグラデーションだけ残す：表示中で最初の号（.first-shown）の上端のみ地の色から溶かす */
