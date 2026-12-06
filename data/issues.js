@@ -17,8 +17,51 @@
  */
 window.OJIMPO_ISSUES = [
   {
+    date: "2026-12-07",
+    ornament: "assets/art/motif-2026-12-07.png", kind: "listening", title: "4曲のループ、90年代へ",
+    art: "assets/covers/art-2026-12-07.png",
+    jacket: "assets/covers/jacket-2026-12-07.jpg",
+    bg: { wide: "assets/bg/bg-2026-12-07-wide.jpg", tall: "assets/bg/bg-2026-12-07-tall.jpg" },
+    url: "https://open.spotify.com/playlist/5lvapr2Yixn7eAidsUfrSJ",
+    lead: "11月29日に始まった90年代ヒップホップの4曲ループ。同じ4曲が朝・昼・夜に回り、kettleは通し聴きのあと締めの2曲へ戻る。ループの続きを、同じ時代の隣の曲で辿る。",
+    tracks: [
+      { url: "https://open.spotify.com/track/1DIXPcTDzTj8ZMHt3PDt8p",
+      duration: 241, title: "Gangsta's Paradise", artist: "Coolio", year: 1995, country: "USA", note: "Gangsta's Paradise" },
+      { url: "https://open.spotify.com/track/0Q0IVlqMV64kNLlwjPj0Hl",
+      duration: 299, title: "Killing Me Softly With His Song", artist: "Fugees", year: 1996, country: "USA", note: "The Score (Expanded Edition)" },
+      { url: "https://open.spotify.com/track/7G3lxTsMfSx4yarMkfgnTC",
+      duration: 291, title: "The World Is Yours", artist: "Nas", year: 1994, country: "USA", note: "Illmatic" },
+      { url: "https://open.spotify.com/track/1gSDTZHemEViEBiXysrlo0",
+      duration: 252, title: "Can I Kick It?", artist: "A Tribe Called Quest", year: 1990, country: "USA", note: "People's Instinctive Travels and the Paths of Rhythm" },
+      { url: "https://open.spotify.com/track/119c93MHjrDLJTApCVGpvx",
+      duration: 252, title: "C.R.E.A.M. (Cash Rules Everything Around Me)", artist: "Wu-Tang Clan", year: 1993, country: "USA", note: "Enter the Wu-Tang (36 Chambers)" },
+      { url: "https://open.spotify.com/track/7nYvUtkQMx1v80S2FH2s9J",
+      duration: 249, title: "Regulate", artist: "Warren G", year: 1994, country: "USA", note: "Regulate… G Funk Era" },
+      { url: "https://open.spotify.com/track/5ByAIlEEnxYdvpnezg7HTX",
+      duration: 303, title: "Juicy - 2005 Remaster", artist: "The Notorious B.I.G.", year: 1994, country: "USA", note: "Ready to Die" },
+      { url: "https://open.spotify.com/track/0uEp9E98JB5awlA084uaIg",
+      duration: 320, title: "Doo Wop (That Thing)", artist: "Ms. Lauryn Hill", year: 1998, country: "USA", note: "The Miseducation of Lauryn Hill" },
+      { url: "https://open.spotify.com/track/08dLQF2mZa9rKVaYyl41XL",
+      duration: 230, title: "kettle", artist: "スピッツ", year: 2026, country: "Japan", note: "kettle" }
+    ],
+    more: {
+      title: "90年代の4曲ループと、kettleの締め",
+      intro: "直近7日の再生記録の観測と、そこから選んだ9曲の並びを読む。",
+      body: [
+        "直近7日（11月30日〜12月6日）の再生は595件で、前の7日の394件から増えました。そのなかでスピッツは108件・27.4%から81件・13.6%へ。30日で見るとスピッツ257件、米津玄師95件、宇多田ヒカル92件、ブランデー戦記92件でした。件数が増えるなかで、ブランデー戦記が41件・6.9%へ上がっています。",
+        "## 4曲のループが回り始めた",
+        "11月29日16:37にクーリオ「Gangsta's Paradise」が初めて流れ、翌30日の朝に{0}・Fugees「Ready or Not」・2パック「Changes」・Bone Thugs-N-Harmony「Tha Crossroads」の4曲が07:17〜07:35に並びました。12月1日には同じ4曲が朝・昼・夜の3回、12月2日の午後にも回っています。{0}は9回・5日で、初めての再生は11月29日。「Ready or Not」と「Tha Crossroads」も初めての再生がこの週で、「Changes」は2022年に1回だけでした。同じ4曲の並びが繰り返されるのは、偶然のシャッフルでは説明しにくいところです。12月4日22:10には{0}から「TOO HOT」「Fantastic Voyage」へ、クーリオの隣へ広がっています。",
+        "## kettleは通し聴きのあと、締めの2曲へ",
+        "『kettle』は11月30日10:03〜10:48と12月2日17:54〜18:39に13曲が収録順に並びました。通し聴きが2回です。そのあと12月4日には{8}と「萌黄色」の2曲だけが3回、12月5日の朝も部分的な通しのあとに同じ2曲が戻りました。通しで聴いたことと、締めの2曲に戻ることは分けて見たいところです。後者は、曲単位の関心を調べる候補になります。",
+        "## 今日の9曲",
+        "冒頭は{0}。今週いちばん回った曲を足場に置きました。{1}は同じ『The Score』のもう1曲で、履歴にはありません。{2}は3回、{3}は2回、{4}は原曲が1回、{5}は1回、{7}は1回の薄い既知で、{6}は同名の別曲（DAOKOの「Juicy」）と区別して履歴にはありません。{8}は11回で、もう1つの足場です。既知7曲・履歴上未確認2曲。{4}は9月24日にカバー版（El Michels Affair）へ好反応があった曲の原曲で、{3}はジャズのサンプリングから、{5}は{0}と同じGファンクの並びへつなぎます。最後の{8}で、今週のもう1つの戻り先へ着地します。"
+      ]
+    }
+  },
+  {
     date: "2026-12-04",
     ornament: "assets/art/motif-2026-12-04.png", kind: "feature", title: "アナドル・ロック",
+    heard: [0, 2, 3],
     art: "assets/covers/art-2026-12-04.png",
     jacket: "assets/covers/jacket-2026-12-04.jpg",
     bg: { wide: "assets/bg/bg-2026-12-04-wide.jpg", tall: "assets/bg/bg-2026-12-04-tall.jpg" },
@@ -63,6 +106,7 @@ window.OJIMPO_ISSUES = [
   {
     date: "2026-12-03",
     ornament: "assets/art/motif-2026-12-03.png", kind: "throwback", title: "静かな揺れ、ほどけるギター",
+    heard: [0, 1, 2, 3, 4],
     art: "assets/covers/art-2026-12-03.png",
     jacket: "assets/covers/jacket-2026-12-03.jpg",
     bg: { wide: "assets/bg/bg-2026-12-03-wide.jpg", tall: "assets/bg/bg-2026-12-03-tall.jpg" },
@@ -97,6 +141,7 @@ window.OJIMPO_ISSUES = [
   {
     date: "2026-12-02",
     ornament: "assets/art/motif-2026-12-02.png", kind: "news", title: "路面電車から生まれたジャズ",
+    heard: [0, 1, 2, 3, 4, 5],
     art: "assets/covers/art-2026-12-02.png",
     jacket: "assets/covers/jacket-2026-12-02.jpg",
     bg: { wide: "assets/bg/bg-2026-12-02-wide.jpg", tall: "assets/bg/bg-2026-12-02-tall.jpg" },
@@ -173,6 +218,7 @@ window.OJIMPO_ISSUES = [
   {
     date: "2026-11-30",
     ornament: "assets/art/motif-2026-11-30.png", kind: "listening", title: "スピッツの新作のあとで",
+    heard: [0, 1, 2, 3, 4, 7, 8],
     art: "assets/covers/art-2026-11-30.png",
     jacket: "assets/covers/jacket-2026-11-30.jpg",
     bg: { wide: "assets/bg/bg-2026-11-30-wide.jpg", tall: "assets/bg/bg-2026-11-30-tall.jpg" },
