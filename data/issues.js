@@ -19,9 +19,9 @@ window.OJIMPO_ISSUES = [
   {
     date: "2026-12-07",
     ornament: "assets/art/motif-2026-12-07.png", kind: "listening", title: "4曲のループ、90年代へ",
-    art: "assets/covers/art-2026-12-07.png",
-    jacket: "assets/covers/jacket-2026-12-07.jpg",
-    bg: { wide: "assets/bg/bg-2026-12-07-wide.jpg", tall: "assets/bg/bg-2026-12-07-tall.jpg" },
+    art: "assets/covers/art-2026-12-07.png?v=2",
+    jacket: "assets/covers/jacket-2026-12-07.jpg?v=2",
+    bg: { wide: "assets/bg/bg-2026-12-07-wide.jpg?v=2", tall: "assets/bg/bg-2026-12-07-tall.jpg?v=2" },
     url: "https://open.spotify.com/playlist/5lvapr2Yixn7eAidsUfrSJ",
     lead: "11月29日に始まった90年代ヒップホップの4曲ループ。同じ4曲が朝・昼・夜に回り、kettleは通し聴きのあと締めの2曲へ戻る。ループの続きを、同じ時代の隣の曲で辿る。",
     tracks: [
