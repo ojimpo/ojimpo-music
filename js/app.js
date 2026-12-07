@@ -63,7 +63,7 @@ function trackRows(it) {
         <span class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small>
           <span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">Unknown</span>`}<span class="c">${esc(t.country)}</span>${t.album ? `<span class="x a">${DISC}${esc(t.album)}</span>` : ""}${t.note ? `<span class="x">${esc(t.note)}</span>` : ""}</span></span>
         ${t.duration != null ? `<span class="dur">${fmtDur(t.duration)}</span>` : ""}<span class="go">${ICON.out}</span></a>
-      <button class="fb-btn" type="button">感想</button>
+      <button class="fb-btn" type="button" aria-label="感想を書く">${ICON.comment}</button>
     </li>`).join("");
 }
 
@@ -141,7 +141,7 @@ ISSUES.forEach((it, i) => {
             <span class="cnt" role="status"><b class="c-n">0</b> <span class="of">/ ${it.tracks.length}</span> 曲</span></div>
           <div class="actions">
             <a class="open" href="${esc(it.url)}" target="_blank" rel="noopener"><span class="disc">${ICON.play}</span><span>プレイリストを開く</span></a>
-            <button class="fb-issue-btn" type="button">この号に感想</button>
+            <button class="fb-issue-btn" type="button" aria-label="この号に感想を書く">${ICON.comment}</button>
           </div>
           <ol class="tracks">${trackRows(it)}</ol>
         </div>

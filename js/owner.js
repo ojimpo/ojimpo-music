@@ -25,13 +25,13 @@ function fbPaint() {
       const b = li.querySelector(".fb-btn"); if (!b) return;
       const n = fbFor(d, k).length;
       b.classList.toggle("has", n > 0);
-      b.innerHTML = "感想" + (n ? `<span class="fb-n">${n}</span>` : "");
+      b.innerHTML = ICON.comment + (n ? `<span class="fb-n">${n}</span>` : "");
     }));
     const ib = el.querySelector(".fb-issue-btn");
     if (ib) {
       const n = fbFor(d, null).length;
       ib.classList.toggle("has", n > 0);
-      ib.innerHTML = "この号に感想" + (n ? `<span class="fb-n">${n}</span>` : "");
+      ib.innerHTML = ICON.comment + (n ? `<span class="fb-n">${n}</span>` : "");
     }
   });
 }
