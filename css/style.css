@@ -3404,7 +3404,8 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .info-l .y { font-family: var(--text); font-weight: 700; letter-spacing: .02em; }
 .info-l .y.na { background: none; color: var(--ink-3); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); font-family: var(--text); font-weight: 500; letter-spacing: -.015em; }
 .info-l .c { font-family: var(--text); font-weight: 500; letter-spacing: -.015em; }
-.info-l .x.al { font-family: var(--text); font-style: italic; letter-spacing: -.015em; color: var(--ink-2); }   /* 欧文だけの一言＝アルバム名としてイタリックに */
+.info-l .x.a { display: inline-flex; align-items: center; gap: 5px; font-family: var(--text); font-weight: 500; letter-spacing: -.015em; color: var(--ink-2); }   /* アルバム名：レコード盤アイコン付き。日本語・欧文とも斜体にしない（2026-12-07 本人決定） */
+.info-l .x.a .disc { width: 11px; height: 11px; flex: none; opacity: .8; }
 .info-l .x { color: var(--ink-3); min-width: 0; }   /* 一言は情報行の続きに置く（短く保つ前提。長い欧文は自然に折り返す） */
 
 /* ---------- 聴取進捗（プレイリスト全体） ---------- */

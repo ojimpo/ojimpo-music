@@ -10,8 +10,8 @@
  * ornament : 挿絵（線画ヴィネット）。白線の透過PNG。省略すると assets/art/vinyl.png
  * url      : Spotify のプレイリスト URL。省略すると Spotify の検索リンク
  * heard    : 任意。聴取済みの曲番号（0始まり）の配列。表示専用（読み取り専用）で、無い号は全曲未聴。例 heard: [0, 1]
- * tracks   : [{ title, artist, year, country, note?, url? }]。year が分からないときは null
- *            country は英語表記（Japan / USA / UK / Turkey 等）。note は独立した1行で出る一言で、アルバム名だけの場合もある（『』は付けずそのまま書く。欧文だけの一言はイタリックで出る）
+ * tracks   : [{ title, artist, year, country, album?, note?, url? }]。year が分からないときは null
+ *            country は英語表記（Japan / USA / UK / Turkey 等）。album は収録アルバム名（レコード盤のアイコン付きで出る。『』は付けずそのまま書く。曲のアルバム名のときだけ album に入れる）、note はそれ以外の短い一言（豆知識・選曲の経緯など。和文15字程度）。どちらも省略可で、両方あれば album のあとに note が続く
  * more     : { title, intro, body: [...] }。body は段落の配列。
  *            "## " で始まる要素は小見出し、本文中の {0} {1}… は n 番目（0始まり）の曲名＋再生ボタンになる
  */
@@ -27,23 +27,23 @@ window.OJIMPO_ISSUES = [
     lead: "11月29日に始まった90年代ヒップホップの4曲ループ。同じ4曲が朝・昼・夜に回り、kettleは通し聴きのあと締めの2曲へ戻る。ループの続きを、同じ時代の隣の曲で辿る。",
     tracks: [
       { url: "https://open.spotify.com/track/1DIXPcTDzTj8ZMHt3PDt8p",
-      duration: 241, title: "Gangsta's Paradise", artist: "Coolio", year: 1995, country: "USA", note: "Gangsta's Paradise" },
+      duration: 241, title: "Gangsta's Paradise", artist: "Coolio", year: 1995, country: "USA", album: "Gangsta's Paradise" },
       { url: "https://open.spotify.com/track/0Q0IVlqMV64kNLlwjPj0Hl",
-      duration: 299, title: "Killing Me Softly With His Song", artist: "Fugees", year: 1996, country: "USA", note: "The Score (Expanded Edition)" },
+      duration: 299, title: "Killing Me Softly With His Song", artist: "Fugees", year: 1996, country: "USA", album: "The Score (Expanded Edition)" },
       { url: "https://open.spotify.com/track/7G3lxTsMfSx4yarMkfgnTC",
-      duration: 291, title: "The World Is Yours", artist: "Nas", year: 1994, country: "USA", note: "Illmatic" },
+      duration: 291, title: "The World Is Yours", artist: "Nas", year: 1994, country: "USA", album: "Illmatic" },
       { url: "https://open.spotify.com/track/1gSDTZHemEViEBiXysrlo0",
-      duration: 252, title: "Can I Kick It?", artist: "A Tribe Called Quest", year: 1990, country: "USA", note: "People's Instinctive Travels and the Paths of Rhythm" },
+      duration: 252, title: "Can I Kick It?", artist: "A Tribe Called Quest", year: 1990, country: "USA", album: "People's Instinctive Travels and the Paths of Rhythm" },
       { url: "https://open.spotify.com/track/119c93MHjrDLJTApCVGpvx",
-      duration: 252, title: "C.R.E.A.M. (Cash Rules Everything Around Me)", artist: "Wu-Tang Clan", year: 1993, country: "USA", note: "Enter the Wu-Tang (36 Chambers)" },
+      duration: 252, title: "C.R.E.A.M. (Cash Rules Everything Around Me)", artist: "Wu-Tang Clan", year: 1993, country: "USA", album: "Enter the Wu-Tang (36 Chambers)" },
       { url: "https://open.spotify.com/track/7nYvUtkQMx1v80S2FH2s9J",
-      duration: 249, title: "Regulate", artist: "Warren G", year: 1994, country: "USA", note: "Regulate… G Funk Era" },
+      duration: 249, title: "Regulate", artist: "Warren G", year: 1994, country: "USA", album: "Regulate… G Funk Era" },
       { url: "https://open.spotify.com/track/5ByAIlEEnxYdvpnezg7HTX",
-      duration: 303, title: "Juicy - 2005 Remaster", artist: "The Notorious B.I.G.", year: 1994, country: "USA", note: "Ready to Die" },
+      duration: 303, title: "Juicy - 2005 Remaster", artist: "The Notorious B.I.G.", year: 1994, country: "USA", album: "Ready to Die" },
       { url: "https://open.spotify.com/track/0uEp9E98JB5awlA084uaIg",
-      duration: 320, title: "Doo Wop (That Thing)", artist: "Ms. Lauryn Hill", year: 1998, country: "USA", note: "The Miseducation of Lauryn Hill" },
+      duration: 320, title: "Doo Wop (That Thing)", artist: "Ms. Lauryn Hill", year: 1998, country: "USA", album: "The Miseducation of Lauryn Hill" },
       { url: "https://open.spotify.com/track/08dLQF2mZa9rKVaYyl41XL",
-      duration: 230, title: "kettle", artist: "スピッツ", year: 2026, country: "Japan", note: "kettle" }
+      duration: 230, title: "kettle", artist: "スピッツ", year: 2026, country: "Japan", album: "kettle" }
     ],
     more: {
       title: "90年代の4曲ループと、kettleの締め",
@@ -70,25 +70,25 @@ window.OJIMPO_ISSUES = [
     lead: "同じ民謡が、違うバンドの音になるまで。1970年代トルコの録音と、現代のアムステルダムとハンブルクのバンドを、10曲で行き来する。",
     tracks: [
       { url: "https://open.spotify.com/track/1exhrdO2hEcQZZFfwXw8Wu",
-      duration: 461, title: "Cemalim", artist: "Erkin Koray", year: 1974, country: "Turkey", note: "Elektronik Türküler" },
+      duration: 461, title: "Cemalim", artist: "Erkin Koray", year: 1974, country: "Turkey", album: "Elektronik Türküler" },
       { url: "https://open.spotify.com/track/4NYQ1giz24QOgb2MYajhBi",
-      duration: 243, title: "Cemalım", artist: "Altın Gün", year: 2018, country: "Netherlands", note: "On" },
+      duration: 243, title: "Cemalım", artist: "Altın Gün", year: 2018, country: "Netherlands", album: "On" },
       { url: "https://open.spotify.com/track/34O420JpYalFVVbjSwEFTn",
-      duration: 249, title: "Haliç'te Gün Batışı", artist: "Moğollar", year: null, country: "Turkey", note: "Anadolu Pop" },
+      duration: 249, title: "Haliç'te Gün Batışı", artist: "Moğollar", year: null, country: "Turkey", album: "Anadolu Pop" },
       { url: "https://open.spotify.com/track/41PAQYlr5EikDxgSr1rhJL",
-      duration: 203, title: "Resimdeki Gözyaşları", artist: "Cem Karaca", year: null, country: "Turkey", note: "Resimdeki Gözyaşları" },
+      duration: 203, title: "Resimdeki Gözyaşları", artist: "Cem Karaca", year: null, country: "Turkey", album: "Resimdeki Gözyaşları" },
       { url: "https://open.spotify.com/track/7iDB2RmJfPGIrgN42PBDLw",
-      duration: 265, title: "Dağlar Dağlar - 1. Versiyon", artist: "Barış Manço", year: null, country: "Turkey", note: "Dağlar Dağlar" },
+      duration: 265, title: "Dağlar Dağlar - 1. Versiyon", artist: "Barış Manço", year: null, country: "Turkey", album: "Dağlar Dağlar" },
       { url: "https://open.spotify.com/track/4KPatsGlhe8gB1l45dTzVW",
-      duration: 224, title: "İnce İnce Bir Kar Yağar", artist: "Selda Bağcan", year: 1976, country: "Turkey", note: "Türkülerimiz 2" },
+      duration: 224, title: "İnce İnce Bir Kar Yağar", artist: "Selda Bağcan", year: 1976, country: "Turkey", album: "Türkülerimiz 2" },
       { url: "https://open.spotify.com/track/4gV7p4DvsWA6tymMcMPKa2",
-      duration: 261, title: "Şaşkın", artist: "Erkin Koray", year: null, country: "Turkey", note: "Şaşkın" },
+      duration: 261, title: "Şaşkın", artist: "Erkin Koray", year: null, country: "Turkey", album: "Şaşkın" },
       { url: "https://open.spotify.com/track/5QO3UJc1gF1ummP75n2b3R",
-      duration: 240, title: "Goca Dünya", artist: "Altın Gün", year: 2018, country: "Netherlands", note: "On" },
+      duration: 240, title: "Goca Dünya", artist: "Altın Gün", year: 2018, country: "Netherlands", album: "On" },
       { url: "https://open.spotify.com/track/5IW1jdBfYhZ8BVGGj7C8Nk",
-      duration: 313, title: "Nem Kaldi", artist: "Derya Yıldırım & Grup Şimşek", year: null, country: "Germany", note: "Nem Kaldi" },
+      duration: 313, title: "Nem Kaldi", artist: "Derya Yıldırım & Grup Şimşek", year: null, country: "Germany", album: "Nem Kaldi" },
       { url: "https://open.spotify.com/track/366cSjkLBWFLDxKRqFpioB",
-      duration: 168, title: "Hop Bico", artist: "Derya Yıldırım & Grup Şimşek", year: null, country: "Germany", note: "Yarın Yoksa" }
+      duration: 168, title: "Hop Bico", artist: "Derya Yıldırım & Grup Şimşek", year: null, country: "Germany", album: "Yarın Yoksa" }
     ],
     more: {
       title: "アナドル・ロック——同じ民謡が、違うバンドの音になるまで",
@@ -117,13 +117,13 @@ window.OJIMPO_ISSUES = [
       { url: "https://open.spotify.com/track/1ZIhuqlZhs9iJGxiG66UPV",
       duration: 235, title: "slowboat", artist: "Homecomings", year: null, country: "Japan", note: "92回・73日" },
       { url: "https://open.spotify.com/track/1GNpmBMk3MUR5uGmcEMttA",
-      duration: 224, title: "セゾン", artist: "カネコアヤノ", year: 2019, country: "Japan", note: "燦々" },
+      duration: 224, title: "セゾン", artist: "カネコアヤノ", year: 2019, country: "Japan", album: "燦々" },
       { url: "https://open.spotify.com/track/7rWtdYFW5l5NlwocQKgoKM",
-      duration: 243, title: "カプチーノ", artist: "椎名林檎", year: 2014, country: "Japan", note: "逆輸入 ～港湾局～" },
+      duration: 243, title: "カプチーノ", artist: "椎名林檎", year: 2014, country: "Japan", album: "逆輸入 ～港湾局～" },
       { url: "https://open.spotify.com/track/0WMobDsDQyLqnWg7FIQeeJ",
-      duration: 230, title: "クラシック", artist: "JUDY AND MARY", year: 1997, country: "Japan", note: "THE POWER SOURCE" },
+      duration: 230, title: "クラシック", artist: "JUDY AND MARY", year: 1997, country: "Japan", album: "THE POWER SOURCE" },
       { url: "https://open.spotify.com/track/0Dy4xCryw1F6rO3c42gVMK",
-      duration: 336, title: "桜が咲く前に", artist: "きのこ帝国", year: 2015, country: "Japan", note: "猫とアレルギー" }
+      duration: 336, title: "桜が咲く前に", artist: "きのこ帝国", year: 2015, country: "Japan", album: "猫とアレルギー" }
     ],
     more: {
       title: "静かな揺れから、ギターがほどけるまで",
@@ -156,7 +156,7 @@ window.OJIMPO_ISSUES = [
       { url: "https://open.spotify.com/track/4DwiHZHNKyd3149LYvm41v",
       duration: 287, title: "City Zen", artist: "Double Virgo", year: 2026, country: "UK", note: "bar italiaの2人" },
       { url: "https://open.spotify.com/track/22rlnqlE2RGFwlF3mdrEah",
-      duration: 390, title: "Riviera", artist: "Erica Tucceri", year: 2026, country: "Australia", note: "Route 96" },
+      duration: 390, title: "Riviera", artist: "Erica Tucceri", year: 2026, country: "Australia", album: "Route 96" },
       { url: "https://open.spotify.com/track/71fZtcuQhLHth7mXUBJP4S",
       duration: 267, title: "昨日のつづき", artist: "H ZETTRIO", year: 2026, country: "Japan", note: "連続配信96曲目" },
       { url: "https://open.spotify.com/track/3LnfmFuUAaz25L243npm8X",
@@ -227,23 +227,23 @@ window.OJIMPO_ISSUES = [
     lead: "先週の再生記録を集計すると、全体の件数が減るなかでスピッツの比率が上がっていた。新作を一周したあと、どの曲に戻ったかを、履歴にない7曲と一緒に辿る。",
     tracks: [
       { url: "https://open.spotify.com/track/0DgetEMM7IyRvEBv4wytZC",
-      duration: 227, title: "破る歌", artist: "スピッツ", year: null, country: "Japan", note: "kettle" },
+      duration: 227, title: "破る歌", artist: "スピッツ", year: null, country: "Japan", album: "kettle" },
       { url: "https://open.spotify.com/track/6RQ1lcLa3mCdnPb9fjzqAu",
-      duration: 301, title: "ペーパームーンにこしかけて", artist: "the pillows", year: 1992, country: "Japan", note: "ホワイト インカーネイション" },
+      duration: 301, title: "ペーパームーンにこしかけて", artist: "the pillows", year: 1992, country: "Japan", album: "ホワイト インカーネイション" },
       { url: "https://open.spotify.com/track/1X9ykmmV01u14Pbyn9UWnT",
-      duration: 220, title: "Metal Baby", artist: "Teenage Fanclub", year: 1991, country: "UK", note: "Bandwagonesque" },
+      duration: 220, title: "Metal Baby", artist: "Teenage Fanclub", year: 1991, country: "UK", album: "Bandwagonesque" },
       { url: "https://open.spotify.com/track/4iNVdv8dp78FqTR6Wn8WHf",
-      duration: 232, title: "Nothing to Be Done", artist: "The Pastels", year: 1989, country: "UK", note: "Sittin' Pretty" },
+      duration: 232, title: "Nothing to Be Done", artist: "The Pastels", year: 1989, country: "UK", album: "Sittin' Pretty" },
       { url: "https://open.spotify.com/track/4pwNvwPxMa0q2SbqHDJDMx",
-      duration: 263, title: "Cattle And Cane", artist: "The Go-Betweens", year: 1983, country: "Australia", note: "Before Hollywood" },
+      duration: 263, title: "Cattle And Cane", artist: "The Go-Betweens", year: 1983, country: "Australia", album: "Before Hollywood" },
       { url: "https://open.spotify.com/track/4NT4LbSip4Es4stbiC27jT",
-      duration: 171, title: "Any Time Of Day", artist: "The Lemon Twigs", year: 2023, country: "USA", note: "Everything Harmony" },
+      duration: 171, title: "Any Time Of Day", artist: "The Lemon Twigs", year: 2023, country: "USA", album: "Everything Harmony" },
       { url: "https://open.spotify.com/track/2Wk8vEamlVBBalBi24NnU1",
-      duration: 176, title: "Sarah", artist: "Alex G", year: 2012, country: "USA", note: "Trick" },
+      duration: 176, title: "Sarah", artist: "Alex G", year: 2012, country: "USA", album: "Trick" },
       { url: "https://open.spotify.com/track/3eBnnXKEXXgsVIp9xhVdpR",
       duration: 321, title: "無添加", artist: "エルスウェア紀行", year: null, country: "Japan", note: "73回・58日" },
       { url: "https://open.spotify.com/track/4gFlHAye7To29Fs4UszQUH",
-      duration: 180, title: "I Get Along Without You Very Well (Except Sometimes) - Vocal Version", artist: "チェット・ベイカー", year: 1954, country: "USA", note: "Chet Baker Sings" }
+      duration: 180, title: "I Get Along Without You Very Well (Except Sometimes) - Vocal Version", artist: "チェット・ベイカー", year: 1954, country: "USA", album: "Chet Baker Sings" }
     ],
     more: {
       title: "スピッツの新作を一周したあと、どの曲に戻ったか",

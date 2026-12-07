@@ -6,6 +6,8 @@
 const SITE = window.OJIMPO_SITE;
 const KIND = Object.fromEntries(SITE.kinds.map(k => [k.key, k.label]));
 const ASSET_ORNAMENT = "assets/art/vinyl.png";
+// アルバム名の頭に付けるレコード盤の線画（言語に関係なく「アルバム名」と分かるように。2026-12-07 本人決定）
+const DISC = '<svg class="disc" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="6" cy="6" r="5.2"/><circle cx="6" cy="6" r="1.4"/></svg>';
 
 // 号データの正規化：省略された項目を埋める
 const ISSUES = window.OJIMPO_ISSUES.map(it => ({
@@ -59,7 +61,7 @@ function trackRows(it) {
       <span class="tk" aria-hidden="true"><span class="num">${k + 1}</span>${ICON.check}</span>
       <a class="tl" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="${esc(t.title)} / ${esc(t.artist)} を開く">
         <span class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small>
-          <span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">Unknown</span>`}<span class="c">${esc(t.country)}</span>${t.note ? `<span class="x${/[\u3040-\u30ff\u4e00-\u9fff]/.test(t.note) ? "" : " al"}">${esc(t.note)}</span>` : ""}</span></span>
+          <span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">Unknown</span>`}<span class="c">${esc(t.country)}</span>${t.album ? `<span class="x a">${DISC}${esc(t.album)}</span>` : ""}${t.note ? `<span class="x">${esc(t.note)}</span>` : ""}</span></span>
         ${t.duration != null ? `<span class="dur">${fmtDur(t.duration)}</span>` : ""}<span class="go">${ICON.out}</span></a>
     </li>`).join("");
 }
