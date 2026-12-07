@@ -17,6 +17,38 @@
  */
 window.OJIMPO_ISSUES = [
   {
+    date: "2026-12-08",
+    ornament: "assets/art/motif-2026-12-08.png", kind: "deepen", title: "ふたつの言葉、ひとつのベースライン",
+    art: "assets/covers/art-2026-12-08.png",
+    jacket: "assets/covers/jacket-2026-12-08.png",
+    bg: { wide: "assets/bg/bg-2026-12-08-wide.jpg", tall: "assets/bg/bg-2026-12-08-tall.jpg" },
+    url: "https://open.spotify.com/playlist/1pkEsEVx8GCQ5Y3RTkOBPq",
+    lead: "11月11日に「ベースラインが良い」と気に入られた1曲から。同じシングルの仏語版と英語版で同じベースラインを聴き比べ、同じアーティストの別作品と、別のバンドのベースへつなぐ。",
+    tracks: [
+      { url: "https://open.spotify.com/track/7hRlKQepxO18TKr5DreeET",
+      duration: 252, title: "Rendez-vous avec toi", artist: "Christine and the Queens", year: 2026, country: "France", album: "Rendez-vous avec toi / Rendez-vous in your arms" },
+      { url: "https://open.spotify.com/track/5tHdQAVrdRW6NkNDniaKY9",
+      duration: 252, title: "Rendez-vous in your arms", artist: "Christine and the Queens", year: 2026, country: "France", album: "Rendez-vous avec toi / Rendez-vous in your arms" },
+      { url: "https://open.spotify.com/track/2ILilOGEh31uHITYFazrLM",
+      duration: 233, title: "Tilted", artist: "Christine and the Queens", year: 2016, country: "France", album: "Chaleur Humaine" },
+      { url: "https://open.spotify.com/track/3dWRcazAn4jN75zh3VKyI6",
+      duration: 200, title: "Girlfriend", artist: "Christine and the Queens", year: 2018, country: "France", album: "Chris", note: "Dâm-Funk客演" },
+      { url: "https://open.spotify.com/track/1dyUxu73YVV4661xsoib5b",
+      duration: 213, title: "Dean Town", artist: "Vulfpeck", year: 2016, country: "USA", album: "The Beautiful Game" }
+    ],
+    more: {
+      title: "「Rendez-vous avec toi」から、ベースラインを聴く",
+      intro: "11月11日の1曲への好反応を起点に、ベースラインに耳を置く5曲。",
+      body: [
+        "11月11日のニュース便で採用したChristine and the Queens「Rendez-vous avec toi」に、本人から「好きかも」「ベースラインが良い」という反応があった。Last.fmでは配信当日の朝に1回だけの再生で、同じ朝には英語版の{1}も1回流れている。同じシングルの2バージョンを続けて聴いた記録だ。",
+        "## 同じ伴奏、違う言葉",
+        "同じシングルの仏語版と英語版は、伴奏もベースラインも同じで、言葉だけが替わる。{0}と{1}を続けて聴くと、言葉の違いが伴奏の聴こえ方をどう変えるかが分かる。{2}は仏語の「Christine」と対になる英語版で、起点の仏語／英語の対と呼応する。",
+        "## 今日の5曲",
+        "{0}は起点の1曲で、保存済み。{1}は同じシングルの英語版。{2}と{3}は履歴にない2曲で、{3}はDâm-Funkを迎えたファンク寄りの1曲。{4}は別のバンドで比べる1曲で、こちらも保存済み。既知3曲・履歴上未確認2曲。"
+      ]
+    }
+  },
+  {
     date: "2026-12-07",
     ornament: "assets/art/motif-2026-12-07.png", kind: "listening", title: "4曲のループ、90年代へ",
     heard: [0, 1, 2, 3, 4, 5, 6, 7, 8],
