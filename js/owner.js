@@ -144,7 +144,7 @@ let npCur = null, npMatch = null;
 function npInit() {
   const bar = document.createElement("div");
   bar.id = "np-bar"; bar.hidden = true;
-  bar.innerHTML = `<span class="np-label">再生中</span><span class="np-main"><span class="np-track"></span></span><button class="np-fb" type="button" aria-label="再生中の曲に感想を書く">${ICON.comment}</button>`;
+  bar.innerHTML = `<span class="np-disc" aria-hidden="true"></span><span class="np-main"><span class="np-title"></span><span class="np-artist"></span></span><button class="np-like" type="button" hidden aria-label="Spotifyのライブラリに保存"></button><button class="np-fb" type="button" aria-label="再生中の曲に感想を書く">${ICON.comment}</button>`;
   // ヘッダーの直下に付くバーとして、header の直後に置き、スクロールしてもヘッダー下に留める
   const hdr = document.querySelector("header");
   if (hdr) {
@@ -155,8 +155,48 @@ function npInit() {
   } else {
     feed.prepend(bar);
   }
-  const trackEl = bar.querySelector(".np-track");
+  const titleEl = bar.querySelector(".np-title"), artistEl = bar.querySelector(".np-artist");
+  const likeBtn = bar.querySelector(".np-like");
+  let npSid = null, npSaved = null, npKey = "";
+  const renderLike = () => {
+    likeBtn.innerHTML = npSaved ? NP_ICON.check : NP_ICON.plus;
+    likeBtn.classList.toggle("saved", !!npSaved);
+    likeBtn.setAttribute("aria-label", npSaved ? "Spotifyのライブラリから外す" : "Spotifyのライブラリに保存");
+  };
+  const setLike = (sid, saved) => { npSid = sid; npSaved = saved; likeBtn.hidden = false; renderLike(); };
+  likeBtn.addEventListener("click", async () => {
+    if (!npSid || npSaved === null) return;
+    const target = !npSaved, key = npKey;
+    npSaved = target; renderLike();
+    try {
+      const r = await fetch(FB_API + "/like", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ spotifyId: npSid, save: target }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error("like");
+      if (key === npKey) { npSaved = !!j.saved; renderLike(); }
+    } catch (e) { if (key === npKey) { npSaved = !target; renderLike(); } }
+  });
+  const NP_ICON = {
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8.6v6.8M8.6 12h6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#1DB954"/><path d="M8.1 12.6l2.5 2.5 5.3-5.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+  const trackIdOf = tr => {
+    const m = ((tr && tr.url) || "").match(/track\/([A-Za-z0-9]{22})/);
+    return m ? m[1] : null;
+  };
   const findMatch = np => {
+    if (np.playlistId && np.spotifyId) {
+      const iss = ISSUES.find(x => (x.url || "").includes("/playlist/" + np.playlistId));
+      if (iss) {
+        const k = iss.tracks.findIndex(tr => trackIdOf(tr) === np.spotifyId);
+        if (k >= 0) return { date: iss.date, idx: k };
+      }
+    }
+    if (np.spotifyId) {
+      for (const it of ISSUES) {
+        const k = it.tracks.findIndex(tr => trackIdOf(tr) === np.spotifyId);
+        if (k >= 0) return { date: it.date, idx: k };
+      }
+    }
     const t = npNorm(np.title), a = npNorm(np.artist);
     if (!t) return null;
     for (const it of ISSUES) {
@@ -173,8 +213,26 @@ function npInit() {
       const j = await r.json();
       if (!j.playing) { npCur = null; npMatch = null; bar.hidden = true; return; }
       npCur = j; npMatch = findMatch(j);
-      trackEl.textContent = j.title + " / " + j.artist;
+      titleEl.textContent = j.title;
+      artistEl.textContent = j.artist;
       bar.hidden = false;
+      const key = (j.spotifyId || "") + "|" + j.title + "|" + j.artist;
+      if (key !== npKey) {
+        npKey = key; npSid = null; npSaved = null; likeBtn.hidden = true;
+        if (j.spotifyId) {
+          setLike(j.spotifyId, j.saved);
+        } else if (npMatch) {
+          const iss = ISSUES.find(x => x.date === npMatch.date);
+          const sid = iss ? trackIdOf(iss.tracks[npMatch.idx]) : null;
+          if (sid) fetch(FB_API + "/saved?ids=" + sid).then(r => r.json()).then(g => {
+            if (key === npKey && g && g.ok && sid in (g.saved || {})) setLike(sid, g.saved[sid]);
+          }).catch(() => {});
+        } else {
+          fetch(FB_API + "/resolve", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: j.title, artist: j.artist }) }).then(r => r.json()).then(g => {
+            if (key === npKey && g && g.ok && g.spotifyId) setLike(g.spotifyId, g.saved);
+          }).catch(() => {});
+        }
+      }
     } catch (_) { /* 取れない時は帯を出さない */ }
   };
   bar.querySelector(".np-fb").addEventListener("click", () => {
