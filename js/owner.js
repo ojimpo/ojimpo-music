@@ -144,7 +144,7 @@ let npCur = null, npMatch = null;
 function npInit() {
   const bar = document.createElement("div");
   bar.id = "np-bar"; bar.hidden = true;
-  bar.innerHTML = `<span class="np-label">再生中</span><span class="np-main"><span class="np-track"></span><span class="np-note"></span></span><button class="np-fb" type="button" aria-label="再生中の曲に感想を書く">${ICON.comment}</button>`;
+  bar.innerHTML = `<span class="np-label">再生中</span><span class="np-main"><span class="np-track"></span></span><button class="np-fb" type="button" aria-label="再生中の曲に感想を書く">${ICON.comment}</button>`;
   // ヘッダーの直下に付くバーとして、header の直後に置き、スクロールしてもヘッダー下に留める
   const hdr = document.querySelector("header");
   if (hdr) {
@@ -155,7 +155,7 @@ function npInit() {
   } else {
     feed.prepend(bar);
   }
-  const trackEl = bar.querySelector(".np-track"), noteEl = bar.querySelector(".np-note");
+  const trackEl = bar.querySelector(".np-track");
   const findMatch = np => {
     const t = npNorm(np.title), a = npNorm(np.artist);
     if (!t) return null;
@@ -174,7 +174,6 @@ function npInit() {
       if (!j.playing) { npCur = null; npMatch = null; bar.hidden = true; return; }
       npCur = j; npMatch = findMatch(j);
       trackEl.textContent = j.title + " / " + j.artist;
-      noteEl.textContent = npMatch ? `${npMatch.date} の ${npMatch.idx + 1} 曲目` : "カタログ外の曲";
       bar.hidden = false;
     } catch (_) { /* 取れない時は帯を出さない */ }
   };
