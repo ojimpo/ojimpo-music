@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>本文書体 見本 2（欧文もかっこいい日本語書体）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Sans+JP:wght@400;500;700&family=M+PLUS+1:wght@400;500;700&family=M+PLUS+2:wght@400;500;700&family=Murecho:wght@400;500;700&family=LINE+Seed+JP:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@400;500;700&family=Shippori+Antique+B1&family=Noto+Serif+JP:wght@400;500;700&family=Kaisei+Opti:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0c0f;color:#f5f4f2;font:15px/1.6 sans-serif;padding:24px 16px 80px;max-width:1180px;margin:0 auto}
+h1{font-size:18px;margin-bottom:6px}.lead0{color:rgba(245,244,242,.6);font-size:13px;margin-bottom:18px;max-width:50em;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:16px 18px 20px;font-family:var(--f),sans-serif}
+.nm{font-family:sans-serif;font-size:11px;color:rgba(245,244,242,.5);letter-spacing:.04em;margin-bottom:12px;line-height:1.6}
+.nm b{color:#f5f4f2;font-size:13px;margin-right:8px}
+.l{font-size:15px;font-weight:500;line-height:1.95;letter-spacing:.02em;color:rgba(245,244,242,.92)}
+.row{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
+.row b{display:block;font-weight:500;font-size:15px;line-height:1.35}
+.row small{display:block;font-size:12.5px;color:rgba(245,244,242,.72);margin-top:3px}
+.chips{display:flex;gap:6px;margin-top:7px;font-size:11px}
+.chips i{font-style:normal;height:20px;display:inline-flex;align-items:center;padding:0 8px;border-radius:10px;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.chips i.y{font-weight:700}
+.es{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);font-size:15px;line-height:2.16;letter-spacing:-.01em;font-weight:400}
+.es b{font-weight:500}
+.lat{margin-top:10px;font-size:17px;line-height:1.7}
+.lat .w7{font-weight:700}
+.lat .sm{font-size:13px;color:rgba(245,244,242,.6);display:block;margin-top:2px}
+</style></head><body>
+<h1>見本 2：本文書体（欧文もかっこいい日本語書体）</h1>
+<p class="lead0">本文・リード・曲名・欧文だけの行をすべて、その書体自身の欧文で組んでいます（Archivo は使っていません）。最下段の欧文の行には、トルコ語・アイスランド語などのアクセント文字を入れてあります。書体によってはその文字が欠けて、別の書体に落ちることがあります。気になる番号を教えてください。</p>
+<div class="grid" id="G"></div>
+<script>
+const V=[
+ ["Zen Kaku Gothic New","現行","欧文は和文に合わせた控えめな字形"],
+ ["IBM Plex Sans JP","IBM Plex Sans JP","欧文は IBM Plex Sans。端正で少し技術寄り・かっこいい系の定番"],
+ ["M PLUS 1","M PLUS 1","幾何学的で輪郭のはっきりした欧文"],
+ ["M PLUS 2","M PLUS 2","M PLUS 1 より字幅が広く、やや平たい欧文"],
+ ["Murecho","Murecho","UI 向けに欧文と和文を揃えた設計。クセが少ない"],
+ ["LINE Seed JP","LINE Seed JP","丸みのある幾何学系の欧文。親しみと新しさ"],
+ ["BIZ UDPGothic","BIZ UDPGothic","可読性重視。欧文はヒューマニスト寄り"],
+ ["Noto Sans JP","Noto Sans JP","標準的な基準。欧文は Source Sans 系"],
+ ["Zen Maru Gothic","Zen Maru Gothic","現行の丸ゴ版。欧文も丸い"],
+ ["Shippori Antique B1","Shippori Antique B1","アンチック体。レトロで文芸的、雰囲気を大きく変える"],
+ ["Noto Serif JP","Noto Serif JP","明朝・セリフ。本文を明朝にする方向"],
+ ["Kaisei Opti","Kaisei Opti","オプティカル系の端正な書体。欧文も優雅"]];
+document.getElementById("G").innerHTML=V.map(([f,n,d],i)=>`<div class="card" style="--f:'${f}'" data-f="${f}"><div class="nm"><b>${i+1}</b>${n} — ${d}</div>
+<p class="l">ブラジルの港町から、90年代のロンドンへ。今日は4曲のループで、Teenage Fanclub と The Pastels を聴き比べます。</p>
+<div class="row"><b>Where Is the Line - Live at Harpa Hall, Reykjavík</b><small>Björk ／ ビョーク</small><div class="chips"><i class="y">2026</i><i>Iceland</i></div></div>
+<div class="es">Erkin Koray の <b>Cemalim</b> は 1974 年の曲で、Altın Gün の <b>Cemalım</b> と聴き比べると、Moğollar の <b>Haliç'te Gün Batışı</b> や Barış Manço の <b>Dağlar Dağlar</b> まで一続きに聴こえてきます。</div>
+<div class="lat" data-lat><span class="w7">The Miseducation of Lauryn Hill</span> — Sinéad O'Connor, Hüsker Dü, Sigur Rós, Þorsteinn Ðórsson, Şaşkın / İnce Ğ ı<span class="sm">2026.12.03 ／ No. 12 ／ 0123456789 ／ Abcdefghijklmnopqrstuvwxyz</span></div>
+</div>`).join("");
+</script></body></html>

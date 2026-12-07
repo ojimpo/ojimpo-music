@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>本文書体 見本 3（上下を詰めて比べる）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Sans+JP:wght@400;500;700&family=M+PLUS+1:wght@400;500;700&family=M+PLUS+2:wght@400;500;700&family=Murecho:wght@400;500;700&family=LINE+Seed+JP:wght@400;700&family=BIZ+UDPGothic:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&family=Kosugi&family=Sawarabi+Gothic&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0c0c0f;color:#f5f4f2;font:15px/1.6 sans-serif;padding:24px 16px 80px;max-width:1180px;margin:0 auto}
+h1{font-size:18px;margin-bottom:6px}.lead0{color:rgba(245,244,242,.6);font-size:13px;margin-bottom:18px;max-width:52em;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
+.card{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);padding:16px 18px 6px;font-family:var(--f),sans-serif}
+.nm{font-family:sans-serif;font-size:11px;color:rgba(245,244,242,.5);letter-spacing:.04em;margin-bottom:6px;line-height:1.6}
+.nm b{color:#f5f4f2;font-size:13px;margin-right:8px}
+.blk{padding:12px 0 14px;border-top:1px solid rgba(255,255,255,.07)}
+.tag{font-family:sans-serif;font-size:10.5px;color:rgba(245,244,242,.42);margin-bottom:6px;letter-spacing:.05em}
+/* 実サイトと同じ：.essay { font-size:15px; line-height:2.16; letter-spacing:-.01em } .essay p { transform:scaleY(.95) } */
+.es{font-size:15px;line-height:2.16;letter-spacing:-.01em;font-weight:400;color:#f5f4f2}
+.es p{transform:scaleY(var(--s));transform-origin:50% 50%}
+.es b{font-weight:500}
+.es .lat{display:block;margin-top:.4em;font-weight:500}
+</style></head><body>
+<h1>見本 3：上下を詰めた本文で比べる</h1>
+<p class="lead0">今のサイトの本文は、Zen Kaku Gothic New に <b>scaleY(.95)</b>（上下を5％詰める）＋字間 −0.01em を掛けています。各書体を「等倍 1.00」「現行 0.95」「さらに詰めた 0.90」の3段で並べました。詰めたときに、かなの丸みや欧文の字形が自然に見えるかを見てください。行間・字間・サイズは実サイトと同じです。</p>
+<div class="grid" id="G"></div>
+<script>
+const V=[["Zen Kaku Gothic New","現行","平体を前提に選んだ書体"],["Noto Sans JP","Noto Sans JP","標準的な基準書体（Source Han Sans と同じ）。トルコ語の一部は欠ける"],["LINE Seed JP","LINE Seed JP","丸みのある幾何学系。欧文が現代的"],["M PLUS 2","M PLUS 2","字幅が広く、上下を詰めても整いやすいはず"],["M PLUS 1","M PLUS 1","M PLUS 2 より字幅が狭い"],["Murecho","Murecho","UI 向けの均質な字形"],["BIZ UDPGothic","BIZ UDPGothic","ヒューマニスト寄りの欧文"],["IBM Plex Sans JP","IBM Plex Sans JP","欧文が端正（トルコ語の一部は欠ける）"],["Kosugi","Kosugi","もともと字面が横に広い・平たい書体"],["Sawarabi Gothic","Sawarabi Gothic","細めで素朴。比較用"]];
+document.getElementById("G").innerHTML=V.map(([f,n,d],i)=>`<div class="card" style="--f:'${f}'"><div class="nm"><b>${i+1}</b>${n} — ${d}</div>`+
+[["1.00","等倍 1.00"],["0.95","現行 0.95"],["0.90","さらに詰めた 0.90"]].map(([s,t])=>`<div class="blk" style="--s:${s}"><div class="tag">${t}</div><div class="es"><p>Erkin Koray の <b>Cemalim</b> は 1974 年の曲で、Altın Gün の <b>Cemalım</b> と聴き比べると、Moğollar の <b>Haliç'te Gün Batışı</b> や Barış Manço の <b>Dağlar Dağlar</b> まで一続きに聴こえてきます。ブラジルの港町から、90年代のロンドンへ。</p><p class="lat">The Miseducation of Lauryn Hill — Sinéad O'Connor, Björk, 2026.12.03</p></div></div>`).join("")+`</div>`).join("");
+</script></body></html>
