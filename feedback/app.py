@@ -16,11 +16,13 @@ reports the owner's currently playing track, if any.
 Canonical source: the ojimpo-music repo, feedback/app.py. The docker
 build context is a deployed copy; edit the repo, then copy it over.
 """
+import base64
 import json
 import os
 import re
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
@@ -37,6 +39,10 @@ LOCK = threading.Lock()
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LASTFM_KEY = os.environ.get("LASTFM_API_KEY", "")
 LASTFM_USER = os.environ.get("LASTFM_USER", "")
+SPOTIFY_CLIENT_ID = os.environ.get("SPOTIFY_CLIENT_ID", "")
+SPOTIFY_CLIENT_SECRET = os.environ.get("SPOTIFY_CLIENT_SECRET", "")
+SPOTIFY_TOKEN_PATH = os.path.join(DATA_DIR, "spotify-token.json")
+SPOTIFY_API = "https://api.spotify.com/v1"
 _NP = {"at": 0.0, "data": None}
 
 
@@ -61,11 +67,138 @@ def read_processed():
         return set()
 
 
-def fetch_nowplaying():
-    now = time.time()
-    if _NP["data"] is not None and now - _NP["at"] < 15:
-        return _NP["data"]
-    data = {"playing": False}
+def _sp_load_token():
+    try:
+        with open(SPOTIFY_TOKEN_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return None
+
+
+def _sp_save_token(tok):
+    with open(SPOTIFY_TOKEN_PATH, "w", encoding="utf-8") as f:
+        json.dump(tok, f)
+    try:
+        os.chmod(SPOTIFY_TOKEN_PATH, 0o600)
+    except Exception:
+        pass
+
+
+def _sp_access_token(force=False):
+    """feedback サービス専用トークン（gateway とは別に取る。AGENTS.md 参照）。"""
+    if not (SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET):
+        return None
+    tok = _sp_load_token()
+    if not tok or not tok.get("refreshToken"):
+        return None
+    if not force and tok.get("accessToken") and tok.get("expiresAt", 0) - time.time() > 60:
+        return tok["accessToken"]
+    body = urllib.parse.urlencode({
+        "grant_type": "refresh_token",
+        "refresh_token": tok["refreshToken"],
+    }).encode()
+    req = urllib.request.Request("https://accounts.spotify.com/api/token", data=body, method="POST")
+    basic = base64.b64encode(f"{SPOTIFY_CLIENT_ID}:{SPOTIFY_CLIENT_SECRET}".encode()).decode()
+    req.add_header("Authorization", "Basic " + basic)
+    req.add_header("Content-Type", "application/x-www-form-urlencoded")
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            got = json.loads(r.read().decode())
+    except Exception as e:
+        print("spotify refresh failed:", e, flush=True)
+        return None
+    tok["accessToken"] = got["access_token"]
+    tok["expiresAt"] = int(time.time()) + int(got.get("expires_in", 3600))
+    if got.get("refresh_token"):
+        tok["refreshToken"] = got["refresh_token"]
+    _sp_save_token(tok)
+    return tok["accessToken"]
+
+
+def _sp_api(method, path, params=None, body=None, _retry=True):
+    at = _sp_access_token()
+    if not at:
+        return None, 0
+    url = SPOTIFY_API + path
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method)
+    req.add_header("Authorization", "Bearer " + at)
+    if data:
+        req.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            raw = r.read().decode()
+            return (json.loads(raw) if raw else {}), r.status
+    except urllib.error.HTTPError as e:
+        if e.code == 401 and _retry:
+            _sp_access_token(force=True)
+            return _sp_api(method, path, params, body, _retry=False)
+        return None, e.code
+    except Exception as e:
+        print("spotify api failed:", path, e, flush=True)
+        return None, 0
+
+
+def _sp_saved(sid):
+    got, st = _sp_api("GET", "/me/tracks/contains", {"ids": sid})
+    if st == 200 and isinstance(got, list) and got:
+        return bool(got[0])
+    return None
+
+
+def fetch_nowplaying_spotify():
+    """Spotify の再生中を正確に引く（URI・プレイリスト文脈・保存状態つき）。"""
+    got, st = _sp_api("GET", "/me/player/currently-playing")
+    if st == 204:
+        return {"playing": False}
+    if st != 200 or not got or not got.get("is_playing"):
+        return None
+    item = got.get("item") or {}
+    if not item.get("id"):
+        return None
+    artists = ", ".join(a.get("name", "") for a in item.get("artists", []))
+    ctx = got.get("context") or {}
+    playlist_id = None
+    if ctx.get("type") == "playlist" and ctx.get("uri", "").startswith("spotify:playlist:"):
+        playlist_id = ctx["uri"].split(":")[-1]
+    return {
+        "playing": True, "source": "spotify",
+        "title": item.get("name", ""), "artist": artists,
+        "album": (item.get("album") or {}).get("name", ""),
+        "spotifyId": item["id"], "playlistId": playlist_id,
+        "saved": _sp_saved(item["id"]),
+    }
+
+
+_NORM_RE = re.compile(r"[\s・,。、!！?？'\"“”‘’()（）\[\]【】\-‐ー–—:：;；/／\\|＆&]+")
+
+
+def _norm(s):
+    return _NORM_RE.sub("", (s or "").lower())
+
+
+def resolve_spotify_id(title, artist):
+    """タイトル＋アーティストの完全一致（正規化）だけで Spotify ID を引く。
+    like-love 同期と同じ保守的な突き合わせ。一致しなければ None。"""
+    q = f'track:"{title}" artist:"{artist}"'
+    got, st = _sp_api("GET", "/search", {"q": q, "type": "track", "market": "JP", "limit": 5})
+    if st != 200 or not got:
+        return None
+    nt, na = _norm(title), _norm(artist)
+    for cand in (got.get("tracks") or {}).get("items", []):
+        if _norm(cand.get("name", "")) != nt:
+            continue
+        for a in cand.get("artists", []):
+            an = _norm(a.get("name", ""))
+            if an == na or (an and na and (an in na or na in an)):
+                return cand["id"]
+    return None
+
+
+def fetch_nowplaying_lastfm():
+    data = {"playing": False, "source": "lastfm"}
     if LASTFM_KEY and LASTFM_USER:
         try:
             q = urllib.parse.urlencode({
@@ -81,13 +214,26 @@ def fetch_nowplaying():
                 t0 = tracks[0]
                 if (t0.get("@attr") or {}).get("nowplaying") == "true":
                     data = {
-                        "playing": True,
+                        "playing": True, "source": "lastfm",
                         "title": t0.get("name") or "",
                         "artist": ((t0.get("artist") or {}).get("#text") or ""),
                         "album": ((t0.get("album") or {}).get("#text") or ""),
+                        "spotifyId": None, "saved": None,
                     }
         except Exception:
-            data = {"playing": False}
+            data = {"playing": False, "source": "lastfm"}
+    return data
+
+
+def fetch_nowplaying():
+    """再生中の取得：Spotify 優先（正確な URI・文脈・保存状態）、
+    再生していない／トークンが無い時は Last.fm にフォールバック
+    （Plex 再生の受け皿）。15秒キャッシュ。"""
+    now = time.time()
+    if _NP["data"] is not None and now - _NP["at"] < 15:
+        return _NP["data"]
+    sp = fetch_nowplaying_spotify()
+    data = sp if (sp and sp.get("playing")) else fetch_nowplaying_lastfm()
     _NP.update(at=now, data=data)
     return data
 
@@ -132,6 +278,20 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self._json(401, {"ok": False})
             return
+        if self.path.startswith("/api/feedback/saved"):
+            if not self._authed():
+                self._json(401, {"ok": False})
+                return
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            ids = [x for x in qs.get("ids", [""])[0].split(",")
+                   if re.fullmatch(r"[A-Za-z0-9]{22}", x)][:50]
+            out = {}
+            if ids:
+                got, st = _sp_api("GET", "/me/tracks/contains", {"ids": ",".join(ids)})
+                if st == 200 and isinstance(got, list):
+                    out = {i: bool(v) for i, v in zip(ids, got)}
+            self._json(200, {"ok": True, "saved": out})
+            return
         if self.path == "/api/feedback/nowplaying":
             if not self._authed():
                 self._json(401, {"ok": False})
@@ -150,8 +310,46 @@ class Handler(BaseHTTPRequestHandler):
             return
         self._json(404, {"ok": False, "error": "not found"})
 
+    def _read_body(self):
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = 0
+        if length <= 0 or length > 32768:
+            return None
+        try:
+            return json.loads(self.rfile.read(length).decode("utf-8"))
+        except Exception:
+            return None
+
     def do_POST(self):
         self.path = self.path.rstrip("/") or "/"
+        if self.path in ("/api/feedback/resolve", "/api/feedback/like"):
+            if not self._authed():
+                self._json(401, {"ok": False, "error": "unauthorized"})
+                return
+            body = self._read_body()
+            if body is None:
+                self._json(400, {"ok": False, "error": "bad body"})
+                return
+            if self.path == "/api/feedback/resolve":
+                title = str(body.get("title", ""))[:300]
+                artist = str(body.get("artist", ""))[:300]
+                sid = resolve_spotify_id(title, artist) if title else None
+                self._json(200, {"ok": True, "spotifyId": sid,
+                                 "saved": _sp_saved(sid) if sid else None})
+                return
+            sid = str(body.get("spotifyId", ""))
+            save = bool(body.get("save"))
+            if not re.fullmatch(r"[A-Za-z0-9]{22}", sid):
+                self._json(400, {"ok": False, "error": "bad spotifyId"})
+                return
+            _, st = _sp_api("PUT" if save else "DELETE", "/me/tracks", {"ids": sid})
+            if st in (200, 202):
+                self._json(200, {"ok": True, "saved": save})
+            else:
+                self._json(502, {"ok": False, "error": f"spotify {st}"})
+            return
         if self.path != "/api/feedback":
             self._json(404, {"ok": False, "error": "not found"})
             return
