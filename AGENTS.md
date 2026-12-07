@@ -41,3 +41,11 @@
 - **リポジトリの正本は NAS 上の `/home/kouki/dev/ojimpo-music`**（2026-12-05 本人決定）。作業はここで行い、GitHub（ojimpo/ojimpo-music）へ push して記録する。Muse の VM 側にあったコピーは廃止済みで、二重管理しない
 - 本番は NAS の nginx コンテナ（:8540）が `/home/kouki/docker/ojimpo-music/site/` を配信している。公開入口は Cloudflare Tunnel 経由の https://music.ojimpo.com 。キャッシュの実態（2026-12-07 実測）：origin の nginx（docker/ojimpo-music/nginx.conf）は data・CSS・JS・HTML に no-cache、画像に max-age=600 を返すが、Cloudflare ゾーン側の Browser Cache TTL が max-age=14400 で上書きするため、ブラウザは4時間キャッシュする（API トークンは DNS 専用でこの設定は変更不可。恒久対処は CF ダッシュボードで Browser Cache TTL を Respect Existing Headers にすること）。そのため当面は、data だけの変更（聴取状況の定期更新を含む）でも必ず ?v= を上げること。**site/ へコピーしない限り本人の画面は変わらない**（ローカルプレビューで確認して終わりにしない）
 - 手順：①変更を git commit する ②index.html の `?v=` を新しいコミットハッシュに書き換えて commit ③NAS 内でリポジトリ全体（.git と assets/art/raw を除く）を site/ へコピー ④コピー後に `chmod -R a+rX site/`（tar 経由だと 640 になり nginx が 403 を返す） ⑤NAS 上で curl して配信中の CSS/HTML に変更が含まれるか裏取りする。画像ファイルを同名のまま差し替えた場合は、data/issues.js の該当パスに ?v= を付けて版を上げる（付けないとブラウザと CDN のキャッシュで旧画像が見え続ける。2026-12-07 に実発生）
+
+## 本人フィードバック（2026-12-08 追加）
+
+- 曲ごと・号ごとの感想を本人がサイトから書ける機能。UI は js/owner.js で、Cloudflare Access で認証された時だけ感想ボタンが出る（未認証では何も出さない）。フッターの「管理者ログイン」が入口（/api/feedback/login）。
+- 受け口は NAS の docker/ojimpo-music の feedback サービス（Python 製、/api/feedback を site の nginx が中継）。認証は Cloudflare Access が付けたメールヘッダで判定し、許可は本人のアドレスのみ。感想は docker/ojimpo-music/feedback-data/feedback.jsonl に貯まる。
+- 平日定期便が未処理分を Cosense「音楽レコメンド・フィードバックログ」へ取り込み、取り込み済み id を feedback-data/processed.json に記録する。
+- Access のアプリ登録（対象パス /api/feedback*）は Zero Trust 管理画面側の設定で、DNS 専用 API トークンでは変更できない。
+- 注意：docker/ojimpo-music の nginx.conf は単一ファイルの bind mount。sed -i 等で inode が張り替わるとコンテナに反映されないので、編集したら ojimpo-music コンテナを再起動して裏取りする。

@@ -3556,3 +3556,37 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
 /* 号パネルの隙間は画面幅で少し広げる */
 @media (min-width: 600px) { :root { --gap: 18px; } }
 @media (min-width: 900px) { :root { --gap: 22px; } }
+
+/* ---------- 本人フィードバック（js/owner.js。Cloudflare Access 認証時のみ表示） ---------- */
+footer .admin-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+footer .admin-link:hover { color: var(--ink); }
+body:not(.owner) .fb-btn, body:not(.owner) .fb-issue-btn { display: none; }
+body.owner .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto; }
+.fb-btn {
+  align-self: center; font-family: var(--jp); font-size: 11.5px; font-weight: 700; color: var(--ink-2);
+  padding: 7px 11px; border-radius: 999px; white-space: nowrap; cursor: pointer;
+  background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.fb-btn:active { transform: translateY(1px); }
+.fb-btn .fb-n, .fb-issue-btn .fb-n {
+  display: inline-grid; place-items: center; min-width: 17px; height: 17px; padding: 0 4px; margin-left: 5px;
+  border-radius: 9px; background: var(--ink); color: #141216; font-size: 10.5px; vertical-align: 1px;
+}
+.fb-issue-btn {
+  align-self: center; font-family: var(--jp); font-size: 12.5px; font-weight: 700; color: var(--ink);
+  height: 44px; padding: 0 16px; border-radius: 999px; white-space: nowrap; cursor: pointer;
+  background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.06));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.fb-issue-btn:active { transform: translateY(1px); }
+.fb-ctx { margin-top: 12px; font-family: var(--jp); font-size: 14px; line-height: 1.55; color: var(--ink-2); }
+.fb-ctx b { color: var(--ink); font-size: 15px; }
+.fb-ctx small { display: block; font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.fb-list { margin-top: 6px; }
+.fb-item {
+  border-top: 1px solid var(--hair); padding: 9px 0 3px;
+  font-family: var(--jp); font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.fb-item time { display: block; font-size: 11px; color: var(--ink-3); margin-bottom: 2px; }
+.fb-status { margin-top: 10px; font-family: var(--jp); font-size: 12.5px; color: var(--ink-2); min-height: 1.2em; }
+#fb-form .submit[aria-busy="true"] { opacity: .7; pointer-events: none; }

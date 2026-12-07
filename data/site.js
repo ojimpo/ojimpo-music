@@ -13,5 +13,8 @@ window.OJIMPO_SITE = {
   // Guest Selector の送信先。null のあいだはダミー（送信せず受付表示だけ出す）。
   // URL を入れると JSON（{ rec, name, context }）を POST する。成功は 2xx。
   // context は書いた時に見えていた号（atOpen／atSubmit。形は js/guest.js の gsVisibleIssue）。
-  guestEndpoint: null
+  guestEndpoint: null,
+
+  // 本人フィードバックの受け口（Cloudflare Access の内側）。js/owner.js が使う
+  feedbackEndpoint: "/api/feedback"
 };
