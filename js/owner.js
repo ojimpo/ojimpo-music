@@ -145,7 +145,16 @@ function npInit() {
   const bar = document.createElement("div");
   bar.id = "np-bar"; bar.hidden = true;
   bar.innerHTML = `<span class="np-label">再生中</span><span class="np-main"><span class="np-track"></span><span class="np-note"></span></span><button class="np-fb" type="button" aria-label="再生中の曲に感想を書く">${ICON.comment}</button>`;
-  feed.prepend(bar);
+  // ヘッダーの直下に付くバーとして、header の直後に置き、スクロールしてもヘッダー下に留める
+  const hdr = document.querySelector("header");
+  if (hdr) {
+    hdr.after(bar);
+    const setTop = () => { bar.style.top = hdr.offsetHeight + "px"; };
+    setTop();
+    addEventListener("resize", setTop);
+  } else {
+    feed.prepend(bar);
+  }
   const trackEl = bar.querySelector(".np-track"), noteEl = bar.querySelector(".np-note");
   const findMatch = np => {
     const t = npNorm(np.title), a = npNorm(np.artist);
