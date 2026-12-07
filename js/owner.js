@@ -44,15 +44,37 @@ function fbRenderList() {
     `<div class="fb-item"><time>${esc(String(e.ts).slice(0, 10))} ${esc(String(e.ts).slice(11, 16))}</time>${esc(e.text)}</div>`).join("");
 }
 
+function fbRowEl(li) {
+  const ol = document.createElement("ol");
+  ol.className = "tracks fb-ctx-tracks";
+  if (li) ol.appendChild(li);
+  return ol;
+}
+/* 曲の対象表示はカタログの曲行そのものを複製して使う（フォント・体裁を完全一致させる）。
+   感想ボタンは除き、リンクは誤タップで下書きを失わないよう表示だけにする */
+function fbCtxRow(date, track) {
+  const issueEl = document.querySelector('.issue[data-date="' + date + '"]');
+  const list = issueEl && issueEl.querySelectorAll(".tracks")[0];
+  const src = list && list.children[track];
+  if (!src) return null;
+  const c = src.cloneNode(true);
+  const b = c.querySelector(".fb-btn"); if (b) b.remove();
+  const a = c.querySelector("a.tl");
+  if (a) { const s = document.createElement("span"); s.className = "tl"; s.innerHTML = a.innerHTML; a.replaceWith(s); }
+  return fbRowEl(c);
+}
+function fbCtxIssue(it, date) {
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="tk" aria-hidden="true"><span class="num">号</span></span><span class="tl"><span class="t"><b>${esc(it.title)}</b><small>${esc(date)} の号全体への感想</small></span></span>`;
+  return fbRowEl(li);
+}
 function fbOpen(date, track) {
   const it = issueOf(date); if (!it) return;
   fbCtx = { date, track };
-  if (track == null) {
-    fbCtxEl.innerHTML = `<b>${esc(it.title)}</b>（${esc(date)} の号全体への感想）`;
-  } else {
-    const t = it.tracks[track];
-    fbCtxEl.innerHTML = `<b>${esc(t.title)}</b><small>${esc(t.artist)}</small>`;
-  }
+  fbCtxEl.innerHTML = "";
+  const row = track == null ? fbCtxIssue(it, date) : fbCtxRow(date, track);
+  if (row) fbCtxEl.appendChild(row);
+  else if (track != null) { const t = it.tracks[track]; fbCtxEl.innerHTML = `<b>${esc(t.title)}</b><small>${esc(t.artist)}</small>`; }
   fbRenderList(); fbStatus.textContent = "";
   fbSheet.removeAttribute("inert"); fbSheet.setAttribute("aria-hidden", "false");
   fbSheet.classList.add("is-open"); document.documentElement.style.overflow = "hidden";
@@ -60,7 +82,10 @@ function fbOpen(date, track) {
 }
 function fbOpenFree(np) {
   fbCtx = { free: true, title: np.title, artist: np.artist };
-  fbCtxEl.innerHTML = `<b>${esc(np.title)}</b><small>${esc(np.artist)}（カタログ外の曲）</small>`;
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="tk" aria-hidden="true"><span class="num">♪</span></span><span class="tl"><span class="t"><b>${esc(np.title)}</b><small>${esc(np.artist)}（カタログ外の曲）</small>${np.album ? `<span class="info-l"><span class="x a">${DISC}${esc(np.album)}</span></span>` : ""}</span></span>`;
+  fbCtxEl.innerHTML = "";
+  fbCtxEl.appendChild(fbRowEl(li));
   fbRenderList(); fbStatus.textContent = "";
   fbSheet.removeAttribute("inert"); fbSheet.setAttribute("aria-hidden", "false");
   fbSheet.classList.add("is-open"); document.documentElement.style.overflow = "hidden";
