@@ -46,6 +46,16 @@
 
 - 曲ごと・号ごとの感想を本人がサイトから書ける機能。UI は js/owner.js で、Cloudflare Access で認証された時だけ感想ボタンが出る（未認証では何も出さない）。フッターの「管理者ログイン」が入口（/api/feedback/login）。
 - 受け口は NAS の docker/ojimpo-music の feedback サービス（Python 製、/api/feedback を site の nginx が中継）。認証は Cloudflare Access が付けたメールヘッダで判定し、許可は本人のアドレスのみ。感想は docker/ojimpo-music/feedback-data/feedback.jsonl に貯まる。
+### Spotify 専用トークン（2026-12-08 追加）
+
+- 受け口は本人のメインアカウント用に **専用の Spotify トークン** を持つ（gateway と同じアプリ `arigato-nas-spotify-liked-delta-export` を使うが、トークンは別に取る。リフレッシュトークンのローテーションで共用すると片方が死ぬため、gateway の `spotify-tokens.json` は絶対に流用しない）。client id/secret は `feedback/secrets.env`（gateway の .env から移した。値は git・ログに出さない）
+- トークンは `feedback-data/spotify-token.json`（gateway と同じ形式、600）。スコープ: user-library-read / user-library-modify / user-read-currently-playing
+- 認可フロー: `GET /api/feedback/spotify/start`（Access 認証必須、state nonce を発行）→ Spotify 認可 → `GET /api/feedback/spotify/callback`（nonce 単回・10分で検証してトークン保存）。リダイレクト URI `https://music.ojimpo.com/api/feedback/spotify/callback` は Spotify アプリ側に登録済みであること。`feedback/spotify_auth.py` は loopback 方式の予備ヘルパー（通常は使わない）
+- `GET /api/feedback/nowplaying` は **Spotify 優先**：再生中なら URI・プレイリスト文脈（playlistId）・保存状態（saved）を返す。再生していない／トークンが無い時は Last.fm にフォールバック（source: "lastfm"、Plex 再生の受け皿）
+- 保存操作: `POST /api/feedback/like` {spotifyId, save}、`GET /api/feedback/saved?ids=`、`POST /api/feedback/resolve` {title, artist}（タイトル＋アーティスト完全一致のみ。like-love 同期と同じ保守的突き合わせ）
+- 帯の保存ボタンは Spotify 式（未保存=丸に＋／保存済み=緑の丸に白チェック）。帯の照合は URI 優先（playlistId→号、spotifyId→曲）で、名前照合はフォールバック
+- Spotify で保存した曲は、直近再生曲なら gateway の like-love 同期が Last.fm 側にも Love を付ける（既存の仕組みでループが閉じる）
+
 - 平日定期便が未処理分を Cosense「音楽レコメンド・フィードバックログ」へ取り込み、取り込み済み id を feedback-data/processed.json に記録する。
 - 再生中の帯: owner.js は認証後に /api/feedback/nowplaying（Last.fm user.getRecentTracks の nowplaying を15秒キャッシュで返す）を30秒間隔で引き、再生中ならフィード先頭に帯を出す。カタログ内の曲はタイトル＋アーティストの正規化一致で号・曲番号に紐づけ、カタログ外の曲は issueDate=null＋trackTitle/trackArtist の感想として送る（定期便はカタログ外として取り込む）。
 - 受け口の正本はこのリポジトリの feedback/（app.py / Dockerfile）。デプロイは docker 側 /home/kouki/docker/ojimpo-music/feedback/ へコピーして `docker compose up -d --build feedback`。Last.fm の鍵は docker 側 feedback/secrets.env（600、git 外。scrobble-gateway の .env から移した LASTFM_API_KEY / LASTFM_USER）に置き、compose の env_file で読む。
