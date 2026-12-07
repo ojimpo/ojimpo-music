@@ -62,7 +62,7 @@ window.OJIMPO_ISSUES = [
   {
     date: "2026-12-04",
     ornament: "assets/art/motif-2026-12-04.png", kind: "feature", title: "アナドル・ロック",
-    heard: [0, 2, 3],
+    heard: [0, 1, 2, 3],
     art: "assets/covers/art-2026-12-04.png",
     jacket: "assets/covers/jacket-2026-12-04.jpg",
     bg: { wide: "assets/bg/bg-2026-12-04-wide.jpg", tall: "assets/bg/bg-2026-12-04-tall.jpg" },
