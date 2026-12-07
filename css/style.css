@@ -2956,9 +2956,11 @@
   --ink-3: rgba(245, 244, 242, .46);
   --hair: rgba(255, 255, 255, .07);
   --serif: "Spectral", "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
-  --font: "Archivo Expanded", "Zen Kaku Gothic Antique", system-ui, sans-serif;
-  --jp: "Zen Kaku Gothic Antique", system-ui, sans-serif;
-  --body: "Zen Kaku Gothic New", "Zen Kaku Gothic Antique", system-ui, sans-serif;   /* 解説の地の文だけ New（見出し・リードは Antique のまま、2026-12-04 本人決定） */
+  /* 日本語の既定は Zen Kaku Gothic New。Antique は見出し・リード文だけ --antique で明示指定する（2026-12-07 本人決定：既定を New にし、Antique の側を上書きにする） */
+  --antique: "Zen Kaku Gothic Antique", "Zen Kaku Gothic New", system-ui, sans-serif;
+  --jp: "Zen Kaku Gothic New", "Zen Kaku Gothic Antique", system-ui, sans-serif;
+  --font: "Archivo Expanded", var(--jp);
+  --body: var(--jp);
   --track: "Archivo Expanded", "Zen Kaku Gothic New", sans-serif;
   --text: "Archivo", "Zen Kaku Gothic New", sans-serif;   /* 情報行など地の文まわりの欧文（通常幅） */   /* 曲名・歌手名の欧文（Expanded 500＋平体.85、2026-12-04 本人決定） */
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -3092,7 +3094,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .cv .j-foot { display: flex; align-items: baseline; justify-content: space-between; gap: 4cqw; }
-.cv .j-kind { font-family: var(--jp); font-weight: 700; font-size: 6.4cqw; line-height: 1; white-space: nowrap; }
+.cv .j-kind { font-family: var(--antique); font-weight: 700; font-size: 6.4cqw; line-height: 1; white-space: nowrap; }
 .cv .j-date { font-family: var(--font); font-weight: 700; font-size: 9.6cqw; line-height: .9; letter-spacing: -.036em; }
 .cv .art { position: absolute; left: 0; right: 0; bottom: 0; height: 56%; overflow: hidden; }
 .cv .art img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); display: block; }
@@ -3175,7 +3177,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .meta { display: grid; width: fit-content; max-width: 100%; margin: 0 auto; row-gap: 8px; }
 .meta .row { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .meta .row.k::before, .meta .row.k::after { content: ""; flex: 0 0 26px; height: 1px; background: rgba(245,244,242,.4); }
-.kind { font-family: var(--jp); font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: .14em; color: var(--ink); white-space: nowrap; }
+.kind { font-family: var(--antique); font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: .14em; color: var(--ink); white-space: nowrap; }
 /* 日付：Archivo Expanded 700（ロゴと同ファミリー、2026-12-04 統一） */
 .date { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-synthesis: none; color: var(--ink-2); font-size: 13px; letter-spacing: -.036em; white-space: nowrap; }
 
@@ -3215,7 +3217,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   pointer-events: none; -webkit-user-drag: none; user-select: none;
 }
 .head .lead {
-  margin: 16px auto 0; max-width: 30em; font-family: var(--jp); font-size: 15px; font-weight: 500; line-height: 1.95; letter-spacing: .02em;
+  margin: 16px auto 0; max-width: 30em; font-family: var(--antique); font-size: 15px; font-weight: 500; line-height: 1.95; letter-spacing: .02em;
   color: rgba(245, 244, 242, .92);
   text-wrap: pretty;
 }
@@ -3237,7 +3239,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   font-family: var(--serif); font-size: 26px; font-weight: 900; line-height: 1.45; letter-spacing: -.02em;
   font-feature-settings: "palt"; text-wrap: balance;
 }
-.more-btn .ex { display: block; margin-top: 3px; font-family: var(--jp); font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.more-btn .ex { display: block; margin-top: 3px; font-family: var(--antique); font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
 .more-btn .chev {
   width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
   background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.06));

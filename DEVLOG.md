@@ -2,6 +2,12 @@
 
 開発日記。新しいものを下に足す。
 
+## 2026-12-07 17:19 JST — 日本語フォントの既定を New に反転
+- 本人指摘「本文が Antique のまま変わらない。逆に Antique にしたいところをオーバーライドするべき」。実測では本番の `.essay` は New で描画されており（全子孫で Antique 0文字）、食い違いの根は構造にあった：既定（--jp・--font）が Antique で、New は .essay だけの例外だったため、新しい文章要素や Muse の追加分が既定で Antique になる
+- 反転：--jp と --font の日本語を New に、新設の --antique を見出し（.kind・.cv .j-kind）・リード文（.lead）・解説の概要（.more-btn .ex）にだけ明示指定。CLAUDE.md / AGENTS.md の割当記述も「既定 New＋Antique は明示上書き」に更新
+- 実測：.lead・.kind・.more-btn .ex は Antique、.essay p・.state・.cnt・.more-pl h3 の日本語は New。pageerror 0
+- 注意：Cloudflare の Browser Cache TTL（4時間）があるため、反映後も本人の端末は ?v= を上げないと古い CSS が見える
+
 ## 2026-12-04 21:20　実装フェーズ1：土台を作る
 
 依頼書：`ojimpo-music-mocks/round2/brief-impl1.md`。デザインは `mock-r14.html` で確定済みで、それを実サイトの形に移した。
