@@ -42,6 +42,9 @@ LASTFM_USER = os.environ.get("LASTFM_USER", "")
 SPOTIFY_CLIENT_ID = os.environ.get("SPOTIFY_CLIENT_ID", "")
 SPOTIFY_CLIENT_SECRET = os.environ.get("SPOTIFY_CLIENT_SECRET", "")
 SPOTIFY_TOKEN_PATH = os.path.join(DATA_DIR, "spotify-token.json")
+SPOTIFY_REDIRECT_URI = "https://music.ojimpo.com/api/feedback/spotify/callback"
+SPOTIFY_AUTH_STATE = os.path.join(DATA_DIR, "spotify-auth-state.json")
+SPOTIFY_SCOPES = "user-library-read user-library-modify user-read-currently-playing"
 SPOTIFY_API = "https://api.spotify.com/v1"
 _NP = {"at": 0.0, "data": None}
 
@@ -277,6 +280,63 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(200, {"ok": True, "email": self._email()})
             else:
                 self._json(401, {"ok": False})
+            return
+        if self.path == "/api/feedback/spotify/start":
+            if not self._authed():
+                self._json(401, {"ok": False})
+                return
+            state = uuid.uuid4().hex
+            with open(SPOTIFY_AUTH_STATE, "w", encoding="utf-8") as f:
+                json.dump({"state": state, "at": time.time()}, f)
+            params = {
+                "response_type": "code",
+                "client_id": SPOTIFY_CLIENT_ID,
+                "scope": SPOTIFY_SCOPES,
+                "redirect_uri": SPOTIFY_REDIRECT_URI,
+                "state": state,
+            }
+            self._send(302, "", "text/plain", {
+                "Location": "https://accounts.spotify.com/authorize?" + urllib.parse.urlencode(params)})
+            return
+        if self.path.startswith("/api/feedback/spotify/callback"):
+            # 認可コールバック。Access の内側だが、防御は state nonce（単回・10分）で行う
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            ok = False
+            try:
+                with open(SPOTIFY_AUTH_STATE, encoding="utf-8") as f:
+                    saved = json.load(f)
+                os.unlink(SPOTIFY_AUTH_STATE)
+                ok = (qs.get("state", [""])[0] == saved.get("state")
+                      and time.time() - float(saved.get("at", 0)) < 600
+                      and bool(qs.get("code")))
+            except Exception:
+                ok = False
+            if not ok:
+                self._send(400, "invalid or expired auth state\n", "text/plain; charset=utf-8")
+                return
+            body = urllib.parse.urlencode({
+                "grant_type": "authorization_code",
+                "code": qs["code"][0],
+                "redirect_uri": SPOTIFY_REDIRECT_URI,
+            }).encode()
+            req = urllib.request.Request("https://accounts.spotify.com/api/token", data=body, method="POST")
+            basic = base64.b64encode(f"{SPOTIFY_CLIENT_ID}:{SPOTIFY_CLIENT_SECRET}".encode()).decode()
+            req.add_header("Authorization", "Basic " + basic)
+            req.add_header("Content-Type", "application/x-www-form-urlencoded")
+            try:
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    tok = json.loads(r.read().decode())
+            except Exception as e:
+                print("spotify auth exchange failed:", e, flush=True)
+                self._send(502, "token exchange failed\n", "text/plain; charset=utf-8")
+                return
+            _sp_save_token({
+                "accessToken": tok["access_token"],
+                "refreshToken": tok["refresh_token"],
+                "expiresAt": int(time.time()) + int(tok.get("expires_in", 3600)),
+                "scope": tok.get("scope", SPOTIFY_SCOPES),
+            })
+            self._send(200, "認可が完了しました。このタブを閉じてください。\n", "text/plain; charset=utf-8")
             return
         if self.path.startswith("/api/feedback/saved"):
             if not self._authed():
