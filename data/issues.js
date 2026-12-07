@@ -19,6 +19,7 @@ window.OJIMPO_ISSUES = [
   {
     date: "2026-12-07",
     ornament: "assets/art/motif-2026-12-07.png", kind: "listening", title: "4曲のループ、90年代へ",
+    heard: [0, 1, 2, 3, 4, 5, 6, 7, 8],
     art: "assets/covers/art-2026-12-07.png?v=2",
     jacket: "assets/covers/jacket-2026-12-07.jpg?v=2",
     bg: { wide: "assets/bg/bg-2026-12-07-wide.jpg?v=2", tall: "assets/bg/bg-2026-12-07-tall.jpg?v=2" },
