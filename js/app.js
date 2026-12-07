@@ -175,7 +175,7 @@ function paintHeard(el) {
   const done = n >= tr.length, part = n > 0 && !done;
   el.classList.toggle("heard", done);
   el.classList.toggle("part", part);
-  el.querySelector(".state .lbl").textContent = done ? "聞いた" : part ? "聴取中" : "未聴";
+  el.querySelector(".state .lbl").textContent = done ? "再生済み" : part ? "一部再生済み" : "未再生";
   el.querySelectorAll(".c-n").forEach(x => (x.textContent = n));
   el.querySelectorAll(".segs i").forEach((s, k) => s.classList.toggle("on", set.has(k)));
   // 中段と解説内の曲行は同じ並び。k は各リスト内の位置

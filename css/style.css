@@ -3187,15 +3187,18 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 }
 .state .tot { margin-left: auto; font-family: var(--track); font-weight: 500; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .state i {
-  width: 8px; height: 8px; border-radius: 50%; background: var(--accent, #f2f0ec);
-  box-shadow: 0 0 0 3px rgb(255 255 255 / .10), 0 0 12px var(--glow, rgba(255,255,255,.6));
+  width: 8px; height: 8px; border-radius: 50%; background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
 }
-.issue.part .state i {   /* 聴取中：半分だけ塗った点 */
+.issue.part .state i {   /* 一部再生済み：半分だけ塗った点 */
   background: linear-gradient(90deg, var(--accent, #f2f0ec) 50%, transparent 50%);
   box-shadow: inset 0 0 0 1.5px var(--accent, #f2f0ec);
 }
 .issue.heard .state { color: var(--ink-3); }
-.issue.heard .state i { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.issue.heard .state i {
+  background: var(--accent, #f2f0ec);
+  box-shadow: 0 0 0 3px rgb(255 255 255 / .10), 0 0 12px var(--glow, rgba(255,255,255,.6));
+}
 
 .head { padding: 6px 8px 26px; text-align: center; overflow: clip; }
 /* 見出し：縦長セリフ（Zen Old Mincho Black を scaleX で横に潰す）。
