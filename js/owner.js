@@ -93,7 +93,8 @@ fbForm.addEventListener("submit", async e => {
   const btn = fbForm.querySelector(".submit");
   btn.setAttribute("aria-busy", "true");
   try {
-    const r = await fetch(FB_API, {
+    // 末尾スラッシュ必須: Cloudflare Access の対象は api/feedback/* で、スラッシュ無しの正確パスは素通りして認証ヘッダが付かない
+    const r = await fetch(FB_API + "/", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(fbCtx.free
         ? { issueDate: null, trackIndex: null, trackTitle: fbCtx.title, trackArtist: fbCtx.artist, text }
