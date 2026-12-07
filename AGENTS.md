@@ -38,5 +38,5 @@
 
 ## デプロイ（本番反映の手順、必須）
 - **リポジトリの正本は NAS 上の `/home/kouki/dev/ojimpo-music`**（2026-12-05 本人決定）。作業はここで行い、GitHub（ojimpo/ojimpo-music）へ push して記録する。Muse の VM 側にあったコピーは廃止済みで、二重管理しない
-- 本番は NAS の nginx コンテナ（:8540）が `/home/kouki/docker/ojimpo-music/site/` を配信している。公開入口は Cloudflare Tunnel 経由の https://music.ojimpo.com 。**site/ へコピーしない限り本人の画面は変わらない**（ローカルプレビューで確認して終わりにしない）
+- 本番は NAS の nginx コンテナ（:8540）が `/home/kouki/docker/ojimpo-music/site/` を配信している。公開入口は Cloudflare Tunnel 経由の https://music.ojimpo.com 。配信のキャッシュ方針は docker/ojimpo-music の nginx.conf が正本（data・CSS・JS・HTML は Cache-Control: no-cache、画像は max-age=600）。ヘッダが無いと Cloudflare が max-age=14400 を付与し、ブラウザが4時間キャッシュして更新が見えなくなる（2026-12-07 に実発生）。**site/ へコピーしない限り本人の画面は変わらない**（ローカルプレビューで確認して終わりにしない）
 - 手順：①変更を git commit する ②index.html の `?v=` を新しいコミットハッシュに書き換えて commit ③NAS 内でリポジトリ全体（.git と assets/art/raw を除く）を site/ へコピー ④コピー後に `chmod -R a+rX site/`（tar 経由だと 640 になり nginx が 403 を返す） ⑤NAS 上で curl して配信中の CSS/HTML に変更が含まれるか裏取りする。画像ファイルを同名のまま差し替えた場合は、data/issues.js の該当パスに ?v= を付けて版を上げる（付けないとブラウザと CDN のキャッシュで旧画像が見え続ける。2026-12-07 に実発生）
