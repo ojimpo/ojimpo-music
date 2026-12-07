@@ -17,6 +17,8 @@ const fbStatus = document.getElementById("fb-status");
 document.getElementById("fb-close").innerHTML = ICON.close;
 
 const fbFor = (date, track) => fbMine.filter(e => e.issueDate === date && (e.trackIndex ?? null) === track);
+const npNorm = s => (s || "").toLowerCase().replace(/[\s　・'"’“”「」『』（）()\[\]【】.,、。!！?？:：;；\-–—~〜]/g, "");
+const fbForFree = (title, artist) => fbMine.filter(e => !e.issueDate && npNorm(e.trackTitle) === npNorm(title) && npNorm(e.trackArtist || "") === npNorm(artist || ""));
 
 function fbPaint() {
   document.querySelectorAll(".issue").forEach(el => {
@@ -37,7 +39,7 @@ function fbPaint() {
 }
 
 function fbRenderList() {
-  const es = fbFor(fbCtx.date, fbCtx.track);
+  const es = fbCtx.free ? fbForFree(fbCtx.title, fbCtx.artist) : fbFor(fbCtx.date, fbCtx.track);
   fbList.innerHTML = es.map(e =>
     `<div class="fb-item"><time>${esc(String(e.ts).slice(0, 10))} ${esc(String(e.ts).slice(11, 16))}</time>${esc(e.text)}</div>`).join("");
 }
@@ -51,6 +53,14 @@ function fbOpen(date, track) {
     const t = it.tracks[track];
     fbCtxEl.innerHTML = `<b>${esc(t.title)}</b><small>${esc(t.artist)}</small>`;
   }
+  fbRenderList(); fbStatus.textContent = "";
+  fbSheet.removeAttribute("inert"); fbSheet.setAttribute("aria-hidden", "false");
+  fbSheet.classList.add("is-open"); document.documentElement.style.overflow = "hidden";
+  setTimeout(() => fbText.focus({ preventScroll: true }), 50);
+}
+function fbOpenFree(np) {
+  fbCtx = { free: true, title: np.title, artist: np.artist };
+  fbCtxEl.innerHTML = `<b>${esc(np.title)}</b><small>${esc(np.artist)}（カタログ外の曲）</small>`;
   fbRenderList(); fbStatus.textContent = "";
   fbSheet.removeAttribute("inert"); fbSheet.setAttribute("aria-hidden", "false");
   fbSheet.classList.add("is-open"); document.documentElement.style.overflow = "hidden";
@@ -85,11 +95,15 @@ fbForm.addEventListener("submit", async e => {
   try {
     const r = await fetch(FB_API, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ issueDate: fbCtx.date, trackIndex: fbCtx.track, text })
+      body: JSON.stringify(fbCtx.free
+        ? { issueDate: null, trackIndex: null, trackTitle: fbCtx.title, trackArtist: fbCtx.artist, text }
+        : { issueDate: fbCtx.date, trackIndex: fbCtx.track, text })
     });
     if (!r.ok) throw new Error(r.status);
     const j = await r.json();
-    fbMine.push({ id: j.id, ts: new Date().toISOString(), issueDate: fbCtx.date, trackIndex: fbCtx.track, text, processed: false });
+    fbMine.push(fbCtx.free
+      ? { id: j.id, ts: new Date().toISOString(), issueDate: null, trackIndex: null, trackTitle: fbCtx.title, trackArtist: fbCtx.artist, text, processed: false }
+      : { id: j.id, ts: new Date().toISOString(), issueDate: fbCtx.date, trackIndex: fbCtx.track, text, processed: false });
     fbText.value = ""; fbRenderList(); fbPaint();
     fbStatus.textContent = "送信しました。次の定期便で取り込まれます。";
   } catch (_) {
@@ -98,6 +112,45 @@ fbForm.addEventListener("submit", async e => {
     btn.removeAttribute("aria-busy");
   }
 });
+
+/* ---------- 再生中の帯（Last.fm の now playing を本人認証つきで引く） ---------- */
+let npCur = null, npMatch = null;
+function npInit() {
+  const bar = document.createElement("div");
+  bar.id = "np-bar"; bar.hidden = true;
+  bar.innerHTML = `<span class="np-label">再生中</span><span class="np-main"><span class="np-track"></span><span class="np-note"></span></span><button class="np-fb" type="button" aria-label="再生中の曲に感想を書く">${ICON.comment}</button>`;
+  feed.prepend(bar);
+  const trackEl = bar.querySelector(".np-track"), noteEl = bar.querySelector(".np-note");
+  const findMatch = np => {
+    const t = npNorm(np.title), a = npNorm(np.artist);
+    if (!t) return null;
+    for (const it of ISSUES) {
+      const k = it.tracks.findIndex(tr => npNorm(tr.title) === t && (!a || npNorm(tr.artist).includes(a) || a.includes(npNorm(tr.artist))));
+      if (k >= 0) return { date: it.date, idx: k };
+    }
+    return null;
+  };
+  const poll = async () => {
+    if (document.hidden) return;
+    try {
+      const r = await fetch(FB_API + "/nowplaying");
+      if (!r.ok) return;
+      const j = await r.json();
+      if (!j.playing) { npCur = null; npMatch = null; bar.hidden = true; return; }
+      npCur = j; npMatch = findMatch(j);
+      trackEl.textContent = j.title + " / " + j.artist;
+      noteEl.textContent = npMatch ? `${npMatch.date} の ${npMatch.idx + 1} 曲目` : "カタログ外の曲";
+      bar.hidden = false;
+    } catch (_) { /* 取れない時は帯を出さない */ }
+  };
+  bar.querySelector(".np-fb").addEventListener("click", () => {
+    if (!npCur) return;
+    if (npMatch) fbOpen(npMatch.date, npMatch.idx); else fbOpenFree(npCur);
+  });
+  poll();
+  setInterval(poll, 30000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
+}
 
 /* ---------- 認証状態の確認（通らなければ何もしない） ---------- */
 (async () => {
@@ -111,5 +164,6 @@ fbForm.addEventListener("submit", async e => {
     if (link) link.textContent = "管理者ログイン済み";
     const lr = await fetch(FB_API + "/list");
     if (lr.ok) { fbMine = (await lr.json()).entries || []; fbPaint(); }
+    npInit();
   } catch (_) { /* 未認証・未接続では何もしない */ }
 })();
