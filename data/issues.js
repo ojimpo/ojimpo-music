@@ -19,7 +19,7 @@ window.OJIMPO_ISSUES = [
   {
     date: "2026-12-08",
     ornament: "assets/art/motif-2026-12-08.png", kind: "deepen", title: "ふたつの言葉、ひとつのベースライン",
-    heard: [0],
+    heard: [0, 1, 2, 3, 4],
     art: "assets/covers/art-2026-12-08.png",
     jacket: "assets/covers/jacket-2026-12-08.png",
     bg: { wide: "assets/bg/bg-2026-12-08-wide.jpg", tall: "assets/bg/bg-2026-12-08-tall.jpg" },
