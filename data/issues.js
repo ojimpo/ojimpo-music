@@ -16,6 +16,51 @@
  *            "## " で始まる要素は小見出し、本文中の {0} {1}… は n 番目（0始まり）の曲名＋再生ボタンになる
  */
 window.OJIMPO_ISSUES = [
+ {
+date: "2026-12-09",
+ornament: "assets/art/motif-2026-12-09.png", kind: "news", title: "車輪が回る、春の灯り",
+art: "assets/covers/art-2026-12-09.png",
+jacket: "assets/covers/jacket-2026-12-09.png",
+bg: { wide: "assets/bg/bg-2026-12-09-wide.jpg", tall: "assets/bg/bg-2026-12-09-tall.jpg"},
+url: "https://open.spotify.com/playlist/5C0Rjhe2OAp52nOTpbCJJp",
+lead: "Laura day romanceの「車輪」と米津玄師の「春が灯り」。今日配信の2曲に、夜の長尺、中東の歌の交換、Q-Tipの客演を添えて、7曲で一週間をめぐる。",
+tracks: [
+{ url: "https://open.spotify.com/track/2NiM0Zoxu0knDbJOARicU1",
+duration: 264, title: "tryna", artist: "Laura day romance", year: null, country: "Japan", note: "「車輪」の参考音源"},
+{ url: "https://open.spotify.com/track/59hVbgr8rfYkDbHfr8RcGI",
+duration: 152, title: "IRIS OUT", artist: "米津玄師", year: 2025, country: "Japan", note: "「春が灯り」の参考音源"},
+{ url: "https://open.spotify.com/track/43EeCJAnw8N3iDOlWdqAa3",
+duration: 263, title: "鬼ヶ島", artist: "Bialystocks", year: 2026, country: "Japan", album: "Savanna"},
+{ url: "https://open.spotify.com/track/4cZmqx53yxuKUeCO6QADtD",
+duration: 149, title: "Chair", artist: "きゃりーぱみゅぱみゅ", year: 2026, country: "Japan", album: "原宿のマザー"},
+{ url: "https://open.spotify.com/track/6A1LL1iufmp1YYKLmue3wC",
+duration: 890, title: "Shy Occult", artist: "Burial", year: 2026, country: "UK", album: "Shy Occult / Laters"},
+{ url: "https://open.spotify.com/track/2u2nDDhUqmo5RNlgPRZTNM",
+duration: 400, title: "Wallah Wala Wallah", artist: "Dudu Tassa & Jonny Greenwood", year: 2026, country: "Israel", album: "Jarak Qaribak: Jalsa", note: "Redwan El Asmarが歌う"},
+{ url: "https://open.spotify.com/track/4Ed68Q7beWP05GeFaUbiZp",
+duration: 195, title: "TAXIDERMY", artist: "Roc Marciano", year: 2026, country: "USA", album: "Mount Marci II", note: "Q-Tip客演"}
+],
+more: {
+title: "車輪が回る、春の灯り",
+intro: "前回（12月2日朝）からの1週間の音楽ニュース7件と、それぞれの入口になる曲。国内4件・海外3件。",
+body: [
+"## Laura day romance、「車輪」を書き下ろし",
+"TVアニメ『狼と香辛料 MERCHANT MEETS THE WISE WOLF』第2期（2027年1月〜）のEDテーマに、新曲「車輪」を書き下ろしました。本予告映像で楽曲の一部が初公開されています。「車輪」はまだ配信されていないので、同じバンドの{0}を参考音源に置きます。今朝の本人の感想は「サビがちゃんと盛り上がる」でした。",
+"## 米津玄師、「春が灯り」を12月14日に配信",
+"新曲「春が灯り」が12月14日に配信されます。『劇場版 薬屋のひとりごと 亡妃の秘宝』の主題歌で、脚本を読み込む中で童謡「チューリップ」と「あんたがたどこさ」を参照したといいます。まだ配信されていないので、参考音源に{1}を置きます。全履歴26回・保存済みの、近くの米津の曲です。",
+"## Bialystocks、「鬼ヶ島」を今日先行配信",
+"4thアルバム『Savanna』（12月16日発売）から、{2}が今日先行配信されました。こたけ正義感の単独ライブのEDテーマとして書き下ろした曲です。アーティストは全履歴206件の既知ですが、この曲は初聴です。",
+"## きゃりーぱみゅぱみゅ、「Chair」を世界同時配信",
+"約5年ぶりのオリジナルアルバム『原宿のマザー』（2027年1月29日配信）から、先行シングル{3}が今日0時に世界同時配信されました。全曲を中田ヤスタカがプロデュースしています。ミニマルなエレクトロニックサウンドとシュールな歌詞が印象的な1曲です。",
+"## Burial、2曲で28分の夜",
+"Burialの新作EP『Shy Occult / Laters』が12月4日に配信されました。{4}は約14分50秒の長尺で、繰り返される一文「You are sacred to me」が、囁きから叫びへ姿を変えます。12インチは2027年3月5日発売予定です。",
+"## Dudu Tassa & Jonny Greenwood、中東の歌を交換する",
+"RadioheadのJonny GreenwoodとイスラエルのDudu TassaによるプロジェクトJarak Qaribakの第2弾『Jalsa』が12月4日に配信されました。生まれた国とは別の国のレパートリーを歌わせる企画で、{5}はRedwan El Asmarが歌います。先週の特集のアナドル・ロックからの地続きです。",
+"## Roc Marciano、Q-Tipを迎えた新作",
+"Roc Marcianoの新作『Mount Marci II』が12月5日に発売されました。12曲・約35分、全曲セルフプロデュースで、ゲストは3人だけです。{6}にはQ-Tipが参加しています。先週の月曜便の90年代ヒップホップからの地続きです。"
+]
+}
+},
   {
     date: "2026-12-08",
     ornament: "assets/art/motif-2026-12-08.png", kind: "deepen", title: "ふたつの言葉、ひとつのベースライン",
