@@ -9,7 +9,7 @@
 (() => {
   const bar = document.createElement("div");
   bar.id = "np-bar"; bar.hidden = true;
-  bar.innerHTML = `<span class="np-disc" aria-hidden="true"></span><span class="np-main"><span class="np-title"></span><span class="np-artist"></span><span class="np-ago" hidden></span></span>`;
+  bar.innerHTML = `<span class="np-disc" aria-hidden="true"></span><span class="np-main"><span class="np-label"></span><span class="np-title"></span><span class="np-artist"></span><span class="np-ago" hidden></span></span>`;
   const hdr = document.querySelector("header");
   if (hdr) {
     hdr.after(bar);
@@ -23,6 +23,7 @@
   const titleEl = bar.querySelector(".np-title");
   const artistEl = bar.querySelector(".np-artist");
   const agoEl = bar.querySelector(".np-ago");
+  const labelEl = bar.querySelector(".np-label");
   const fmtAgo = ts => {
     const s = Math.max(0, Math.floor(Date.now() / 1000) - ts);
     if (s < 90) return "たった今";
@@ -47,11 +48,13 @@
       titleEl.textContent = j.title;
       artistEl.textContent = j.artist || "";
       if (j.playing) {
+        labelEl.textContent = "再生中";
         lastPlayedAt = null;
         disc.classList.add("spin");
         bar.classList.remove("idle");
         agoEl.hidden = true;
       } else {
+        labelEl.textContent = "最後に聴いた曲";
         lastPlayedAt = j.playedAt || null;
         disc.classList.remove("spin");
         bar.classList.add("idle");
