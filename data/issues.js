@@ -19,7 +19,7 @@ window.OJIMPO_ISSUES = [
  {
 date: "2026-12-09",
 ornament: "assets/art/motif-2026-12-09.png", kind: "news", title: "車輪が回る、春の灯り",
-    heard: [0],
+    heard: [0, 1],
 art: "assets/covers/art-2026-12-09.png",
 jacket: "assets/covers/jacket-2026-12-09.png",
 bg: { wide: "assets/bg/bg-2026-12-09-wide.jpg", tall: "assets/bg/bg-2026-12-09-tall.jpg"},
