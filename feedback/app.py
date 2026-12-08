@@ -282,12 +282,16 @@ def fetch_nowplaying_public():
     sp = fetch_nowplaying_spotify()
     if sp and sp.get("playing"):
         data = {"playing": True, "title": sp["title"],
-                "artist": sp["artist"], "album": sp["album"]}
+                "artist": sp["artist"], "album": sp["album"],
+                "url": "https://open.spotify.com/track/" + sp["spotifyId"]}
     else:
         r = fetch_recent_lastfm()
         if r and r["nowplaying"]:
             data = {"playing": True, "title": r["title"],
                     "artist": r["artist"], "album": r["album"]}
+            sid = resolve_spotify_id(r["title"], r["artist"])
+            if sid:
+                data["url"] = "https://open.spotify.com/track/" + sid
         elif r and r["playedAt"]:
             data = {"playing": False, "title": r["title"], "artist": r["artist"],
                     "album": r["album"], "playedAt": r["playedAt"]}
