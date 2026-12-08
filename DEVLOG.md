@@ -336,3 +336,12 @@
 - 罠：Google Fonts はサブセット分割で遅延読み込みされるため、読み込み前に `CSS.getPlatformFontsForNode` で欠けを判定すると誤検出する（é・ö まで欠けと出た）。全文字を先に描画して fonts.ready を待ってから測る
 - 罠：字間 −.01em は日本語向けの値で、欧文を混植すると単語間が詰まりすぎる（Instrument Sans・Archivo・Manrope で顕著）。混植にするなら欧文側の字間・単語間を別に調整する
 - 未決：書体（日本語一本化か混植か）。決まったら自己ホスト化し、x-height を size-adjust で揃える
+
+## 2026-12-08 12:50 JST — 日本語の既定フォントを Noto Sans JP に差し替え
+- 本人の判断「Noto Sans JP 0.95 が一番いい気がしている」「Antique を使っている箇所はそのままで、Antique でない箇所だけ置換したい」「今ほかのフォントをいじったので気をつけて反映して」。平体（scaleY .95）を掛けた見本3（sample/fonts-3.html）で比べて選んだ
+- 範囲：--jp / --track / --text のフォールバックにあった Zen Kaku Gothic New を Noto Sans JP に置換。--antique（リード文・種別・解説の概要・号ナビ）は触っていない。実測で .lead・.kind・.more-btn .ex は Antique のまま、.essay p・.state・.cnt・.more-pl h3 は Noto Sans JP
+- 並行作業との衝突回避：着手時に git fetch で origin/main との差が無いこと、作業ツリーがきれいなことを確認。他セッションの号ナビ追加（Antique 指定）はそのまま残っている
+- 実装：Fontsource の静的サブセット（400/500/700、各124スライス＝372ファイル、9.2MB）を assets/fonts/notosansjp/ に自己ホスト。unicode-range 分割なので、実際に読み込まれるのは使う文字のスライスだけ。New の @font-face 363件とファイル（assets/fonts/zennew/）は撤去
+- 実測：3ウェイトとも読み込み成功、インク量は 400<500<700 の順で太さが出る（15.2 / 18.5 / 22.8）。.essay p の平体 matrix(1,0,0,.95) は維持。pageerror 0、フォントの 404 0件
+- 罠：Noto Sans JP の woff2 は名前が「Noto Sans JP Thin」と出る（可変フォント由来）が、実際の太さは正しい。全角文字は太さが変わっても字幅が同じなので、幅比較では太さを確かめられない（インク量で測る）
+- 残：Noto Sans JP も トルコ語の Ş ş Ğ ğ İ は欠け、システムフォントに落ちる（従来の New でも同じで後退ではない）。気になるなら欧文を混植（見本4）で解決できる
