@@ -9,7 +9,7 @@
 (() => {
   const bar = document.createElement("div");
   bar.id = "np-bar"; bar.hidden = true;
-  bar.innerHTML = `<span class="np-disc" aria-hidden="true"></span><span class="np-main"><span class="np-title"></span><span class="np-artist"></span><span class="np-ago" hidden></span></span><span class="np-label"></span>`;
+  bar.innerHTML = `<span class="np-disc" aria-hidden="true"></span><span class="np-main"><a class="np-title"></a><span class="np-artist"></span><span class="np-ago" hidden></span></span><span class="np-label"></span>`;
   const hdr = document.querySelector("header");
   if (hdr) {
     hdr.after(bar);
@@ -46,6 +46,11 @@
       const j = await r.json();
       if (!j.title) { bar.hidden = true; return; }
       titleEl.textContent = j.title;
+      if (j.playing && j.url) {
+        titleEl.href = j.url; titleEl.target = "_blank"; titleEl.rel = "noopener";
+      } else {
+        titleEl.removeAttribute("href"); titleEl.removeAttribute("target");
+      }
       artistEl.textContent = j.artist || "";
       if (j.playing) {
         labelEl.textContent = "再生中";

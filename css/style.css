@@ -3654,6 +3654,8 @@ body:not(.owner) .fb-btn, body:not(.owner) .fb-issue-btn { display: none; }
 /* 再生中アイコンは本人の希望で reduced-motion でも回す（2026-12-08） */
 .np-main { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 9px; }
 .np-title { flex: 0 1 auto; min-width: 0; font-family: var(--track); font-weight: 500; letter-spacing: -.036em; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+a.np-title { color: inherit; text-decoration: none; cursor: pointer; }
+a.np-title:hover { text-decoration: underline; text-underline-offset: 3px; }
 .np-artist { flex: 1 1 auto; min-width: 0; font-family: var(--track); font-weight: 500; letter-spacing: -.036em; font-size: 11.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-ago { flex: none; font-family: var(--jp); font-size: 11px; color: var(--ink-2); white-space: nowrap; }
 .np-label { flex: none; font-family: var(--jp); font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--ink-2); white-space: nowrap; }
