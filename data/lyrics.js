@@ -1,5 +1,6 @@
 /* フッター歌詞。Cosense「ojimpo music フッター歌詞」から定期ジョブが生成する（手で直さない） */
 window.OJIMPO_LYRICS = [
   { "text": "The rhymes will heal 'cause I believe in music", "source": "Luv(sic) pt.2 / Nujabes feat. Shing02" },
-  { "text": "私がクラシックを分かるようになったら結婚してくれる？", "source": "Musica / ブランデー戦記" }
+  { "text": "私がクラシックを分かるようになったら結婚してくれる？", "source": "Musica / ブランデー戦記" },
+  { "text": "昼の光を避けて ブサイクな俺の歴史上\nギターはアンドロジナス 氷を溶かしてく\nまだまだ醒めない アタマん中で ロック大陸の物語が\n最初ガーンとなったあのメモリーに 今も温められてる", "source": "醒めない / スピッツ" }
 ];
