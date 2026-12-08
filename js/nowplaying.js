@@ -12,8 +12,9 @@
   bar.innerHTML = `<span class="np-disc" aria-hidden="true"></span><span class="np-main"><a class="np-title"></a><a class="np-artist"></a><span class="np-ago" hidden></span></span><span class="np-label"></span>`;
   const hdr = document.querySelector("header");
   if (hdr) {
-    hdr.after(bar);
-    const setTop = () => { bar.style.top = hdr.offsetHeight + "px"; };
+    const anchor = hdr.closest(".hwrap") || hdr;
+    anchor.after(bar);
+    const setTop = () => { bar.style.top = anchor.offsetHeight + "px"; };
     setTop();
     addEventListener("resize", setTop);
   } else {
