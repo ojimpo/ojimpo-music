@@ -3586,6 +3586,7 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
 .foot-desc { max-width: 520px; margin: 0 auto 18px; font-size: 11.5px; line-height: 1.8; color: var(--ink-2); }
 .foot-quote { max-width: 560px; margin: 28px auto 20px; padding: 22px 16px 20px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
 .foot-lyric { font-family: var(--track); font-weight: 500; letter-spacing: -.036em; font-size: 16.5px; line-height: 1.65; color: var(--ink); margin: 0; }
+.foot-lyric .fl-text { display: block; white-space: pre-line; }
 .foot-lyric .fl-src { display: block; margin-top: 4px; font-family: var(--track); font-weight: 500; font-size: 11px; letter-spacing: -.036em; color: var(--ink-3); }
 
 /* ---------- 幅に応じた組み替え ---------- */
