@@ -3619,7 +3619,7 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
   .open:active, .again:active, .open:hover, .more-btn:active .chev { transform: none; }
   .sleeve.out .jacket { transition: none; }
   .gs-fab:hover, .gs-fab:active { transform: none; }
-  .np-disc { animation: np-spin 2.8s linear infinite !important; } /* 再生中アイコンだけは本人の希望で回す（2026-12-08） */
+  .np-disc.spin { animation: np-spin 2.8s linear infinite !important; } /* 再生中アイコンだけは本人の希望で回す（2026-12-08） */
 }
 
 /* 号パネルの隙間は画面幅で少し広げる */
@@ -3631,7 +3631,7 @@ footer .admin-link { color: var(--ink-2); text-decoration: underline; text-under
 footer .admin-link:hover { color: var(--ink); }
 body:not(.owner) .fb-btn, body:not(.owner) .fb-issue-btn { display: none; }
 
-/* ---------- 再生中の帯（本人専用・Last.fm now playing） ---------- */
+/* ---------- 再生中の帯（公開。js/nowplaying.js。本人の保存・感想ボタンは owner.js が足す） ---------- */
 #np-bar {
   position: sticky; top: 0; z-index: 19;
   display: flex; align-items: center; gap: 10px; margin: 0;
@@ -3650,12 +3650,15 @@ body:not(.owner) .fb-btn, body:not(.owner) .fb-issue-btn { display: none; }
     radial-gradient(circle, #0b0a0d 0 1.3px, #8f8b84 1.3px 2px, #dedbd4 2px 6.2px, transparent 6.7px),
     repeating-radial-gradient(circle, #332b40 0 1px, #141118 1px 3px);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.16);
-  animation: np-spin 2.8s linear infinite; }
+ }
 @keyframes np-spin { to { transform: rotate(360deg); } }
+.np-disc.spin { animation: np-spin 2.8s linear infinite; }
+#np-bar.idle .np-disc { opacity: .45; }
 /* 再生中アイコンは本人の希望で reduced-motion でも回す（2026-12-08） */
 .np-main { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 9px; }
 .np-title { flex: 0 1 auto; min-width: 0; font-family: var(--track); font-weight: 500; letter-spacing: -.036em; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-artist { flex: 1 1 auto; min-width: 0; font-family: var(--track); font-weight: 500; letter-spacing: -.036em; font-size: 11.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np-ago { flex: none; font-family: var(--jp); font-size: 11px; color: var(--ink-2); white-space: nowrap; }
 .np-like { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: var(--ink-2); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .np-like svg { width: 25px; height: 25px; display: block; }
 .np-like:active { transform: scale(.92); }

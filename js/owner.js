@@ -139,24 +139,23 @@ fbForm.addEventListener("submit", async e => {
   }
 });
 
-/* ---------- 再生中の帯（Last.fm の now playing を本人認証つきで引く） ---------- */
+/* ---------- 再生中の帯への本人用ボタン（帯本体は js/nowplaying.js が公開表示する） ---------- */
 let npCur = null, npMatch = null;
 function npInit() {
-  const bar = document.createElement("div");
-  bar.id = "np-bar"; bar.hidden = true;
-  bar.innerHTML = `<span class="np-disc" aria-hidden="true"></span><span class="np-main"><span class="np-title"></span><span class="np-artist"></span></span><button class="np-like" type="button" hidden aria-label="Spotifyのライブラリに保存"></button><button class="np-fb" type="button" aria-label="再生中の曲に感想を書く">${ICON.comment}</button>`;
-  // ヘッダーの直下に付くバーとして、header の直後に置き、スクロールしてもヘッダー下に留める
-  const hdr = document.querySelector("header");
-  if (hdr) {
-    hdr.after(bar);
-    const setTop = () => { bar.style.top = hdr.offsetHeight + "px"; };
-    setTop();
-    addEventListener("resize", setTop);
-  } else {
-    feed.prepend(bar);
-  }
-  const titleEl = bar.querySelector(".np-title"), artistEl = bar.querySelector(".np-artist");
-  const likeBtn = bar.querySelector(".np-like");
+  const bar = document.getElementById("np-bar");
+  if (!bar) return;
+  const NP_ICON = {
+    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8.6v6.8M8.6 12h6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#1DB954"/><path d="M8.1 12.6l2.5 2.5 5.3-5.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  };
+  const likeBtn = document.createElement("button");
+  likeBtn.className = "np-like"; likeBtn.type = "button"; likeBtn.hidden = true;
+  likeBtn.setAttribute("aria-label", "Spotifyのライブラリに保存");
+  const fbBtn = document.createElement("button");
+  fbBtn.className = "np-fb"; fbBtn.type = "button"; fbBtn.hidden = true;
+  fbBtn.setAttribute("aria-label", "再生中の曲に感想を書く");
+  fbBtn.innerHTML = ICON.comment;
+  bar.append(likeBtn, fbBtn);
   let npSid = null, npSaved = null, npKey = "";
   const renderLike = () => {
     likeBtn.innerHTML = npSaved ? NP_ICON.check : NP_ICON.plus;
@@ -175,10 +174,6 @@ function npInit() {
       if (key === npKey) { npSaved = !!j.saved; renderLike(); }
     } catch (e) { if (key === npKey) { npSaved = !target; renderLike(); } }
   });
-  const NP_ICON = {
-    plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8.6v6.8M8.6 12h6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
-    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#1DB954"/><path d="M8.1 12.6l2.5 2.5 5.3-5.6" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  };
   const trackIdOf = tr => {
     const m = ((tr && tr.url) || "").match(/track\/([A-Za-z0-9]{22})/);
     return m ? m[1] : null;
@@ -211,11 +206,9 @@ function npInit() {
       const r = await fetch(FB_API + "/nowplaying");
       if (!r.ok) return;
       const j = await r.json();
-      if (!j.playing) { npCur = null; npMatch = null; bar.hidden = true; return; }
+      if (!j.playing) { npCur = null; npMatch = null; likeBtn.hidden = true; fbBtn.hidden = true; return; }
       npCur = j; npMatch = findMatch(j);
-      titleEl.textContent = j.title;
-      artistEl.textContent = j.artist;
-      bar.hidden = false;
+      fbBtn.hidden = false;
       const key = (j.spotifyId || "") + "|" + j.title + "|" + j.artist;
       if (key !== npKey) {
         npKey = key; npSid = null; npSaved = null; likeBtn.hidden = true;
@@ -233,9 +226,9 @@ function npInit() {
           }).catch(() => {});
         }
       }
-    } catch (_) { /* 取れない時は帯を出さない */ }
+    } catch (_) { /* 取れない時はボタンを出さない */ }
   };
-  bar.querySelector(".np-fb").addEventListener("click", () => {
+  fbBtn.addEventListener("click", () => {
     if (!npCur) return;
     if (npMatch) fbOpen(npMatch.date, npMatch.idx); else fbOpenFree(npCur);
   });
