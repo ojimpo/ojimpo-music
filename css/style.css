@@ -3708,7 +3708,7 @@ body.owner .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto; }
     left: calc((100vw - 1080px) / 2 - 184px); width: 168px; max-height: 78vh; overflow-y: auto;
     scrollbar-width: thin; padding: 4px 0; overflow-x: clip; }
   #issue-nav a { display: block; padding: 8px 10px 8px 14px; color: var(--ink-2); text-decoration: none;
-    border-left: 2px solid rgba(245, 244, 242, .14); }
+    border-left: 2px solid rgba(245, 244, 242, .14); transition: color .35s, border-left-color .35s; }
   #issue-nav a[hidden] { display: none; }
   #issue-nav a .nd { display: block; font-family: var(--jp); font-size: 10.5px; letter-spacing: .08em; opacity: .75; }
   #issue-nav a .ndate { font-family: "Archivo Expanded", var(--jp); font-weight: 700; letter-spacing: -.036em; }
@@ -3716,4 +3716,7 @@ body.owner .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto; }
   #issue-nav a .nt { display: block; font-family: var(--serif); font-weight: 900; font-size: 13px; line-height: 1.45; letter-spacing: -.02em; margin-top: 2px; --sx: .82; width: calc(100% / var(--sx)); transform: scaleX(var(--sx)); transform-origin: 0 0; }
   #issue-nav a:hover { color: var(--ink); }
   #issue-nav a.on { color: var(--ink); border-left-color: var(--ink); }
+  #issue-nav.on-light a { color: rgba(22, 19, 14, .62); border-left-color: rgba(22, 19, 14, .22); }
+  #issue-nav.on-light a:hover { color: #16130d; }
+  #issue-nav.on-light a.on { color: #16130d; border-left-color: #16130d; }
 }

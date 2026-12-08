@@ -250,8 +250,51 @@ if (issueNav) {
   let navTick = false;
   addEventListener("scroll", () => {
     if (navTick) return; navTick = true;
-    requestAnimationFrame(() => { markNavActive(); navTick = false; });
+    requestAnimationFrame(() => { markNavActive(); paintNavTone(); navTick = false; });
   }, { passive: true });
+  /* 背景の明るさでナビの文字色を切り替える（板は敷かない、2026-12-08 本人希望）。
+     ナビの裏にある号の背景画像を canvas でサンプリングして平均輝度を出し、
+     明るければ暗色・暗ければ明色にする。境界でのちらつき防止にヒステリシスを持つ */
+  const navCtx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  function navLuminance() {
+    const nr = issueNav.getBoundingClientRect();
+    if (!nr.width) return null;
+    const cy = nr.top + nr.height / 2;
+    let host = null;
+    document.querySelectorAll(".issue:not([hidden])").forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top <= cy && r.bottom >= cy) host = el;
+    });
+    if (!host) return null;
+    const img = host.querySelector(".bg img");
+    if (!img || !img.complete || !img.naturalWidth) return null;
+    const ir = img.getBoundingClientRect();
+    const scale = Math.max(ir.width / img.naturalWidth, ir.height / img.naturalHeight);
+    const pos = getComputedStyle(img).objectPosition.split(/\s+/).map(v => parseFloat(v) / 100);
+    const px = isNaN(pos[0]) ? .5 : pos[0], py = isNaN(pos[1]) ? .5 : pos[1];
+    const offX = (ir.width - img.naturalWidth * scale) * px;
+    const offY = (ir.height - img.naturalHeight * scale) * py;
+    try {
+      navCtx.canvas.width = 8; navCtx.canvas.height = 8;
+      navCtx.drawImage(img,
+        (nr.left - ir.left - offX) / scale, (nr.top - ir.top - offY) / scale,
+        nr.width / scale, nr.height / scale, 0, 0, 8, 8);
+      const d = navCtx.getImageData(0, 0, 8, 8).data;
+      let lum = 0;
+      for (let i = 0; i < d.length; i += 4) lum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+      return lum / 64 / 255;
+    } catch (e) { return null; }
+  }
+  function paintNavTone() {
+    const L = navLuminance();
+    if (L === null) return;
+    const light = issueNav.classList.contains("on-light");
+    issueNav.classList.toggle("on-light", light ? L > 0.44 : L > 0.56);
+  }
+  addEventListener("resize", paintNavTone);
+  addEventListener("load", paintNavTone);
+  setTimeout(paintNavTone, 1500);
+  paintNavTone();
 }
 
 applyFilter(); /* 初期表示で先頭の号に first-shown を付ける */
