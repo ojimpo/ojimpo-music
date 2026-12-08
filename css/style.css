@@ -3632,3 +3632,19 @@ body.owner .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto; }
 .fb-item time { display: block; font-size: 11px; color: var(--ink-3); margin-bottom: 2px; }
 .fb-status { margin-top: 10px; font-family: var(--jp); font-size: 12.5px; color: var(--ink-2); min-height: 1.2em; }
 #fb-form .submit[aria-busy="true"] { opacity: .7; pointer-events: none; }
+
+/* ---------- 号ナビ（横長画面の左レール） ---------- */
+.issue { scroll-margin-top: 148px; }
+#issue-nav { display: none; }
+@media (min-width: 1410px) {
+  #issue-nav { display: block; position: fixed; z-index: 40; top: 50%; transform: translateY(-50%);
+    left: calc((100vw - 1040px) / 2 - 184px); width: 176px; max-height: 78vh; overflow-y: auto;
+    scrollbar-width: thin; padding: 4px 0; }
+  #issue-nav a { display: block; padding: 8px 10px 8px 14px; color: var(--ink-2); text-decoration: none;
+    border-left: 2px solid rgba(245, 244, 242, .14); }
+  #issue-nav a[hidden] { display: none; }
+  #issue-nav a .nd { display: block; font-size: 10.5px; letter-spacing: .08em; opacity: .75; }
+  #issue-nav a .nt { display: block; font-size: 12.5px; line-height: 1.45; margin-top: 2px; }
+  #issue-nav a:hover { color: var(--ink); }
+  #issue-nav a.on { color: var(--ink); border-left-color: var(--ink); }
+}

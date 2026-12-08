@@ -212,6 +212,8 @@ function applyFilter() {
     if (!show) hideDisc(el.querySelector(".sleeve"));
   });
   document.getElementById("empty").classList.toggle("show", n === 0);
+  document.querySelectorAll("#issue-nav a").forEach(a => { a.hidden = !(kind === "all" || a.dataset.kind === kind); });
+  markNavActive();
   const first = document.querySelector(".issue:not([hidden])");
   document.querySelectorAll(".issue").forEach(el => el.classList.toggle("first-shown", el === first));
 }
@@ -222,4 +224,34 @@ document.getElementById("filters").addEventListener("click", e => {
   c.scrollIntoView({ inline: "nearest", block: "nearest", behavior: RM.matches ? "auto" : "smooth" });
   applyFilter();
 });
+/* ---------- 号ナビ（横長画面の左レール） ---------- */
+const issueNav = document.getElementById("issue-nav");
+function markNavActive() {
+  if (!issueNav) return;
+  let cur = null;
+  document.querySelectorAll(".issue:not([hidden])").forEach(el => {
+    if (el.getBoundingClientRect().top <= 200) cur = el.dataset.date;
+  });
+  issueNav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.date === cur));
+}
+if (issueNav) {
+  ISSUES.forEach(it => {
+    const a = document.createElement("a");
+    a.href = "#"; a.dataset.kind = it.kind; a.dataset.date = it.date;
+    const [y, m, d] = it.date.split("-");
+    a.innerHTML = `<span class="nd">${y}.${m}.${d} ・ ${esc(KIND[it.kind] || it.kind)}</span><span class="nt">${esc(it.title)}</span>`;
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      const el = document.querySelector(`.issue[data-date="${it.date}"]`);
+      if (el) el.scrollIntoView({ behavior: RM.matches ? "auto" : "smooth", block: "start" });
+    });
+    issueNav.appendChild(a);
+  });
+  let navTick = false;
+  addEventListener("scroll", () => {
+    if (navTick) return; navTick = true;
+    requestAnimationFrame(() => { markNavActive(); navTick = false; });
+  }, { passive: true });
+}
+
 applyFilter(); /* 初期表示で先頭の号に first-shown を付ける */
