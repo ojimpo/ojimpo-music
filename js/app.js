@@ -239,7 +239,7 @@ if (issueNav) {
     const a = document.createElement("a");
     a.href = "#"; a.dataset.kind = it.kind; a.dataset.date = it.date;
     const [y, m, d] = it.date.split("-");
-    a.innerHTML = `<span class="nd">${y}.${m}.${d} ・ ${esc(KIND[it.kind] || it.kind)}</span><span class="nt">${esc(it.title)}</span>`;
+    a.innerHTML = `<span class="nd"><span class="ndate">${y}.${m}.${d}</span> ・ ${esc(KIND[it.kind] || it.kind)}</span><span class="nt">${esc(it.title)}</span>`;
     a.addEventListener("click", e => {
       e.preventDefault();
       const el = document.querySelector(`.issue[data-date="${it.date}"]`);
