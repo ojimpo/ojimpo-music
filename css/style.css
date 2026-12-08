@@ -3070,7 +3070,9 @@ svg { display: block; }
    ヘッダー本体は通常要素に戻す。Safari の上端色判定は sticky/fixed の要素だけを見るため、
    ラッパーは不可視で候補から外れ、ヘッダー本体は sticky でないので候補にならない。
    （実験1の ::before 方式は iOS で backdrop-filter が描かれなかったため差し替え） */
-.hwrap { position: sticky; top: 0; z-index: 20; visibility: hidden; pointer-events: none; }
+.hwrap { position: sticky; top: 0; z-index: 20; pointer-events: none; }
+/* 実験3（2026-12-08）：visibility: hidden を外す。iOS の WebKit は hidden な先祖の下で
+   backdrop-filter を描かないため。判定回避は「背景なし＋pointer-events: none」の実測報告に賭ける */
 header {
   padding: calc(env(safe-area-inset-top) + 12px) 14px 10px;
   background: rgba(10,10,13,.34);
