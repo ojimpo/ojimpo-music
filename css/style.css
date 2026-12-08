@@ -3457,7 +3457,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   position: relative; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
   font-family: var(--font); font-weight: 700; font-size: 11.5px; color: var(--ink-2);
 }
-.tk .num { transform: translateY(1px); }   /* 数字の字面が約1px上に寄るので補正 */
+/* 番号は補正なしで円の中心に収まる（Archivo Expanded 700。実測：補正 translateY(1px) があると約1px下にずれていた。2026-12-08 に削除） */
 /* 未聴の輪は細い輪、聴いた曲は ::after を消して差し色の太い輪にする（色と太さで見分ける） */
 .tk::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
