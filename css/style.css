@@ -3554,6 +3554,7 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
   .open:active, .again:active, .open:hover, .ip:active, .more-btn:active .chev { transform: none; }
   .sleeve.out .jacket { transition: none; }
   .gs-fab:hover, .gs-fab:active { transform: none; }
+  .np-disc { animation: np-spin 2.8s linear infinite !important; } /* 再生中アイコンだけは本人の希望で回す（2026-12-08） */
 }
 
 /* 号パネルの隙間は画面幅で少し広げる */
