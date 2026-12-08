@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>本文中の曲名リンク 見本 1</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+body{padding:20px 14px 80px;max-width:470px;margin:0 auto}
+h1{font:700 16px/1.5 var(--jp);margin-bottom:4px}.lead0{font:400 12.5px/1.8 var(--jp);color:var(--ink-2);margin-bottom:18px}
+.v{margin-bottom:6px;padding:12px 14px 10px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);--accent:#e9b44c;--on-accent:#141216;--glow:rgba(233,180,76,.4)}
+.v .nm{font:500 11px var(--jp);color:var(--ink-3);letter-spacing:.04em}.v .nm b{color:var(--ink);font-size:13px;margin-right:6px}
+.v .essay{padding-top:6px;max-width:none}
+/* 共通：本文書体のまま（.trk b の Archivo Expanded を打ち消す） */
+.v a.t{color:inherit;text-decoration:none;font-family:inherit;font-weight:inherit;letter-spacing:inherit}
+/* V2/V3：書体を本文に揃えた上で、丸ボタンはそのまま */
+.v2 .trk b{font-family:inherit;font-weight:400;letter-spacing:inherit}
+.v3 .trk b{font-family:inherit;font-weight:500;letter-spacing:inherit}
+/* V4：角丸四角で囲む＋ボタンあり */
+.v4 a.t{display:inline;padding:2px 8px 2px 10px;border-radius:7px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:500;white-space:normal}
+.v4 a.t svg{display:inline-block;width:9px;height:9px;margin-left:6px;color:var(--accent);vertical-align:-.5px}
+/* V5：角丸四角で囲む＋ボタンなし */
+.v5 a.t{padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:500}
+/* V6：細い実線の下線 */
+.v6 a.t{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:rgba(245,244,242,.55)}
+/* V7：点線の下線＋小さい▶ */
+.v7 a.t{font-weight:500;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:.3em;text-decoration-color:rgba(245,244,242,.6)}
+.v7 a.t svg{display:inline-block;width:8px;height:8px;margin-left:4px;color:var(--accent);vertical-align:0}
+/* V8：アクセント色の文字だけ */
+.v8 a.t{font-weight:500;color:var(--accent)}
+/* V9：アクセント色＋下線 */
+.v9 a.t{font-weight:500;color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:rgba(233,180,76,.6)}
+/* V10：マーカー風（下半分に色） */
+.v10 a.t{font-weight:500;background:linear-gradient(transparent 58%,rgba(233,180,76,.38) 58%);padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* V11：枠線だけ（背景なし）＋▶ */
+.v11 a.t{padding:2px 8px 2px 10px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(245,244,242,.4);-webkit-box-decoration-break:clone;box-decoration-break:clone;font-weight:500}
+.v11 a.t svg{display:inline-block;width:9px;height:9px;margin-left:6px;color:var(--accent);vertical-align:-.5px}
+/* V12：末尾に ↗ だけ */
+.v12 a.t{font-weight:500}
+.v12 a.t i{font-style:normal;font-size:.82em;margin-left:2px;color:var(--accent)}
+</style></head><body>
+<h1>見本：本文中の曲名リンク</h1>
+<p class="lead0">本文の書体・サイズ・平体 0.95 は実サイトと同じです（実際の style.css を読み込んでいます）。<b>V1</b> が現行（曲名だけ Archivo Expanded）で、V2 以降はすべて曲名を本文の書体に揃えています。</p>
+<div id="G"></div>
+<script>
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 5.5v13l11-6.5z"/></svg>';
+const T=[["Cemalim","Erkin Koray"],["Haliç'te Gün Batışı","Moğollar"],["セゾン","カネコアヤノ"]];
+const sent=(f)=>`<p>11月29日に始まった90年代ヒップホップの4曲ループ。起点になった${f(0)}から、${f(1)}を経て、締めの${f(2)}へ戻ります。同じ4曲が朝・昼・夜に回り、聴くたびに印象が変わる一週間でした。</p>`;
+const orig=(i)=>`<span class="trk"><b>${T[i][0]}</b><a class="ip" href="#" aria-label="再生">${PLAY}</a></span>`;
+const link=(inner)=>(i)=>`<a class="t" href="#">${T[i][0]}${inner}</a>`;
+const V=[
+ ["v1","1 現行","曲名は Archivo Expanded 500＋丸い再生ボタン",orig],
+ ["v2","2 書体を本文に揃える（400）＋丸ボタン","曲名の書体だけ本文に。ボタンは現行のまま",orig],
+ ["v3","3 書体を本文に揃える（500）＋丸ボタン","少し太くして、リンクと分かるように",orig],
+ ["v4","4 角丸四角で囲む＋▶つき","囲みの中に小さな▶。丸ボタンは廃止",link(PLAY)],
+ ["v5","5 角丸四角で囲む（ボタンなし）","タップで Spotify へ。▶は出さない",link("")],
+ ["v6","6 細い実線の下線","ボタンなし。もっとも静か",link("")],
+ ["v7","7 点線の下線＋小さい▶","▶だけアクセント色",link(PLAY)],
+ ["v8","8 アクセント色の文字だけ","下線なし・ボタンなし",link("")],
+ ["v9","9 アクセント色＋下線","色と下線の両方で示す",link("")],
+ ["v10","10 マーカー風","文字の下半分にアクセント色の帯",link("")],
+ ["v11","11 枠線だけの角丸四角＋▶","背景なし。薄い白の枠",link(PLAY)],
+ ["v12","12 末尾に ↗ だけ","外部へ飛ぶことを示す記号",link("<i>↗</i>")]];
+document.getElementById("G").innerHTML=V.map(([c,n,d,f])=>`<div class="v ${c}"><div class="nm"><b>${n}</b>${d}</div><div class="essay">${sent(f)}</div></div>`).join("");
+</script></body></html>
