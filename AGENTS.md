@@ -28,7 +28,7 @@
 - ジャケットのホバー／タップでレコードがスライドして出る動きは残す。パララックス展開は却下済み（常時展開が正）
 - キャッチコピーは入れない（AI Slop 回避）。絵文字は使わない
 - 欧文・数字は Archivo Expanded ファミリーで全面統一（500/700 を自己ホスト）。Suginami Sans は使わない（2026-12-04 本人決定）
-- フォント割当（2026-12-04 本人決定）：日本語の既定は Zen Kaku Gothic New（CSS の --jp）で、Zen Kaku Gothic Antique は見出し（.kind・.j-kind）・リード文（.lead）・解説の概要（.more-btn .ex）だけ --antique で明示的に上書きする（2026-12-07 本人決定。新しい文章要素は何も指定しなければ New になる）。解説の地の文は New＋平体（scaleY .95）＋字間 −.01em。解説のタイトルと小見出し（h4）はカード見出しと同じ明朝（Zen Old Mincho 900＋scaleX .82）。曲名・歌手名の欧文は Archivo Expanded 500＋字間 −.036em（平体は使わない）。情報行の欧文（年・国・一言）は通常幅の Archivo（字間 −.015em）、本文中の曲名は Expanded のまま（曲名と分かるように）。フォントは可変フォントを静的に実体化して自己ホストする（Google Fonts 配信はブラウザで字形が揺れるため）。ロゴ・日付・数字まわりも含め欧文は全て Archivo Expanded に統一（2026-12-04 本人決定）
+- フォント割当（2026-12-04 本人決定）：日本語の既定は Noto Sans JP（CSS の --jp。2026-12-08 に Zen Kaku Gothic New から差し替え。平体 scaleY .95 の本文で比べて本人が選定。自己ホストの Fontsource 静的サブセット 400/500/700、assets/fonts/notosansjp/）で、Zen Kaku Gothic Antique は見出し（.kind・.j-kind）・リード文（.lead）・解説の概要（.more-btn .ex）だけ --antique で明示的に上書きする（2026-12-07 本人決定。新しい文章要素は何も指定しなければ Noto Sans JP になる）。解説の地の文は Noto Sans JP＋平体（scaleY .95）＋字間 −.01em。解説のタイトルと小見出し（h4）はカード見出しと同じ明朝（Zen Old Mincho 900＋scaleX .82）。曲名・歌手名の欧文は Archivo Expanded 500＋字間 −.036em（平体は使わない）。情報行の欧文（年・国・一言）は通常幅の Archivo（字間 −.015em）、本文中の曲名は Expanded のまま（曲名と分かるように）。フォントは可変フォントを静的に実体化して自己ホストする（Google Fonts 配信はブラウザで字形が揺れるため）。ロゴ・日付・数字まわりも含め欧文は全て Archivo Expanded に統一（2026-12-04 本人決定）
 
 ## 作業の進め方
 - 開発日記 DEVLOG.md に、指示がなくても随時、タイムスタンプ付きで追記する
