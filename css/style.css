@@ -3636,9 +3636,9 @@ body.owner .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto; }
 /* ---------- 号ナビ（横長画面の左レール） ---------- */
 .issue { scroll-margin-top: 148px; }
 #issue-nav { display: none; }
-@media (min-width: 1410px) {
+@media (min-width: 1490px) {
   #issue-nav { display: block; position: fixed; z-index: 40; top: 50%; transform: translateY(-50%);
-    left: calc((100vw - 1040px) / 2 - 184px); width: 176px; max-height: 78vh; overflow-y: auto;
+    left: calc((100vw - 1080px) / 2 - 184px); width: 168px; max-height: 78vh; overflow-y: auto;
     scrollbar-width: thin; padding: 4px 0; }
   #issue-nav a { display: block; padding: 8px 10px 8px 14px; color: var(--ink-2); text-decoration: none;
     border-left: 2px solid rgba(245, 244, 242, .14); }
