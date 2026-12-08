@@ -48,7 +48,7 @@
 - 受け口は NAS の docker/ojimpo-music の feedback サービス（Python 製、/api/feedback を site の nginx が中継）。認証は Cloudflare Access が付けたメールヘッダで判定し、許可は本人のアドレスのみ。感想は docker/ojimpo-music/feedback-data/feedback.jsonl に貯まる。
 ### Spotify 専用トークン（2026-12-08 追加）
 
-- 受け口は本人のメインアカウント用に **専用の Spotify トークン** を持つ（gateway と同じアプリ `ojimpo music listener（旧名 arigato-nas-spotify-liked-delta-export、2026-12-08 改名）` を使うが、トークンは別に取る。リフレッシュトークンのローテーションで共用すると片方が死ぬため、gateway の `spotify-tokens.json` は絶対に流用しない）。client id/secret は `feedback/secrets.env`（gateway の .env から移した。値は git・ログに出さない）
+- 受け口は本人のメインアカウント用に **専用の Spotify トークン** を持つ（gateway と同じアプリ `ojimpo services（旧名 arigato-nas-spotify-liked-delta-export、2026-12-08 改名。gateway・health と共有する個人側アプリ）` を使うが、トークンは別に取る。リフレッシュトークンのローテーションで共用すると片方が死ぬため、gateway の `spotify-tokens.json` は絶対に流用しない）。client id/secret は `feedback/secrets.env`（gateway の .env から移した。値は git・ログに出さない）
 - トークンは `feedback-data/spotify-token.json`（gateway と同じ形式、600）。スコープ: user-library-read / user-library-modify / user-read-currently-playing
 - 認可フロー: `GET /api/feedback/spotify/start`（Access 認証必須、state nonce を発行）→ Spotify 認可 → `GET /api/feedback/spotify/callback`（nonce 単回・10分で検証してトークン保存）。リダイレクト URI `https://music.ojimpo.com/api/feedback/spotify/callback` は Spotify アプリ側に登録済みであること。`feedback/spotify_auth.py` は loopback 方式の予備ヘルパー（通常は使わない）
 - `GET /api/feedback/nowplaying` は **Spotify 優先**：再生中なら URI・プレイリスト文脈（playlistId）・保存状態（saved）を返す。再生していない／トークンが無い時は Last.fm にフォールバック（source: "lastfm"、Plex 再生の受け皿）
