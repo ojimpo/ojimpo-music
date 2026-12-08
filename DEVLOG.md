@@ -359,3 +359,9 @@
 - 罠：インライン要素に position: relative＋::before の当たり判定拡張を付けると、折り返したとき包含矩形が広がって周りの文字のタップを奪う。付けない
 - 罠：サイトの CSS で svg が display: block 指定なので、インラインに置く svg は display: inline-block を明示する（見本 V4 で▶が行を割って崩れた）
 - 見本 trk-1.html は消した .ip の CSS を自前で持たせて、V1〜V3 を再現できる状態で残した
+
+## 2026-12-08 13:12 JST — Antique を廃止し、日本語を Noto Sans JP に統一
+- 本人の判断「Noto のほうがいい、変えよう」。見本 sample/antique-1.html（実サイトを2枚並べて、右だけ --antique を差し替え）で、種別・リード・解説の概要・ジャケの種別を比べた。字形の差はごく小さく、差が出るのは字幅（Noto のほうが少し広く、リードと概要の折り返し位置が変わる）だけだった
+- 実装：var(--antique) 5か所（.kind／.cv .j-kind／.head .lead／.more-btn .ex／#issue-nav .nd）を var(--jp) に、--antique の定義を削除。--jp から Zen Kaku Gothic Antique のフォールバックも外した。index.html の Google Fonts リンクから Antique を除去（Zen Old Mincho だけ残る）
+- 実測：スマホ幅・1600px幅（号ナビあり）とも、.kind・.lead・.ex・.nd・.essay p は全部 Noto Sans JP。pageerror 0。Google Fonts への通信は Zen Old Mincho のサブセットだけで、Antique は出ない
+- 決まっていないこと：ジャケ画像は、種別・日付が画像に焼き込まれており、組版テンプレートがこのリポジトリの外（Muse 側）にある。新しい書体指定（和文は Noto Sans JP 700）は CLAUDE.md/AGENTS.md に書いたが、既存5号を作り直すか、Spotify カバーを再登録するかは本人が決める（未決）
