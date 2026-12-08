@@ -3586,7 +3586,7 @@ body:not(.owner) .fb-btn, body:not(.owner) .fb-issue-btn { display: none; }
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.16);
   animation: np-spin 2.8s linear infinite; }
 @keyframes np-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .np-disc { animation: none; } }
+/* 再生中アイコンは本人の希望で reduced-motion でも回す（2026-12-08） */
 .np-main { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 9px; }
 .np-title { flex: 0 1 auto; min-width: 0; font-family: var(--track); font-weight: 500; letter-spacing: -.036em; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .np-artist { flex: 1 1 auto; min-width: 0; font-size: 11.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
