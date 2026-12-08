@@ -172,6 +172,7 @@ def fetch_nowplaying_spotify():
         "title": item.get("name", ""), "artist": artists,
         "album": (item.get("album") or {}).get("name", ""),
         "spotifyId": item["id"], "playlistId": playlist_id,
+        "artistId": (item.get("artists") or [{}])[0].get("id"),
         "saved": _sp_saved(item["id"]),
     }
 
@@ -181,6 +182,23 @@ _NORM_RE = re.compile(r"[\s・,。、!！?？'\"“”‘’()（）\[\]【】\-
 
 def _norm(s):
     return _NORM_RE.sub("", (s or "").lower())
+
+
+def resolve_spotify_pair(title, artist):
+    """resolve_spotify_id の対版：(track_id, artist_id) を返す。"""
+    q = f'track:"{title}" artist:"{artist}"'
+    got, st = _sp_api("GET", "/search", {"q": q, "type": "track", "market": "JP", "limit": 5})
+    if st != 200 or not got:
+        return None, None
+    nt, na = _norm(title), _norm(artist)
+    for cand in (got.get("tracks") or {}).get("items", []):
+        if _norm(cand.get("name", "")) != nt:
+            continue
+        for a in cand.get("artists", []):
+            an = _norm(a.get("name", ""))
+            if an == na or (an and na and (an in na or na in an)):
+                return cand["id"], a.get("id")
+    return None, None
 
 
 def resolve_spotify_id(title, artist):
@@ -283,15 +301,18 @@ def fetch_nowplaying_public():
     if sp and sp.get("playing"):
         data = {"playing": True, "title": sp["title"],
                 "artist": sp["artist"], "album": sp["album"],
-                "url": "https://open.spotify.com/track/" + sp["spotifyId"]}
+                "url": "https://open.spotify.com/track/" + sp["spotifyId"],
+                "artistUrl": ("https://open.spotify.com/artist/" + sp["artistId"]) if sp.get("artistId") else None}
     else:
         r = fetch_recent_lastfm()
         if r and r["nowplaying"]:
             data = {"playing": True, "title": r["title"],
                     "artist": r["artist"], "album": r["album"]}
-            sid = resolve_spotify_id(r["title"], r["artist"])
+            sid, aid = resolve_spotify_pair(r["title"], r["artist"])
             if sid:
                 data["url"] = "https://open.spotify.com/track/" + sid
+            if aid:
+                data["artistUrl"] = "https://open.spotify.com/artist/" + aid
         elif r and r["playedAt"]:
             data = {"playing": False, "title": r["title"], "artist": r["artist"],
                     "album": r["album"], "playedAt": r["playedAt"]}
