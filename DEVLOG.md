@@ -365,3 +365,10 @@
 - 実装：var(--antique) 5か所（.kind／.cv .j-kind／.head .lead／.more-btn .ex／#issue-nav .nd）を var(--jp) に、--antique の定義を削除。--jp から Zen Kaku Gothic Antique のフォールバックも外した。index.html の Google Fonts リンクから Antique を除去（Zen Old Mincho だけ残る）
 - 実測：スマホ幅・1600px幅（号ナビあり）とも、.kind・.lead・.ex・.nd・.essay p は全部 Noto Sans JP。pageerror 0。Google Fonts への通信は Zen Old Mincho のサブセットだけで、Antique は出ない
 - 決まっていないこと：ジャケ画像は、種別・日付が画像に焼き込まれており、組版テンプレートがこのリポジトリの外（Muse 側）にある。新しい書体指定（和文は Noto Sans JP 700）は CLAUDE.md/AGENTS.md に書いたが、既存5号を作り直すか、Spotify カバーを再登録するかは本人が決める（未決）
+
+## 2026-12-08 13:27 JST — アクセス解析（Umami）を追加
+- 本人の依頼「他のサイトみたいにうまみ（Umami）のアクセス解析を載せてほしい」。他サイト（arigatai・x-e5・health など）と同じ方式：a.ojimpo.com/kt7.js を defer で読む1行。Cookie なしなので同意バナーは不要
+- 登録：Umami に music.ojimpo.com の website を追加（id 9ea5359c-1830-44f1-988f-f2dcb6199502）。管理者のパスワードは変更済みで手元に無いため、本人の「登録任せます」を受けて umami-db に既存7件と同じ形（user_id・created_by は admin）で1行 insert した。API の POST /api/websites と同じ内容
+- data-domains="music.ojimpo.com" を付けた：本番ドメインだけを計測し、ローカルのプレビュー（localhost）や Tailscale IP 直アクセスで数字を汚さない。他サイトのタグには無い指定
+- 反映の注意：HTML は Cloudflare のブラウザキャッシュ（4時間）で、index.html 自体は ?v= で更新を促せない。タグが全訪問者に届くまで最大4時間
+- 並行作業：着手時、別セッションの未 push 2コミット（再生中の帯の公開化・ジャケ書体の作り直し）が先に入っていた。配信中の site/ は HEAD と同一（デプロイ済み）だったので、そのうえにタグだけを足した
