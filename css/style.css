@@ -3622,9 +3622,6 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
   .np-disc.spin { animation: np-spin 2.8s linear infinite !important; } /* 再生中アイコンだけは本人の希望で回す（2026-12-08） */
 }
 
-/* 号パネルの隙間は画面幅で少し広げる */
-@media (min-width: 600px) { :root { --gap: 18px; } }
-@media (min-width: 900px) { :root { --gap: 22px; } }
 
 /* ---------- 本人フィードバック（js/owner.js。Cloudflare Access 認証時のみ表示） ---------- */
 footer .admin-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
