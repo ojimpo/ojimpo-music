@@ -35,12 +35,12 @@ document.getElementById("filters").innerHTML =
     .map((k, i) => `<button class="chip" data-kind="${esc(k.key)}" aria-pressed="${i === 0}">${esc(k.label)}</button>`).join("");
 
 /* ---------- 部品 ---------- */
-// 解説本文：{n} を、n 番目の曲名＋その場の再生ボタンに置き換える
+// 解説本文：{n} を、n 番目の曲名のリンク（アクセント色のマーカー＋↗）に置き換える
 function essayLine(it, text) {
   return esc(text).split(/(\{\d+\})/).map(part => {
     const m = /^\{(\d+)\}$/.exec(part); if (!m) return part;
     const t = it.tracks[+m[1]]; if (!t) return "";
-    return '<span class="trk"><b>' + esc(t.title) + '</b><a class="ip" href="' + esc(t.url) + '" target="_blank" rel="noopener" aria-label="' + esc(t.title) + " / " + esc(t.artist) + ' を再生">' + ICON.play + "</a></span>";
+    return '<a class="trk" href="' + esc(t.url) + '" target="_blank" rel="noopener" aria-label="' + esc(t.title) + " / " + esc(t.artist) + ' を開く">' + esc(t.title) + '<span class="out" aria-hidden="true">' + ICON.out + "</span></a>";
   }).join("");
 }
 

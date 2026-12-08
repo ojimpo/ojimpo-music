@@ -3,6 +3,27 @@
 <meta name="robots" content="noindex"><title>本文中の曲名リンク 見本 1</title>
 <link rel="stylesheet" href="../css/style.css">
 <style>
+/* 旧実装（2026-12-08 に style.css から削除）の曲名＋丸ボタンのスタイル。V1〜V3 の再現用に見本へ持たせている */
+.trk b { font-family: var(--track); font-weight: 500; letter-spacing: -.036em; }
+/* 曲ごとの再生ボタン（本文の流れの中に置く小さな丸） */
+.ip {
+  --a: var(--accent, #f2f0ec); --on: var(--on-accent, #141216);
+  /* 縦位置：中身が block の svg でベースラインを持たず、vertical-align の長さ指定だと下に垂れる。
+     middle（親のベースライン＋x高さの半分）で基準を固定し、和文の字面中心との差を top で持ち上げる。
+     top は見た目だけ動かすので行の高さには効かない。margin-block の負値で行間が広がるのも防ぐ */
+  position: relative; top: -2px; display: inline-grid; place-items: center; vertical-align: middle;
+  width: 23px; height: 23px; margin: -4px 2px -4px 7px; border-radius: 50%; color: var(--on);
+  background:
+    radial-gradient(120% 120% at 50% -20%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
+    var(--a);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.35), 0 5px 12px -5px var(--glow, rgba(255,255,255,.4));
+  transition: transform .14s var(--ease), filter .25s, background-color .8s;
+}
+.ip::before { content: ""; position: absolute; inset: -11px -8px; }   /* 指で押せる当たりを広げる */
+.ip svg { width: 9px; height: 9px; }
+.ip:hover { filter: brightness(1.07); }
+.ip:active { transform: translateY(1px) scale(.92); filter: brightness(.95); box-shadow: inset 0 2px 4px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.3); }
+.v .trk{background:none;padding:0;color:inherit;font-weight:inherit}
 body{padding:20px 14px 80px;max-width:470px;margin:0 auto}
 h1{font:700 16px/1.5 var(--jp);margin-bottom:4px}.lead0{font:400 12.5px/1.8 var(--jp);color:var(--ink-2);margin-bottom:18px}
 .v{margin-bottom:6px;padding:12px 14px 10px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);--accent:#e9b44c;--on-accent:#141216;--glow:rgba(233,180,76,.4)}

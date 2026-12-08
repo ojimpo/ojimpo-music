@@ -3343,25 +3343,19 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   font-feature-settings: "palt";
 }
 .essay h4 + p { margin-top: .5em; }
-.trk b { font-family: var(--track); font-weight: 500; letter-spacing: -.036em; }
-/* 曲ごとの再生ボタン（本文の流れの中に置く小さな丸） */
-.ip {
-  --a: var(--accent, #f2f0ec); --on: var(--on-accent, #141216);
-  /* 縦位置：中身が block の svg でベースラインを持たず、vertical-align の長さ指定だと下に垂れる。
-     middle（親のベースライン＋x高さの半分）で基準を固定し、和文の字面中心との差を top で持ち上げる。
-     top は見た目だけ動かすので行の高さには効かない。margin-block の負値で行間が広がるのも防ぐ */
-  position: relative; top: -2px; display: inline-grid; place-items: center; vertical-align: middle;
-  width: 23px; height: 23px; margin: -4px 2px -4px 7px; border-radius: 50%; color: var(--on);
-  background:
-    radial-gradient(120% 120% at 50% -20%, rgba(255,255,255,.55), rgba(255,255,255,0) 60%),
-    var(--a);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.2), 0 1px 2px rgba(0,0,0,.35), 0 5px 12px -5px var(--glow, rgba(255,255,255,.4));
-  transition: transform .14s var(--ease), filter .25s, background-color .8s;
+/* 本文中の曲名リンク（2026-12-08 本人決定）：本文と同じ書体で、文字の下半分にアクセント色のマーカー、末尾に↗（曲行の右端と同じ外部リンクのアイコン）。
+   マーカーは号ごとのアクセント色（濃さ50%）。折り返しても帯が切れないよう box-decoration-break: clone */
+.trk {
+  color: inherit; text-decoration: none; font-weight: 500;
+  padding: 0 2px; border-radius: 0;
+  background: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent, #f2f0ec) 50%, transparent) 58%);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  transition: background-color .25s;
 }
-.ip::before { content: ""; position: absolute; inset: -11px -8px; }   /* 指で押せる当たりを広げる */
-.ip svg { width: 9px; height: 9px; }
-.ip:hover { filter: brightness(1.07); }
-.ip:active { transform: translateY(1px) scale(.92); filter: brightness(.95); box-shadow: inset 0 2px 4px rgba(0,0,0,.3), 0 1px 2px rgba(0,0,0,.3); }
+.trk .out { display: inline-block; width: .92em; height: .92em; margin-left: 1px; vertical-align: -.1em; opacity: .85; }   /* 矢印は本文色：アクセント色がパネルに近い号でも読めるように */
+.trk .out svg { display: block; width: 100%; height: 100%; }
+.trk:hover { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent, #f2f0ec) 75%, transparent) 58%); }
+.trk:active { filter: brightness(.9); }
 .more-pl { margin-top: 22px; padding-bottom: 6px; }
 .more-pl h3 { font-family: var(--jp); font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--ink-3); }
 .more-pl h3 .pc { margin-left: 8px; font-family: var(--font); letter-spacing: .02em; color: var(--ink-2); }
@@ -3623,7 +3617,7 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
 /* ---------- 動きを減らす設定：盤のスライドと回転・ティルト・光の帯・押下をすべて止める ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
-  .open:active, .again:active, .open:hover, .ip:active, .more-btn:active .chev { transform: none; }
+  .open:active, .again:active, .open:hover, .more-btn:active .chev { transform: none; }
   .sleeve.out .jacket { transition: none; }
   .gs-fab:hover, .gs-fab:active { transform: none; }
   .np-disc { animation: np-spin 2.8s linear infinite !important; } /* 再生中アイコンだけは本人の希望で回す（2026-12-08） */
