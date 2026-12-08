@@ -47,6 +47,7 @@ SPOTIFY_AUTH_STATE = os.path.join(DATA_DIR, "spotify-auth-state.json")
 SPOTIFY_SCOPES = "user-library-read user-library-modify user-read-currently-playing"
 SPOTIFY_API = "https://api.spotify.com/v1"
 _NP = {"at": 0.0, "data": None}
+_NPP = {"at": 0.0, "data": None}
 
 
 def read_entries():
@@ -241,6 +242,59 @@ def fetch_nowplaying():
     return data
 
 
+def fetch_recent_lastfm():
+    """Last.fm の最新トラック（再生中でなくても返す）。公開帯の「最後に聴いた曲」用。"""
+    if not (LASTFM_KEY and LASTFM_USER):
+        return None
+    try:
+        q = urllib.parse.urlencode({
+            "method": "user.getrecenttracks", "user": LASTFM_USER,
+            "api_key": LASTFM_KEY, "format": "json", "limit": "1"})
+        req = urllib.request.Request(
+            "https://ws.audioscrobbler.com/2.0/?" + q,
+            headers={"User-Agent": "ojimpo-music-feedback/1.0"})
+        with urllib.request.urlopen(req, timeout=6) as r:
+            j = json.load(r)
+        tracks = (j.get("recenttracks") or {}).get("track") or []
+        if not tracks:
+            return None
+        t0 = tracks[0]
+        uts = (t0.get("date") or {}).get("uts")
+        return {
+            "title": t0.get("name") or "",
+            "artist": ((t0.get("artist") or {}).get("#text") or ""),
+            "album": ((t0.get("album") or {}).get("#text") or ""),
+            "playedAt": int(uts) if uts else None,
+            "nowplaying": (t0.get("@attr") or {}).get("nowplaying") == "true",
+        }
+    except Exception:
+        return None
+
+
+def fetch_nowplaying_public():
+    """公開帯用：曲名・アーティスト・アルバムだけを返す（ID・保存状態は出さない）。
+    Spotify で再生中ならそれを、無ければ Last.fm の最新トラック
+    （再生中なら playing、終わっていれば playedAt つき）。30秒キャッシュ。"""
+    now = time.time()
+    if _NPP["data"] is not None and now - _NPP["at"] < 30:
+        return _NPP["data"]
+    data = {"playing": False}
+    sp = fetch_nowplaying_spotify()
+    if sp and sp.get("playing"):
+        data = {"playing": True, "title": sp["title"],
+                "artist": sp["artist"], "album": sp["album"]}
+    else:
+        r = fetch_recent_lastfm()
+        if r and r["nowplaying"]:
+            data = {"playing": True, "title": r["title"],
+                    "artist": r["artist"], "album": r["album"]}
+        elif r and r["playedAt"]:
+            data = {"playing": False, "title": r["title"], "artist": r["artist"],
+                    "album": r["album"], "playedAt": r["playedAt"]}
+    _NPP.update(at=now, data=data)
+    return data
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -351,6 +405,9 @@ class Handler(BaseHTTPRequestHandler):
                 if st == 200 and isinstance(got, list):
                     out = {i: bool(v) for i, v in zip(ids, got)}
             self._json(200, {"ok": True, "saved": out})
+            return
+        if self.path == "/api/nowplaying":
+            self._json(200, {"ok": True, **fetch_nowplaying_public()})
             return
         if self.path == "/api/feedback/nowplaying":
             if not self._authed():
