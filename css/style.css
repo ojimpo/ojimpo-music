@@ -3617,7 +3617,10 @@ footer { text-align: center; padding: 40px 0 calc(env(safe-area-inset-bottom) + 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation: none !important; }
   .open:active, .again:active, .open:hover, .more-btn:active .chev { transform: none; }
-  .sleeve.out .jacket { transition: none; }
+  /* 盤のスライドと回転も本人の希望で reduced-motion でも動かす（2026-12-08、帯のレコードと同じ扱い） */
+  .jacket { transition: translate .7s cubic-bezier(.2, .75, .15, 1) !important; }
+  .vinyl { transition: transform .75s cubic-bezier(.2, .75, .15, 1), box-shadow .5s !important; }
+  .sleeve.out .platter { animation: spin 1.8s linear infinite !important; }
   .gs-fab:hover, .gs-fab:active { transform: none; }
   .np-disc.spin { animation: np-spin 2.8s linear infinite !important; } /* 再生中アイコンだけは本人の希望で回す（2026-12-08） */
 }

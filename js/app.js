@@ -243,7 +243,7 @@ if (issueNav) {
     a.addEventListener("click", e => {
       e.preventDefault();
       const el = document.querySelector(`.issue[data-date="${it.date}"]`);
-      if (el) el.scrollIntoView({ behavior: RM.matches ? "auto" : "smooth", block: "start" });
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); /* ナビのスクロールは reduced-motion でもアニメーションさせる（2026-12-08 本人希望） */
     });
     issueNav.appendChild(a);
   });
