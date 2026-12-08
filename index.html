@@ -22,7 +22,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=94f447b">
+<link rel="stylesheet" href="css/style.css?v=dbe51f6">
+<!-- アクセス解析（Umami / self-host）。Cookie を使わないので同意バナーは要らない。
+     ファイル名とパスは既定から変えてある（umami.js や /api/send は名前でブロックされる）。
+     data-domains は本番ドメインだけを計測する指定（ローカルのプレビューや Tailscale 直アクセスで数字を汚さないため） -->
+<script defer src="https://a.ojimpo.com/kt7.js" data-website-id="9ea5359c-1830-44f1-988f-f2dcb6199502" data-domains="music.ojimpo.com"></script>
 </head>
 <body>
 
@@ -83,14 +87,14 @@
 <footer>ojimpo music · <a class="admin-link" id="admin-link" href="/api/feedback/login">管理者ログイン</a></footer>
 
 <!-- 通常のスクリプトだけで構成（モジュールなし。fetch は js/owner.js と js/nowplaying.js）。ビルド不要で、index.html をそのまま開いても動く -->
-<script src="data/site.js?v=94f447b"></script>
-<script src="data/issues.js?v=94f447b"></script>
-<script src="js/util.js?v=94f447b"></script>
-<script src="js/tone.js?v=94f447b"></script>
-<script src="js/app.js?v=94f447b"></script>
-<script src="js/disc.js?v=94f447b"></script>
-<script src="js/guest.js?v=94f447b"></script>
-<script src="js/nowplaying.js?v=94f447b"></script>
-<script src="js/owner.js?v=94f447b"></script>
+<script src="data/site.js?v=dbe51f6"></script>
+<script src="data/issues.js?v=dbe51f6"></script>
+<script src="js/util.js?v=dbe51f6"></script>
+<script src="js/tone.js?v=dbe51f6"></script>
+<script src="js/app.js?v=dbe51f6"></script>
+<script src="js/disc.js?v=dbe51f6"></script>
+<script src="js/guest.js?v=dbe51f6"></script>
+<script src="js/nowplaying.js?v=dbe51f6"></script>
+<script src="js/owner.js?v=dbe51f6"></script>
 </body>
 </html>
