@@ -9,7 +9,7 @@
 (() => {
   const bar = document.createElement("div");
   bar.id = "np-bar"; bar.hidden = true;
-  bar.innerHTML = `<span class="np-disc" aria-hidden="true"></span><span class="np-main"><span class="np-label"></span><span class="np-title"></span><span class="np-artist"></span><span class="np-ago" hidden></span></span>`;
+  bar.innerHTML = `<span class="np-disc" aria-hidden="true"></span><span class="np-main"><span class="np-title"></span><span class="np-artist"></span><span class="np-ago" hidden></span></span><span class="np-label"></span>`;
   const hdr = document.querySelector("header");
   if (hdr) {
     hdr.after(bar);
