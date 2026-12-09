@@ -3348,7 +3348,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 /* 本文中の曲名リンク（2026-12-08 本人決定）：本文と同じ書体で、文字の下半分にアクセント色のマーカー、末尾に↗（曲行の右端と同じ外部リンクのアイコン）。
    マーカーは号ごとのアクセント色（濃さ50%）。折り返しても帯が切れないよう box-decoration-break: clone */
 .trk {
-  color: inherit; text-decoration: none; font-weight: 500;
+  color: inherit; text-decoration: none; font-weight: 500; white-space: nowrap;
   padding: 0 2px; border-radius: 0;
   background: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent, #f2f0ec) 50%, transparent) 58%);
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
