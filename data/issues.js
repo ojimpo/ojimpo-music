@@ -16,6 +16,47 @@
  *            "## " で始まる要素は小見出し、本文中の {0} {1}… は n 番目（0始まり）の曲名＋再生ボタンになる
  */
 window.OJIMPO_ISSUES = [
+{
+date: "2026-12-10", bgSharp: true,
+ornament: "assets/art/motif-2026-12-10-extra.png", kind: "request", title: "心にやさしい、安らぐテクノ",
+    heard: [],
+art: "assets/covers/art-2026-12-10-extra.png",
+jacket: "assets/covers/jacket-2026-12-10-extra.jpg",
+bg: { wide: "assets/bg/bg-2026-12-10-extra-wide.jpg", tall: "assets/bg/bg-2026-12-10-extra-tall.jpg"},
+url: "https://open.spotify.com/playlist/5vHZmfQRKj5xukXQ2jjf1z",
+lead: "吉村弘とAphex Twinの静けさから入り、Four TetとKiasmosでそっとリズムが立って、最後はÓlafur Arnaldsで静かに沈む、9曲・約39分の安らぐテクノ。",
+tracks: [
+{ url: "https://open.spotify.com/track/7t3VZQzCG5IW3PHRHT6Tip",
+duration: 282, title: "Blink", artist: "Hiroshi Yoshimura", year: 1982, country: "Japan", album: "Music for Nine Post Cards", note: "履歴で3回"},
+{ url: "https://open.spotify.com/track/1uaGSDFsLdReQgg8p7Obwh",
+duration: 126, title: "Avril 14th", artist: "Aphex Twin", year: 2001, country: "UK", album: "Drukqs", note: "履歴で4回"},
+{ url: "https://open.spotify.com/track/084zl8HE50PgWhWdWQYotM",
+duration: 199, title: "owari no kisetsu", artist: "Rei Harakami", year: 2005, country: "Japan", album: "[lust]", note: "履歴で4回"},
+{ url: "https://open.spotify.com/track/56oReVXIfUO9xkX7pHmEU0",
+duration: 372, title: "On the Nature of Daylight", artist: "Max Richter", year: 2018, country: "UK", album: "The Blue Notebooks (15 Years)"},
+{ url: "https://open.spotify.com/track/2ZIaH69kaz55RM4Pjx6KXl",
+duration: 252, title: "Two Thousand and Seventeen", artist: "Four Tet", year: 2017, country: "UK", album: "New Energy"},
+{ url: "https://open.spotify.com/track/2bB6iDVgm25WkYv0yBz1BD",
+duration: 361, title: "Looped", artist: "Kiasmos", year: 2014, country: "Iceland", album: "Kiasmos"},
+{ url: "https://open.spotify.com/track/7vwL1jcumgCE1OMKFGNX4c",
+duration: 248, title: "Breathe This Air", artist: "Jon Hopkins, Purity Ring", year: 2013, country: "UK", album: "Immunity"},
+{ url: "https://open.spotify.com/track/0vp09QgBhShrQOL2w7P8k4",
+duration: 290, title: "Recovery", artist: "Rival Consoles", year: 2015, country: "UK", album: "Odyssey / Sonne"},
+{ url: "https://open.spotify.com/track/6Xajr512QEGAZ20bqAWkyT",
+duration: 209, title: "Near Light", artist: "Ólafur Arnalds", year: 2011, country: "Iceland", album: "Living Room Songs"}
+],
+more: {
+title: "心にやさしい、安らぐテクノ",
+intro: "本人の依頼で作った番外編。履歴にある静かな3曲を足場に、穏やかなエレクトロニカの探索を重ねた9曲。",
+body: [
+"依頼は「心にやさしい心が安らぐテクノというかエレクトロニカ」。冒頭の3曲は本人のLast.fm履歴にある足場で、{0}は3回、{1}は4回、{2}は4回。{3}はアーティスト自体にSleep／Dream系で13回の履歴があるけれど、この曲そのものの回数は未確認なので、足場には数えずに置く。残りは探索。",
+"## 静けさから入る",
+"{0}と{1}のピアノで静かに入り、{2}の柔らかい電子音で少しずつ体温が上がる。{3}の弦が、その静けさを少しだけ広い景色へ開く。",
+"## そっとリズムが立って、静かに沈む",
+"{4}と{5}で拍が前に出るけれど、どちらも騒がしくはならない。{6}と{7}でリズムの輪郭を保ったまま、締めの{8}で静けさへ戻る。9曲・約39分、最初と最後が同じ静けさでつながる並び。"
+]
+}
+},
  {
 date: "2026-12-10", bgSharp: true,
 ornament: "assets/art/motif-2026-12-10.png", kind: "throwback", title: "秋に止まったままの6曲",
