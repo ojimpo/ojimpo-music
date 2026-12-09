@@ -17,12 +17,12 @@
  */
 window.OJIMPO_ISSUES = [
  {
-date: "2026-12-09",
+date: "2026-12-09", bgSharp: true,
 ornament: "assets/art/motif-2026-12-09.png", kind: "news", title: "車輪が回る、春の灯り",
     heard: [0, 1, 2, 3, 4, 5, 6],
-art: "assets/covers/art-2026-12-09.png",
-jacket: "assets/covers/jacket-2026-12-09.png",
-bg: { wide: "assets/bg/bg-2026-12-09-wide.jpg", tall: "assets/bg/bg-2026-12-09-tall.jpg"},
+art: "assets/covers/art-2026-12-09.png?v=2",
+jacket: "assets/covers/jacket-2026-12-09.jpg?v=2",
+bg: { wide: "assets/bg/bg-2026-12-09-wide.jpg?v=2", tall: "assets/bg/bg-2026-12-09-tall.jpg?v=2"},
 url: "https://open.spotify.com/playlist/5C0Rjhe2OAp52nOTpbCJJp",
 lead: "Laura day romanceの「車輪」と米津玄師の「春が灯り」。今日配信の2曲に、夜の長尺、中東の歌の交換、Q-Tipの客演を添えて、7曲で一週間をめぐる。",
 tracks: [
@@ -64,11 +64,12 @@ body: [
 },
   {
     date: "2026-12-08",
+    bgSharp: true,
     ornament: "assets/art/motif-2026-12-08.png", kind: "deepen", title: "ふたつの言葉、ひとつのベースライン",
     heard: [0, 1, 2, 3, 4],
-    art: "assets/covers/art-2026-12-08.png",
-    jacket: "assets/covers/jacket-2026-12-08.png?v=2",
-    bg: { wide: "assets/bg/bg-2026-12-08-wide.jpg", tall: "assets/bg/bg-2026-12-08-tall.jpg" },
+    art: "assets/covers/art-2026-12-08.png?v=2",
+    jacket: "assets/covers/jacket-2026-12-08.jpg?v=3",
+    bg: { wide: "assets/bg/bg-2026-12-08-wide.jpg?v=2", tall: "assets/bg/bg-2026-12-08-tall.jpg?v=2" },
     url: "https://open.spotify.com/playlist/1pkEsEVx8GCQ5Y3RTkOBPq",
     lead: "11月11日に「ベースラインが良い」と気に入られた1曲から。同じシングルの仏語版と英語版で同じベースラインを聴き比べ、同じアーティストの別作品と、別のバンドのベースへつなぐ。",
     tracks: [
@@ -97,11 +98,12 @@ body: [
   },
   {
     date: "2026-12-07",
+    bgSharp: true,
     ornament: "assets/art/motif-2026-12-07.png", kind: "listening", title: "4曲のループ、90年代へ",
     heard: [0, 1, 2, 3, 4, 5, 6, 7, 8],
-    art: "assets/covers/art-2026-12-07.png?v=2",
-    jacket: "assets/covers/jacket-2026-12-07.jpg?v=3",
-    bg: { wide: "assets/bg/bg-2026-12-07-wide.jpg?v=2", tall: "assets/bg/bg-2026-12-07-tall.jpg?v=2" },
+    art: "assets/covers/art-2026-12-07.png?v=3",
+    jacket: "assets/covers/jacket-2026-12-07.jpg?v=4",
+    bg: { wide: "assets/bg/bg-2026-12-07-wide.jpg?v=3", tall: "assets/bg/bg-2026-12-07-tall.jpg?v=3" },
     url: "https://open.spotify.com/playlist/5lvapr2Yixn7eAidsUfrSJ",
     lead: "11月29日に始まった90年代ヒップホップの4曲ループ。同じ4曲が朝・昼・夜に回り、kettleは通し聴きのあと締めの2曲へ戻る。ループの続きを、同じ時代の隣の曲で辿る。",
     tracks: [
