@@ -60,7 +60,7 @@ body: [
  {
 date: "2026-12-10", bgSharp: true,
 ornament: "assets/art/motif-2026-12-10.png", kind: "throwback", title: "秋に止まったままの6曲",
-    heard: [0, 1, 2],
+    heard: [0, 1, 2, 3, 4, 5],
 art: "assets/covers/art-2026-12-10.png",
 jacket: "assets/covers/jacket-2026-12-10.jpg",
 bg: { wide: "assets/bg/bg-2026-12-10-wide.jpg", tall: "assets/bg/bg-2026-12-10-tall.jpg"},
