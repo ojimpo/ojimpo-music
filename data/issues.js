@@ -1,6 +1,9 @@
 /* 号（配信）のデータ。新しい号は配列の先頭に足す（新しい順）。書き方は README.md の「新しい号を足す」を参照。
  *
- * date     : "YYYY-MM-DD"。号の ID を兼ねる（重複させない）
+ * id       : 号の識別子。省略した号は date と同一視される（後方互換）。同日に複数号があるときは
+ *            date にサフィックスを付けた一意の id を明示する（例 "2026-12-10-extra"）。
+ *            号の特定・感想の紐付け・再生中の照合はすべて id で行う
+ * date     : "YYYY-MM-DD"。表示用の配信日。同日に複数号があってよい（識別は id で行う）
  * kind     : data/site.js の kinds の key
  * title    : 見出し
  * lead     : リード文（概要）
@@ -17,6 +20,7 @@
  */
 window.OJIMPO_ISSUES = [
 {
+id: "2026-12-10-extra",
 date: "2026-12-10", bgSharp: true,
 ornament: "assets/art/motif-2026-12-10-extra.png", kind: "request", title: "心にやさしい、安らぐテクノ",
     heard: [],
