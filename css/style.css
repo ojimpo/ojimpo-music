@@ -3735,3 +3735,8 @@ body.owner .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto; }
   #issue-nav.on-light a:hover { color: #16130d; }
   #issue-nav.on-light a.on { color: #16130d; border-left-color: #16130d; }
 }
+
+/* 曜日チップ（種別の頭に付ける角丸四角。2026-12-09 本人決定 E'） */
+.dow-chip { display: inline-flex; align-items: center; justify-content: center; border: 2px solid currentColor; border-radius: 7px; font-family: var(--jp); font-weight: 700; line-height: 1; padding: 4px 8px 6px; font-size: 20px; }
+.row.k { display: flex; align-items: center; gap: 12px; }
+.dow-chip.sm { font-size: 11px; border-width: 1.5px; border-radius: 4px; padding: 1px 5px 2px; margin-right: 6px; }
