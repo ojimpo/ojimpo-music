@@ -3119,6 +3119,9 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 /* 2026-12-09 新方式（ジャケとペア生成し下端を地色へ溶かし込んだ背景）はぼかさない。data/issues.js の bgSharp: true の号だけに効く */
 .bg img.sharp { filter: none; transform: none; }
 /* 号どうしの継ぎ目はフェードさせず、背景がくっきり切り替わる（上端のグラデーションも 2026-12-09 本人の指示で廃止） */
+/* 開いた時、一番上の号の背景はヘッダーと再生中バーの後ろまで回り込む（2026-12-09 本人の指示：そうしないとヘッダーが厚く見える）。
+   バー2本の合計より長めに伸ばし、余りは半透明＋ぼかしのヘッダー越しに続いて見える */
+.issue.first-shown .bg { top: -240px; }
 
 .panel {
   position: relative; z-index: 1;
