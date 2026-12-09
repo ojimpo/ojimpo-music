@@ -17,6 +17,42 @@
  */
 window.OJIMPO_ISSUES = [
  {
+date: "2026-12-10", bgSharp: true,
+ornament: "assets/art/motif-2026-12-10.png", kind: "throwback", title: "秋に止まったままの6曲",
+art: "assets/covers/art-2026-12-10.png",
+jacket: "assets/covers/jacket-2026-12-10.jpg",
+bg: { wide: "assets/bg/bg-2026-12-10-wide.jpg", tall: "assets/bg/bg-2026-12-10-tall.jpg"},
+url: "https://open.spotify.com/playlist/0dog79z7S5lAwAOujMdDXQ",
+lead: "この30日間は一度も流れていないのに、その前は100回以上、幾度も戻っていた6曲。最後に聴いたのは8月から11月のはじめ。秋に止まったままのお気に入りを、もう一度。",
+tracks: [
+{ url: "https://open.spotify.com/track/3W4yKXVQ2BPWUZT8gsCf7W",
+duration: 248, title: "大好物", artist: "スピッツ", year: 2021, country: "Japan", album: "大好物", note: "196回・164日"},
+{ url: "https://open.spotify.com/track/1YXot2MLAG9sttepCtBRM7",
+duration: 229, title: "踊り子", artist: "Vaundy", year: 2023, country: "Japan", album: "replica", note: "181回・147日"},
+{ url: "https://open.spotify.com/track/0KjLpnmtUU96hdak2C4ZbC",
+duration: 234, title: "サービスエリア", artist: "吉澤嘉代子", year: 2021, country: "Japan", album: "赤星青星", note: "176回・154日"},
+{ url: "https://open.spotify.com/track/61e3DNqX7Xyl6g9o8LZI22",
+duration: 314, title: "パラノイドパレード", artist: "きのこ帝国", year: 2013, country: "Japan", album: "ロンググッドバイ", note: "164回・140日"},
+{ url: "https://open.spotify.com/track/6Efh7DYf2U7e6etkdZlnAr",
+duration: 285, title: "空洞です", artist: "ゆらゆら帝国", year: 2007, country: "Japan", album: "空洞です", note: "138回・118日"},
+{ url: "https://open.spotify.com/track/5cdFxxGV3b3gcGuXTpPWXt",
+duration: 254, title: "そばかす", artist: "JUDY AND MARY", year: 2001, country: "Japan", album: "The Great Escape -COMPLETE BEST-", note: "133回・116日"}
+],
+more: {
+title: "秋に止まったままの6曲",
+intro: "30日以上再生がなく、それ以前に複数日にわたって100回以上聴いていた6曲を、回数の多い順に並べる。",
+body: [
+"選曲の基準は、11月10日から12月10日までの30日間に同じ曲の再生記録がなく、その前に複数日に再訪していたことです。回数は採用した録音だけで数え直し、ライブ版や別収録の表記は除きました。再生の記録は2021年1月からの Last.fm の履歴に基づきます。",
+"## 100回超えが、秋から止まっている",
+"{0}は196回・164日。最後は10月10日でした。{1}は181回・147日で最後は11月6日、{2}は176回・154日で最後は11月8日。3曲とも秋の初めにぴたりと止まっています。",
+"## 止まった理由は、たぶん無い",
+"{3}は164回・140日で最後は8月20日。{4}は138回・118日で最後は10月27日、締めの{5}は133回・116日で最後は10月15日。飽きたのでも嫌いになったのでもなく、ただ次の曲へ移っただけの6曲です。久しぶりに聴くと、止まった日の続きから始まります。",
+"## 今日の6曲",
+"{0}は『ひみつスタジオ』収録と同じ録音で、保存されているシングル版を置きます。{1}は『replica』から、{2}は『赤星青星』から。{3}は『ロンググッドバイ』の1曲で、{4}は2007年のシングル、{5}はベスト盤『The Great Escape』からの1曲です。6曲すべて保存済みです。"
+]
+}
+},
+ {
 date: "2026-12-09", bgSharp: true,
 ornament: "assets/art/motif-2026-12-09.png", kind: "news", title: "車輪が回る、春の灯り",
     heard: [0, 1, 2, 3, 4, 5, 6],
