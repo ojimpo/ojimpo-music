@@ -3118,12 +3118,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 }
 /* 2026-12-09 新方式（ジャケとペア生成し下端を地色へ溶かし込んだ背景）はぼかさない。data/issues.js の bgSharp: true の号だけに効く */
 .bg img.sharp { filter: none; transform: none; }
-/* 号どうしの継ぎ目はフェードさせず、背景がくっきり切り替わる。
-   ヘッダー下のグラデーションだけ残す：表示中で最初の号（.first-shown）の上端のみ地の色から溶かす */
-.issue.first-shown .bg::after {
-  content: ""; position: absolute; inset: 0 0 auto 0; height: 72px;
-  background: linear-gradient(180deg, var(--base) 0, transparent 100%);
-}
+/* 号どうしの継ぎ目はフェードさせず、背景がくっきり切り替わる（上端のグラデーションも 2026-12-09 本人の指示で廃止） */
 
 .panel {
   position: relative; z-index: 1;
