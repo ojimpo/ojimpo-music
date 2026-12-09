@@ -103,7 +103,7 @@ const cover = (it, lazy) => it.jacket
   : (() => {
       const [, m, d] = it.date.split("-");
       return `<span class="band"><span class="j-title">${esc(it.title)}</span>
-        <span class="j-foot"><span class="j-kind"><span class="dow-chip sm">${dowOf(it.date)}</span>${esc(KIND[it.kind] || it.kind)}</span><span class="j-date">${m}.${d}</span></span></span>
+        <span class="j-foot"><span class="j-kind">${dowOf(it.date)}・${esc(KIND[it.kind] || it.kind)}</span><span class="j-date">${m}.${d}</span></span></span>
         <span class="art"><img src="${esc(it.art)}" alt="" loading="${lazy}" decoding="async"></span>`;
     })();
 
@@ -123,7 +123,7 @@ ISSUES.forEach((it, i) => {
       <div class="head">
         <div class="meta">
           <div class="row d"><span class="date">${y}.${m}.${d}</span></div>
-          <div class="row k"><span class="dow-chip">${dowOf(it.date)}</span><span class="kind">${esc(KIND[it.kind] || it.kind)}</span></div>
+          <div class="row k"><span class="kind">${dowOf(it.date)}・${esc(KIND[it.kind] || it.kind)}</span></div>
         </div>
         <h2 id="h${i}"><span class="cnd">${esc(it.title)}</span></h2>
         <img class="art-v" src="${esc(it.ornament)}" alt="" loading="${lazy}" decoding="async">
@@ -241,7 +241,7 @@ if (issueNav) {
     const a = document.createElement("a");
     a.href = "#"; a.dataset.kind = it.kind; a.dataset.date = it.date;
     const [y, m, d] = it.date.split("-");
-    a.innerHTML = `<span class="nd"><span class="ndate">${y}.${m}.${d}</span> ・ <span class="dow-chip sm">${dowOf(it.date)}</span><span class="nkind">${esc(KIND[it.kind] || it.kind)}</span></span><span class="nt">${esc(it.title)}</span>`;
+    a.innerHTML = `<span class="nd"><span class="ndate">${y}.${m}.${d}</span></span><span class="nk">${dowOf(it.date)}・<span class="nkind">${esc(KIND[it.kind] || it.kind)}</span></span><span class="nt">${esc(it.title)}</span>`;
     a.addEventListener("click", e => {
       e.preventDefault();
       const el = document.querySelector(`.issue[data-date="${it.date}"]`);

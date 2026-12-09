@@ -3728,6 +3728,7 @@ body.owner .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto; }
   #issue-nav a .nd { display: block; font-family: var(--jp); font-size: 10.5px; letter-spacing: .08em; opacity: .75; }
   #issue-nav a .ndate { font-family: "Archivo Expanded", var(--jp); font-weight: 700; letter-spacing: -.036em; }
   #issue-nav a .nkind { font-weight: 700; letter-spacing: .14em; }
+  #issue-nav a .nk { display: block; font-family: var(--jp); font-size: 10.5px; letter-spacing: .08em; opacity: .75; margin-top: 1px; }
   #issue-nav a .nt { display: block; font-family: var(--serif); font-weight: 900; font-size: 13px; line-height: 1.45; letter-spacing: -.02em; margin-top: 2px; --sx: .82; width: calc(100% / var(--sx)); transform: scaleX(var(--sx)); transform-origin: 0 0; }
   #issue-nav a:hover { color: var(--ink); }
   #issue-nav a.on { color: var(--ink); border-left-color: var(--ink); }
