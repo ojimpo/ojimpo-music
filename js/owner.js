@@ -6,7 +6,7 @@
    ============================================================ */
 const FB_API = (window.OJIMPO_SITE && window.OJIMPO_SITE.feedbackEndpoint) || "/api/feedback";
 let fbMine = [];            // 自分の感想（サーバから取得した全件）
-let fbCtx = null;           // いま開いているシートの対象 { date, track }（track=null は号全体）
+let fbCtx = null;           // いま開いているシートの対象 { id, date, track }（track=null は号全体）
 
 const fbSheet = document.getElementById("fb-sheet");
 const fbCtxEl = document.getElementById("fb-ctx");
@@ -16,22 +16,26 @@ const fbText = fbForm.elements.text;
 const fbStatus = document.getElementById("fb-status");
 document.getElementById("fb-close").innerHTML = ICON.close;
 
-const fbFor = (date, track) => fbMine.filter(e => e.issueDate === date && (e.trackIndex ?? null) === track);
+/* 感想の照合は issueId 優先。issueId の無い旧データは、その号の date＋trackIndex で照合する */
+const fbFor = (id, track) => {
+  const iss = issueOf(id), d = iss ? iss.date : id;
+  return fbMine.filter(e => (e.issueId ? e.issueId === id : e.issueDate === d) && (e.trackIndex ?? null) === track);
+};
 const npNorm = s => (s || "").toLowerCase().replace(/[\s　・'"’“”「」『』（）()\[\]【】.,、。!！?？:：;；\-–—~〜]/g, "");
 const fbForFree = (title, artist) => fbMine.filter(e => !e.issueDate && npNorm(e.trackTitle) === npNorm(title) && npNorm(e.trackArtist || "") === npNorm(artist || ""));
 
 function fbPaint() {
   document.querySelectorAll(".issue").forEach(el => {
-    const d = el.dataset.date;
+    const id = el.dataset.id;
     el.querySelectorAll(".tracks").forEach(ol => ol.querySelectorAll("li").forEach((li, k) => {
       const b = li.querySelector(".fb-btn"); if (!b) return;
-      const n = fbFor(d, k).length;
+      const n = fbFor(id, k).length;
       b.classList.toggle("has", n > 0);
       b.innerHTML = ICON.comment + (n ? `<span class="fb-n">${n}</span>` : "");
     }));
     const ib = el.querySelector(".fb-issue-btn");
     if (ib) {
-      const n = fbFor(d, null).length;
+      const n = fbFor(id, null).length;
       ib.classList.toggle("has", n > 0);
       ib.innerHTML = ICON.comment + (n ? `<span class="fb-n">${n}</span>` : "");
     }
@@ -39,7 +43,7 @@ function fbPaint() {
 }
 
 function fbRenderList() {
-  const es = fbCtx.free ? fbForFree(fbCtx.title, fbCtx.artist) : fbFor(fbCtx.date, fbCtx.track);
+  const es = fbCtx.free ? fbForFree(fbCtx.title, fbCtx.artist) : fbFor(fbCtx.id, fbCtx.track);
   fbList.innerHTML = es.map(e =>
     `<div class="fb-item"><time>${esc(String(e.ts).slice(0, 10))} ${esc(String(e.ts).slice(11, 16))}</time>${esc(e.text)}</div>`).join("");
 }
@@ -52,8 +56,8 @@ function fbRowEl(li) {
 }
 /* 曲の対象表示はカタログの曲行そのものを複製して使う（フォント・体裁を完全一致させる）。
    感想ボタンは除き、リンクは誤タップで下書きを失わないよう表示だけにする */
-function fbCtxRow(date, track) {
-  const issueEl = document.querySelector('.issue[data-date="' + date + '"]');
+function fbCtxRow(id, track) {
+  const issueEl = document.querySelector('.issue[data-id="' + id + '"]');
   const list = issueEl && issueEl.querySelectorAll(".tracks")[0];
   const src = list && list.children[track];
   if (!src) return null;
@@ -68,11 +72,11 @@ function fbCtxIssue(it, date) {
   li.innerHTML = `<span class="tk" aria-hidden="true"><span class="num">号</span></span><span class="tl"><span class="t"><b>${esc(it.title)}</b><small>${esc(date)} の号全体への感想</small></span></span>`;
   return fbRowEl(li);
 }
-function fbOpen(date, track) {
-  const it = issueOf(date); if (!it) return;
-  fbCtx = { date, track };
+function fbOpen(id, track) {
+  const it = issueOf(id); if (!it) return;
+  fbCtx = { id, date: it.date, track };
   fbCtxEl.innerHTML = "";
-  const row = track == null ? fbCtxIssue(it, date) : fbCtxRow(date, track);
+  const row = track == null ? fbCtxIssue(it, it.date) : fbCtxRow(id, track);
   if (row) fbCtxEl.appendChild(row);
   else if (track != null) { const t = it.tracks[track]; fbCtxEl.innerHTML = `<b>${esc(t.title)}</b><small>${esc(t.artist)}</small>`; }
   fbRenderList(); fbStatus.textContent = "";
@@ -104,11 +108,11 @@ feed.addEventListener("click", e => {
   const tb = e.target.closest(".fb-btn");
   if (tb) {
     const ol = tb.closest(".tracks"), li = tb.closest("li");
-    fbOpen(tb.closest(".issue").dataset.date, [...ol.querySelectorAll("li")].indexOf(li));
+    fbOpen(tb.closest(".issue").dataset.id, [...ol.querySelectorAll("li")].indexOf(li));
     return;
   }
   const ib = e.target.closest(".fb-issue-btn");
-  if (ib) fbOpen(ib.closest(".issue").dataset.date, null);
+  if (ib) fbOpen(ib.closest(".issue").dataset.id, null);
 });
 
 fbForm.addEventListener("submit", async e => {
@@ -122,14 +126,14 @@ fbForm.addEventListener("submit", async e => {
     const r = await fetch(FB_API + "/", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify(fbCtx.free
-        ? { issueDate: null, trackIndex: null, trackTitle: fbCtx.title, trackArtist: fbCtx.artist, text }
-        : { issueDate: fbCtx.date, trackIndex: fbCtx.track, text })
+        ? { issueId: null, issueDate: null, trackIndex: null, trackTitle: fbCtx.title, trackArtist: fbCtx.artist, text }
+        : { issueId: fbCtx.id, issueDate: fbCtx.date, trackIndex: fbCtx.track, text })
     });
     if (!r.ok) throw new Error(r.status);
     const j = await r.json();
     fbMine.push(fbCtx.free
-      ? { id: j.id, ts: new Date().toISOString(), issueDate: null, trackIndex: null, trackTitle: fbCtx.title, trackArtist: fbCtx.artist, text, processed: false }
-      : { id: j.id, ts: new Date().toISOString(), issueDate: fbCtx.date, trackIndex: fbCtx.track, text, processed: false });
+      ? { id: j.id, ts: new Date().toISOString(), issueId: null, issueDate: null, trackIndex: null, trackTitle: fbCtx.title, trackArtist: fbCtx.artist, text, processed: false }
+      : { id: j.id, ts: new Date().toISOString(), issueId: fbCtx.id, issueDate: fbCtx.date, trackIndex: fbCtx.track, text, processed: false });
     fbText.value = ""; fbRenderList(); fbPaint();
     fbStatus.textContent = "送信しました。次の定期便で取り込まれます。";
   } catch (_) {
@@ -183,20 +187,20 @@ function npInit() {
       const iss = ISSUES.find(x => (x.url || "").includes("/playlist/" + np.playlistId));
       if (iss) {
         const k = iss.tracks.findIndex(tr => trackIdOf(tr) === np.spotifyId);
-        if (k >= 0) return { date: iss.date, idx: k };
+        if (k >= 0) return { id: iss.id, date: iss.date, idx: k };
       }
     }
     if (np.spotifyId) {
       for (const it of ISSUES) {
         const k = it.tracks.findIndex(tr => trackIdOf(tr) === np.spotifyId);
-        if (k >= 0) return { date: it.date, idx: k };
+        if (k >= 0) return { id: it.id, date: it.date, idx: k };
       }
     }
     const t = npNorm(np.title), a = npNorm(np.artist);
     if (!t) return null;
     for (const it of ISSUES) {
       const k = it.tracks.findIndex(tr => npNorm(tr.title) === t && (!a || npNorm(tr.artist).includes(a) || a.includes(npNorm(tr.artist))));
-      if (k >= 0) return { date: it.date, idx: k };
+      if (k >= 0) return { id: it.id, date: it.date, idx: k };
     }
     return null;
   };
@@ -215,7 +219,7 @@ function npInit() {
         if (j.spotifyId) {
           setLike(j.spotifyId, j.saved);
         } else if (npMatch) {
-          const iss = ISSUES.find(x => x.date === npMatch.date);
+          const iss = ISSUES.find(x => x.id === npMatch.id);
           const sid = iss ? trackIdOf(iss.tracks[npMatch.idx]) : null;
           if (sid) fetch(FB_API + "/saved?ids=" + sid).then(r => r.json()).then(g => {
             if (key === npKey && g && g.ok && sid in (g.saved || {})) setLike(sid, g.saved[sid]);
@@ -230,7 +234,7 @@ function npInit() {
   };
   fbBtn.addEventListener("click", () => {
     if (!npCur) return;
-    if (npMatch) fbOpen(npMatch.date, npMatch.idx); else fbOpenFree(npCur);
+    if (npMatch) fbOpen(npMatch.id, npMatch.idx); else fbOpenFree(npCur);
   });
   poll();
   setInterval(poll, 30000);

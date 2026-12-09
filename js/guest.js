@@ -26,11 +26,11 @@ function gsVisibleIssue() {
     if (px > bestPx) { bestPx = px; best = el; bestH = r.height; }
   }
   if (!best) return null;
-  const idx = ISSUES.findIndex(i => i.date === best.dataset.date);
+  const idx = ISSUES.findIndex(i => i.id === best.dataset.id);
   if (idx < 0) return null;
   const it = ISSUES[idx];
   return {
-    date: it.date, kind: it.kind, kindLabel: KIND[it.kind] || it.kind, title: it.title,
+    id: it.id, date: it.date, kind: it.kind, kindLabel: KIND[it.kind] || it.kind, title: it.title,
     index: idx + 1, total: ISSUES.length,   // 通し番号（data/issues.js の並び＝新しい順、1 始まり）
     visibleRatio: +(bestPx / Math.min(vh, bestH)).toFixed(2)   // 1 に近いほど、その号が画面を占めていた
   };

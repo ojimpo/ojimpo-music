@@ -12,6 +12,7 @@ const DISC = '<svg class="disc" viewBox="0 0 12 12" fill="none" stroke="currentC
 // 号データの正規化：省略された項目を埋める
 const ISSUES = window.OJIMPO_ISSUES.map(it => ({
   ...it,
+  id: it.id || it.date,
   jacket: it.jacket || null,
   bg: it.bg || { wide: it.art, tall: it.art },
   ornament: it.ornament || ASSET_ORNAMENT,
@@ -20,16 +21,18 @@ const ISSUES = window.OJIMPO_ISSUES.map(it => ({
 }));
 {
   const seen = new Set();
-  ISSUES.forEach(it => { if (seen.has(it.date)) console.warn("ojimpo: date が重複しています", it.date); seen.add(it.date); });
+  ISSUES.forEach(it => { if (seen.has(it.id)) console.warn("ojimpo: id が重複しています", it.id); seen.add(it.id); });
 }
 
 const feed = document.getElementById("feed");
-const issueOf = d => ISSUES.find(i => i.date === d);
+/* 号の識別は id（省略時は date と同一視）。date は表示専用で、同日に複数号があり得る */
+const issueOf = id => ISSUES.find(i => i.id === id);
+const issueIdOf = it => it.id || it.date;
 const DOW = ["日", "月", "火", "水", "木", "金", "土"];
 const dowOf = ds => DOW[new Date(ds + "T00:00:00Z").getUTCDay()];
 
 /* ---------- 聴取の記録（表示のみ・読み取り専用）：状態は data/issues.js の各号の heard: [聴いた曲の番号, …] から読む。無い号は全曲未聴 ---------- */
-const heardSet = d => new Set((issueOf(d).heard || []).filter(k => Number.isInteger(k)));
+const heardSet = id => new Set((issueOf(id).heard || []).filter(k => Number.isInteger(k)));
 
 /* ---------- 種別フィルタのチップ ---------- */
 document.getElementById("filters").innerHTML =
@@ -112,7 +115,7 @@ ISSUES.forEach((it, i) => {
   const [y, m, d] = it.date.split("-");
   const el = document.createElement("article");
   el.className = "issue";
-  el.dataset.kind = it.kind; el.dataset.date = it.date;
+  el.dataset.kind = it.kind; el.dataset.date = it.date; el.dataset.id = it.id;
   el.setAttribute("aria-labelledby", `h${i}`);
   const lazy = i ? "lazy" : "eager";
   el.innerHTML = `
@@ -173,7 +176,7 @@ ISSUES.forEach((it, i) => {
 
 /* ---------- 聴取進捗の表示（読み取り専用） ---------- */
 function paintHeard(el) {
-  const d = el.dataset.date, set = heardSet(d), n = set.size, tr = issueOf(d).tracks;
+  const id = el.dataset.id, set = heardSet(id), n = set.size, tr = issueOf(id).tracks;
   const done = n >= tr.length, part = n > 0 && !done;
   el.classList.toggle("heard", done);
   el.classList.toggle("part", part);
@@ -232,19 +235,19 @@ function markNavActive() {
   if (!issueNav) return;
   let cur = null;
   document.querySelectorAll(".issue:not([hidden])").forEach(el => {
-    if (el.getBoundingClientRect().top <= 200) cur = el.dataset.date;
+    if (el.getBoundingClientRect().top <= 200) cur = el.dataset.id;
   });
-  issueNav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.date === cur));
+  issueNav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.id === cur));
 }
 if (issueNav) {
   ISSUES.forEach(it => {
     const a = document.createElement("a");
-    a.href = "#"; a.dataset.kind = it.kind; a.dataset.date = it.date;
+    a.href = "#"; a.dataset.kind = it.kind; a.dataset.date = it.date; a.dataset.id = it.id;
     const [y, m, d] = it.date.split("-");
     a.innerHTML = `<span class="nd"><span class="ndate">${y}.${m}.${d}</span></span><span class="nk">${dowOf(it.date)}・<span class="nkind">${esc(KIND[it.kind] || it.kind)}</span></span><span class="nt">${esc(it.title)}</span>`;
     a.addEventListener("click", e => {
       e.preventDefault();
-      const el = document.querySelector(`.issue[data-date="${it.date}"]`);
+      const el = document.querySelector(`.issue[data-id="${it.id}"]`);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); /* ナビのスクロールは reduced-motion でもアニメーションさせる（2026-12-08 本人希望） */
     });
     issueNav.appendChild(a);
