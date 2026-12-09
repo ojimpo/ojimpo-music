@@ -116,7 +116,7 @@ ISSUES.forEach((it, i) => {
   el.innerHTML = `
     <div class="bg" aria-hidden="true"><picture>
       <source media="(orientation: portrait)" srcset="${esc(it.bg.tall)}">
-      <img src="${esc(it.bg.wide)}" alt="" loading="${lazy}" decoding="async"></picture></div>
+      <img${it.bgSharp ? ' class="sharp"' : ''} src="${esc(it.bg.wide)}" alt="" loading="${lazy}" decoding="async"></picture></div>
     <div class="panel glass">
       <div class="head">
         <div class="meta">
