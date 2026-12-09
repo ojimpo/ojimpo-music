@@ -11,6 +11,11 @@ consumes them and records consumed ids in /data/processed.json.
 Entries with issueDate=null are comments on tracks outside the catalog
 (e.g. whatever the owner is playing right now); they carry
 trackTitle/trackArtist instead.
+Entries may also carry issueId, the catalog's per-issue identifier
+(issueDate, or issueDate plus a suffix such as "2026-12-10-extra"),
+which disambiguates multiple issues published on the same date.
+issueDate is always stored alongside it, for readability and for
+legacy entries that predate issueId.
 GET /api/feedback/nowplaying proxies Last.fm user.getRecentTracks and
 reports the owner's currently playing track, if any.
 Canonical source: the ojimpo-music repo, feedback/app.py. The docker
@@ -37,6 +42,7 @@ PROCESSED = os.path.join(DATA_DIR, "processed.json")
 JST = timezone(timedelta(hours=9))
 LOCK = threading.Lock()
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+ISSUE_ID_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)*$")
 LASTFM_KEY = os.environ.get("LASTFM_API_KEY", "")
 LASTFM_USER = os.environ.get("LASTFM_USER", "")
 SPOTIFY_CLIENT_ID = os.environ.get("SPOTIFY_CLIENT_ID", "")
@@ -511,12 +517,19 @@ class Handler(BaseHTTPRequestHandler):
             self._json(400, {"ok": False, "error": "bad json"})
             return
         date = payload.get("issueDate")
+        issue_id = payload.get("issueId")
         track = payload.get("trackIndex")
         text = payload.get("text")
         title = payload.get("trackTitle")
         artist = payload.get("trackArtist")
         if date is not None and (not isinstance(date, str) or not DATE_RE.match(date)):
             self._json(400, {"ok": False, "error": "bad issueDate"})
+            return
+        if issue_id is not None and (not isinstance(issue_id, str)
+                                     or not ISSUE_ID_RE.match(issue_id)
+                                     or (date is not None and issue_id != date
+                                         and not issue_id.startswith(date + "-"))):
+            self._json(400, {"ok": False, "error": "bad issueId"})
             return
         if date is None and (not isinstance(title, str) or not title.strip() or len(title) > 300):
             self._json(400, {"ok": False, "error": "bad trackTitle"})
@@ -535,6 +548,7 @@ class Handler(BaseHTTPRequestHandler):
             "ts": datetime.now(JST).isoformat(timespec="seconds"),
             "email": self._email(),
             "issueDate": date,
+            "issueId": issue_id,
             "trackIndex": track,
             "text": text.strip(),
         }
