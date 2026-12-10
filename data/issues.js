@@ -27,7 +27,7 @@ window.OJIMPO_ISSUES = [
 id: "2026-12-10-extra",
 date: "2026-12-10", bgSharp: true,
 ornament: "assets/art/motif-2026-12-10-extra.png", kind: "request", title: "心にやさしい、安らぐテクノ",
-    heard: [0, 1, 2, 3],
+    heard: [0, 1, 2, 3, 4, 5, 6, 7, 8],
 art: "assets/covers/art-2026-12-10-extra.png?v=2",
 jacket: "assets/covers/jacket-2026-12-10-extra.jpg?v=2",
 bg: { wide: "assets/bg/bg-2026-12-10-extra-wide.jpg?v=2", tall: "assets/bg/bg-2026-12-10-extra-tall.jpg?v=2"},
