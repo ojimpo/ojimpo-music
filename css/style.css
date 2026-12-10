@@ -3476,6 +3476,8 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .info-l .x.a { display: inline-flex; align-items: center; gap: 5px; font-family: var(--text); font-weight: 500; letter-spacing: -.015em; color: var(--ink-2); }   /* アルバム名：レコード盤アイコン付き。日本語・欧文とも斜体にしない（2026-12-07 本人決定） */
 .info-l .x.a .disc { width: 11px; height: 11px; flex: none; opacity: .8; }
 .info-l .x { color: var(--ink-3); min-width: 0; }   /* 一言は情報行の続きに置く（短く保つ前提。長い欧文は自然に折り返す） */
+.gs-badge { display: flex; width: fit-content; align-items: center; gap: 4px; height: 20px; padding: 0 8px; margin-bottom: 5px; border-radius: 10px; white-space: nowrap; font-family: var(--text); font-weight: 700; font-size: 11px; line-height: 1.3; background: rgba(201,168,106,.16); box-shadow: inset 0 0 0 1px rgba(201,168,106,.5); color: #ecd9ac; }  /* Guest Selector 採用曲のバッジ（曲名の上。2026-12-11 本人決定） */
+.gs-badge svg { width: 10px; height: 10px; flex: none; }
 
 /* ---------- 聴取進捗（プレイリスト全体） ---------- */
 .prog { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; }

@@ -16,6 +16,7 @@
  * bg       : 背景専用画像 { wide: 横長画面用, tall: 縦長画面用 }。省略すると art で代用
  * ornament : 挿絵（線画ヴィネット）。白線の透過PNG。省略すると assets/art/vinyl.png
  * url      : Spotify のプレイリスト URL。省略すると Spotify の検索リンク
+ * guest    : 任意。Guest Selector 採用曲の投稿者名（文字列）。曲名の上に「Guest Selector by 名前」バッジが出る。空文字なら名前なしで「Guest Selector」のみ
  * heard    : 任意。聴取済みの曲番号（0始まり）の配列。表示専用（読み取り専用）で、無い号は全曲未聴。例 heard: [0, 1]
  * tracks   : [{ title, artist, year, country, album?, note?, url? }]。year が分からないときは null
  *            country は英語表記（Japan / USA / UK / Turkey 等）。album は収録アルバム名（レコード盤のアイコン付きで出る。『』は付けずそのまま書く。曲のアルバム名のときだけ album に入れる）、note はそれ以外の短い一言（豆知識・選曲の経緯など。和文15字程度）。どちらも省略可で、両方あれば album のあとに note が続く

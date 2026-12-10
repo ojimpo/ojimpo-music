@@ -65,7 +65,7 @@ function trackRows(it) {
     <li>
       <span class="tk" aria-hidden="true"><span class="num">${k + 1}</span>${ICON.check}</span>
       <a class="tl" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="${esc(t.title)} / ${esc(t.artist)} を開く">
-        <span class="t"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small>
+        <span class="t">${t.guest !== undefined ? `<span class="gs-badge">${ICON.pen}<span>Guest Selector${t.guest ? " by " + esc(t.guest) : ""}</span></span>` : ""}<b>${esc(t.title)}</b><small>${esc(t.artist)}</small>
           <span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">Unknown</span>`}<span class="c">${esc(t.country)}</span>${t.album ? `<span class="x a">${DISC}${esc(t.album)}</span>` : ""}${t.note ? `<span class="x">${esc(t.note)}</span>` : ""}</span></span>
         ${t.duration != null ? `<span class="dur">${fmtDur(t.duration)}</span>` : ""}<span class="go">${ICON.out}</span></a>
       <button class="fb-btn" type="button" aria-label="感想を書く">${ICON.comment}</button>
