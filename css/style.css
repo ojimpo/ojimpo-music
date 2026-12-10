@@ -3598,6 +3598,7 @@ footer { text-align: center; padding: 40px 16px calc(env(safe-area-inset-bottom)
 }
 @media (min-width: 900px) {
   .issue { padding: 13vh 40px 15vh; min-height: 86vh; display: grid; align-items: center; }
+  .issue.first-shown { padding-top: 56px; align-items: start; }
   .panel { max-width: 1000px; width: 100%; padding: 22px; }
   /* 左列はスリーブ（ジャケ＋盤が出る余地）。盤は出ると列間の余白に少し掛かる */
   .inner { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 36px; align-items: start; }
@@ -3717,8 +3718,8 @@ body.owner .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto; }
 .issue { scroll-margin-top: 148px; }
 #issue-nav { display: none; }
 @media (min-width: 1490px) {
-  #issue-nav { display: block; position: fixed; z-index: 40; top: 50%; transform: translateY(-50%);
-    left: calc((100vw - 1080px) / 2 - 184px); width: 168px; max-height: 78vh; overflow-y: auto;
+  #issue-nav { display: block; position: fixed; z-index: 40; top: 184px;
+    left: calc((100vw - 1080px) / 2 - 184px); width: 168px; max-height: calc(100vh - 212px); overflow-y: auto;
     scrollbar-width: thin; padding: 4px 0; overflow-x: clip; }
   #issue-nav a { display: block; padding: 8px 10px 8px 14px; color: var(--ink-2); text-decoration: none;
     border-left: 2px solid rgba(245, 244, 242, .14); transition: color .35s, border-left-color .35s; }
