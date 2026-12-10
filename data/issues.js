@@ -25,6 +25,7 @@
 window.OJIMPO_ISSUES = [
 {
 date: "2026-12-11", bgSharp: true,
+heard: [0],
 ornament: "assets/art/motif-2026-12-11.png?v=2", kind: "feature", title: "虹の町と、新しい標準",
 art: "assets/covers/art-2026-12-11.png",
 jacket: "assets/covers/jacket-2026-12-11.jpg",
