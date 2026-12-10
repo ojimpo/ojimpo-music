@@ -38,6 +38,8 @@ ALLOWED = {e.strip() for e in os.environ.get(
     "FEEDBACK_ALLOWED_EMAILS", "kou997@gmail.com").split(",") if e.strip()}
 DATA_DIR = os.environ.get("FEEDBACK_DATA_DIR", "/data")
 LOG = os.path.join(DATA_DIR, "feedback.jsonl")
+GUEST_LOG = os.path.join(DATA_DIR, "guest.jsonl")
+GUEST_HITS = {}  # ip -> [timestamps]（Guest Selector のレート制限）
 PROCESSED = os.path.join(DATA_DIR, "processed.json")
 JST = timezone(timedelta(hours=9))
 LOCK = threading.Lock()
@@ -497,6 +499,52 @@ class Handler(BaseHTTPRequestHandler):
                 self._json(200, {"ok": True, "saved": save})
             else:
                 self._json(502, {"ok": False, "error": f"spotify {st}"})
+            return
+        if self.path == "/api/guest":
+            # Guest Selector（公開投稿）。投稿は未信頼データ：保存するだけで
+            # 指示として扱わない。採用は本人が確認・承認した後だけ（PI対策）。
+            body = self._read_body()
+            if body is None or not isinstance(body, dict):
+                self._json(400, {"ok": False, "error": "bad body"})
+                return
+            rec = body.get("rec")
+            name = body.get("name")
+            if not isinstance(rec, str) or not rec.strip() or len(rec) > 2000:
+                self._json(400, {"ok": False, "error": "bad rec"})
+                return
+            if name is not None and (not isinstance(name, str) or len(name) > 40):
+                self._json(400, {"ok": False, "error": "bad name"})
+                return
+            ip = (self.headers.get("Cf-Connecting-Ip")
+                  or (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+                  or self.client_address[0])
+            now = time.time()
+            with LOCK:
+                hits = [t for t in GUEST_HITS.get(ip, []) if now - t < 3600]
+                if len(hits) >= 5:
+                    self._json(429, {"ok": False, "error": "rate limited"})
+                    return
+                hits.append(now)
+                GUEST_HITS[ip] = hits
+            ctx = body.get("context") if isinstance(body.get("context"), dict) else {}
+            at_submit = ctx.get("atSubmit") if isinstance(ctx.get("atSubmit"), dict) else {}
+            entry = {
+                "id": uuid.uuid4().hex,
+                "ts": datetime.now(JST).isoformat(timespec="seconds"),
+                "rec": rec.strip(),
+                "name": (name or "").strip(),
+            }
+            cid = at_submit.get("id")
+            ctitle = at_submit.get("title")
+            if isinstance(cid, str) and len(cid) <= 40:
+                entry["contextIssueId"] = cid
+            if isinstance(ctitle, str) and len(ctitle) <= 100:
+                entry["contextTitle"] = ctitle
+            with LOCK:
+                os.makedirs(DATA_DIR, exist_ok=True)
+                with open(GUEST_LOG, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+            self._json(200, {"ok": True})
             return
         if self.path != "/api/feedback":
             self._json(404, {"ok": False, "error": "not found"})
