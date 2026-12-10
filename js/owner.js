@@ -248,6 +248,7 @@ function npInit() {
     if (!r.ok) return;
     const j = await r.json();
     if (!j.ok) return;
+    try { localStorage.setItem("ojimpo-owner", "1"); } catch (e) {} /* 以後の表示を Umami 集計から外す目印 */
     document.body.classList.add("owner");
     const link = document.getElementById("admin-link");
     if (link) link.textContent = "管理者ログイン済み";
