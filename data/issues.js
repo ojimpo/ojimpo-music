@@ -25,12 +25,12 @@
 window.OJIMPO_ISSUES = [
 {
 date: "2026-12-11", bgSharp: true,
-ornament: "assets/art/motif-2026-12-11.png", kind: "feature", title: "虹の町と、新しい標準",
+ornament: "assets/art/motif-2026-12-11.png?v=2", kind: "feature", title: "虹の町と、新しい標準",
 art: "assets/covers/art-2026-12-11.png",
 jacket: "assets/covers/jacket-2026-12-11.jpg",
 bg: { wide: "assets/bg/bg-2026-12-11-wide.jpg", tall: "assets/bg/bg-2026-12-11-tall.jpg"},
 url: "https://open.spotify.com/playlist/7rVX6gBhIUKYCioCGbrqDo",
-lead: "本人リクエストのSUKISHA特集。kiki vivi lilyとの「Rainbow Town」（履歴128回）から、2026年の2週間ごとの連続リリース「New Standard」の最新曲まで、客演の声とファンクの手触りをたどる10曲・約38分。",
+lead: "本人リクエストのSUKISHA特集。「Rainbow Town」（履歴128回）から連続リリース「New Standard」の最新曲まで、客演の声とファンクをたどる10曲・約38分。",
 tracks: [
 { url: "https://open.spotify.com/track/5b6ZcC3q855F3Sv1rV9jsF",
 duration: 238, title: "Rainbow Town", artist: "SUKISHA, kiki vivi lily", year: 2019, country: "Japan", album: "Over the Rainbow", note: "履歴で128回"},
@@ -55,7 +55,7 @@ duration: 274, title: "All You Need Is FUNK (feat. 浪岡真太郎)", artist: "S
 ],
 more: {
 title: "虹の町と、新しい標準",
-intro: "2026-11-30受付の本人リクエスト「今週の特集はSukishaでたのむ」。アナドル・ロックに譲って繰り越しになっていた枠を、ここで実施する。SUKISHAはシンガー／トラックメイカーの池澤寛行によるプロジェクトで、作詞・作曲・編曲・演奏・ミックス・マスタリングまでを基本的に一人で完結させる。2026年は2週間に1曲の連続リリース企画「New Standard」が進行中で、旧来の代表曲に代わる新しい定番を作ろうとしている。その現在地を、本人の聴取履歴の足場からたどる10曲。",
+intro: "2026.11.30受付の本人リクエスト「今週の特集はSukishaでたのむ」。アナドル・ロックに譲って繰り越しになっていた枠を、ここで実施する。SUKISHAはシンガー／トラックメイカーの池澤寛行によるプロジェクトで、作詞・作曲・編曲・演奏・ミックス・マスタリングまでを基本的に一人で完結させる。2026年は2週間に1曲の連続リリース企画「New Standard」が進行中で、旧来の代表曲に代わる新しい定番を作ろうとしている。その現在地を、本人の聴取履歴の足場からたどる10曲。",
 body: [
 "## 虹の町は、もう定番になっている",
 "冒頭の{0}は、2018年の企画で最優秀賞を取り、2019年のコラボアルバム『Over the Rainbow』に収まった、kiki vivi lilyとの代表曲。ジャジーなキーボードと跳ねるベースラインの上に、kiki vivi lilyの軽い歌声が乗るネオ・シティポップで、本人の履歴では128回・111日にわたって聴かれている、SUKISHAの曲の中で突出した定番。12月8日にも再生があり、過去の曲というより今も現役の足場として置く。",
