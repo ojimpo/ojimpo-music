@@ -24,6 +24,53 @@
  */
 window.OJIMPO_ISSUES = [
 {
+date: "2026-12-11", bgSharp: true,
+ornament: "assets/art/motif-2026-12-11.png", kind: "feature", title: "虹の町と、新しい標準",
+art: "assets/covers/art-2026-12-11.png",
+jacket: "assets/covers/jacket-2026-12-11.jpg",
+bg: { wide: "assets/bg/bg-2026-12-11-wide.jpg", tall: "assets/bg/bg-2026-12-11-tall.jpg"},
+url: "https://open.spotify.com/playlist/7rVX6gBhIUKYCioCGbrqDo",
+lead: "本人リクエストのSUKISHA特集。kiki vivi lilyとの「Rainbow Town」（履歴128回）から、2026年の2週間ごとの連続リリース「New Standard」の最新曲まで、客演の声とファンクの手触りをたどる10曲・約38分。",
+tracks: [
+{ url: "https://open.spotify.com/track/5b6ZcC3q855F3Sv1rV9jsF",
+duration: 238, title: "Rainbow Town", artist: "SUKISHA, kiki vivi lily", year: 2019, country: "Japan", album: "Over the Rainbow", note: "履歴で128回"},
+{ url: "https://open.spotify.com/track/68IM1E6gBT2s7b5G8rc8Qc",
+duration: 281, title: "Blue in Green", artist: "SUKISHA, kiki vivi lily", year: 2019, country: "Japan", album: "Over the Rainbow", note: "履歴で44回"},
+{ url: "https://open.spotify.com/track/2YguBhIVwAOFt708bJlbkM",
+duration: 242, title: "Pink Jewelry Dream", artist: "SUKISHA, kiki vivi lily", year: 2019, country: "Japan", album: "Over the Rainbow", note: "履歴で30回"},
+{ url: "https://open.spotify.com/track/3b2frYNSBci8eM85TYbLUj",
+duration: 246, title: "表情筋", artist: "SUKISHA, kojikoji", year: 2020, country: "Japan", album: "表情筋", note: "履歴で9回"},
+{ url: "https://open.spotify.com/track/75H1Ufaw0bGUuKzgn2w2Df",
+duration: 184, title: "おうちであそぼう (feat. Michael Kaneko)", artist: "SUKISHA", year: 2020, country: "Japan", album: "Just Chilling at Home", note: "履歴で9回"},
+{ url: "https://open.spotify.com/track/4vVX2zUT8pZ5MTaEnPds5g",
+duration: 243, title: "Sunshine", artist: "SUKISHA", year: 2025, country: "Japan", album: "Art of Dazzling Swirl", note: "履歴で5回"},
+{ url: "https://open.spotify.com/track/0n97CEnfyl9kgma5iXuPnr",
+duration: 190, title: "導火線", artist: "SUKISHA, 楓", year: 2026, country: "Japan", note: "2026年の連続リリース"},
+{ url: "https://open.spotify.com/track/2LpbW0q33kSqhb42WBksti",
+duration: 210, title: "おとぎばなし", artist: "SUKISHA, 楓", year: 2026, country: "Japan", note: "昨日1回再生"},
+{ url: "https://open.spotify.com/track/3A7aYlARmrSAiQGXH35rrd",
+duration: 182, title: "HELP ME!!", artist: "SUKISHA, 楓", year: 2026, country: "Japan", note: "11月20日発売"},
+{ url: "https://open.spotify.com/track/3ScGh3Hpy12OwWqlCMoVcK",
+duration: 274, title: "All You Need Is FUNK (feat. 浪岡真太郎)", artist: "SUKISHA", year: 2026, country: "Japan", note: "12月4日発売・未聴"}
+],
+more: {
+title: "虹の町と、新しい標準",
+intro: "2026-11-30受付の本人リクエスト「今週の特集はSukishaでたのむ」。アナドル・ロックに譲って繰り越しになっていた枠を、ここで実施する。SUKISHAはシンガー／トラックメイカーの池澤寛行によるプロジェクトで、作詞・作曲・編曲・演奏・ミックス・マスタリングまでを基本的に一人で完結させる。2026年は2週間に1曲の連続リリース企画「New Standard」が進行中で、旧来の代表曲に代わる新しい定番を作ろうとしている。その現在地を、本人の聴取履歴の足場からたどる10曲。",
+body: [
+"## 虹の町は、もう定番になっている",
+"冒頭の{0}は、2018年の企画で最優秀賞を取り、2019年のコラボアルバム『Over the Rainbow』に収まった、kiki vivi lilyとの代表曲。ジャジーなキーボードと跳ねるベースラインの上に、kiki vivi lilyの軽い歌声が乗るネオ・シティポップで、本人の履歴では128回・111日にわたって聴かれている、SUKISHAの曲の中で突出した定番。12月8日にも再生があり、過去の曲というより今も現役の足場として置く。",
+"{1}は同じアルバムから、イーブンビートで身体が揺れるほうの一曲。履歴44回・42日。{2}はドリーミーな質感のほうで、履歴30回・24日。3曲並べると、SUKISHAの作るグルーヴと、客演の声が曲の色を決めるという、この人の音楽の基本形が見える。歌が前面で主張しすぎず、伴奏の手触りと一緒に聴かせるバランスが一貫している。",
+"## 家の中のグルーヴ",
+"{3}はkojikojiを迎えた2020年のシングル。タイトルの脱力感そのままに、ゆるいファンクの上で言葉が転がる。履歴9回。{4}はMichael Kanekoをフィーチャーした、2020年のアルバム『Just Chilling at Home』の一曲で、家で過ごす時間のための軽いグルーヴ。履歴9回。どちらも保存済みで、この時期のSUKISHAが「部屋の中の音楽」として聴かれてきたことが分かる並びになっている。",
+"{5}は2025年のアルバム『Art of Dazzling Swirl』の冒頭曲。スタジオに観客を入れてリアルタイム録音された作品で、打ち込みの精密さよりも演奏の熱が前に出る。履歴5回。ここまでが足場で、後半は2026年の現在へ跳ぶ。",
+"## 2週間ごとに、新しい標準を",
+"2026年のSUKISHAは、2週間に1曲の連続リリース「New Standard」を続けている。Real Soundの紹介では、清竜人を迎えた「きみに夢中さ」が第18弾とされ、11月20日発売の{8}の時点で22曲目に届いている計算になる。旧来の定番に代わる新しい代表曲群を作る、という企画の狙い自体が面白い。定番は聴き手が時間をかけて作るものだという前提を、作り手の側から更新しにいっている。",
+"その中から、楓との組み合わせを3曲並べた。{6}は履歴4回で保存済み、{7}は昨日12月10日に1回再生されたばかり、{8}は11月20日発売で履歴2回。楓は2026年の連続リリースで複数回登場する客演で、甘い歌声とSUKISHAのファンクな伴奏の相性が、この企画の推進力になっているという評価もある。{8}はその中でも速くてエネルギッシュなほうで、歌い回しにラップの要素も混じる。",
+"締めの{9}は12月4日発売の最新曲で、浪岡真太郎を迎えたファンク。履歴上はまだ未聴で、ここが今回の探索の先端になる。「Rainbow Town」から7年、客演の声と自分のグルーヴで曲の色を決める作り方は変わらないまま、出す速度と量が変わった。その変化を、定番の側から新しい標準の側へ歩いて聴く10曲。"
+]
+}
+},
+{
 id: "2026-12-10-extra",
 date: "2026-12-10", bgSharp: true,
 ornament: "assets/art/motif-2026-12-10-extra.png", kind: "request", title: "心にやさしい、安らぐテクノ",
