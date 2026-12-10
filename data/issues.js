@@ -24,6 +24,63 @@
  */
 window.OJIMPO_ISSUES = [
 {
+id: "2026-12-11-extra",
+date: "2026-12-11", bgSharp: true,
+ornament: "assets/art/motif-2026-12-11-extra.png", kind: "request", title: "常磐線が止まった朝の徒歩4.6km",
+art: "assets/covers/art-2026-12-11-extra.png",
+jacket: "assets/covers/jacket-2026-12-11-extra.jpg",
+bg: { wide: "assets/bg/bg-2026-12-11-extra-wide.jpg", tall: "assets/bg/bg-2026-12-11-extra-tall.jpg"},
+url: "https://open.spotify.com/playlist/5vyEWnYgUbqpTwbp14Y8PA",
+lead: "亀有の人身事故で常磐線各駅停車が止まった金曜の朝、綾瀬から金町まで4.6km・約1時間を歩くための14曲。歩く速さに寄せた定番と近況を、到着の『みなと』まで歩き切る。",
+tracks: [
+{ url: "https://open.spotify.com/track/3L7ISJTvKx56uhsF28aJ4p",
+duration: 228, title: "きらり", artist: "Fujii Kaze", year: 2022, country: "Japan", album: "LOVE ALL SERVE ALL", note: "歩き出しの一曲目"},
+{ url: "https://open.spotify.com/track/3P2aSkjcbUYbcYr13EFE8n",
+duration: 271, title: "空も飛べるはず", artist: "SPITZ", year: 1994, country: "Japan", album: "CYCLE HIT 1991-1997 Spitz Complete Single Collection", note: "1994年のシングル"},
+{ url: "https://open.spotify.com/track/734EMcGt57JKYQzejY1uGQ",
+duration: 192, title: "Sad number", artist: "Laura day romance", year: 2019, country: "Japan", album: "Sad number/ランドリー"},
+{ url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1",
+duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica"},
+{ url: "https://open.spotify.com/track/1KNtWqY7PTkDywG27CKYT6",
+duration: 292, title: "Cakes", artist: "Homecomings", year: 2019, country: "Japan", album: "Cakes"},
+{ url: "https://open.spotify.com/track/4Q3exidwhXA6YNtEiikmtw",
+duration: 330, title: "エイプリルブルー", artist: "AprilBlue", year: 2019, country: "Japan", album: "Blue Peter"},
+{ url: "https://open.spotify.com/track/51PO4Pg1WoBo717fvkKmJm",
+duration: 245, title: "残ってる", artist: "Kayoko Yoshizawa", year: 2018, country: "Japan", album: "女優姉妹"},
+{ url: "https://open.spotify.com/track/09QWfvBCi7tzKvyCUnRsUr",
+duration: 325, title: "そなちね", artist: "Tempalay", year: 2019, country: "Japan", album: "21世紀より愛をこめて"},
+{ url: "https://open.spotify.com/track/4jDP4tLg9PXzstVrtOFVv3",
+duration: 224, title: "seasons", artist: "kurayamisaka", year: 2022, country: "Japan", album: "kimi wo omotte iru"},
+{ url: "https://open.spotify.com/track/4m7P0cmkECx4ClKV0VIAX4",
+duration: 198, title: "Synergy", artist: "Satoko Shibata", year: 2024, country: "Japan", album: "Your Favorite Things"},
+{ url: "https://open.spotify.com/track/59hVbgr8rfYkDbHfr8RcGI",
+duration: 152, title: "IRIS OUT", artist: "Kenshi Yonezu", year: 2025, country: "Japan", album: "IRIS OUT", note: "2025年のシングル"},
+{ url: "https://open.spotify.com/track/27udJcfu06TvbbOpgfxIlw",
+duration: 245, title: "金木犀の夜", artist: "Kinokoteikoku", year: 2018, country: "Japan", album: "タイム・ラプス"},
+{ url: "https://open.spotify.com/track/64Ce9XO5NHzgPiKZ71j9Rl",
+duration: 294, title: "Flavor Of Life", artist: "Hikaru Utada", year: 2007, country: "Japan", album: "HEART STATION", note: "2007年のシングル"},
+{ url: "https://open.spotify.com/track/2ntQxD8vf8suUCiRPzjNpv",
+duration: 271, title: "みなと", artist: "SPITZ", year: 2016, country: "Japan", album: "醒めない", note: "到着の締め"}
+],
+more: {
+title: "常磐線が止まった朝の徒歩4.6km",
+intro: "2026.12.11の朝、亀有駅の人身事故で常磐線各駅停車が運転見合わせになった。本人は綾瀬駅から金町の会社まで約4.6km・1時間ほどを歩くことにして、その徒歩用に発行を依頼した番外編。新しい曲の探索ではなく、歩く速さに合うテンポと、朝の頭に負担のない定番を中心に、14曲・約57分で到着までちょうど収まる長さに組んだ。",
+body: [
+"## 歩き出しは、明るいほうへ",
+"一曲目の{0}は、もとは自動車のCMソングとして書かれた藤井風の代表曲のひとつ。跳ねるピアノとファンク寄りのリズムの上に、力の抜けた歌が軽く乗る。止まった電車を待つか歩くかを決めた直後の、気持ちを切り替えるための一曲として置いた。続く{1}は1994年のスピッツのシングルで、疾走感のあるギターロック。タイトルどおり空へ抜けるような開放感があって、歩き始めの足取りを前に出す役割を担う。",
+"{2}はLaura day romanceの初期の代表曲で、透き通った歌声と清涼感のあるギターポップが持ち味。{3}はブランデー戦記の初期曲で、うねるベースラインと蓮月さんの歌の色気が前に出る、少しダークなグルーヴ。どちらも本人がライブで何度も聴いてきたアーティストで、歩きながら考え事をしなくて済む、身体に馴染んだ曲の並びになっている。",
+"## 亀有を過ぎて、中盤の景色",
+"{4}はHomecomingsの2019年のアルバム表題曲。穏やかなギターのアルペジオと畳野さんの柔らかい歌声が、冬の朝の光のような質感を作る。{5}はエイプリルブルーのバンド名を冠した一曲で、5分半の長尺の中でギターの層が少しずつ厚くなっていく。どちらも速さで引っ張る曲ではなく、歩幅に合わせて景色が流れていく中盤に置いた。",
+"{6}は吉澤嘉代子の『女優姉妹』収録曲で、物語性のある歌詞を、演劇的な抑揚のある歌唱で聴かせる彼女らしい一曲。{7}はTempalayの代表曲のひとつで、サイケデリックな質感のギターと、脱力した歌が不思議な浮遊感を作る。歩く単調さの中で、頭の中だけ少し遠くへ行ける2曲。",
+"## 後半は、少しだけ速度を上げる",
+"{8}はkurayamisakaの『kimi wo omotte iru』収録曲。轟音に寄るギターと、透明感のある歌声のコントラストがこのバンドの核で、季節の移ろいを歌うタイトルどおり、12月の朝の空気にも合う。{9}は柴田聡子の『Your Favorite Things』から。軽やかなリズムと、日常の言葉をそのまま歌にする彼女の作風が、歩く速度とよく噛み合う。",
+"{10}は2025年の米津玄師のシングルで、2分半に密度の高い展開を詰め込んだ、今回いちばん速くて新しい曲。金町が近づいてきたところで一度だけギアを上げる。{11}はきのこ帝国の『タイム・ラプス』収録曲で、シューゲイザー寄りのギターの壁と佐藤千亜妃の歌声が、夕方ではなく朝の帰り道のような切なさを作る。",
+"## 到着は、港で",
+"{12}は2007年の宇多田ヒカルのシングルで、ピアノとストリングスを基調にした、彼女のバラードの中でも特に長く愛されている一曲。歩き終わりが見えてきたところで、速度を落として呼吸を整える。締めの{13}はスピッツの『醒めない』収録曲で、船と港のイメージを歌う、穏やかで少し寂しい曲。電車が止まった朝の徒歩は、港に着くように終わる。14曲・約57分、4.6kmの道のりとほぼ同じ長さの番外編。"
+]
+}
+},
+{
 date: "2026-12-11", bgSharp: true,
 heard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
 ornament: "assets/art/motif-2026-12-11.png?v=2", kind: "feature", title: "虹の町と、新しい標準",
