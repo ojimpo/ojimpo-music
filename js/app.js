@@ -207,27 +207,54 @@ document.addEventListener("pointerleave", e => {
   const o = e.target.closest && e.target.closest(".open"); if (o) o.style.removeProperty("--mx");
 }, true);
 
-/* ---------- フィルタ ---------- */
-let kind = "all";
-function applyFilter() {
-  let n = 0;
+/* ---------- フィルタ＋ページ送り（1ページ8件・2026-12-10 本人決定） ---------- */
+const PAGE_SIZE = 8;
+let kind = "all", page = 1;
+function applyView(push) {
+  const list = ISSUES.filter(it => kind === "all" || it.kind === kind);
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if (page > pages) page = pages;
+  if (page < 1) page = 1;
+  const slice = new Set(list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE).map(it => it.id));
   document.querySelectorAll(".issue").forEach(el => {
-    const show = (kind === "all" || el.dataset.kind === kind);
-    el.hidden = !show; if (show) n++;
-    if (!show) hideDisc(el.querySelector(".sleeve"));
+    const show = slice.has(el.dataset.id);
+    el.hidden = !show;
+    if (!show && typeof hideDisc === "function") hideDisc(el.querySelector(".sleeve")); /* disc.js は app.js より後に読まれるため初期表示では未定義 */
   });
-  document.getElementById("empty").classList.toggle("show", n === 0);
-  document.querySelectorAll("#issue-nav a").forEach(a => { a.hidden = !(kind === "all" || a.dataset.kind === kind); });
+  document.getElementById("empty").classList.toggle("show", list.length === 0);
+  document.querySelectorAll("#issue-nav a").forEach(a => { a.hidden = !slice.has(a.dataset.id); });
+  const pager = document.getElementById("pager");
+  pager.hidden = pages <= 1;
+  document.getElementById("pg-cur").textContent = page;
+  document.getElementById("pg-total").textContent = pages;
+  document.getElementById("pg-prev").disabled = page <= 1;
+  document.getElementById("pg-next").disabled = page >= pages;
   markNavActive();
   const first = document.querySelector(".issue:not([hidden])");
   document.querySelectorAll(".issue").forEach(el => el.classList.toggle("first-shown", el === first));
+  if (push) history.pushState(null, "", page > 1 ? "/page/" + page : "/");
 }
+function goPage(n) { page = n; applyView(true); window.scrollTo({ top: 0, behavior: "auto" }); }
+document.getElementById("pg-prev").addEventListener("click", () => goPage(page - 1));
+document.getElementById("pg-next").addEventListener("click", () => goPage(page + 1));
+/* ページ番号はパス /page/N から読む（?p= は移行前の予備） */
+const pageFromURL = () => {
+  const m = /^\/page\/(\d+)\/?$/.exec(location.pathname);
+  if (m) return parseInt(m[1], 10);
+  const q = parseInt(new URLSearchParams(location.search).get("p"), 10);
+  return q > 0 ? q : 1;
+};
+addEventListener("popstate", () => {
+  page = pageFromURL();
+  applyView(false);
+  window.scrollTo({ top: 0, behavior: "auto" });
+});
 document.getElementById("filters").addEventListener("click", e => {
   const c = e.target.closest(".chip"); if (!c) return;
-  kind = c.dataset.kind;
+  kind = c.dataset.kind; page = 1;
   document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
   c.scrollIntoView({ inline: "nearest", block: "nearest", behavior: RM.matches ? "auto" : "smooth" });
-  applyFilter();
+  applyView(true);
 });
 /* ---------- 号ナビ（横長画面の左レール） ---------- */
 const issueNav = document.getElementById("issue-nav");
@@ -302,4 +329,18 @@ if (issueNav) {
   paintNavTone();
 }
 
-applyFilter(); /* 初期表示で先頭の号に first-shown を付ける */
+/* 初期表示：?p= と #号id を解決してから描く */
+{
+  page = pageFromURL();
+  let target = null;
+  if (location.hash.length > 1) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const idx = ISSUES.findIndex(it => it.id === id);
+    if (idx >= 0) { page = Math.floor(idx / PAGE_SIZE) + 1; target = id; }
+  }
+  applyView(false);
+  if (target) {
+    const el = document.querySelector(`.issue[data-id="${CSS.escape(target)}"]`);
+    if (el) el.scrollIntoView({ block: "start" });
+  }
+}

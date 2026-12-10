@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ojimpo music</title>
 <link rel="icon" type="image/svg+xml" href="/assets/icon/wave-ring.svg">
@@ -26,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=fd51eca">
+<link rel="stylesheet" href="css/style.css?v=f5f74f2">
 <!-- アクセス解析（Umami / self-host）。Cookie を使わないので同意バナーは要らない。
      ファイル名とパスは既定から変えてある（umami.js や /api/send は名前でブロックされる）。
      data-domains は本番ドメインだけを計測する指定（ローカルのプレビューや Tailscale 直アクセスで数字を汚さないため） -->
@@ -44,6 +45,11 @@
 <main id="feed"><noscript><p class="nojs glass">JavaScript を有効にしてください。</p></noscript></main>
 <nav id="issue-nav" aria-label="号一覧"></nav>
 <p class="empty glass" id="empty">該当なし</p>
+<nav id="pager" aria-label="ページ送り" hidden>
+  <button class="pg-btn" id="pg-prev" type="button">‹ 前へ</button>
+  <span class="pg-info"><b id="pg-cur">1</b> / <span id="pg-total">1</span></span>
+  <button class="pg-btn" id="pg-next" type="button">次へ ›</button>
+</nav>
 
 <button class="gs-fab" id="gs-fab" type="button" aria-haspopup="dialog" aria-controls="gs-sheet" aria-label="Guest Selector：おすすめを投稿する"></button>
 

@@ -65,3 +65,8 @@
 
 - Access のアプリ登録（対象パス /api/feedback*）は Zero Trust 管理画面側の設定で、DNS 専用 API トークンでは変更できない。
 - 注意：docker/ojimpo-music の nginx.conf は単一ファイルの bind mount。sed -i 等で inode が張り替わるとコンテナに反映されないので、編集したら ojimpo-music コンテナを再起動して裏取りする。
+
+
+## ページネーション（2026-12-10）
+- 一覧は1ページ8件（js/app.js の PAGE_SIZE）。ページURLはパス形 /page/N（1ページ目は /）。nginx 側で /page/N を index.html に書き換える設定が docker/ojimpo-music/nginx.conf にある（リポジトリ外なので消さないこと）。index.html の <base href="/"> が相対アセットの解決を担う。
+- 号ナビは現在のページの号だけを表示する。種別フィルタは絞った結果を1ページ目から数え直す。#号id のリンクはその号のページを開く。
