@@ -158,7 +158,7 @@ ISSUES.forEach((it, i) => {
         </button>
         <div class="more-body" id="m${i}"${i === 0 ? "" : " inert"}>
           <div class="more-in">
-            <div class="essay">${it.more.body.map(p => p.startsWith("## ") ? "<h4><span class=\"cnd\">" + esc(p.slice(3)) + "</span></h4>" : "<p>" + essayLine(it, p) + "</p>").join("")}</div>
+            <div class="essay">${it.more.body.map(p => p.startsWith("## ") ? "<h4><span class=\"cnd\">" + esc(p.slice(3)) + "</span></h4>" : "<p>" + essayLine(it, p) + "</p>").join("")}<div class="essay-end" aria-hidden="true"><img src="${esc(it.ornament)}" alt="" loading="lazy" decoding="async"></div></div>
             <div class="more-pl">
               <h3>プレイリスト<span class="pc"><span class="c-n">0</span> / ${it.tracks.length}${totalDur(it) != null ? ` ・ ${fmtDur(totalDur(it))}` : ""}</span></h3>
               <ol class="tracks">${trackRows(it)}</ol>
@@ -229,12 +229,28 @@ function applyView(push) {
   document.getElementById("pg-total").textContent = pages;
   document.getElementById("pg-prev").disabled = page <= 1;
   document.getElementById("pg-next").disabled = page >= pages;
+  const visible = [...document.querySelectorAll(".issue:not([hidden])")];
+  if (visible.length) visible[visible.length - 1].appendChild(pager);
   markNavActive();
+  clampNav();
   const first = document.querySelector(".issue:not([hidden])");
   document.querySelectorAll(".issue").forEach(el => el.classList.toggle("first-shown", el === first));
   if (push) history.pushState(null, "", page > 1 ? "/page/" + page : "/");
 }
 function goPage(n) { page = n; applyView(true); window.scrollTo({ top: 0, behavior: "auto" }); }
+/* ナビの上端＝パネル上端の線（184px）。ジャンプ時は対象パネルの上端をこの線に合わせる */
+const NAV_TOP = 184;
+function scrollToIssue(el, smooth) {
+  const panel = el.querySelector(".panel");
+  const y = panel.getBoundingClientRect().top + window.scrollY - NAV_TOP;
+  window.scrollTo({ top: Math.max(0, y), behavior: smooth ? "smooth" : "auto" });
+}
+/* 一番下までスクロールしたら、ナビの下端はフィードの末尾（最後の号の下端）で止める */
+function clampNav() {
+  if (!issueNav || !issueNav.offsetHeight) return;
+  const over = (NAV_TOP + issueNav.offsetHeight) - feed.getBoundingClientRect().bottom;
+  issueNav.style.transform = over > 0 ? `translateY(${-over}px)` : "";
+}
 document.getElementById("pg-prev").addEventListener("click", () => goPage(page - 1));
 document.getElementById("pg-next").addEventListener("click", () => goPage(page + 1));
 /* ページ番号はパス /page/N から読む（?p= は移行前の予備） */
@@ -275,14 +291,14 @@ if (issueNav) {
     a.addEventListener("click", e => {
       e.preventDefault();
       const el = document.querySelector(`.issue[data-id="${it.id}"]`);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); /* ナビのスクロールは reduced-motion でもアニメーションさせる（2026-12-08 本人希望） */
+      if (el) scrollToIssue(el, true); /* ナビのスクロールは reduced-motion でもアニメーションさせる（2026-12-08 本人希望） */
     });
     issueNav.appendChild(a);
   });
   let navTick = false;
   addEventListener("scroll", () => {
     if (navTick) return; navTick = true;
-    requestAnimationFrame(() => { markNavActive(); paintNavTone(); navTick = false; });
+    requestAnimationFrame(() => { markNavActive(); paintNavTone(); clampNav(); navTick = false; });
   }, { passive: true });
   /* 背景の明るさでナビの文字色を切り替える（板は敷かない、2026-12-08 本人希望）。
      ナビの裏にある号の背景画像を canvas でサンプリングして平均輝度を出し、
@@ -323,7 +339,7 @@ if (issueNav) {
     const light = issueNav.classList.contains("on-light");
     issueNav.classList.toggle("on-light", light ? L > 0.44 : L > 0.56);
   }
-  addEventListener("resize", paintNavTone);
+  addEventListener("resize", () => { paintNavTone(); clampNav(); });
   addEventListener("load", paintNavTone);
   setTimeout(paintNavTone, 1500);
   paintNavTone();
@@ -341,6 +357,6 @@ if (issueNav) {
   applyView(false);
   if (target) {
     const el = document.querySelector(`.issue[data-id="${CSS.escape(target)}"]`);
-    if (el) el.scrollIntoView({ block: "start" });
+    if (el) scrollToIssue(el, false);
   }
 }
