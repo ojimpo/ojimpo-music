@@ -3724,6 +3724,10 @@ body.owner .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto; }
 .pg-btn:disabled { opacity: .35; cursor: default; }
 .pg-info { font-family: var(--jp); font-size: 13px; color: var(--ink-2); letter-spacing: .1em; }
 .pg-info b { color: var(--ink); }
+#pager.on-light .pg-btn { color: rgba(22, 19, 14, .75); border-color: rgba(22, 19, 14, .35); }
+#pager.on-light .pg-btn:hover:not(:disabled) { color: #16130d; border-color: #16130d; }
+#pager.on-light .pg-info { color: rgba(22, 19, 14, .62); }
+#pager.on-light .pg-info b { color: #16130d; }
 .essay-end { text-align: center; margin-top: 1.4em; }
 .essay-end img { width: 30px; height: 30px; object-fit: contain; opacity: .85; }
 .issue > #pager { position: absolute; left: 0; right: 0; bottom: 5vh; z-index: 2; padding: 0 16px; }

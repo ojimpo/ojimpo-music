@@ -233,10 +233,42 @@ function applyView(push) {
   if (visible.length) visible[visible.length - 1].appendChild(pager);
   markNavActive();
   clampNav();
+  paintPagerTone();
   const first = document.querySelector(".issue:not([hidden])");
   document.querySelectorAll(".issue").forEach(el => el.classList.toggle("first-shown", el === first));
   if (push) history.pushState(null, "", page > 1 ? "/page/" + page : "/");
 }
+/* ページャーは地の上に直接乗るので、裏の背景の明るさで文字色を反転する（ナビと同じ方式） */
+const pagerCtx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+function paintPagerTone() {
+  const pager = document.getElementById("pager");
+  const host = pager.closest(".issue");
+  if (!host) { pager.classList.remove("on-light"); return; }
+  const img = host.querySelector(".bg img");
+  if (!img || !img.complete || !img.naturalWidth) return;
+  const pr = pager.getBoundingClientRect(), ir = img.getBoundingClientRect();
+  if (!pr.width || !ir.width) return;
+  const scale = Math.max(ir.width / img.naturalWidth, ir.height / img.naturalHeight);
+  const pos = getComputedStyle(img).objectPosition.split(/\s+/).map(v => parseFloat(v) / 100);
+  const px = isNaN(pos[0]) ? .5 : pos[0], py = isNaN(pos[1]) ? .5 : pos[1];
+  const offX = (ir.width - img.naturalWidth * scale) * px;
+  const offY = (ir.height - img.naturalHeight * scale) * py;
+  try {
+    pagerCtx.canvas.width = 8; pagerCtx.canvas.height = 8;
+    pagerCtx.drawImage(img,
+      (pr.left - ir.left - offX) / scale, (pr.top - ir.top - offY) / scale,
+      pr.width / scale, pr.height / scale, 0, 0, 8, 8);
+    const d = pagerCtx.getImageData(0, 0, 8, 8).data;
+    let lum = 0;
+    for (let i = 0; i < d.length; i += 4) lum += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+    const L = lum / 64 / 255;
+    const light = pager.classList.contains("on-light");
+    pager.classList.toggle("on-light", light ? L > 0.44 : L > 0.56);
+  } catch (e) { /* 読めない画像では現状のまま */ }
+}
+addEventListener("load", paintPagerTone);
+addEventListener("resize", paintPagerTone);
+setTimeout(paintPagerTone, 1500);
 function goPage(n) { page = n; applyView(true); window.scrollTo({ top: 0, behavior: "auto" }); }
 /* ナビの上端＝パネル上端の線（184px）。ジャンプ時は対象パネルの上端をこの線に合わせる */
 const NAV_TOP = 184;
