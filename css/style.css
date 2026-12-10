@@ -3729,7 +3729,7 @@ body.owner .tracks li { grid-template-columns: 30px minmax(0, 1fr) auto; }
 .issue > #pager { position: absolute; left: 0; right: 0; bottom: 5vh; z-index: 2; padding: 0 16px; }
 #issue-nav { display: none; }
 @media (min-width: 1490px) {
-  #issue-nav { display: block; position: fixed; z-index: 40; top: 184px;
+  #issue-nav { display: block; position: fixed; z-index: 10; top: 184px;
     left: calc((100vw - 1080px) / 2 - 184px); width: 168px; max-height: calc(100vh - 212px); overflow-y: auto;
     scrollbar-width: thin; padding: 4px 0; overflow-x: clip; }
   #issue-nav a { display: block; padding: 8px 10px 8px 14px; color: var(--ink-2); text-decoration: none;

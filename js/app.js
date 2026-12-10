@@ -248,7 +248,9 @@ function scrollToIssue(el, smooth) {
 /* 一番下までスクロールしたら、ナビの下端はフィードの末尾（最後の号の下端）で止める */
 function clampNav() {
   if (!issueNav || !issueNav.offsetHeight) return;
-  const over = (NAV_TOP + issueNav.offsetHeight) - feed.getBoundingClientRect().bottom;
+  const last = [...document.querySelectorAll(".issue:not([hidden])")].pop();
+  if (!last) return;
+  const over = (NAV_TOP + issueNav.offsetHeight) - last.querySelector(".panel").getBoundingClientRect().bottom;
   issueNav.style.transform = over > 0 ? `translateY(${-over}px)` : "";
 }
 document.getElementById("pg-prev").addEventListener("click", () => goPage(page - 1));
