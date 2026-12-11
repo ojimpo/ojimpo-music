@@ -157,7 +157,7 @@ function npInit() {
   likeBtn.setAttribute("aria-label", "Spotifyのライブラリに保存");
   const fbBtn = document.createElement("button");
   fbBtn.className = "np-fb"; fbBtn.type = "button"; fbBtn.hidden = true;
-  fbBtn.setAttribute("aria-label", "再生中の曲に感想を書く");
+  fbBtn.setAttribute("aria-label", "この曲に感想を書く");
   fbBtn.innerHTML = ICON.comment;
   bar.append(likeBtn, fbBtn);
   let npSid = null, npSaved = null, npKey = "";
@@ -209,8 +209,16 @@ function npInit() {
     try {
       const r = await fetch(FB_API + "/nowplaying");
       if (!r.ok) return;
-      const j = await r.json();
-      if (!j.playing) { npCur = null; npMatch = null; likeBtn.hidden = true; fbBtn.hidden = true; return; }
+      let j = await r.json();
+      if (!j.playing) {
+        // 停止中は帯に出ている「最後に聴いた曲」に対しても保存・感想ボタンを出す
+        // （2026-12-11 本人報告：Liked表示が消えた。従来は再生中だけの設計で、
+        // 停止後に再読み込みするとチェックだけ消え、感想ボタンはCSSの都合で残る不整合があった）
+        const pr = await fetch("/api/nowplaying").catch(() => null);
+        const pj = pr && pr.ok ? await pr.json().catch(() => null) : null;
+        if (!pj || !pj.title) { npCur = null; npMatch = null; npKey = ""; likeBtn.hidden = true; fbBtn.hidden = true; return; }
+        j = { playing: false, title: pj.title, artist: pj.artist || "", album: pj.album || "", spotifyId: null, saved: null };
+      }
       npCur = j; npMatch = findMatch(j);
       fbBtn.hidden = false;
       const key = (j.spotifyId || "") + "|" + j.title + "|" + j.artist;
