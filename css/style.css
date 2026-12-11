@@ -3088,7 +3088,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 }
 .filters::-webkit-scrollbar { display: none; }
 .chip {
-  position: relative; flex: none;
+  position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center;
   height: 30px; padding: 0 10px; border-radius: 999px; white-space: nowrap;
   font-family: var(--jp); font-size: 12.5px; font-weight: 500; color: var(--ink-2);
   transition: color .2s, background .25s, box-shadow .25s;
