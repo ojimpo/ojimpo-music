@@ -113,6 +113,7 @@ function tick(){
     e.a.vx += dx*f; e.a.vy += dy*f; e.b.vx -= dx*f; e.b.vy -= dy*f;
   }
   for (const n of nodes) {
+    if (n.pinned) continue;
     n.vx += (W/2 - n.x) * 0.0006 * alpha; n.vy += (H/2 - n.y) * 0.0006 * alpha;
     n.vx *= .82; n.vy *= .82; n.x += n.vx; n.y += n.vy;
   }
@@ -131,7 +132,7 @@ function draw(){
     const hot = selected && (e.a === selected || e.b === selected);
     ctx.strokeStyle = e.bridge ? `rgba(201,168,106,${hot ? .85 : .34})`
                                  : `rgba(232,226,212,${hot ? .5 : .05 + e.m * .10})`;
-    ctx.lineWidth = (hot ? 1.6 : .8) * devicePixelRatio;
+    ctx.lineWidth = (hot ? 1.6 : (e.satellite ? .5 + e.m * 1.6 : .8)) * devicePixelRatio;
     ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
   }
   const sorted = [...nodes].sort((a,b) => b.plays - a.plays);
@@ -149,7 +150,7 @@ function draw(){
       b.because.map(x => `${x.seed}（${x.match}）`).join(' × ') +
       `<br>強い線が ${b.strong_seeds} 組から来ている。</div>`;
   } else if (n.bridge) {
-      ctx.fillStyle = n.sure ? 'rgba(201,168,106,.85)' : 'rgba(201,168,106,.22)'; ctx.fill();
+      ctx.fillStyle = n.satellite ? `rgba(201,168,106,${.15 + n.match * .75})` : (n.sure ? 'rgba(201,168,106,.85)' : 'rgba(201,168,106,.22)'); ctx.fill();
       ctx.strokeStyle = '#c9a86a'; ctx.lineWidth = 1.4 * devicePixelRatio; ctx.stroke();
       ctx.beginPath(); ctx.arc(n.x, n.y, 2.2 * devicePixelRatio, 0, Math.PI*2);
       ctx.fillStyle = '#ecd9ac'; ctx.fill();
@@ -160,7 +161,7 @@ function draw(){
       ctx.font = `${(n.bridge ? 11 : 12) * devicePixelRatio}px "Hiragino Kaku Gothic ProN", sans-serif`;
       ctx.fillStyle = n.bridge ? 'rgba(236,217,172,.95)' : 'rgba(242,237,227,.82)';
       ctx.textAlign = 'center';
-      ctx.fillText(n.name, n.x, n.y - r - 5 * devicePixelRatio);
+      ctx.fillText(n.satellite ? `${n.name} ${Math.round(n.match*100)}` : n.name, n.x, n.y - r - 5 * devicePixelRatio);
     }
   }
 }
@@ -193,8 +194,9 @@ function spawnSatellites(n){
   const list = (neighborData[n.name] || []).filter(x => !byName[x.artist]).slice(0, 10);
   list.forEach((x, i) => {
     const a = i / Math.max(list.length,1) * Math.PI * 2;
-    const dist = (120 - x.match * 55) * devicePixelRatio;
-    const node = { name: x.artist, plays: x.plays, bridge: true, satellite: true, match: x.match, from: n.name, r: 5,
+    const dist = (215 - x.match * 140) * devicePixelRatio;
+    const node = { name: x.artist, plays: x.plays, bridge: true, satellite: true, match: x.match, from: n.name,
+      r: 2.5 + x.match * 6.5, pinned: true,
       x: n.x + Math.cos(a) * dist, y: n.y + Math.sin(a) * dist, vx: 0, vy: 0 };
     nodes.push(node); satellites.push(node);
     edges.push({a: node, b: n, m: x.match, bridge: true, satellite: true});
