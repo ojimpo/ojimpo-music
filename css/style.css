@@ -3425,7 +3425,8 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .tracks { list-style: none; margin-top: 18px; }
 .tracks li + li { border-top: 1px solid var(--hair); }
 /* 曲行：左に聴取状況の丸い表示（静的）、右に曲の本体（リンク） */
-.tracks li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: start; gap: 8px; padding: 7px 4px 7px 0; }
+/* 曲行の上下パディングは14px（2026-12-11 本人決定 S2：円中心合わせ後に詰まって見えたため、行間は変えず上下の余白だけ広げる） */
+.tracks li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: start; gap: 8px; padding: 14px 4px 14px 0; }
 .tracks .tl {
   display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: start; gap: 6px;
   padding: 1px 4px 1px 8px; margin: -1px 0; border-radius: 0;
