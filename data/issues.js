@@ -25,6 +25,54 @@
  */
 window.OJIMPO_ISSUES = [
 {
+id: "2026-12-11-extra-2",
+date: "2026-12-11", bgSharp: true,
+ornament: "assets/art/motif-2026-12-11-extra-2.png", kind: "request", title: "あいだにいる人たち",
+art: "assets/covers/art-2026-12-11-extra-2.png",
+jacket: "assets/covers/jacket-2026-12-11-extra-2.jpg",
+bg: { wide: "assets/bg/bg-2026-12-11-extra-2-wide.jpg", tall: "assets/bg/bg-2026-12-11-extra-2-tall.jpg"},
+url: "https://open.spotify.com/playlist/2BddeesKvTV0mI5V5kwUxF",
+lead: "好きな領地と領地のあいだに、まだ聴いていない人たちがいる。Discover Mapが見つけた候補10組を、なぜ好きそうなのかの根拠と一緒に一曲ずつ聴いてみる番外編。",
+tracks: [
+{ url: "https://open.spotify.com/track/7lncoC6OYbsvQIHItcDryl",
+duration: 289, title: "天使さん", artist: "rubens", year: 2024, country: "Japan", album: "天使さん", note: "tiny yawnの隣人"},
+{ url: "https://open.spotify.com/track/7tGBp2myJBSbzSSja17np0",
+duration: 215, title: "メトロポリタン", artist: "なきごと", year: 2023, country: "Japan", album: "NAKIGOTO,", note: "yonigeとLauraの間"},
+{ url: "https://open.spotify.com/track/0aaZG5azeJei81A2WptwC8",
+duration: 189, title: "拝啓、少年よ", artist: "Hump Back", year: 2018, country: "Japan", album: "拝啓、少年よ", note: "橋候補の常連"},
+{ url: "https://open.spotify.com/track/4ar4H8F1RB994QWHReqb1a",
+duration: 316, title: "Unreachable", artist: "yuragi", year: 2018, country: "Japan", album: "Still Dreaming, Still Deafening", note: "国内シューゲの要"},
+{ url: "https://open.spotify.com/track/6JkG5JP89A9QiVz4SyW68u",
+duration: 211, title: "鯨骨群衆", artist: "揺れるは幽霊", year: 2024, country: "Japan", album: "鯨骨群衆", note: "kurayamisakaの近傍"},
+{ url: "https://open.spotify.com/track/3mqX1yPWmXSm0ipVYxTB76",
+duration: 216, title: "惑星", artist: "a子", year: 2024, country: "Japan", album: "GENE", note: "DAOKOの隣人"},
+{ url: "https://open.spotify.com/track/4OCBHqtgfVt8q897xxVTCZ",
+duration: 213, title: "19才", artist: "ちゃくら", year: 2023, country: "Japan", album: "19才", note: "ブランデー戦記の隣"},
+{ url: "https://open.spotify.com/track/1uWfB7ztQBeUdItdo8tQfK",
+duration: 281, title: "future nova", artist: "School Food Punishment", year: 2010, country: "Japan", album: "future nova/after laughter", note: "橋候補の首位"},
+{ url: "https://open.spotify.com/track/3Q9Q02GrP0z93xH6vEzn5z",
+duration: 233, title: "想像の雨", artist: "siraph", year: 2016, country: "Japan", album: "siraph", note: "元SFPの2人がいる"},
+{ url: "https://open.spotify.com/track/3lGBvPUgO7MJltUnBlOpe9",
+duration: 221, title: "Mass Appeal", artist: "Gang Starr", year: 1994, country: "USA", album: "Hard To Earn", note: "ギャングスタ星座から"}
+],
+more: {
+title: "あいだにいる人たち",
+intro: "2026.12.11に公開したDiscover Mapは、再生履歴のアーティストを点、類似度とジャンルの重なりを線にして、好みの領地を描く地図。その地図で、重いお気に入り複数から強い線が来ている「これとこれが好きなら」の候補と、遠い領地同士の間にある橋候補を拾い、まだほとんど聴いていない10組を一曲ずつ集めた番外編。根拠は各曲の解説に書いた。",
+body: [
+"## これとこれが好きなら",
+"{0}は、tiny yawn（類似度1.00）とLaura day romance、kurayamisakaから同時に線が来ていたrubensの代表曲。2022年に東京で結成された4人組で、この曲は国内外で注目を集めた出世作。マス・ロック寄りの緻密なギターの絡みの上に、セレナさんの歌がまっすぐ乗る。{1}はyonige、Chilli Beans.、Laura day romanceの三方から呼ばれていたなきごとの代表曲で、2ピースとは思えない骨太なバンドサウンドと、水上えみりさんの言葉の切れ味が持ち味。{2}はSundae May Clubとyonige、クリープハイプの間にあるHump Backの看板曲で、橋候補としても何度も浮かんでいた一組。真っ直ぐなギターロックの疾走感は、領地の中心とは少し違う角度から刺さるはず。",
+"## シューゲのあいだ",
+"{3}は、kurayamisakaやFor Tracy Hydeなど国内シューゲ勢の近傍に何度も現れたyuragi（揺らぎ）の初期の代表曲。滋賀発の4人組で、轟音ギターの壁と透明なボーカルの対比は、きのこ帝国の領地と地続きのはずなのに、なぜか手が伸びていなかった一組。{4}はkurayamisakaとHammer Head Shark、tiny yawnの近傍にいた揺れるは幽霊。2024年に岡山で活動を始めたばかりのシューゲ／オルタナで、深海に沈んだ鯨の骨に群がる生き物を歌うタイトルどおり、静けさと轟音が同居する。",
+"## ポップのあいだ",
+"{5}は7Co、Mega Shinnosuke、DAOKOから線が来ていたa子のメジャーデビューシングル。ウィスパーボイスと緻密なトラックの組み合わせは、DAOKOの領地のすぐ隣にある。{6}はPeanut Buttersとブランデー戦記の近傍にいたちゃくらの初期曲。10代の終わりの焦燥をそのまま歌う、荒削りでまっすぐなギターロックで、ブランデー戦記をヘビロテしている今なら、隣の部屋の音として聴こえるはず。",
+"## 橋の上から",
+"{7}は橋候補の首位だったSchool Food Punishment。PollyとSpangle call Lilli lineという、離れた二つの領地の真ん中にいる。2010年のこの曲は、ピアノとエレクトロニカとポストロックが混ざる、時代を先取りした音。{8}はそのSchool Food Punishmentの元メンバー2人を含むsiraphの初期曲で、Spangle call Lilli lineとCeroの間という橋の位置も、系譜を思えば納得がいく。地図の線と実際の人のつながりが重なった一曲。",
+"## 最後は星座から",
+"締めの{9}は、The Notorious B.I.G.とCommonのあいだに浮かんでいたGang Starr。地図の端で四角形の星座みたいになっていた、あのヒップホップの未踏地からの一曲。DJ Premierのジャズ・サンプリングのビートにGuruのラップが乗る、1994年の古典。国内オルタナの大陸から遠く離れた星を、最後にひとつ拾って終わる。10組のうち何組が領地に取り込まれるかは、これからの再生が決める。"
+]
+}
+},
+{
 id: "2026-12-11-extra",
 date: "2026-12-11", bgSharp: true,
 ornament: "assets/art/motif-2026-12-11-extra.png", kind: "request", title: "常磐線が止まった朝の徒歩4.6km",
