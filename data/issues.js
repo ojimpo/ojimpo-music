@@ -33,7 +33,7 @@ jacket: "assets/covers/jacket-2026-12-11-extra.jpg",
 bg: { wide: "assets/bg/bg-2026-12-11-extra-wide.jpg", tall: "assets/bg/bg-2026-12-11-extra-tall.jpg"},
 url: "https://open.spotify.com/playlist/5vyEWnYgUbqpTwbp14Y8PA",
 lead: "亀有の人身事故で常磐線各駅停車が止まった金曜の朝、綾瀬から金町まで4.6km・約1時間を歩くための14曲。歩く速さに寄せた定番と近況を、到着の『みなと』まで歩き切る。",
-heard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+heard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
 tracks: [
 { url: "https://open.spotify.com/track/3L7ISJTvKx56uhsF28aJ4p",
 duration: 228, title: "きらり", artist: "Fujii Kaze", year: 2022, country: "Japan", album: "LOVE ALL SERVE ALL", note: "歩き出しの一曲目"},
