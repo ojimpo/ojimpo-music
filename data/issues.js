@@ -33,7 +33,7 @@ jacket: "assets/covers/jacket-2026-12-11-extra-2.jpg",
 bg: { wide: "assets/bg/bg-2026-12-11-extra-2-wide.jpg", tall: "assets/bg/bg-2026-12-11-extra-2-tall.jpg"},
 url: "https://open.spotify.com/playlist/2BddeesKvTV0mI5V5kwUxF",
 lead: "好きな領地と領地のあいだに、まだ聴いていない人たちがいる。Discover Mapが見つけた候補10組を、なぜ好きそうなのかの根拠と一緒に一曲ずつ聴いてみる番外編。",
-heard: [0, 1, 2, 3],
+heard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
 tracks: [
 { url: "https://open.spotify.com/track/7lncoC6OYbsvQIHItcDryl",
 duration: 289, title: "天使さん", artist: "rubens", year: 2024, country: "Japan", album: "天使さん", note: "tiny yawnの隣人"},
