@@ -67,11 +67,18 @@ function totalDur(it) {
 
 // 曲行 v5（2026-12-11 本人採用）：曲名とアーティストは別行（アーティスト行は単独、省略なし全文）、
 // Likedは曲名の直後に緑丸・黒チェック、メタ行は全曲に必ず1行（meta。LLMが書く）、
-// 再生履歴（配信後の回数・日数）は感想ボタンの下。metaが無い曲は従来の情報行にフォールバック
+// 再生履歴（配信後の回数と最終再生からの経過）は感想ボタンの下に2行。metaが無い曲は従来の情報行にフォールバック
 const LIKED = '<span class="liked-ic" role="img" aria-label="Liked" title="Liked"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#1DB954"/><path d="M8.1 12.6l2.5 2.5 5.3-5.6" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+// 再生履歴 B案（2026-12-11 本人決定）：感想ボタンの下に2行「2x」／「3h ago」。
+// 経過時間は閲覧時刻基準、切り捨て（60分未満=分、24時間未満=時間、7日未満=日、以降=週）
+const agoEn = unix => {
+  const min = Math.max(1, Math.floor((Date.now() / 1000 - unix) / 60));
+  return min < 60 ? min + "m ago" : min < 1440 ? Math.floor(min / 60) + "h ago"
+    : min < 10080 ? Math.floor(min / 1440) + "d ago" : Math.floor(min / 10080) + "w ago";
+};
 const histLine = t => !t.plays
   ? '<span class="hist none">未再生</span>'
-  : `<span class="hist"><span class="n">${t.plays}</span>回${t.playDays > 1 ? `・${t.playDays}日` : ""}</span>`;
+  : `<span class="hist hist2"><span class="x">${t.plays}x</span>${t.lastPlayAt ? `<span class="ago">${agoEn(t.lastPlayAt)}</span>` : ""}</span>`;
 function trackRows(it) {
   return it.tracks.map((t, k) => {
     const titleHtml = t.loved ? (() => { const m = t.title.match(/^(.*\s)(\S+)$/) || t.title.match(/^(.*)(.{3})$/); return m ? `${esc(m[1])}<span class="tw">${esc(m[2])}${LIKED}</span>` : `<span class="tw">${esc(t.title)}${LIKED}</span>`; })() : esc(t.title);
