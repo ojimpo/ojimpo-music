@@ -534,7 +534,7 @@ body: [
       { url: "https://open.spotify.com/track/0O6uPtRh1zw2FsUg2gY9Uj",
       duration: 291, title: "あなたを踊らせたい", artist: "エルスウェア紀行", year: null, country: "Japan", note: "保存済み" , meta: "保存済みの1曲", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796077273},
       { url: "https://open.spotify.com/track/2eJcQPq8NIdPw0ijl1lZRu",
-      duration: 285, title: "透明", artist: "Laura day romance", year: null, country: "Japan", note: "別のバンドで比較" , meta: "別のバンドで比較", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796077565}
+      duration: 285, title: "透明", artist: "Laura day romance", year: null, country: "Japan", note: "別のバンドで比較" , meta: "別のバンドで比較", plays: 2, playDays: 2, loved: true, lastPlayAt: 1796994456}
     ],
     more: {
       title: "「無添加」から、声と伴奏の距離を聴く",
