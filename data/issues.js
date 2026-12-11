@@ -37,8 +37,8 @@ bg: { wide: "assets/bg/bg-2026-12-12-extra-wide.jpg", tall: "assets/bg/bg-2026-1
 url: "https://open.spotify.com/playlist/64akc1ql9uyFruZxNHjFNK",
 lead: "草加から市原へ、一人で集中して聴ける土曜の朝の103分。出発の覚醒から湾岸の推進力、系譜の掘り下げを経て、自転車への切り替えの開放感まで。",
 tracks: [
-{ url: "https://open.spotify.com/track/01Wc6RiaghdtkpJXV9WmAj", duration: 251, title: "見知らぬ糸", artist: "SPITZ", year: 2026, country: "Japan", album: "見知らぬ糸", note: "出発のアンカー", meta: "出発のアンカー", plays: 0, playDays: 0, loved: false},
-{ url: "https://open.spotify.com/track/6oSMcbm3LKdqMr1oJH0SqU", duration: 156, title: "ジャージ", artist: "サバシスター", year: 2022, country: "Japan", album: "鯖ノ壱", note: "ブランデー戦記の隣", meta: "ブランデーの隣", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/01Wc6RiaghdtkpJXV9WmAj", duration: 251, title: "見知らぬ糸", artist: "SPITZ", year: 2026, country: "Japan", album: "見知らぬ糸", note: "出発のアンカー", meta: "出発のアンカー", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797026533},
+{ url: "https://open.spotify.com/track/6oSMcbm3LKdqMr1oJH0SqU", duration: 156, title: "ジャージ", artist: "サバシスター", year: 2022, country: "Japan", album: "鯖ノ壱", note: "ブランデー戦記の隣", meta: "ブランデーの隣", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797026784},
 { url: "https://open.spotify.com/track/6QlBJnSLWIZ6eFSWYevBW6", duration: 210, title: "サラダボウル", artist: "Aooo", year: 2024, country: "Japan", album: "Aooo", note: "ブランデー戦記の近傍", meta: "ブランデーの近傍", plays: 0, playDays: 0, loved: false},
 { url: "https://open.spotify.com/track/2NiM0Zoxu0knDbJOARicU1", duration: 264, title: "tryna", artist: "Laura day romance", year: 2026, country: "Japan", album: "tryna/地下鉄", note: "今いちばん熱い", meta: "今いちばん熱い", plays: 1, playDays: 1, loved: true, lastPlayAt: 1797021667},
 { url: "https://open.spotify.com/track/2gBHfUuzqb4JP662SOIX7O", duration: 228, title: "Nurse!", artist: "bar italia", year: 2023, country: "UK", album: "Tracey Denim", note: "Double Virgoの隣", meta: "海外の新規枠", plays: 0, playDays: 0, loved: false},
