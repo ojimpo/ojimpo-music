@@ -94,7 +94,7 @@ duration: 271, title: "空も飛べるはず", artist: "SPITZ", year: 1994, coun
 { url: "https://open.spotify.com/track/734EMcGt57JKYQzejY1uGQ",
 duration: 192, title: "Sad number", artist: "Laura day romance", year: 2019, country: "Japan", album: "Sad number/ランドリー", meta: "2019年のシングル", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796945637},
 { url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1",
-duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", meta: "ヘビロテ中の2022年作", plays: 2, playDays: 1, loved: false, lastPlayAt: 1796985275},
+duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", meta: "ヘビロテ中の2022年作", plays: 3, playDays: 1, loved: false, lastPlayAt: 1796993145},
 { url: "https://open.spotify.com/track/1KNtWqY7PTkDywG27CKYT6",
 duration: 292, title: "Cakes", artist: "Homecomings", year: 2019, country: "Japan", album: "Cakes", meta: "歩く速さに合う2019年作", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796946013},
 { url: "https://open.spotify.com/track/4Q3exidwhXA6YNtEiikmtw",
