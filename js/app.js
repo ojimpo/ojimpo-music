@@ -31,8 +31,14 @@ const issueIdOf = it => it.id || it.date;
 const DOW = ["日", "月", "火", "水", "木", "金", "土"];
 const dowOf = ds => DOW[new Date(ds + "T00:00:00Z").getUTCDay()];
 
-/* ---------- 聴取の記録（表示のみ・読み取り専用）：状態は data/issues.js の各号の heard: [聴いた曲の番号, …] から読む。無い号は全曲未聴 ---------- */
-const heardSet = id => new Set((issueOf(id).heard || []).filter(k => Number.isInteger(k)));
+/* ---------- 聴取の記録（表示のみ・読み取り専用）：配信後の再生で判定する（2026-12-11 本人決定）。
+   各曲の plays（配信後の再生回数）があればそこから導出し、無い号だけ heard: [曲番号, …] を読む ---------- */
+const heardSet = id => {
+  const it = issueOf(id);
+  if (it.tracks.some(t => t.plays != null))
+    return new Set(it.tracks.map((t, k) => t.plays > 0 ? k : -1).filter(k => k >= 0));
+  return new Set((it.heard || []).filter(k => Number.isInteger(k)));
+};
 
 /* ---------- 種別フィルタのチップ ---------- */
 document.getElementById("filters").innerHTML =
@@ -59,17 +65,28 @@ function totalDur(it) {
   return it.tracks.every(t => t.duration != null) ? it.tracks.reduce((a, t) => a + t.duration, 0) : null;
 }
 
-// 曲行：左端は聴取状況の静的な表示（番号／聴取済みはチェック）＋曲のリンク。中段と解説内で同じものを使う
+// 曲行 v5（2026-12-11 本人採用）：曲名とアーティストは別行（アーティスト行は単独、省略なし全文）、
+// Likedは曲名の直後に緑丸・黒チェック、メタ行は全曲に必ず1行（meta。LLMが書く）、
+// 再生履歴（配信後の回数・日数）は感想ボタンの下。metaが無い曲は従来の情報行にフォールバック
+const LIKED = '<span class="liked-ic" role="img" aria-label="Liked" title="Liked"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#1DB954"/><path d="M8.1 12.6l2.5 2.5 5.3-5.6" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const histLine = t => !t.plays
+  ? '<span class="hist none">未再生</span>'
+  : `<span class="hist"><span class="n">${t.plays}</span>回${t.playDays > 1 ? `・${t.playDays}日` : ""}</span>`;
 function trackRows(it) {
-  return it.tracks.map((t, k) => `
+  return it.tracks.map((t, k) => {
+    const titleHtml = t.loved ? (() => { const m = t.title.match(/^(.*\s)(\S+)$/) || t.title.match(/^(.*)(.{3})$/); return m ? `${esc(m[1])}<span class="tw">${esc(m[2])}${LIKED}</span>` : `<span class="tw">${esc(t.title)}${LIKED}</span>`; })() : esc(t.title);
+    const meta = t.meta
+      ? `<span class="tmeta">${esc(t.meta)}</span>`
+      : `<span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">Unknown</span>`}<span class="c">${esc(t.country)}</span>${t.album ? `<span class="x a">${DISC}${esc(t.album)}</span>` : ""}${t.note ? `<span class="x">${esc(t.note)}</span>` : ""}</span>`;
+    return `
     <li>
       <span class="tk" aria-hidden="true"><span class="num">${k + 1}</span>${ICON.check}</span>
       <a class="tl" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="${esc(t.title)} / ${esc(t.artist)} を開く">
-        <span class="t">${t.guest !== undefined ? `<span class="gs-badge">${ICON.pen}<span>Guest Selector${t.guest ? " by " + esc(t.guest) : ""}</span></span>` : ""}<b>${esc(t.title)}</b><small>${esc(t.artist)}</small>
-          <span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">Unknown</span>`}<span class="c">${esc(t.country)}</span>${t.album ? `<span class="x a">${DISC}${esc(t.album)}</span>` : ""}${t.note ? `<span class="x">${esc(t.note)}</span>` : ""}</span></span>
+        <span class="t">${t.guest !== undefined ? `<span class="gs-badge">${ICON.pen}<span>Guest Selector${t.guest ? " by " + esc(t.guest) : ""}</span></span>` : ""}<b class="titleline">${titleHtml}</b><small>${esc(t.artist)}</small>${meta}</span>
         ${t.duration != null ? `<span class="dur">${fmtDur(t.duration)}</span>` : ""}<span class="go">${ICON.out}</span></a>
-      <button class="fb-btn" type="button" aria-label="感想を書く">${ICON.comment}</button>
-    </li>`).join("");
+      <span class="reactcol"><button class="fb-btn" type="button" aria-label="感想を書く">${ICON.comment}</button>${histLine(t)}</span>
+    </li>`;
+  }).join("");
 }
 
 // 曲間の溝：曲数ぶんの区切りを、音溝の帯（半径 37〜96%）に等間隔で置く
