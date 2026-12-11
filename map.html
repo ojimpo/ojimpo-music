@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=f817bbc">
+<link rel="stylesheet" href="css/style.css?v=a10bbc4">
 <style>
   html { scrollbar-gutter: stable; }
   body { background: var(--base); overflow: hidden; }
@@ -54,13 +54,15 @@
   <div><span class="dot" style="background:#e8e2d4"></span>聴いているアーティスト</div>
   <div><span class="dot" style="background:#c9a86a"></span>これとこれが好きなら、の候補</div>
   <div><span class="dot" style="background:transparent;border:1.5px solid #c9a86a"></span>間を埋める候補</div>
+  <div><span class="dot" style="background:transparent;border-top:2px dashed #d8b98a;border-radius:0;height:0;vertical-align:3px"></span>対バンの線（同じ公演）</div>
+  <div><span class="dot" style="background:#94b29a"></span>ジャンルの線（タグの重なり）</div>
 </div>
 <div id="info"></div>
 <canvas id="map"></canvas>
 <script>
 const cv = document.getElementById('map'), ctx = cv.getContext('2d');
 let W, H, nodes = [], edges = [], byName = {}, selected = null, hover = null;
-let view = {x:0, y:0, k:1}, drag = null, satellites = [], neighborData = {}, tagEdges = [];
+let view = {x:0, y:0, k:1}, drag = null, satellites = [], neighborData = {}, tagEdges = [], liveEdges = [], seenLive = new Set();
 function resize(){ W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio;
   cv.style.width = innerWidth+'px'; cv.style.height = innerHeight+'px'; }
 addEventListener('resize', resize); resize();
@@ -69,7 +71,7 @@ fetch('/discover-map.json').then(r => { if (!r.ok) throw new Error(r.status); re
   const maxP = Math.max(...data.nodes.map(n => n.plays));
   data.nodes.forEach((n, i) => {
     const a = i / data.nodes.length * Math.PI * 2;
-    const node = { name: n.artist, plays: n.plays, bridge: false,
+    const node = { name: n.artist, plays: n.plays, bridge: false, country: n.country, beginYear: n.begin_year, mbType: n.mb_type,
       r: 3 + Math.sqrt(n.plays / maxP) * 17,
       x: W/2 + Math.cos(a) * W * .32 * Math.random(), y: H/2 + Math.sin(a) * H * .32 * Math.random(),
       vx: 0, vy: 0 };
@@ -98,6 +100,8 @@ fetch('/discover-map.json').then(r => { if (!r.ok) throw new Error(r.status); re
   });
   neighborData = data.neighbors || {};
   tagEdges = (data.tag_edges || []).map(e => ({a: byName[e.a], b: byName[e.b], tags: e.tags})).filter(e => e.a && e.b);
+  liveEdges = (data.live_edges || []).map(e => ({a: byName[e.a], b: byName[e.b], event: e.event, date: e.date})).filter(e => e.a && e.b);
+  seenLive = new Set(data.seen_live || []);
   requestAnimationFrame(tick);
 }).catch(() => {
   document.querySelector('.sub').innerHTML =
@@ -147,6 +151,7 @@ function draw(){
     linked = new Set([selected]);
     for (const e of edges) { if (e.a === selected) linked.add(e.b); if (e.b === selected) linked.add(e.a); }
     for (const e of tagEdges) { if (e.a === selected) linked.add(e.b); if (e.b === selected) linked.add(e.a); }
+    for (const e of liveEdges) { if (e.a === selected) linked.add(e.b); if (e.b === selected) linked.add(e.a); }
   }
   for (const e of tagEdges) {
     const hot = selected && (e.a === selected || e.b === selected);
@@ -154,6 +159,14 @@ function draw(){
     ctx.lineWidth = (hot ? 1.5 : .8) * devicePixelRatio;
     ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
   }
+  ctx.setLineDash([5 * devicePixelRatio, 4 * devicePixelRatio]);
+  for (const e of liveEdges) {
+    const hot = selected && (e.a === selected || e.b === selected);
+    ctx.strokeStyle = `rgba(216,185,138,${hot ? .9 : (selected ? .05 : .45)})`;
+    ctx.lineWidth = (hot ? 1.8 : 1.1) * devicePixelRatio;
+    ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
+  }
+  ctx.setLineDash([]);
   for (const e of edges) {
     const hot = selected && (e.a === selected || e.b === selected);
     ctx.strokeStyle = e.bridge ? `rgba(201,168,106,${hot ? .9 : (selected ? .05 : .34)})`
@@ -250,7 +263,9 @@ cv.addEventListener('click', ev => {
   } else {
     const nb = edges.filter(e => e.a === n || e.b === n)
       .map(e => ({ o: e.a === n ? e.b : e.a, m: e.m })).sort((x,y) => y.m - x.m).slice(0, 5);
-    html = `<div class="name">${n.name}</div><div class="meta">再生 ${n.plays.toLocaleString()}回<br>近いのは ` +
+    const origin = [n.country, n.beginYear ? n.beginYear + (n.mbType === 'Person' ? '年生まれ' : '年結成') : ''].filter(Boolean).join('・');
+    html = `<div class="name">${n.name}</div><div class="meta">再生 ${n.plays.toLocaleString()}回` +
+      (origin ? `<br>${origin}` : '') + (seenLive.has(n.name) ? '<br>ライブで観た' : '') + `<br>近いのは ` +
       nb.map(x => `${x.o.name}（${x.m}）`).join('、') + `</div>`;
   }
   html += `<a class="spotify-btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(n.name)}"><span class="sp"></span>Spotifyで開く</a>`;
