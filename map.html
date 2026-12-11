@@ -210,13 +210,59 @@ function pick(ev){
   for (const n of nodes) { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = n; } }
   return best;
 }
-cv.addEventListener('mousemove', ev => {
-  if (drag) { if (downPos && Math.hypot(ev.clientX-downPos.x, ev.clientY-downPos.y) > 5) dragged = true; view.x += (ev.clientX - drag.x) * devicePixelRatio; view.y += (ev.clientY - drag.y) * devicePixelRatio; drag = {x: ev.clientX, y: ev.clientY}; return; }
-  hover = pick(ev); cv.style.cursor = hover ? 'pointer' : 'grab';
-});
 let downPos = null, dragged = false;
-cv.addEventListener('mousedown', ev => { drag = {x: ev.clientX, y: ev.clientY}; downPos = {x: ev.clientX, y: ev.clientY}; dragged = false; });
-addEventListener('mouseup', () => { drag = null; });
+const pointers = new Map();
+let pinch = null;
+function pinchState(){
+  const [a, b] = [...pointers.values()];
+  return { dist: Math.hypot(a.x-b.x, a.y-b.y), cx: (a.x+b.x)/2, cy: (a.y+b.y)/2 };
+}
+cv.addEventListener('pointerdown', ev => {
+  try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+  pointers.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
+  if (pointers.size === 1) { drag = {x: ev.clientX, y: ev.clientY}; downPos = {x: ev.clientX, y: ev.clientY}; dragged = false; }
+  else if (pointers.size === 2) { pinch = pinchState(); dragged = true; }
+});
+cv.addEventListener('pointermove', ev => {
+  if (!pointers.has(ev.pointerId)) {
+    if (ev.pointerType === 'mouse') { hover = pick(ev); cv.style.cursor = hover ? 'pointer' : 'grab'; }
+    return;
+  }
+  const prev = pointers.get(ev.pointerId);
+  pointers.set(ev.pointerId, {x: ev.clientX, y: ev.clientY});
+  if (pointers.size === 2 && pinch) {
+    const now = pinchState();
+    if (pinch.dist > 0 && now.dist > 0) {
+      const k2 = Math.min(4, Math.max(.45, view.k * now.dist / pinch.dist));
+      const mx = now.cx * devicePixelRatio, my = now.cy * devicePixelRatio;
+      view.x = mx - (mx - view.x) * k2 / view.k + (now.cx - pinch.cx) * devicePixelRatio;
+      view.y = my - (my - view.y) * k2 / view.k + (now.cy - pinch.cy) * devicePixelRatio;
+      view.k = k2;
+    }
+    pinch = now; dragged = true;
+    return;
+  }
+  if (pointers.size === 1 && drag) {
+    if (downPos && Math.hypot(ev.clientX-downPos.x, ev.clientY-downPos.y) > 5) dragged = true;
+    view.x += (ev.clientX - prev.x) * devicePixelRatio;
+    view.y += (ev.clientY - prev.y) * devicePixelRatio;
+    drag = {x: ev.clientX, y: ev.clientY};
+  }
+});
+function endPointer(ev){
+  const wasTap = pointers.size === 1 && pointers.has(ev.pointerId) && !dragged;
+  pointers.delete(ev.pointerId);
+  if (pointers.size < 2) pinch = null;
+  if (pointers.size === 1) {
+    const [p] = [...pointers.values()];
+    drag = {x: p.x, y: p.y}; downPos = {x: p.x, y: p.y}; dragged = true;
+  } else if (pointers.size === 0) {
+    drag = null;
+  }
+  if (wasTap && ev.type === 'pointerup') selectAt(ev);
+}
+cv.addEventListener('pointerup', endPointer);
+cv.addEventListener('pointercancel', endPointer);
 cv.addEventListener('wheel', ev => {
   ev.preventDefault();
   const k2 = Math.min(4, Math.max(.45, view.k * Math.exp(-ev.deltaY * .0012)));
@@ -242,8 +288,7 @@ function spawnSatellites(n){
   });
   alpha = Math.max(alpha, .35);
 }
-cv.addEventListener('click', ev => {
-  if (dragged) { dragged = false; return; }
+function selectAt(ev){
   selected = pick(ev);
   if (selected && !selected.satellite) spawnSatellites(selected);
   if (!selected) clearSatellites();
@@ -275,7 +320,7 @@ cv.addEventListener('click', ev => {
   }
   html += `<a class="spotify-btn" target="_blank" rel="noopener" href="https://open.spotify.com/search/${encodeURIComponent(n.name)}"><span class="sp"></span>Spotifyで開く</a>`;
   box.innerHTML = html; box.style.display = 'block';
-});
+}
 </script>
 </body>
 </html>
