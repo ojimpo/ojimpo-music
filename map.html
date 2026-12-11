@@ -42,7 +42,7 @@
 <header>
   <div class="bar">
     <h1><a href="/">ojimpo music</a></h1>
-    <nav class="filters" aria-label="表示"><button class="chip" aria-pressed="true">Discover Map</button></nav>
+    <nav class="filters" aria-label="表示"><a class="chip" href="/" style="text-decoration:none">Catalog</a><button class="chip" aria-pressed="true">Discover Map</button></nav>
   </div>
 </header>
 <div class="map-title"><div class="inner">
@@ -64,7 +64,7 @@ function resize(){ W = cv.width = innerWidth * devicePixelRatio; H = cv.height =
   cv.style.width = innerWidth+'px'; cv.style.height = innerHeight+'px'; }
 addEventListener('resize', resize); resize();
 
-fetch('/api/feedback/taste-map').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+fetch('/discover-map.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
   const maxP = Math.max(...data.nodes.map(n => n.plays));
   data.nodes.forEach((n, i) => {
     const a = i / data.nodes.length * Math.PI * 2;
