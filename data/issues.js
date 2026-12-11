@@ -28,6 +28,58 @@
  */
 window.OJIMPO_ISSUES = [
 {
+id: "2026-12-12-extra",
+date: "2026-12-12", bgSharp: true,
+ornament: "assets/art/motif-2026-12-12-extra.png", kind: "request", title: "市原までの103分",
+art: "assets/covers/art-2026-12-12-extra.png",
+jacket: "assets/covers/jacket-2026-12-12-extra.jpg",
+bg: { wide: "assets/bg/bg-2026-12-12-extra-wide.jpg", tall: "assets/bg/bg-2026-12-12-extra-tall.jpg"},
+url: "https://open.spotify.com/playlist/64akc1ql9uyFruZxNHjFNK",
+lead: "草加から市原へ、一人で集中して聴ける土曜の朝の103分。出発の覚醒から湾岸の推進力、系譜の掘り下げを経て、自転車への切り替えの開放感まで。",
+tracks: [
+{ url: "https://open.spotify.com/track/01Wc6RiaghdtkpJXV9WmAj", duration: 251, title: "見知らぬ糸", artist: "SPITZ", year: 2026, country: "Japan", album: "見知らぬ糸", note: "出発のアンカー", meta: "出発のアンカー"},
+{ url: "https://open.spotify.com/track/6oSMcbm3LKdqMr1oJH0SqU", duration: 156, title: "ジャージ", artist: "サバシスター", year: 2022, country: "Japan", album: "鯖ノ壱", note: "ブランデー戦記の隣", meta: "ブランデーの隣"},
+{ url: "https://open.spotify.com/track/6QlBJnSLWIZ6eFSWYevBW6", duration: 210, title: "サラダボウル", artist: "Aooo", year: 2024, country: "Japan", album: "Aooo", note: "ブランデー戦記の近傍", meta: "ブランデーの近傍"},
+{ url: "https://open.spotify.com/track/2NiM0Zoxu0knDbJOARicU1", duration: 264, title: "tryna", artist: "Laura day romance", year: 2026, country: "Japan", album: "tryna/地下鉄", note: "今いちばん熱い", meta: "今いちばん熱い"},
+{ url: "https://open.spotify.com/track/2gBHfUuzqb4JP662SOIX7O", duration: 228, title: "Nurse!", artist: "bar italia", year: 2023, country: "UK", album: "Tracey Denim", note: "Double Virgoの隣", meta: "海外の新規枠"},
+{ url: "https://open.spotify.com/track/09ttHg3ZNVgDlYBZa1ZBw0", duration: 221, title: "Starburster", artist: "Fontaines D.C.", year: 2024, country: "Ireland", album: "Romance", note: "高速の推進力", meta: "高速の推進力"},
+{ url: "https://open.spotify.com/track/7b5ZmnRg42LXGAprG0q9hs", duration: 228, title: "オシャレ大作戦", artist: "ネクライトーキー", year: 2018, country: "Japan", album: "ONE!", note: "ブランデー戦記の近傍", meta: "ブランデーの近傍"},
+{ url: "https://open.spotify.com/track/4aZkww5Rhpfuvzmd50yQaQ", duration: 226, title: "内緒", artist: "UNFAIR RULE", year: 2024, country: "Japan", album: "ひとりごと", note: "Laura day romanceの近傍", meta: "Lauraの近傍"},
+{ url: "https://open.spotify.com/track/67ZjPP9Jol63IuJduIx0uv", duration: 216, title: "サブリナ", artist: "家入レオ", year: 2012, country: "Japan", album: "LEO", note: "絶対好き枠", meta: "絶対好き枠"},
+{ url: "https://open.spotify.com/track/5RbV7Ps6HM2tBbxTd3FnDh", duration: 273, title: "水星", artist: "DAOKO", year: 2015, country: "Japan", album: "DAOKO", note: "リズムの覚醒", meta: "リズムの覚醒"},
+{ url: "https://open.spotify.com/track/4wOgBRh7btZbfiERDDYweM", duration: 269, title: "恋におちたら", artist: "Crystal Kay", year: 2005, country: "Japan", album: "恋におちたら", note: "橋候補から", meta: "橋候補から"},
+{ url: "https://open.spotify.com/track/4REdESsPwdig5dM8wwn3bH", duration: 262, title: "ミカヅキ", artist: "さユり", year: 2017, country: "Japan", album: "ミカヅキの航海", note: "絶対好き枠", meta: "絶対好き枠"},
+{ url: "https://open.spotify.com/track/006u4CXVO2cusq08RrMElQ", duration: 332, title: "10月無口な君を忘れる", artist: "あたらよ", year: 2021, country: "Japan", album: "10月無口な君を忘れる", note: "絶対好き枠の首位", meta: "絶対好き枠首位"},
+{ url: "https://open.spotify.com/track/43EeCJAnw8N3iDOlWdqAa3", duration: 263, title: "鬼ヶ島", artist: "Bialystocks", year: 2026, country: "Japan", album: "Savanna", note: "別日リピート組", meta: "別日リピート組"},
+{ url: "https://open.spotify.com/track/24LdCqA8eGxtKGKaxFhSpO", duration: 237, title: "Bilemedim Ki", artist: "Derya Yıldırım & Grup Şimşek", year: 2025, country: "Turkey", album: "Yarın Yoksa", note: "感想のあった曲", meta: "感想のあった曲"},
+{ url: "https://open.spotify.com/track/5RnlUyTKgmd7V6tXdQcKVK", duration: 119, title: "Ready or Not Here I Come (Can't Hide from Love)", artist: "The Delfonics", year: 1969, country: "USA", album: "The Sound Of Sexy Soul", note: "系譜の元ネタ", meta: "系譜の元ネタ"},
+{ url: "https://open.spotify.com/track/3vZO25GdYuqFrR1kzZADnp", duration: 227, title: "Ready or Not", artist: "Fugees", year: 1996, country: "USA", album: "The Score", note: "系譜の先", meta: "系譜の先"},
+{ url: "https://open.spotify.com/track/7egrIESpqX43G3r54eD14b", duration: 208, title: "Pastime Paradise", artist: "Stevie Wonder", year: 1976, country: "USA", album: "Songs In The Key Of Life", note: "系譜dig候補", meta: "系譜dig候補"},
+{ url: "https://open.spotify.com/track/0s1nGaLTeCvTl3if7sllIG", duration: 176, title: "Feather", artist: "Nujabes", year: 2005, country: "Japan", album: "Modal Soul", note: "ジャズ軸のアンカー", meta: "ジャズ軸"},
+{ url: "https://open.spotify.com/track/7Aflm6F9jMApKat1tjvhxT", duration: 352, title: "光るとき", artist: "羊文学", year: 2022, country: "Japan", album: "our hope", note: "集中の山場", meta: "集中の山場"},
+{ url: "https://open.spotify.com/track/1ZIhuqlZhs9iJGxiG66UPV", duration: 235, title: "slowboat", artist: "Homecomings", year: 2024, country: "Japan", album: "see you frail angel. sea adore you.", note: "別日リピート組", meta: "別日リピート組"},
+{ url: "https://open.spotify.com/track/27udJcfu06TvbbOpgfxIlw", duration: 245, title: "金木犀の夜", artist: "きのこ帝国", year: 2018, country: "Japan", album: "タイム・ラプス", note: "夜明け前の残り香", meta: "夜明け前の残り香"},
+{ url: "https://open.spotify.com/track/1xRYcOjkWUT0p9juSMqjcG", duration: 217, title: "Intentions", artist: "宇多田ヒカル", year: 2026, country: "Japan", album: "Intentions", note: "別日リピート組", meta: "別日リピート組"},
+{ url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1", duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", note: "到着前のギア上げ", meta: "到着前のギア上げ"},
+{ url: "https://open.spotify.com/track/08WMcRBYuUEzTnbQ5v9wuq", duration: 265, title: "ら･ら･ら", artist: "大黒摩季", year: 1995, country: "Japan", album: "LA.LA.LA", note: "橋候補から", meta: "橋候補から"},
+{ url: "https://open.spotify.com/track/3KyXkORcoKrjWi0ig3jSef", duration: 313, title: "ひとつだけ", artist: "矢野顕子", year: 1980, country: "Japan", album: "ごはんができたよ", note: "到着の開放感", meta: "到着の開放感"}
+],
+more: {
+title: "市原までの103分",
+intro: "2026.12.12の土曜の朝、草加の自宅から市原まで車で移動し、その後自転車に乗るための番外編。一人運転で集中して聴ける前提なので、疲労時の低認知負荷な既知曲だけの構成にはせず、新規開拓と系譜の掘り下げを主役に置いた。26曲・約103分で、到着頃に一区切りつく長さ。",
+body: [
+"## 出発の覚醒",
+"序盤は目を覚ます組み立て。{0}は直近で別日に繰り返し聴かれているスピッツの新しめの曲で、出発のアンカーとして置いた。続く{1}はブランデー戦記の近傍で最上位に出ていたサバシスターの初期曲、短く荒いギターロックで一気に速度が上がる。{2}は同じくブランデー戦記の近傍のAooo、跳ねるリズムとコーラスの掛け合いが朝の頭にちょうどいい刺激になる。{3}は今いちばん熱いLaura day romanceの新曲で、サビがちゃんと盛り上がるポップとオルタナのバランスが、高速に乗る頃の推進力になるはず。",
+"## 湾岸の推進力",
+"中盤の前半は新規開拓の山。{4}は別日リピートしたDouble Virgoの隣にいたbar italia、ロンドンの3人組で、気だるい歌とざらついたギターが重なる。{5}はアイルランドのFontaines D.C.、息継ぎの音までリズムにしたような疾走感で、運転の集中と相性がいい。{6}はブランデー戦記の近傍からネクライトーキー、明るく跳ねるバンドサウンド。{7}はLaura day romanceの近傍のUNFAIR RULEで、まっすぐなギターロック。{8}は絶対好き枠に入っていた家入レオのデビュー曲で、10代の声の切れ味が今の耳にどう響くか。{9}はDAOKOの代表曲、水星のリズムの気持ちよさは運転向き。{10}は橋候補からCrystal Kay、m-floの領地と宇多田ヒカルの領地のあいだにある歌声。{11}は絶対好き枠のさユり、弾き語りからバンドへ開いていく展開を味わう曲。{12}は絶対好き枠の首位だったあたらよの代表曲で、5分半のバラードを集中して聴けるのは一人運転ならでは。",
+"## 系譜を掘る",
+"中盤の後半は元ネタと先を並べる掘り下げ。{13}は別日リピートしたBialystocks、ジャズとソウルの素養がにじむ歌もの。{14}は感想で「ちょっと今風でかっこいい」と反応のあったDerya Yıldırım & Grup Şimşek、トルコのサイケとファンクの混ざり方が運転の景色を変える。{15}から{16}は系譜のペアで、The Delfonicsの1969年のソウルが、Fugeesの1996年のヒップホップにどう姿を変えたかを続けて聴く。{17}はCoolioの元ネタ側として系譜dig候補に挙がっていたStevie Wonderで、弦のうねりが冬の朝に合う。{18}はジャズ／ヒップホップ軸のアンカーとしてNujabes、短く軽やかに景色を流す。",
+"## 到着と切り替え",
+"終盤は集中から開放へ。{19}は羊文学の6分弱、轟音と静けさの振幅が大きい山場。{20}は別日リピートしたHomecomingsで速度を落とし、{21}はきのこ帝国の夜の曲で、明けていく空との境目に置いた。{22}は別日リピート組の宇多田ヒカル、{23}はヘビロテ中のブランデー戦記で到着前にもう一度ギアを上げる。{24}は橋候補から大黒摩季、声の太さで自転車への切り替えの背中を押す。締めの{25}は矢野顕子のピアノと歌、到着して車を降りる頃の開放感に寄せて終わる。"
+]
+}
+},
+{
 id: "2026-12-11-extra-2",
 date: "2026-12-11", bgSharp: true,
 ornament: "assets/art/motif-2026-12-11-extra-2.png", kind: "request", title: "あいだにいる人たち",
