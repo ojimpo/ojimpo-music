@@ -58,7 +58,7 @@
 <script>
 const cv = document.getElementById('map'), ctx = cv.getContext('2d');
 let W, H, nodes = [], edges = [], byName = {}, selected = null, hover = null;
-let view = {x:0, y:0, k:1}, drag = null, satellites = [], neighborData = {};
+let view = {x:0, y:0, k:1}, drag = null, satellites = [], neighborData = {}, tagEdges = [];
 function resize(){ W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio;
   cv.style.width = innerWidth+'px'; cv.style.height = innerHeight+'px'; }
 addEventListener('resize', resize); resize();
@@ -95,6 +95,7 @@ fetch('/api/feedback/taste-map').then(r => { if (!r.ok) throw new Error(r.status
     edges.push({a: node, b: s2, m: b.between[1].match, bridge: true});
   });
   neighborData = data.neighbors || {};
+  tagEdges = (data.tag_edges || []).map(e => ({a: byName[e.a], b: byName[e.b], tags: e.tags})).filter(e => e.a && e.b);
   requestAnimationFrame(tick);
 }).catch(() => {
   document.querySelector('.sub').innerHTML =
@@ -111,6 +112,10 @@ function tick(){
     const f = 2600 * devicePixelRatio / d2 * alpha;
     const d = Math.sqrt(d2); dx /= d; dy /= d;
     a.vx += dx*f; a.vy += dy*f; b.vx -= dx*f; b.vy -= dy*f;
+  }
+  ctx.strokeStyle = 'rgba(148,178,154,.20)'; ctx.lineWidth = .8 * devicePixelRatio;
+  for (const e of tagEdges) {
+    ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
   }
   for (const e of edges) {
     const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.hypot(dx, dy) + .01;
@@ -134,6 +139,10 @@ function draw(){
   g.addColorStop(0, '#14141a'); g.addColorStop(1, '#0c0c0f');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.setTransform(view.k,0,0,view.k,view.x,view.y);
+  ctx.strokeStyle = 'rgba(148,178,154,.20)'; ctx.lineWidth = .8 * devicePixelRatio;
+  for (const e of tagEdges) {
+    ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
+  }
   for (const e of edges) {
     const hot = selected && (e.a === selected || e.b === selected);
     ctx.strokeStyle = e.bridge ? `rgba(201,168,106,${hot ? .85 : .34})`
