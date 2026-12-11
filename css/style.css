@@ -3689,8 +3689,8 @@ a.np-title:hover { text-decoration: underline; text-underline-offset: 3px; }
 a.np-artist { color: inherit; text-decoration: none; cursor: pointer; }
 a.np-artist:hover { text-decoration: underline; text-underline-offset: 3px; }
 .np-artist { flex: 1 1 auto; min-width: 0; font-family: var(--track); font-weight: 500; letter-spacing: -.036em; font-size: 11.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.np-ago { flex: none; font-family: var(--jp); font-size: 11px; color: var(--ink-2); white-space: nowrap; }
-.np-label { flex: none; font-family: var(--jp); font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--ink-2); white-space: nowrap; }
+.np-ago { flex: none; font-family: var(--track); font-size: 11px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.np-label { flex: none; font-family: var(--track); font-size: 10px; font-weight: 700; letter-spacing: .06em; color: var(--ink-2); white-space: nowrap; }
 body.owner .np-label { display: none; }
 .np-like { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: var(--ink-2); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .np-like svg { width: 25px; height: 25px; display: block; }
