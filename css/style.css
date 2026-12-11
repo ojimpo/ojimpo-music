@@ -3742,7 +3742,12 @@ body.owner .np-label { display: none; }
 #pager.on-light .pg-info b { color: #16130d; }
 .essay-end { text-align: center; margin-top: 1.4em; }
 .essay-end img { width: 30px; height: 30px; object-fit: contain; opacity: .85; }
-.issue > #pager { position: absolute; left: 0; right: 0; bottom: 5vh; z-index: 2; padding: 0 16px; }
+/* ページャーは最後の号のガラスの下、背景の上に浮く。bottomをvhにすると背の高い画面（PWA等）で
+   上に食い込んで本文に重なるため固定pxにし、号の下余白にページャー分の場所を確保する */
+.issue > #pager { position: absolute; left: 0; right: 0; bottom: 20px; z-index: 2; padding: 0 16px; }
+.issue:has(> #pager:not([hidden])) { padding-bottom: 128px; }
+@media (min-width: 600px) { .issue:has(> #pager:not([hidden])) { padding-bottom: 156px; } }
+@media (min-width: 900px) { .issue:has(> #pager:not([hidden])) { padding-bottom: calc(15vh + 76px); } }
 #issue-nav { display: none; }
 @media (min-width: 1490px) {
   #issue-nav { display: block; position: fixed; z-index: 10; top: 184px;
