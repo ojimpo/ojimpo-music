@@ -1,7 +1,7 @@
 /* ============================================================
    再生中の帯（公開）。全員に常時表示する。
    再生中はレコードが回り、止まっている間は最後に聴いた曲と
-   経過時間（3h ago 等）を出す。本人専用の保存・感想ボタンは js/owner.js が
+   経過時間（3時間前 等）を出す。本人専用の保存・感想ボタンは js/owner.js が
    認証時のだけこの帯へ足す。データは認証なしの /api/nowplaying
    （Spotify 優先・Last.fm フォールバック、再生が無い時は
    Last.fm の最終再生＋時刻）から取る。
@@ -24,12 +24,15 @@
   const artistEl = bar.querySelector(".np-artist");
   const agoEl = bar.querySelector(".np-ago");
   const labelEl = bar.querySelector(".np-label");
-  // 経過時間は曲行の ago（js/app.js の agoEn）と同形式・同粒度に統一
-  // （2026-12-11 本人意向で英語表記へ。最小は 1m ago）
+  // 経過時間は曲行（js/app.js の agoJa）と同形式・同粒度の日本語表記
+  // （2026-12-11 英語表記に揃えたが浮くため同日中に日本語へ戻した。
+  // 帯だけは再生直後の「たった今」を残す）
   const fmtAgo = ts => {
-    const min = Math.max(1, Math.floor((Date.now() / 1000 - ts) / 60));
-    return min < 60 ? min + "m ago" : min < 1440 ? Math.floor(min / 60) + "h ago"
-      : min < 10080 ? Math.floor(min / 1440) + "d ago" : Math.floor(min / 10080) + "w ago";
+    const sec = Math.max(0, Date.now() / 1000 - ts);
+    if (sec < 90) return "たった今";
+    const min = Math.floor(sec / 60);
+    return min < 60 ? min + "分前" : min < 1440 ? Math.floor(min / 60) + "時間前"
+      : min < 10080 ? Math.floor(min / 1440) + "日前" : Math.floor(min / 10080) + "週間前";
   };
   let lastPlayedAt = null;
   const paintAgo = () => {
@@ -56,13 +59,13 @@
         artistEl.removeAttribute("href"); artistEl.removeAttribute("target");
       }
       if (j.playing) {
-        labelEl.textContent = "Now Playing";
+        labelEl.textContent = "再生中";
         lastPlayedAt = null;
         disc.classList.add("spin");
         bar.classList.remove("idle");
         agoEl.hidden = true;
       } else {
-        labelEl.textContent = "Last Played";
+        labelEl.textContent = "最後に聴いた曲";
         lastPlayedAt = j.playedAt || null;
         disc.classList.remove("spin");
         bar.classList.add("idle");

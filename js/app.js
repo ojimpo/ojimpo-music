@@ -67,20 +67,21 @@ function totalDur(it) {
 
 // 曲行 v5（2026-12-11 本人採用）：曲名とアーティストは別行（アーティスト行は単独、省略なし全文）、
 // Likedは曲名の直後に緑丸・黒チェック、メタ行は全曲に必ず1行（meta。LLMが書く）、
-// 再生履歴（配信後の回数と最終再生からの経過）は左配置（リング＝1回、x2バッジ、agoは円の下）。metaが無い曲は従来の情報行にフォールバック
+// 再生履歴（配信後の回数と最終再生からの経過）は左配置（リング＝1回、x2バッジ、経過時間は円の下）。metaが無い曲は従来の情報行にフォールバック
 const LIKED = '<span class="liked-ic" role="img" aria-label="Liked" title="Liked"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#1DB954"/><path d="M8.1 12.6l2.5 2.5 5.3-5.6" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 // 再生履歴 N2（2026-12-11 本人決定）：左配置。リング（真鍮色の輪）＝1回再生、
-// 2回以上は円の右上に「x2」バッジ、agoは円の下。経過時間は閲覧時刻基準、
-// 切り捨て（60分未満=分、24時間未満=時間、7日未満=日、以降=週）
-const agoEn = unix => {
+// 2回以上は円の右上に「x2」バッジ、経過時間は円の下。経過時間は閲覧時刻基準、
+// 日本語表記で切り捨て（60分未満=分、24時間未満=時間、7日未満=日、以降=週。
+// 英語の ago 表記は浮くため同日中に日本語へ戻した。x2バッジは英語表記のまま）
+const agoJa = unix => {
   const min = Math.max(1, Math.floor((Date.now() / 1000 - unix) / 60));
-  return min < 60 ? min + "m ago" : min < 1440 ? Math.floor(min / 60) + "h ago"
-    : min < 10080 ? Math.floor(min / 1440) + "d ago" : Math.floor(min / 10080) + "w ago";
+  return min < 60 ? min + "分前" : min < 1440 ? Math.floor(min / 60) + "時間前"
+    : min < 10080 ? Math.floor(min / 1440) + "日前" : Math.floor(min / 10080) + "週間前";
 };
 const histBadge = t => t.plays >= 2 ? `<span class="pbadge">x${t.plays}</span>` : "";
 const histAgo = t => !t.plays
   ? '<span class="lago none">未再生</span>'
-  : t.lastPlayAt ? `<span class="lago">${agoEn(t.lastPlayAt)}</span>` : "";
+  : t.lastPlayAt ? `<span class="lago">${agoJa(t.lastPlayAt)}</span>` : "";
 function trackRows(it) {
   return it.tracks.map((t, k) => {
     const titleHtml = t.loved ? (() => { const m = t.title.match(/^(.*\s)(\S+)$/) || t.title.match(/^(.*)(.{3})$/); return m ? `${esc(m[1])}<span class="tw">${esc(m[2])}${LIKED}</span>` : `<span class="tw">${esc(t.title)}${LIKED}</span>`; })() : esc(t.title);
