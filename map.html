@@ -44,7 +44,8 @@
 </div></div>
 <div class="legend">
   <div><span class="dot" style="background:#e8e2d4"></span>聴いているアーティスト</div>
-  <div><span class="dot" style="background:#c9a86a"></span>間を埋める候補（未聴〜低再生）</div>
+  <div><span class="dot" style="background:#c9a86a"></span>これとこれが好きなら、の候補</div>
+  <div><span class="dot" style="background:transparent;border:1.5px solid #c9a86a"></span>間を埋める候補</div>
 </div>
 <div id="info"></div>
 <canvas id="map"></canvas>
@@ -67,6 +68,16 @@ fetch('/api/feedback/taste-map').then(r => { if (!r.ok) throw new Error(r.status
     nodes.push(node); byName[n.artist] = node;
   });
   data.edges.forEach(e => { if (byName[e.a] && byName[e.b]) edges.push({a: byName[e.a], b: byName[e.b], m: e.match, bridge: false}); });
+  (data.sure_bets || []).slice(0, 16).forEach(b => {
+    if (byName[b.artist]) return;
+    const seeds = b.because.map(x => byName[x.seed]).filter(Boolean);
+    if (!seeds.length) return;
+    const node = { name: b.artist, plays: b.plays, bridge: true, sure: true, info: b, r: 7,
+      x: seeds.reduce((t,n)=>t+n.x,0)/seeds.length + (Math.random()-.5)*60,
+      y: seeds.reduce((t,n)=>t+n.y,0)/seeds.length + (Math.random()-.5)*60, vx: 0, vy: 0 };
+    nodes.push(node); byName[b.artist] = node;
+    b.because.forEach(x => { if (byName[x.seed]) edges.push({a: node, b: byName[x.seed], m: x.match, bridge: true}); });
+  });
   data.bridges.slice(0, 24).forEach(b => {
     if (byName[b.artist]) return;
     const s1 = byName[b.between[0].seed], s2 = byName[b.between[1].seed];
@@ -127,8 +138,14 @@ function draw(){
   for (const n of nodes) {
     const r = n.r * devicePixelRatio * (n === hover || n === selected ? 1.35 : 1);
     ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI*2);
-    if (n.bridge) {
-      ctx.fillStyle = 'rgba(201,168,106,.22)'; ctx.fill();
+    if (n.sure) {
+    const b = n.info;
+    html = `<div class="chip">これとこれが好きなら</div><div class="name">${n.name}</div>
+      <div class="meta">再生 ${n.plays}回<br>` +
+      b.because.map(x => `${x.seed}（${x.match}）`).join(' × ') +
+      `<br>強い線が ${b.strong_seeds} 組から来ている。</div>`;
+  } else if (n.bridge) {
+      ctx.fillStyle = n.sure ? 'rgba(201,168,106,.85)' : 'rgba(201,168,106,.22)'; ctx.fill();
       ctx.strokeStyle = '#c9a86a'; ctx.lineWidth = 1.4 * devicePixelRatio; ctx.stroke();
       ctx.beginPath(); ctx.arc(n.x, n.y, 2.2 * devicePixelRatio, 0, Math.PI*2);
       ctx.fillStyle = '#ecd9ac'; ctx.fill();
@@ -168,7 +185,13 @@ cv.addEventListener('click', ev => {
   if (!selected) { box.style.display = 'none'; return; }
   const n = selected;
   let html = '';
-  if (n.bridge) {
+  if (n.sure) {
+    const b = n.info;
+    html = `<div class="chip">これとこれが好きなら</div><div class="name">${n.name}</div>
+      <div class="meta">再生 ${n.plays}回<br>` +
+      b.because.map(x => `${x.seed}（${x.match}）`).join(' × ') +
+      `<br>強い線が ${b.strong_seeds} 組から来ている。</div>`;
+  } else if (n.bridge) {
     const b = n.info;
     html = `<div class="chip">間を埋める候補</div><div class="name">${n.name}</div>
       <div class="meta">再生 ${n.plays}回<br>${b.between[0].seed}（${b.between[0].match}）と
