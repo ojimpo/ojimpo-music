@@ -3448,9 +3448,14 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .hist { display: inline-flex; align-items: center; gap: 3px; font-family: var(--jp); font-size: 10px; color: var(--ink-2); white-space: nowrap; }
 /* N2：再生履歴は左配置。リング（真鍮色の輪）＝1回再生、2回以上は円の右上に「x2」バッジ、
    経過時間は円の下（日本語表記、明度低め）。バッジはごく薄い暗ガラスのピルに真鍮文字 */
-/* 番号円＋経過時間の左ブロックは行の縦中央に置く（2026-12-11 本人要望。行高は不変） */
-.lrail { display: flex; flex-direction: column; align-items: center; gap: 3px; align-self: center; }
-.lrail .tk { flex: none; }
+/* 番号円の中心を行の縦中央に合わせる（2026-12-11 本人指摘：左ブロック全体の中央ではダメで、円の中心で合わせる）。
+   経過時間は円の下に絶対配置で付けるので行高には影響しない */
+.lrail { position: relative; align-self: stretch; }
+.lrail .tk { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.lrail .lago { position: absolute; top: calc(50% + 18px); left: 50%; transform: translateX(-50%); }
+/* 2行目以降は上辺の区切り線1px分だけ内容箱の中心が行の中心から0.5px下がるので補正する */
+.tracks li + li .lrail .tk { top: calc(50% - .5px); }
+.tracks li + li .lrail .lago { top: calc(50% + 17.5px); }
 .pbadge {
   position: absolute; top: -5px; right: -10px; z-index: 2;
   display: inline-flex; align-items: center; justify-content: center;
