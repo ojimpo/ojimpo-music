@@ -28,7 +28,8 @@
   #info .chip { display: inline-block; font-family: var(--jp); font-size: 10px; font-weight: 700; color: #ecd9ac;
     background: rgba(201,168,106,.16); border: 1px solid rgba(201,168,106,.5);
     border-radius: 10px; padding: 2px 9px; margin-bottom: 8px; }
-  canvas { display: block; }
+  canvas { display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
   #info .spotify-btn { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
     font-family: var(--jp); font-size: 12px; font-weight: 700; color: var(--ink); text-decoration: none;
     padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.08);
@@ -191,10 +192,11 @@ function pick(ev){
   return best;
 }
 cv.addEventListener('mousemove', ev => {
-  if (drag) { view.x += (ev.clientX - drag.x) * devicePixelRatio; view.y += (ev.clientY - drag.y) * devicePixelRatio; drag = {x: ev.clientX, y: ev.clientY}; return; }
+  if (drag) { if (downPos && Math.hypot(ev.clientX-downPos.x, ev.clientY-downPos.y) > 5) dragged = true; view.x += (ev.clientX - drag.x) * devicePixelRatio; view.y += (ev.clientY - drag.y) * devicePixelRatio; drag = {x: ev.clientX, y: ev.clientY}; return; }
   hover = pick(ev); cv.style.cursor = hover ? 'pointer' : 'grab';
 });
-cv.addEventListener('mousedown', ev => { drag = {x: ev.clientX, y: ev.clientY}; });
+let downPos = null, dragged = false;
+cv.addEventListener('mousedown', ev => { drag = {x: ev.clientX, y: ev.clientY}; downPos = {x: ev.clientX, y: ev.clientY}; dragged = false; });
 addEventListener('mouseup', () => { drag = null; });
 cv.addEventListener('wheel', ev => {
   ev.preventDefault();
@@ -222,6 +224,7 @@ function spawnSatellites(n){
   alpha = Math.max(alpha, .35);
 }
 cv.addEventListener('click', ev => {
+  if (dragged) { dragged = false; return; }
   selected = pick(ev);
   if (selected && !selected.satellite) spawnSatellites(selected);
   if (!selected) clearSatellites();
