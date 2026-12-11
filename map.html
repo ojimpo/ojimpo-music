@@ -139,32 +139,34 @@ function draw(){
   g.addColorStop(0, '#14141a'); g.addColorStop(1, '#0c0c0f');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.setTransform(view.k,0,0,view.k,view.x,view.y);
-  ctx.strokeStyle = 'rgba(148,178,154,.20)'; ctx.lineWidth = .8 * devicePixelRatio;
+  // 選択中はつながってる先だけ浮かび上がらせる
+  let linked = null;
+  if (selected) {
+    linked = new Set([selected]);
+    for (const e of edges) { if (e.a === selected) linked.add(e.b); if (e.b === selected) linked.add(e.a); }
+    for (const e of tagEdges) { if (e.a === selected) linked.add(e.b); if (e.b === selected) linked.add(e.a); }
+  }
   for (const e of tagEdges) {
+    const hot = selected && (e.a === selected || e.b === selected);
+    ctx.strokeStyle = `rgba(148,178,154,${hot ? .75 : (selected ? .04 : .20)})`;
+    ctx.lineWidth = (hot ? 1.5 : .8) * devicePixelRatio;
     ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
   }
   for (const e of edges) {
     const hot = selected && (e.a === selected || e.b === selected);
-    ctx.strokeStyle = e.bridge ? `rgba(201,168,106,${hot ? .85 : .34})`
-                                 : `rgba(232,226,212,${hot ? .5 : .05 + e.m * .10})`;
+    ctx.strokeStyle = e.bridge ? `rgba(201,168,106,${hot ? .9 : (selected ? .05 : .34)})`
+                                 : `rgba(232,226,212,${hot ? .55 : (selected ? .02 : .05 + e.m * .10)})`;
     ctx.lineWidth = (hot ? 1.6 : (e.satellite ? .5 + e.m * 1.6 : .8)) * devicePixelRatio;
     ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
   }
   const sorted = [...nodes].sort((a,b) => b.plays - a.plays);
   const labelSet = new Set(sorted.slice(0, 30).map(n => n.name));
   for (const n of nodes) {
+    const dim = linked && !linked.has(n);
+    ctx.globalAlpha = dim ? .13 : 1;
     const r = n.r * devicePixelRatio * (n === hover || n === selected ? 1.35 : 1);
     ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI*2);
-    if (n.satellite) {
-    html = `<div class="chip">${n.from} の近傍</div><div class="name">${n.name}</div>
-      <div class="meta">再生 ${n.plays}回・類似度 ${n.match}</div>`;
-  } else if (n.sure) {
-    const b = n.info;
-    html = `<div class="chip">これとこれが好きなら</div><div class="name">${n.name}</div>
-      <div class="meta">再生 ${n.plays}回<br>` +
-      b.because.map(x => `${x.seed}（${x.match}）`).join(' × ') +
-      `<br>強い線が ${b.strong_seeds} 組から来ている。</div>`;
-  } else if (n.bridge) {
+    if (n.bridge || n.satellite) {
       ctx.fillStyle = n.satellite ? `rgba(201,168,106,${.15 + n.match * .75})` : (n.sure ? 'rgba(201,168,106,.85)' : 'rgba(201,168,106,.22)'); ctx.fill();
       ctx.strokeStyle = '#c9a86a'; ctx.lineWidth = 1.4 * devicePixelRatio; ctx.stroke();
       ctx.beginPath(); ctx.arc(n.x, n.y, 2.2 * devicePixelRatio, 0, Math.PI*2);
@@ -172,13 +174,14 @@ function draw(){
     } else {
       ctx.fillStyle = n === selected ? '#ffffff' : 'rgba(232,226,212,.88)'; ctx.fill();
     }
-    if (labelSet.has(n.name) || n.bridge || n === hover || n === selected) {
-      ctx.font = `${(n.bridge ? 11 : 12) * devicePixelRatio}px "Hiragino Kaku Gothic ProN", sans-serif`;
-      ctx.fillStyle = n.bridge ? 'rgba(236,217,172,.95)' : 'rgba(242,237,227,.82)';
+    if (!dim && (labelSet.has(n.name) || n.bridge || n.satellite || n === hover || n === selected || (linked && linked.has(n)))) {
+      ctx.font = `${(n.bridge || n.satellite ? 11 : 12) * devicePixelRatio}px "Hiragino Kaku Gothic ProN", sans-serif`;
+      ctx.fillStyle = (n.bridge || n.satellite) ? 'rgba(236,217,172,.95)' : 'rgba(242,237,227,.88)';
       ctx.textAlign = 'center';
       ctx.fillText(n.satellite ? `${n.name} ${Math.round(n.match*100)}` : n.name, n.x, n.y - r - 5 * devicePixelRatio);
     }
   }
+  ctx.globalAlpha = 1;
 }
 
 function pick(ev){
