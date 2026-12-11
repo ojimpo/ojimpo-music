@@ -52,7 +52,7 @@
 <script>
 const cv = document.getElementById('map'), ctx = cv.getContext('2d');
 let W, H, nodes = [], edges = [], byName = {}, selected = null, hover = null;
-let view = {x:0, y:0, k:1}, drag = null;
+let view = {x:0, y:0, k:1}, drag = null, satellites = [], neighborData = {};
 function resize(){ W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio;
   cv.style.width = innerWidth+'px'; cv.style.height = innerHeight+'px'; }
 addEventListener('resize', resize); resize();
@@ -88,6 +88,7 @@ fetch('/api/feedback/taste-map').then(r => { if (!r.ok) throw new Error(r.status
     edges.push({a: node, b: s1, m: b.between[0].match, bridge: true});
     edges.push({a: node, b: s2, m: b.between[1].match, bridge: true});
   });
+  neighborData = data.neighbors || {};
   requestAnimationFrame(tick);
 }).catch(() => {
   document.querySelector('.sub').innerHTML =
@@ -138,7 +139,10 @@ function draw(){
   for (const n of nodes) {
     const r = n.r * devicePixelRatio * (n === hover || n === selected ? 1.35 : 1);
     ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI*2);
-    if (n.sure) {
+    if (n.satellite) {
+    html = `<div class="chip">${n.from} の近傍</div><div class="name">${n.name}</div>
+      <div class="meta">再生 ${n.plays}回・類似度 ${n.match}</div>`;
+  } else if (n.sure) {
     const b = n.info;
     html = `<div class="chip">これとこれが好きなら</div><div class="name">${n.name}</div>
       <div class="meta">再生 ${n.plays}回<br>` +
@@ -179,13 +183,36 @@ cv.addEventListener('wheel', ev => {
   const mx = ev.clientX * devicePixelRatio, my = ev.clientY * devicePixelRatio;
   view.x = mx - (mx - view.x) * k2 / view.k; view.y = my - (my - view.y) * k2 / view.k; view.k = k2;
 }, {passive: false});
+function clearSatellites(){
+  nodes = nodes.filter(n => !n.satellite);
+  edges = edges.filter(e => !e.satellite);
+  satellites = [];
+}
+function spawnSatellites(n){
+  clearSatellites();
+  const list = (neighborData[n.name] || []).filter(x => !byName[x.artist]).slice(0, 10);
+  list.forEach((x, i) => {
+    const a = i / Math.max(list.length,1) * Math.PI * 2;
+    const dist = (120 - x.match * 55) * devicePixelRatio;
+    const node = { name: x.artist, plays: x.plays, bridge: true, satellite: true, match: x.match, from: n.name, r: 5,
+      x: n.x + Math.cos(a) * dist, y: n.y + Math.sin(a) * dist, vx: 0, vy: 0 };
+    nodes.push(node); satellites.push(node);
+    edges.push({a: node, b: n, m: x.match, bridge: true, satellite: true});
+  });
+  alpha = Math.max(alpha, .35);
+}
 cv.addEventListener('click', ev => {
   selected = pick(ev);
+  if (selected && !selected.satellite) spawnSatellites(selected);
+  if (!selected) clearSatellites();
   const box = document.getElementById('info');
   if (!selected) { box.style.display = 'none'; return; }
   const n = selected;
   let html = '';
-  if (n.sure) {
+  if (n.satellite) {
+    html = `<div class="chip">${n.from} の近傍</div><div class="name">${n.name}</div>
+      <div class="meta">再生 ${n.plays}回・類似度 ${n.match}</div>`;
+  } else if (n.sure) {
     const b = n.info;
     html = `<div class="chip">これとこれが好きなら</div><div class="name">${n.name}</div>
       <div class="meta">再生 ${n.plays}回<br>` +
