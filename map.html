@@ -193,7 +193,12 @@ function draw(){
       ctx.font = `${(n.bridge || n.satellite ? 11 : 12) * devicePixelRatio}px "Hiragino Kaku Gothic ProN", sans-serif`;
       ctx.fillStyle = (n.bridge || n.satellite) ? 'rgba(236,217,172,.95)' : 'rgba(242,237,227,.88)';
       ctx.textAlign = 'center';
-      ctx.fillText(n.satellite ? `${n.name} ${Math.round(n.match*100)}` : n.name, n.x, n.y - r - 5 * devicePixelRatio);
+      ctx.fillText(n.name, n.x, n.y - r - 5 * devicePixelRatio);
+      if (n.satellite) {
+        ctx.font = `${9 * devicePixelRatio}px "Hiragino Kaku Gothic ProN", sans-serif`;
+        ctx.fillStyle = 'rgba(201,168,106,.75)';
+        ctx.fillText(`類似度 ${Math.round(n.match*100)}`, n.x, n.y + r + 12 * devicePixelRatio);
+      }
     }
   }
   ctx.globalAlpha = 1;
