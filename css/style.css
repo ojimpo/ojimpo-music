@@ -3692,6 +3692,7 @@ a.np-artist:hover { text-decoration: underline; text-underline-offset: 3px; }
 .np-ago { flex: none; font-family: var(--jp); font-size: 11px; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .np-label { flex: none; font-family: var(--jp); font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--ink-2); white-space: nowrap; }
 body.owner .np-label { display: none; }
+.np-like[hidden], .np-fb[hidden] { display: none; }
 .np-like { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 0; background: transparent; color: var(--ink-2); display: grid; place-items: center; cursor: pointer; padding: 0; }
 .np-like svg { width: 25px; height: 25px; display: block; }
 .np-like:active { transform: scale(.92); }
