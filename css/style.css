@@ -3448,7 +3448,8 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .hist { display: inline-flex; align-items: center; gap: 3px; font-family: var(--jp); font-size: 10px; color: var(--ink-2); white-space: nowrap; }
 /* N2：再生履歴は左配置。リング（真鍮色の輪）＝1回再生、2回以上は円の右上に「x2」バッジ、
    経過時間は円の下（日本語表記、明度低め）。バッジはごく薄い暗ガラスのピルに真鍮文字 */
-.lrail { display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 1px; }
+/* 番号円＋経過時間の左ブロックは行の縦中央に置く（2026-12-11 本人要望。行高は不変） */
+.lrail { display: flex; flex-direction: column; align-items: center; gap: 3px; align-self: center; }
 .lrail .tk { flex: none; }
 .pbadge {
   position: absolute; top: -5px; right: -10px; z-index: 2;
