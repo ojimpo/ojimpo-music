@@ -448,6 +448,17 @@ class Handler(BaseHTTPRequestHandler):
                 return
             self._json(200, {"ok": True, **fetch_nowplaying()})
             return
+        if self.path == "/api/feedback/taste-map":
+            # 好みの地図（実験的）。データは夜間分析が feedback-data に書く。
+            if not self._authed():
+                self._json(401, {"ok": False})
+                return
+            try:
+                with open(os.path.join(DATA_DIR, "taste-map.json"), encoding="utf-8") as f:
+                    self._send(200, f.read(), "application/json; charset=utf-8")
+            except FileNotFoundError:
+                self._json(404, {"ok": False, "error": "not generated yet"})
+            return
         if self.path == "/api/feedback/list":
             if not self._authed():
                 self._json(401, {"ok": False})

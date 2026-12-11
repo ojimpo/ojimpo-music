@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好みの地図 — ojimpo music（試作）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #101014; color: #f2ede3; font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; overflow: hidden; }
+  header { position: fixed; top: 0; left: 0; right: 0; padding: 22px 28px; z-index: 5; pointer-events: none;
+    background: linear-gradient(#101014 0%, rgba(16,16,20,.55) 55%, rgba(16,16,20,0) 100%); }
+  .wordmark { font-size: 13px; letter-spacing: .35em; color: #c9a86a; font-weight: 700; }
+  h1 { font-family: "Hiragino Mincho ProN", "Zen Old Mincho", serif; font-size: 30px; font-weight: 900; margin-top: 6px; }
+  .sub { font-size: 12px; color: rgba(242,237,227,.6); margin-top: 6px; line-height: 1.7; }
+  .legend { position: fixed; left: 28px; bottom: 24px; z-index: 5; font-size: 11px; color: rgba(242,237,227,.65); line-height: 2; pointer-events: none; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: -1px; }
+  #info { position: fixed; right: 24px; bottom: 24px; z-index: 6; width: 300px; padding: 18px 20px;
+    background: rgba(24,24,30,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.12); border-radius: 16px; display: none; }
+  #info .name { font-size: 19px; font-weight: 700; }
+  #info .meta { font-size: 12px; color: rgba(242,237,227,.65); margin-top: 4px; line-height: 1.8; }
+  #info .chip { display: inline-block; font-size: 10px; font-weight: 700; color: #ecd9ac;
+    background: rgba(201,168,106,.16); border: 1px solid rgba(201,168,106,.5);
+    border-radius: 10px; padding: 2px 9px; margin-bottom: 8px; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wordmark">OJIMPO MUSIC</div>
+  <h1>好みの地図</h1>
+  <div class="sub">点はアーティスト、大きさは再生回数。線は「一緒に聴かれている」近さ。<br>真鍮色の点は、領地と領地の間にある未聴の候補。</div>
+</header>
+<div class="legend">
+  <div><span class="dot" style="background:#e8e2d4"></span>聴いているアーティスト</div>
+  <div><span class="dot" style="background:#c9a86a"></span>間を埋める候補（未聴〜低再生）</div>
+</div>
+<div id="info"></div>
+<canvas id="map"></canvas>
+<script>
+const cv = document.getElementById('map'), ctx = cv.getContext('2d');
+let W, H, nodes = [], edges = [], byName = {}, selected = null, hover = null;
+let view = {x:0, y:0, k:1}, drag = null;
+function resize(){ W = cv.width = innerWidth * devicePixelRatio; H = cv.height = innerHeight * devicePixelRatio;
+  cv.style.width = innerWidth+'px'; cv.style.height = innerHeight+'px'; }
+addEventListener('resize', resize); resize();
+
+fetch('/api/feedback/taste-map').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  const maxP = Math.max(...data.nodes.map(n => n.plays));
+  data.nodes.forEach((n, i) => {
+    const a = i / data.nodes.length * Math.PI * 2;
+    const node = { name: n.artist, plays: n.plays, bridge: false,
+      r: 3 + Math.sqrt(n.plays / maxP) * 17,
+      x: W/2 + Math.cos(a) * W * .32 * Math.random(), y: H/2 + Math.sin(a) * H * .32 * Math.random(),
+      vx: 0, vy: 0 };
+    nodes.push(node); byName[n.artist] = node;
+  });
+  data.edges.forEach(e => { if (byName[e.a] && byName[e.b]) edges.push({a: byName[e.a], b: byName[e.b], m: e.match, bridge: false}); });
+  data.bridges.slice(0, 24).forEach(b => {
+    if (byName[b.artist]) return;
+    const s1 = byName[b.between[0].seed], s2 = byName[b.between[1].seed];
+    if (!s1 || !s2) return;
+    const node = { name: b.artist, plays: b.plays, bridge: true, info: b, r: 6,
+      x: (s1.x + s2.x)/2 + (Math.random()-.5)*80, y: (s1.y + s2.y)/2 + (Math.random()-.5)*80, vx: 0, vy: 0 };
+    nodes.push(node); byName[b.artist] = node;
+    edges.push({a: node, b: s1, m: b.between[0].match, bridge: true});
+    edges.push({a: node, b: s2, m: b.between[1].match, bridge: true});
+  });
+  requestAnimationFrame(tick);
+}).catch(() => {
+  document.querySelector('.sub').innerHTML =
+    'この地図はオーナー認証の裏にあります。<a href="/api/feedback/login" style="color:#ecd9ac">管理者ログイン</a>してから開いてください。';
+});
+
+let alpha = 1;
+function tick(){
+  alpha = Math.max(alpha * 0.995, 0.02);
+  // repulsion (grid-free, 174 nodes is fine)
+  for (let i = 0; i < nodes.length; i++) for (let j = i+1; j < nodes.length; j++) {
+    const a = nodes[i], b = nodes[j];
+    let dx = a.x - b.x, dy = a.y - b.y, d2 = dx*dx + dy*dy + 40;
+    const f = 2600 * devicePixelRatio / d2 * alpha;
+    const d = Math.sqrt(d2); dx /= d; dy /= d;
+    a.vx += dx*f; a.vy += dy*f; b.vx -= dx*f; b.vy -= dy*f;
+  }
+  for (const e of edges) {
+    const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.hypot(dx, dy) + .01;
+    const rest = (e.bridge ? 150 : 190 - e.m * 130) * devicePixelRatio;
+    const f = (d - rest) / d * 0.012 * (0.3 + e.m) * alpha;
+    e.a.vx += dx*f; e.a.vy += dy*f; e.b.vx -= dx*f; e.b.vy -= dy*f;
+  }
+  for (const n of nodes) {
+    n.vx += (W/2 - n.x) * 0.0006 * alpha; n.vy += (H/2 - n.y) * 0.0006 * alpha;
+    n.vx *= .82; n.vy *= .82; n.x += n.vx; n.y += n.vy;
+  }
+  draw();
+  requestAnimationFrame(tick);
+}
+
+function draw(){
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*.7);
+  g.addColorStop(0, '#17171e'); g.addColorStop(1, '#0c0c10');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.setTransform(view.k,0,0,view.k,view.x,view.y);
+  for (const e of edges) {
+    const hot = selected && (e.a === selected || e.b === selected);
+    ctx.strokeStyle = e.bridge ? `rgba(201,168,106,${hot ? .85 : .34})`
+                                 : `rgba(232,226,212,${hot ? .5 : .05 + e.m * .10})`;
+    ctx.lineWidth = (hot ? 1.6 : .8) * devicePixelRatio;
+    ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke();
+  }
+  const sorted = [...nodes].sort((a,b) => b.plays - a.plays);
+  const labelSet = new Set(sorted.slice(0, 30).map(n => n.name));
+  for (const n of nodes) {
+    const r = n.r * devicePixelRatio * (n === hover || n === selected ? 1.35 : 1);
+    ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI*2);
+    if (n.bridge) {
+      ctx.fillStyle = 'rgba(201,168,106,.22)'; ctx.fill();
+      ctx.strokeStyle = '#c9a86a'; ctx.lineWidth = 1.4 * devicePixelRatio; ctx.stroke();
+      ctx.beginPath(); ctx.arc(n.x, n.y, 2.2 * devicePixelRatio, 0, Math.PI*2);
+      ctx.fillStyle = '#ecd9ac'; ctx.fill();
+    } else {
+      ctx.fillStyle = n === selected ? '#ffffff' : 'rgba(232,226,212,.88)'; ctx.fill();
+    }
+    if (labelSet.has(n.name) || n.bridge || n === hover || n === selected) {
+      ctx.font = `${(n.bridge ? 11 : 12) * devicePixelRatio}px "Hiragino Kaku Gothic ProN", sans-serif`;
+      ctx.fillStyle = n.bridge ? 'rgba(236,217,172,.95)' : 'rgba(242,237,227,.82)';
+      ctx.textAlign = 'center';
+      ctx.fillText(n.name, n.x, n.y - r - 5 * devicePixelRatio);
+    }
+  }
+}
+
+function pick(ev){
+  const x = (ev.clientX * devicePixelRatio - view.x) / view.k, y = (ev.clientY * devicePixelRatio - view.y) / view.k;
+  let best = null, bd = 26 * devicePixelRatio;
+  for (const n of nodes) { const d = Math.hypot(n.x - x, n.y - y); if (d < bd) { bd = d; best = n; } }
+  return best;
+}
+cv.addEventListener('mousemove', ev => {
+  if (drag) { view.x += (ev.clientX - drag.x) * devicePixelRatio; view.y += (ev.clientY - drag.y) * devicePixelRatio; drag = {x: ev.clientX, y: ev.clientY}; return; }
+  hover = pick(ev); cv.style.cursor = hover ? 'pointer' : 'grab';
+});
+cv.addEventListener('mousedown', ev => { drag = {x: ev.clientX, y: ev.clientY}; });
+addEventListener('mouseup', () => { drag = null; });
+cv.addEventListener('wheel', ev => {
+  ev.preventDefault();
+  const k2 = Math.min(4, Math.max(.45, view.k * Math.exp(-ev.deltaY * .0012)));
+  const mx = ev.clientX * devicePixelRatio, my = ev.clientY * devicePixelRatio;
+  view.x = mx - (mx - view.x) * k2 / view.k; view.y = my - (my - view.y) * k2 / view.k; view.k = k2;
+}, {passive: false});
+cv.addEventListener('click', ev => {
+  selected = pick(ev);
+  const box = document.getElementById('info');
+  if (!selected) { box.style.display = 'none'; return; }
+  const n = selected;
+  let html = '';
+  if (n.bridge) {
+    const b = n.info;
+    html = `<div class="chip">間を埋める候補</div><div class="name">${n.name}</div>
+      <div class="meta">再生 ${n.plays}回<br>${b.between[0].seed}（${b.between[0].match}）と
+      ${b.between[1].seed}（${b.between[1].match}）の間。<br>領地の ${b.seed_count} 組から線が来ている。</div>`;
+  } else {
+    const nb = edges.filter(e => e.a === n || e.b === n)
+      .map(e => ({ o: e.a === n ? e.b : e.a, m: e.m })).sort((x,y) => y.m - x.m).slice(0, 5);
+    html = `<div class="name">${n.name}</div><div class="meta">再生 ${n.plays.toLocaleString()}回<br>近いのは ` +
+      nb.map(x => `${x.o.name}（${x.m}）`).join('、') + `</div>`;
+  }
+  box.innerHTML = html; box.style.display = 'block';
+});
+</script>
+</body>
+</html>
