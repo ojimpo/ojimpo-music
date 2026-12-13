@@ -28,6 +28,39 @@
  */
 window.OJIMPO_ISSUES = [
 {
+date: "2026-12-14", bgSharp: true,
+ornament: "assets/art/motif-2026-12-14.png", kind: "listening", title: "足がかりから、海外へ",
+art: "assets/covers/art-2026-12-14.png",
+jacket: "assets/covers/jacket-2026-12-14.jpg",
+bg: { wide: "assets/bg/bg-2026-12-14-wide.jpg", tall: "assets/bg/bg-2026-12-14-tall.jpg"},
+url: "https://open.spotify.com/playlist/3WMv2cUzD0m2pmeXIowcCH",
+lead: "今週のテーマは「海外を、好きなものを足がかりに掘る週」。保存まで届いた海外の曲を足がかりに、まだ聴いていない隣の部屋を、足がかりと交互に9曲のぞいてみる月曜の入口。",
+tracks: [
+{ url: "https://open.spotify.com/track/2gBHfUuzqb4JP662SOIX7O", duration: 228, title: "Nurse!", artist: "bar italia", year: 2023, country: "UK", album: "Tracey Denim", note: "保存まで届いた足がかり", meta: "保存まで届いた足がかり"},
+{ url: "https://open.spotify.com/track/43cAeXFkMQvARz9NDqXPTf", duration: 298, title: "this is my california", artist: "mary in the junkyard", year: 2024, country: "UK", album: "this is my california", note: "Trooper Saluteの近傍", meta: "Trooperの隣"},
+{ url: "https://open.spotify.com/track/04cJ1hFXt4ouGCnm7n74Ke", duration: 182, title: "Don't Throw Rocks", artist: "Westside Cowboy", year: 2026, country: "UK", album: "So Much Country ‘Till We Get There", note: "マンチェスターの新鋭", meta: "マンチェスターの新鋭"},
+{ url: "https://open.spotify.com/track/09ttHg3ZNVgDlYBZa1ZBw0", duration: 221, title: "Starburster", artist: "Fontaines D.C.", year: 2024, country: "Ireland", album: "Romance", note: "保存まで届いた疾走", meta: "保存まで届いた疾走"},
+{ url: "https://open.spotify.com/track/7dxizz58rFUUPFSnnpNN1C", duration: 253, title: "Caught In A Jam", artist: "Portraits Of Tracy", year: 2026, country: "USA", album: "Q: From Where Do Our Primal Instincts Originate? A: MTV!", note: "Trooper Salute近傍の首位", meta: "Trooper近傍の首位"},
+{ url: "https://open.spotify.com/track/1tpjZwsodyFBEo6kxrxLQr", duration: 197, title: "Sparky's Dream", artist: "Teenage Fanclub", year: 1995, country: "UK", album: "Grand Prix", note: "対バンの線の先", meta: "対バンの線の先"},
+{ url: "https://open.spotify.com/track/0eVz3hV2xOXdneGpnWDFpb", duration: 271, title: "Sugar for the Pill", artist: "Slowdive", year: 2017, country: "UK", album: "Slowdive", note: "保存済みの橋", meta: "保存済みの橋"},
+{ url: "https://open.spotify.com/track/6KuH3nAvDE4UuIz5geUQkA", duration: 303, title: "Heathen", artist: "Deafheaven", year: 2025, country: "USA", album: "Lonely People With Power", note: "保存済みの足がかり", meta: "保存済みの足がかり"},
+{ url: "https://open.spotify.com/track/02TfEK4pbzgVlrB5mSMTCP", duration: 324, title: "Solar Song", artist: "Alcest", year: 2010, country: "France", album: "Écailles de lune", note: "未聴のブラックゲイズ", meta: "未聴のブラックゲイズ"}
+],
+more: {
+title: "足がかりから、海外へ",
+intro: "2026.12.14の週のテーマは「海外を、好きなものを足がかりに掘る週」。国内オルタナロックはある程度聴いていて、好きになれるけど全く触れていないものはあまり残っていない。一方で海外はそもそも聴いていないから、まだまだ出会える余地がある。すでに好きなものを足がかりに掘っていって、少しでも気に入ったものがあればだいぶ良いディグになる、という本人の言語化が今週の出発点。文化的な距離の大きい方向は刺さらなかったので、今週は英米・欧州インディー／オルタナという親和性の高い範囲で掘る。月曜はその入口として、足がかりと、その隣にいる未聴の人たちを並べた9曲。",
+body: [
+"## 足がかりは、もう保存まで届いている",
+"冒頭の{0}は、土曜の番外編で初聴から保存まで届いたbar italia。ロンドンの3人組で、気だるい歌とざらついたギターが重なるこの曲が、今週の最初の足がかりになる。続く{1}はTrooper Saluteの近傍にいたmary in the junkyard。ロンドンの実験的ロックの3人組で、クラシックの素養を持つメンバーがいる。2024年のこのシングルは、夢の中のカリフォルニアではなく自分の夢を見つける歌で、柔らかい歌声と深いベースラインが静かに広がる。{2}はマンチェスターのWestside Cowboyで、mary in the junkyardの前座も務めたことがある。きらめきと叫びを行き来するギターの音色が、若いバンドの勢いそのままに前に出る。",
+"## 疾走の系譜と、近傍の首位",
+"{3}はFontaines D.C.の「Starburster」で、こちらも初聴から保存まで届いた足がかり。息継ぎの音までリズムにしたような疾走感がある。{4}はTrooper Salute近傍で類似度が一番高かったPortraits Of Tracy。ルイジアナ出身でロサンゼルス在住のマルチインストゥルメンタリストが一人で作るプロジェクトで、2026年のEPからのこの曲は、跳ねるシンセと太いベースラインの上を早口の歌が転がり、後半でグランジ寄りの展開に変わる。ジャンルの境目を平気で跨ぐ作りが、国内の領地とは違う角度から刺さるかどうか。",
+"## 対バンの線と、シューゲイズの橋",
+"{5}はTeenage Fanclubの1995年の代表曲。Rideやスピッツ、羊文学と同日に名前が並ぶ対バンの線の先にいた一組で、ギターポップの王道の気持ちよさがある。{6}はSlowdiveの2017年の曲で、保存済みの橋。轟音ではなく、浮遊するギターと歌声の層で聴かせるシューゲイズの静かな側。{7}はDeafheavenの2025年の曲で、こちらも保存済みの足がかり。ブラックメタルとシューゲイズの境目にいるバンドの、重さと美しさが同居する音。締めの{8}は、その先にいるAlcest。フランスのブラックゲイズの先駆けで、2010年のアルバム『Écailles de lune』の中でも穏やかなほうの一曲。重ねた歌声が空へ抜けていくような質感で、今週の掘り進む先の見本として置いた。",
+"9曲のうち、未聴のアーティストはmary in the junkyard、Westside Cowboy、Portraits Of Tracy、Alcestの4組。足がかりの曲と交互に置いたので、知らない曲が続いて疲れる並びにはしていない。気になる曲があれば火曜にその隣を掘り、「今は分からない」曲は保留のまま置いておく。判断は急がなくていい。"
+]
+}
+},
+{
 id: "2026-12-12-extra",
 date: "2026-12-12", bgSharp: true,
 ornament: "assets/art/motif-2026-12-12-extra.png", kind: "request", title: "市原までの103分",
