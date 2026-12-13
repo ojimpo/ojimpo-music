@@ -36,15 +36,15 @@ bg: { wide: "assets/bg/bg-2026-12-14-wide.jpg", tall: "assets/bg/bg-2026-12-14-t
 url: "https://open.spotify.com/playlist/3WMv2cUzD0m2pmeXIowcCH",
 lead: "今週のテーマは「海外を、好きなものを足がかりに掘る週」。保存まで届いた海外の曲を足がかりに、まだ聴いていない隣の部屋を、足がかりと交互に9曲のぞいてみる月曜の入口。",
 tracks: [
-{ url: "https://open.spotify.com/track/2gBHfUuzqb4JP662SOIX7O", duration: 228, title: "Nurse!", artist: "bar italia", year: 2023, country: "UK", album: "Tracey Denim", note: "保存まで届いた足がかり", meta: "保存まで届いた足がかり"},
-{ url: "https://open.spotify.com/track/43cAeXFkMQvARz9NDqXPTf", duration: 298, title: "this is my california", artist: "mary in the junkyard", year: 2024, country: "UK", album: "this is my california", note: "Trooper Saluteの近傍", meta: "Trooperの隣"},
-{ url: "https://open.spotify.com/track/04cJ1hFXt4ouGCnm7n74Ke", duration: 182, title: "Don't Throw Rocks", artist: "Westside Cowboy", year: 2026, country: "UK", album: "So Much Country ‘Till We Get There", note: "マンチェスターの新鋭", meta: "マンチェスターの新鋭"},
-{ url: "https://open.spotify.com/track/09ttHg3ZNVgDlYBZa1ZBw0", duration: 221, title: "Starburster", artist: "Fontaines D.C.", year: 2024, country: "Ireland", album: "Romance", note: "保存まで届いた疾走", meta: "保存まで届いた疾走"},
-{ url: "https://open.spotify.com/track/7dxizz58rFUUPFSnnpNN1C", duration: 253, title: "Caught In A Jam", artist: "Portraits Of Tracy", year: 2026, country: "USA", album: "Q: From Where Do Our Primal Instincts Originate? A: MTV!", note: "Trooper Salute近傍の首位", meta: "Trooper近傍の首位"},
-{ url: "https://open.spotify.com/track/1tpjZwsodyFBEo6kxrxLQr", duration: 197, title: "Sparky's Dream", artist: "Teenage Fanclub", year: 1995, country: "UK", album: "Grand Prix", note: "対バンの線の先", meta: "対バンの線の先"},
-{ url: "https://open.spotify.com/track/0eVz3hV2xOXdneGpnWDFpb", duration: 271, title: "Sugar for the Pill", artist: "Slowdive", year: 2017, country: "UK", album: "Slowdive", note: "保存済みの橋", meta: "保存済みの橋"},
-{ url: "https://open.spotify.com/track/6KuH3nAvDE4UuIz5geUQkA", duration: 303, title: "Heathen", artist: "Deafheaven", year: 2025, country: "USA", album: "Lonely People With Power", note: "保存済みの足がかり", meta: "保存済みの足がかり"},
-{ url: "https://open.spotify.com/track/02TfEK4pbzgVlrB5mSMTCP", duration: 324, title: "Solar Song", artist: "Alcest", year: 2010, country: "France", album: "Écailles de lune", note: "未聴のブラックゲイズ", meta: "未聴のブラックゲイズ"}
+{ url: "https://open.spotify.com/track/2gBHfUuzqb4JP662SOIX7O", duration: 228, title: "Nurse!", artist: "bar italia", year: 2023, country: "UK", album: "Tracey Denim", note: "保存まで届いた足がかり", meta: "保存まで届いた足がかり", plays: 0, playDays: 0, loved: true},
+{ url: "https://open.spotify.com/track/43cAeXFkMQvARz9NDqXPTf", duration: 298, title: "this is my california", artist: "mary in the junkyard", year: 2024, country: "UK", album: "this is my california", note: "Trooper Saluteの近傍", meta: "Trooperの隣", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/04cJ1hFXt4ouGCnm7n74Ke", duration: 182, title: "Don't Throw Rocks", artist: "Westside Cowboy", year: 2026, country: "UK", album: "So Much Country ‘Till We Get There", note: "マンチェスターの新鋭", meta: "マンチェスターの新鋭", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/09ttHg3ZNVgDlYBZa1ZBw0", duration: 221, title: "Starburster", artist: "Fontaines D.C.", year: 2024, country: "Ireland", album: "Romance", note: "保存まで届いた疾走", meta: "保存まで届いた疾走", plays: 0, playDays: 0, loved: true},
+{ url: "https://open.spotify.com/track/7dxizz58rFUUPFSnnpNN1C", duration: 253, title: "Caught In A Jam", artist: "Portraits Of Tracy", year: 2026, country: "USA", album: "Q: From Where Do Our Primal Instincts Originate? A: MTV!", note: "Trooper Salute近傍の首位", meta: "Trooper近傍の首位", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/1tpjZwsodyFBEo6kxrxLQr", duration: 197, title: "Sparky's Dream", artist: "Teenage Fanclub", year: 1995, country: "UK", album: "Grand Prix", note: "対バンの線の先", meta: "対バンの線の先", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/0eVz3hV2xOXdneGpnWDFpb", duration: 271, title: "Sugar for the Pill", artist: "Slowdive", year: 2017, country: "UK", album: "Slowdive", note: "保存済みの橋", meta: "保存済みの橋", plays: 0, playDays: 0, loved: true},
+{ url: "https://open.spotify.com/track/6KuH3nAvDE4UuIz5geUQkA", duration: 303, title: "Heathen", artist: "Deafheaven", year: 2025, country: "USA", album: "Lonely People With Power", note: "保存済みの足がかり", meta: "保存済みの足がかり", plays: 0, playDays: 0, loved: true},
+{ url: "https://open.spotify.com/track/02TfEK4pbzgVlrB5mSMTCP", duration: 324, title: "Solar Song", artist: "Alcest", year: 2010, country: "France", album: "Écailles de lune", note: "未聴のブラックゲイズ", meta: "未聴のブラックゲイズ", plays: 0, playDays: 0, loved: false}
 ],
 more: {
 title: "足がかりから、海外へ",
