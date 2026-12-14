@@ -442,8 +442,8 @@ if (issueNav) {
    帯はトレーシングペーパー（半透明の生成り面、テクスチャなし、下ボーダーなし）。
    番外編は inThemes:true のものだけ Themes に入る。
    URL：/themes、/themes/<月曜>、/catalog、/catalog/<号id>（単独ビュー）、/page/N。
-   ルート / の既定は data/site.js の defaultView。スクロールで URL が今見てる号に
-   追随する（replaceState、遷移なし、履歴を増やさない）。 */
+   ルート / の既定は data/site.js の defaultView。URL はスクロールでは切り替えない
+   （途中までスクロールしてリロードすると表示が崩れるため。2026-12-14 本人指摘）。 */
 function setNavPressed(v) {
   document.querySelectorAll(".bar .chip[data-view]").forEach(c =>
     c.setAttribute("aria-pressed", String(c.dataset.view === v)));
@@ -636,20 +636,5 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowLeft" && weekIdx < WEEKS.length - 1) { weekIdx++; applyThemes(true); window.scrollTo({ top: 0, behavior: "auto" }); }
   if (e.key === "ArrowRight" && weekIdx > 0) { weekIdx--; applyThemes(true); window.scrollTo({ top: 0, behavior: "auto" }); }
 });
-
-/* スクロールで URL が今見てる号に追随する（Catalog のみ。遷移なし・履歴を増やさない） */
-let urlTick = false;
-addEventListener("scroll", () => {
-  if (view !== "catalog" || urlTick) return;
-  urlTick = true;
-  requestAnimationFrame(() => {
-    urlTick = false;
-    let cur = null;
-    document.querySelectorAll(".issue:not([hidden])").forEach(el => {
-      if (el.getBoundingClientRect().top <= 200) cur = el.dataset.id;
-    });
-    if (cur) history.replaceState(null, "", "/catalog/" + cur);
-  });
-}, { passive: true });
 
 routeFromURL();
