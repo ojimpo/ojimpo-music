@@ -237,11 +237,25 @@ document.addEventListener("pointerleave", e => {
 /* ---------- フィルタ＋ページ送り（1ページ8件・2026-12-10 本人決定） ---------- */
 const PAGE_SIZE = 8;
 let kind = "all", page = 1;
+const WEEKS = (window.OJIMPO_WEEKS || []).slice().sort((a, b) => b.week.localeCompare(a.week));
+const mondayOf = ds => {
+  const d = new Date(ds + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+};
+const weekItems = w => ISSUES.filter(it =>
+  mondayOf(it.date) === w.week && (it.kind !== "request" || it.inThemes === true));
+/* テーマ週の号は Themes に出すので Catalog 一覧には出さない（重複回避。
+   2026-12-14 本人訂正）。単独URL /catalog/<id> は共有用に残る。
+   テーマと関係ない番外編（inThemes なし）は Catalog のみ */
+const isThemeIssue = it => WEEKS.some(w =>
+  mondayOf(it.date) === w.week && (it.kind !== "request" || it.inThemes === true));
+
 let view = "catalog", weekIdx = 0, singleId = null, singleFrom = "/catalog";
 function applyView(push) {
   if (view === "themes") return applyThemes(push);
   if (view === "single") return applySingle(push);
-  const list = ISSUES.filter(it => kind === "all" || it.kind === kind);
+  const list = ISSUES.filter(it => !isThemeIssue(it) && (kind === "all" || it.kind === kind));
   const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   if (page > pages) page = pages;
   if (page < 1) page = 1;
@@ -417,15 +431,6 @@ if (issueNav) {
    URL：/themes、/themes/<月曜>、/catalog、/catalog/<号id>（単独ビュー）、/page/N。
    ルート / の既定は data/site.js の defaultView。スクロールで URL が今見てる号に
    追随する（replaceState、遷移なし、履歴を増やさない）。 */
-const WEEKS = (window.OJIMPO_WEEKS || []).slice().sort((a, b) => b.week.localeCompare(a.week));
-const mondayOf = ds => {
-  const d = new Date(ds + "T00:00:00Z");
-  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
-  return d.toISOString().slice(0, 10);
-};
-const weekItems = w => ISSUES.filter(it =>
-  mondayOf(it.date) === w.week && (it.kind !== "request" || it.inThemes === true));
-
 function setNavPressed(v) {
   document.querySelectorAll(".bar .chip[data-view]").forEach(c =>
     c.setAttribute("aria-pressed", String(c.dataset.view === v)));

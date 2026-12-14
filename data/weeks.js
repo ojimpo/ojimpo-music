@@ -2,6 +2,7 @@
  * week  : その週の月曜 "YYYY-MM-DD"。号は date から週を導出する
  * theme : テーマ名（全文表示、省略しない）
  * Themes 画面に出るのはここに載っている週だけ。旧構成の過去号は Catalog のみ。
+ * テーマ週の号は Catalog 一覧には出さない（重複回避。単独URLは共有用に残る）。
  * 番外編（kind:"request"）は、テーマと関係あるものだけ号データに inThemes:true を
  * 付けると Themes にも入る。付けなければ Catalog のみ（散歩用など）。 */
 window.OJIMPO_WEEKS = [
