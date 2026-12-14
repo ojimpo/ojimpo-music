@@ -42,7 +42,7 @@ const heardSet = id => {
 
 /* ---------- 種別フィルタのチップ ---------- */
 document.getElementById("filters").innerHTML =
-  [{ key: "all", label: "すべて" }, ...SITE.kinds]
+  [{ key: "all", label: "すべて" }, ...SITE.kinds.filter(k => k.filter !== false)]
     .map((k, i) => `<button class="chip" data-kind="${esc(k.key)}" aria-pressed="${i === 0}">${esc(k.label)}</button>`).join("");
 
 /* ---------- 部品 ---------- */
@@ -155,7 +155,7 @@ ISSUES.forEach((it, i) => {
           <div class="row d"><span class="date">${y}.${m}.${d}</span></div>
           <div class="row k"><span class="kind">${dowOf(it.date)}・${esc(KIND[it.kind] || it.kind)}</span></div>
         </div>
-        <h2 id="h${i}"><span class="cnd">${esc(it.title)}</span></h2>
+        <h2 id="h${i}"><a class="issue-link" href="/catalog/${esc(it.id)}"><span class="cnd">${esc(it.title)}</span></a></h2>
         <img class="art-v" src="${esc(it.ornament)}" alt="" loading="${lazy}" decoding="async">
         <p class="lead">${esc(it.lead)}</p>
       </div>
@@ -237,7 +237,10 @@ document.addEventListener("pointerleave", e => {
 /* ---------- フィルタ＋ページ送り（1ページ8件・2026-12-10 本人決定） ---------- */
 const PAGE_SIZE = 8;
 let kind = "all", page = 1;
+let view = "catalog", weekIdx = 0, singleId = null, singleFrom = "/catalog";
 function applyView(push) {
+  if (view === "themes") return applyThemes(push);
+  if (view === "single") return applySingle(push);
   const list = ISSUES.filter(it => kind === "all" || it.kind === kind);
   const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   if (page > pages) page = pages;
@@ -263,7 +266,13 @@ function applyView(push) {
   paintPagerTone();
   const first = document.querySelector(".issue:not([hidden])");
   document.querySelectorAll(".issue").forEach(el => el.classList.toggle("first-shown", el === first));
-  if (push) history.pushState(null, "", page > 1 ? "/page/" + page : "/");
+  document.querySelector(".row2").hidden = false;
+  document.querySelectorAll(".week-head").forEach(h => { h.hidden = true; });
+  document.getElementById("back-link").hidden = true;
+  document.body.classList.remove("obi");
+  setNavPressed("catalog");
+  fixNpTop();
+  if (push) history.pushState(null, "", page > 1 ? "/page/" + page : "/catalog");
 }
 /* ページャーは地の上に直接乗るので、裏の背景の明るさで文字色を反転する（ナビと同じ方式） */
 const pagerCtx = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
@@ -321,15 +330,10 @@ const pageFromURL = () => {
   const q = parseInt(new URLSearchParams(location.search).get("p"), 10);
   return q > 0 ? q : 1;
 };
-addEventListener("popstate", () => {
-  page = pageFromURL();
-  applyView(false);
-  window.scrollTo({ top: 0, behavior: "auto" });
-});
 document.getElementById("filters").addEventListener("click", e => {
   const c = e.target.closest(".chip"); if (!c) return;
   kind = c.dataset.kind; page = 1;
-  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === c));
+  document.querySelectorAll("#filters .chip").forEach(x => x.setAttribute("aria-pressed", x === c));
   c.scrollIntoView({ inline: "nearest", block: "nearest", behavior: RM.matches ? "auto" : "smooth" });
   applyView(true);
 });
@@ -406,18 +410,213 @@ if (issueNav) {
   paintNavTone();
 }
 
-/* 初期表示：?p= と #号id を解決してから描く */
-{
-  page = pageFromURL();
-  let target = null;
-  if (location.hash.length > 1) {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const idx = ISSUES.findIndex(it => it.id === id);
-    if (idx >= 0) { page = Math.floor(idx / PAGE_SIZE) + 1; target = id; }
+/* ---------- Themes / 単独ビュー / ルーティング（2026-12-14 本人決定） ----------
+   Themes：テーマ週（data/weeks.js）だけ。テーマは左右矢印で前後の週へ。
+   帯はトレーシングペーパー（半透明の生成り面、テクスチャなし、下ボーダーなし）。
+   番外編は inThemes:true のものだけ Themes に入る。
+   URL：/themes、/themes/<月曜>、/catalog、/catalog/<号id>（単独ビュー）、/page/N。
+   ルート / の既定は data/site.js の defaultView。スクロールで URL が今見てる号に
+   追随する（replaceState、遷移なし、履歴を増やさない）。 */
+const WEEKS = (window.OJIMPO_WEEKS || []).slice().sort((a, b) => b.week.localeCompare(a.week));
+const mondayOf = ds => {
+  const d = new Date(ds + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+};
+const weekItems = w => ISSUES.filter(it =>
+  mondayOf(it.date) === w.week && (it.kind !== "request" || it.inThemes === true));
+
+function setNavPressed(v) {
+  document.querySelectorAll(".bar .chip[data-view]").forEach(c =>
+    c.setAttribute("aria-pressed", String(c.dataset.view === v)));
+}
+/* 再生中バーは sticky で top = ヘッダ高さ。row2 を隠すとヘッダが縮むため追随させる */
+function fixNpTop() {
+  const np = document.getElementById("np-bar");
+  const hdr = document.querySelector("header");
+  if (np && hdr) np.style.top = hdr.offsetHeight + "px";
+}
+
+/* 週見出し（帯）を各週の最初の号の前に置く */
+for (const [wi, w] of WEEKS.entries()) {
+  const items = weekItems(w);
+  if (!items.length) continue;
+  const first = feed.querySelector(`.issue[data-id="${CSS.escape(items[0].id)}"]`);
+  if (!first) continue;
+  const fri = new Date(w.week + "T00:00:00Z"); fri.setUTCDate(fri.getUTCDate() + 4);
+  const fmt = ds => ds.replaceAll("-", ".");
+  const pills = items.slice().sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
+    .map(it => {
+      const label = `${dowOf(it.date)}・${KIND[it.kind] || it.kind}`;
+      return `<a href="/catalog/${esc(it.id)}" data-target="${esc(it.id)}" aria-label="${fmt(it.date)} ${esc(label)}「${esc(it.title)}」へ">${esc(label)}</a>`;
+    }).join("");
+  const head = document.createElement("section");
+  head.className = "week-head";
+  head.dataset.week = w.week;
+  head.hidden = true;
+  const bgImg = items[0].bg
+    ? `<div class="wk-bg" aria-hidden="true"><img${items[0].bgSharp ? ' class="sharp"' : ""} src="${esc(innerHeight > innerWidth ? items[0].bg.tall : items[0].bg.wide)}" alt=""></div>`
+    : "";
+  head.innerHTML = `${bgImg}
+    <button class="wk-arrow wk-prev" type="button" aria-label="前の週へ" ${wi >= WEEKS.length - 1 ? "disabled" : ""}>‹</button>
+    <div class="wk-main">
+      <div class="wk-range">${fmt(w.week)} — ${fmt(fri.toISOString().slice(0, 10)).slice(5)}</div>
+      <div class="wk-theme">${esc(w.theme)}</div>
+      <div class="wk-kinds">${pills}</div>
+      <div class="wk-pos">${WEEKS.length - wi} / ${WEEKS.length} 週</div>
+    </div>
+    <button class="wk-arrow wk-next" type="button" aria-label="次の週へ" ${wi <= 0 ? "disabled" : ""}>›</button>`;
+  feed.insertBefore(head, first);
+}
+/* 帯の背景は見出しと最初の号を通して一枚（高さを見出し＋最初の号ぶんに伸ばす） */
+function sizeObiBg() {
+  const head = document.querySelector(".week-head:not([hidden])");
+  const first = document.querySelector(".issue:not([hidden])");
+  const bg = head && head.querySelector(".wk-bg");
+  if (head && first && bg) bg.style.height = (head.offsetHeight + first.offsetHeight) + "px";
+}
+addEventListener("load", sizeObiBg);
+addEventListener("resize", sizeObiBg);
+
+/* 単独ビューの戻るリンク */
+const backLink = document.createElement("a");
+backLink.id = "back-link";
+backLink.className = "back-link";
+backLink.hidden = true;
+feed.before(backLink);
+
+function showOnly(ids) {
+  const set = new Set(ids);
+  document.querySelectorAll(".issue").forEach(el => {
+    el.hidden = !set.has(el.dataset.id);
+    el.classList.remove("first-shown");
+    if (el.hidden && typeof hideDisc === "function") hideDisc(el.querySelector(".sleeve"));
+  });
+  document.getElementById("pager").hidden = true;
+  document.getElementById("empty").classList.toggle("show", ids.length === 0);
+  document.querySelectorAll("#issue-nav a").forEach(a => { a.hidden = true; });
+}
+function applyThemes(push) {
+  weekIdx = Math.max(0, Math.min(WEEKS.length - 1, weekIdx));
+  const w = WEEKS[weekIdx];
+  document.querySelector(".row2").hidden = true;
+  backLink.hidden = true;
+  document.body.classList.add("obi");
+  setNavPressed("themes");
+  if (!w) { showOnly([]); fixNpTop(); return; }
+  showOnly(weekItems(w).map(it => it.id));
+  document.querySelectorAll(".week-head").forEach(h => { h.hidden = h.dataset.week !== w.week; });
+  sizeObiBg();
+  fixNpTop();
+  if (push) history.pushState(null, "", "/themes/" + w.week);
+}
+function applySingle(push) {
+  document.querySelector(".row2").hidden = true;
+  document.querySelectorAll(".week-head").forEach(h => { h.hidden = true; });
+  document.body.classList.remove("obi");
+  setNavPressed("catalog");
+  showOnly(singleId ? [singleId] : []);
+  const fromThemes = singleFrom.startsWith("/themes");
+  backLink.href = singleFrom;
+  backLink.textContent = fromThemes ? "‹ Themes に戻る" : "‹ Catalog に戻る";
+  backLink.hidden = false;
+  fixNpTop();
+  if (push) history.pushState(null, "", "/catalog/" + singleId);
+}
+
+/* URL から表示を決める */
+function routeFromURL() {
+  const p = location.pathname.replace(/\/$/, "") || "/";
+  let m;
+  if ((m = /^\/themes(?:\/(\d{4}-\d{2}-\d{2}))?$/.exec(p))) {
+    view = "themes";
+    const i = m[1] ? WEEKS.findIndex(w => w.week === m[1]) : 0;
+    weekIdx = i >= 0 ? i : 0;
+  } else if ((m = /^\/catalog\/(.+)$/.exec(p))) {
+    const id = decodeURIComponent(m[1]);
+    if (issueOf(id)) { view = "single"; singleId = id; }
+    else { view = "catalog"; }
+  } else if (p === "/catalog" || /^\/page\/\d+$/.test(p)) {
+    view = "catalog"; page = pageFromURL();
+  } else if (location.hash.length > 1 && issueOf(decodeURIComponent(location.hash.slice(1)))) {
+    view = "single"; singleId = decodeURIComponent(location.hash.slice(1));
+  } else {
+    view = SITE.defaultView === "catalog" ? "catalog" : "themes";
+    weekIdx = 0; page = pageFromURL();
   }
   applyView(false);
-  if (target) {
-    const el = document.querySelector(`.issue[data-id="${CSS.escape(target)}"]`);
-    if (el) scrollToIssue(el, false);
-  }
+  window.scrollTo({ top: 0, behavior: "auto" });
 }
+addEventListener("popstate", routeFromURL);
+
+/* ナビ・タイトル・戻るリンク・帯の操作 */
+document.querySelectorAll(".bar .chip[data-view]").forEach(c =>
+  c.addEventListener("click", e => {
+    e.preventDefault();
+    view = c.dataset.view;
+    if (view === "themes") weekIdx = 0; else { kind = "all"; page = 1;
+      document.querySelectorAll("#filters .chip").forEach(x =>
+        x.setAttribute("aria-pressed", String(x.dataset.kind === "all"))); }
+    applyView(true);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }));
+feed.addEventListener("click", e => {
+  const pill = e.target.closest(".wk-kinds a[data-target]");
+  if (pill) {
+    e.preventDefault();
+    const el = document.querySelector(`.issue[data-id="${CSS.escape(pill.dataset.target)}"]`);
+    if (el) scrollToIssue(el, true);
+    return;
+  }
+  const prev = e.target.closest(".wk-prev"), next = e.target.closest(".wk-next");
+  if (prev || next) {
+    weekIdx += prev ? 1 : -1;
+    applyThemes(true);
+    window.scrollTo({ top: 0, behavior: "auto" });
+    return;
+  }
+  const link = e.target.closest("a.issue-link");
+  if (link && view !== "single") {
+    e.preventDefault();
+    singleFrom = view === "themes" && WEEKS[weekIdx] ? "/themes/" + WEEKS[weekIdx].week : "/catalog";
+    singleId = decodeURIComponent(link.getAttribute("href").replace("/catalog/", ""));
+    view = "single";
+    applySingle(true);
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+});
+backLink.addEventListener("click", e => {
+  e.preventDefault();
+  if (singleFrom.startsWith("/themes")) {
+    view = "themes";
+    const wk = singleFrom.replace("/themes/", "");
+    const i = WEEKS.findIndex(w => w.week === wk);
+    weekIdx = i >= 0 ? i : 0;
+    applyThemes(true);
+  } else {
+    view = "catalog"; page = 1; applyView(true);
+  }
+  window.scrollTo({ top: 0, behavior: "auto" });
+});
+addEventListener("keydown", e => {
+  if (view !== "themes") return;
+  if (e.key === "ArrowLeft" && weekIdx < WEEKS.length - 1) { weekIdx++; applyThemes(true); window.scrollTo({ top: 0, behavior: "auto" }); }
+  if (e.key === "ArrowRight" && weekIdx > 0) { weekIdx--; applyThemes(true); window.scrollTo({ top: 0, behavior: "auto" }); }
+});
+
+/* スクロールで URL が今見てる号に追随する（Catalog のみ。遷移なし・履歴を増やさない） */
+let urlTick = false;
+addEventListener("scroll", () => {
+  if (view !== "catalog" || urlTick) return;
+  urlTick = true;
+  requestAnimationFrame(() => {
+    urlTick = false;
+    let cur = null;
+    document.querySelectorAll(".issue:not([hidden])").forEach(el => {
+      if (el.getBoundingClientRect().top <= 200) cur = el.dataset.id;
+    });
+    if (cur) history.replaceState(null, "", "/catalog/" + cur);
+  });
+}, { passive: true });
+
+routeFromURL();

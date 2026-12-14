@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="ojimpo music">
-<meta name="description" content="平日の朝に届く、音楽レコメンド定期便のカタログ。聴く・深掘り・ニュース・聴き返し・特集のプレイリストを公開しています。">
+<meta name="description" content="平日の朝に届く、音楽レコメンド定期便のカタログ。週テーマで掘るプレイリストを公開しています。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ojimpo music">
 <meta property="og:title" content="ojimpo music">
@@ -51,7 +51,7 @@
 <header>
   <div class="bar">
     <h1>ojimpo music</h1>
-    <nav class="filters" aria-label="表示"><button class="chip" aria-pressed="true">Catalog</button><a class="chip" href="/map" style="text-decoration:none">Discover Map</a></nav>
+    <nav class="filters" aria-label="表示"><a class="chip" data-view="themes" href="/themes" aria-pressed="false">Themes</a><a class="chip" data-view="catalog" href="/catalog" aria-pressed="false">Catalog</a><a class="chip" href="/map" aria-pressed="false">Map</a></nav>
   </div>
   <div class="row2"><nav class="filters" id="filters" aria-label="種別"></nav></div>
 </header>
@@ -109,11 +109,12 @@
   </div>
 </div>
 
-<footer><p class="foot-desc">平日の朝に届く、個人専用のAI音楽レコメンドの記録。<br>聴取履歴をもとにAIが選曲し、感想のフィードバックが次の選曲に返っていく。<br>聴く・深掘り・ニュース・聴き返し・特集のプレイリストを公開しています。</p><div class="foot-quote"><p class="foot-lyric" id="foot-lyric" hidden><span class="fl-text"></span><span class="fl-src"></span></p></div>ojimpo music · <a class="admin-link" href="/map">Discover Map</a> · <a class="admin-link" id="admin-link" href="/api/feedback/login">管理者ログイン</a></footer>
+<footer><p class="foot-desc">平日の朝に届く、個人専用のAI音楽レコメンドの記録。<br>聴取履歴をもとにAIが選曲し、感想のフィードバックが次の選曲に返っていく。<br>週テーマで掘るプレイリストを公開しています。</p><div class="foot-quote"><p class="foot-lyric" id="foot-lyric" hidden><span class="fl-text"></span><span class="fl-src"></span></p></div>ojimpo music · <a class="admin-link" href="/themes">Themes</a> · <a class="admin-link" href="/catalog">Catalog</a> · <a class="admin-link" href="/map">Map</a> · <a class="admin-link" id="admin-link" href="/api/feedback/login">管理者ログイン</a></footer>
 
 <!-- 通常のスクリプトだけで構成（モジュールなし。fetch は js/owner.js と js/nowplaying.js）。ビルド不要で、index.html をそのまま開いても動く -->
 <script src="data/site.js?v=8ae40d2"></script>
 <script src="data/issues.js?v=8ae40d2"></script>
+<script src="data/weeks.js?v=8ae40d2"></script>
 <script src="data/lyrics.js?v=8ae40d2"></script>
 <script src="js/util.js?v=8ae40d2"></script>
 <script src="js/tone.js?v=8ae40d2"></script>
