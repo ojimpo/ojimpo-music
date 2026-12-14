@@ -398,7 +398,7 @@ def _og_page(title, description, jacket, path):
     esc = lambda v: html_mod.escape(v, quote=True)
     full_title = f"{title} — ojimpo music"
     img = ("https://music.ojimpo.com/" + jacket.lstrip("/")) if jacket \
-        else "https://music.ojimpo.com/assets/og/og.png"
+        else "https://music.ojimpo.com/assets/og/og.png?v=20261214"
     page = re.sub(r"<title>[^<]*</title>", f"<title>{esc(full_title)}</title>", page, count=1)
     page = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
                   lambda m: m.group(1) + esc(full_title) + m.group(2), page, count=1)
