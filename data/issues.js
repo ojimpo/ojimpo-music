@@ -43,10 +43,10 @@ tracks: [
 { url: "https://open.spotify.com/track/0brL7VMo7onJJTGMSdajic", duration: 114, title: "Molly's Lips", artist: "Nirvana", year: 1992, country: "USA", album: "Incesticide", note: "ヴァセリンズのカバー", meta: "ヴァセリンズのカバー", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797234388},
 { url: "https://open.spotify.com/track/0jGYjUpOTf8P0iaqUg8VSK", duration: 177, title: "バナナチップス", artist: "Shonen Knife", year: 1998, country: "Japan", album: "HAPPY HOUR", note: "奈良美智ジャケのアルバム", meta: "奈良美智ジャケの号", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797234503},
 { url: "https://open.spotify.com/track/0jltYdHf56wzmdPmy1wR70", duration: 237, title: "Riding On The Rocket（ロケットにのって）", artist: "Shonen Knife", year: 2026, country: "Japan", album: "Let's Knife Re-Cut", note: "1992年の曲の再録", meta: "ロケットにのって", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797234680},
-{ url: "https://open.spotify.com/track/0nKxQeKar9oFerIGJ8H3nc", duration: 235, title: "Top Of The World", artist: "Shonen Knife", year: 1994, country: "Japan", album: "If I Were A Carpenter", note: "カーペンターズのカバー", meta: "カーペンターズのカバー", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797234918},
+{ url: "https://open.spotify.com/track/0nKxQeKar9oFerIGJ8H3nc", duration: 235, title: "Top Of The World", artist: "Shonen Knife", year: 1994, country: "Japan", album: "If I Were A Carpenter", note: "カーペンターズのカバー", meta: "カーペンターズのカバー", plays: 2, playDays: 1, loved: false, lastPlayAt: 1797239092},
 { url: "https://open.spotify.com/track/0TJ8gTy7FJtsNDI4hgUhW7", duration: 222, title: "Osaka Rock City", artist: "Shonen Knife", year: 2012, country: "Japan", album: "Pop Tune", note: "大阪へのラブレター", meta: "大阪へのラブレター", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797235154},
-{ url: "https://open.spotify.com/track/4CeeEOM32jQcH3eN9Q2dGj", duration: 302, title: "Smells Like Teen Spirit", artist: "Nirvana", year: 1991, country: "USA", album: "Nevermind", note: "1991年の宿題曲", meta: "1991年の宿題曲", plays: 0, playDays: 0, loved: false},
-{ url: "https://open.spotify.com/track/1e2muf2wvXgs9xiszwpfvA", duration: 196, title: "Pop Tune", artist: "Shonen Knife", year: 2012, country: "Japan", album: "Pop Tune", note: "題名そのままの宣言", meta: "題名そのままの宣言", plays: 0, playDays: 0, loved: false}
+{ url: "https://open.spotify.com/track/4CeeEOM32jQcH3eN9Q2dGj", duration: 302, title: "Smells Like Teen Spirit", artist: "Nirvana", year: 1991, country: "USA", album: "Nevermind", note: "1991年の宿題曲", meta: "1991年の宿題曲", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797235376},
+{ url: "https://open.spotify.com/track/1e2muf2wvXgs9xiszwpfvA", duration: 196, title: "Pop Tune", artist: "Shonen Knife", year: 2012, country: "Japan", album: "Pop Tune", note: "題名そのままの宣言", meta: "題名そのままの宣言", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797238369}
 ],
 more: {
 title: "pop, pop, pop music",
@@ -132,7 +132,7 @@ tracks: [
 { url: "https://open.spotify.com/track/1ZIhuqlZhs9iJGxiG66UPV", duration: 235, title: "slowboat", artist: "Homecomings", year: 2024, country: "Japan", album: "see you frail angel. sea adore you.", note: "別日リピート組", meta: "別日リピート組", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797031263},
 { url: "https://open.spotify.com/track/27udJcfu06TvbbOpgfxIlw", duration: 245, title: "金木犀の夜", artist: "きのこ帝国", year: 2018, country: "Japan", album: "タイム・ラプス", note: "夜明け前の残り香", meta: "夜明け前の残り香", plays: 1, playDays: 1, loved: true, lastPlayAt: 1797031499},
 { url: "https://open.spotify.com/track/1xRYcOjkWUT0p9juSMqjcG", duration: 217, title: "Intentions", artist: "宇多田ヒカル", year: 2026, country: "Japan", album: "Intentions", note: "別日リピート組", meta: "別日リピート組", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797031744},
-{ url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1", duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", note: "到着前のギア上げ", meta: "到着前のギア上げ", plays: 5, playDays: 2, loved: false, lastPlayAt: 1797212936},
+{ url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1", duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", note: "到着前のギア上げ", meta: "到着前のギア上げ", plays: 7, playDays: 2, loved: false, lastPlayAt: 1797239556},
 { url: "https://open.spotify.com/track/08WMcRBYuUEzTnbQ5v9wuq", duration: 265, title: "ら･ら･ら", artist: "大黒摩季", year: 1995, country: "Japan", album: "LA.LA.LA", note: "橋候補から", meta: "橋候補から", plays: 0, playDays: 0, loved: false},
 { url: "https://open.spotify.com/track/3KyXkORcoKrjWi0ig3jSef", duration: 313, title: "ひとつだけ", artist: "矢野顕子", year: 1980, country: "Japan", album: "ごはんができたよ", note: "到着の開放感", meta: "到着の開放感", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797033116}
 ],
@@ -218,7 +218,7 @@ duration: 271, title: "空も飛べるはず", artist: "SPITZ", year: 1994, coun
 { url: "https://open.spotify.com/track/734EMcGt57JKYQzejY1uGQ",
 duration: 192, title: "Sad number", artist: "Laura day romance", year: 2019, country: "Japan", album: "Sad number/ランドリー", meta: "2019年のシングル", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796945637},
 { url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1",
-duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", meta: "ヘビロテ中の2022年作", plays: 9, playDays: 3, loved: false, lastPlayAt: 1797212936},
+duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", meta: "ヘビロテ中の2022年作", plays: 11, playDays: 3, loved: false, lastPlayAt: 1797239556},
 { url: "https://open.spotify.com/track/1KNtWqY7PTkDywG27CKYT6",
 duration: 292, title: "Cakes", artist: "Homecomings", year: 2019, country: "Japan", album: "Cakes", meta: "歩く速さに合う2019年作", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796946013},
 { url: "https://open.spotify.com/track/4Q3exidwhXA6YNtEiikmtw",
