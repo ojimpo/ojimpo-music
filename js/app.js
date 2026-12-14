@@ -527,6 +527,14 @@ function sizeObiBg() {
 }
 addEventListener("load", sizeObiBg);
 addEventListener("resize", sizeObiBg);
+/* 解説の開閉（アニメーション中も含む）やフォント・画像の遅延読み込みで
+   見出し／最初の号の高さが変わったら、帯の背景も下端まで追随させる。
+   wk-bg は絶対配置なので、高さを変えても見出し・号のレイアウトは動かない
+   （2026-12-14 本人指摘：Themesで解説を展開すると背景が下まで伸びない） */
+if (typeof ResizeObserver === "function") {
+  const obiRo = new ResizeObserver(sizeObiBg);
+  document.querySelectorAll(".week-head, .issue").forEach(el => obiRo.observe(el));
+}
 
 /* 単独ビューの戻るリンク */
 const backLink = document.createElement("a");
