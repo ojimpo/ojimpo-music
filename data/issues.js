@@ -52,7 +52,8 @@ window.OJIMPO_ISSUES = [
    note: "Tracy客演の新作",
    meta: "Tracy客演の2026年作",
    url: "https://open.spotify.com/track/32oEEIjEsjx4oB2bMnNYYs",
-   duration: 170
+   duration: 170,
+   plays: 0, playDays: 0, loved: false
   },
   {
    title: "Master of None",
@@ -63,7 +64,8 @@ window.OJIMPO_ISSUES = [
    note: "The Partyのサンプル元",
    meta: "The Partyの元ネタ",
    url: "https://open.spotify.com/track/3stWWPN41byqp8loPdy92u",
-   duration: 199
+   duration: 199,
+   plays: 0, playDays: 0, loved: false
   },
   {
    title: "Portrait of Tracy",
@@ -74,7 +76,8 @@ window.OJIMPO_ISSUES = [
    note: "名前の由来",
    meta: "名前の由来、1976年",
    url: "https://open.spotify.com/track/5NBAy2oiS9OIWyAZhklsH2",
-   duration: 142
+   duration: 142,
+   plays: 0, playDays: 0, loved: false
   },
   {
    title: "Genius Of Love",
@@ -85,7 +88,8 @@ window.OJIMPO_ISSUES = [
    note: "本人が挙げた愛聴先",
    meta: "ビートの系譜の核",
    url: "https://open.spotify.com/track/4NBzFOhtVta7Dk3mWa7jL2",
-   duration: 334
+   duration: 334,
+   plays: 0, playDays: 0, loved: false
   },
   {
    title: "Up The Junction",
@@ -96,7 +100,8 @@ window.OJIMPO_ISSUES = [
    note: "本人が挙げた愛聴先",
    meta: "UK、1979年の物語",
    url: "https://open.spotify.com/track/1zU0kAJdEPyRs4x5gkQQER",
-   duration: 191
+   duration: 191,
+   plays: 0, playDays: 0, loved: false
   },
   {
    title: "Cars",
@@ -107,7 +112,8 @@ window.OJIMPO_ISSUES = [
    note: "本人が挙げた愛聴先",
    meta: "シンセの冷たい疾走",
    url: "https://open.spotify.com/track/4QQEzkxcONBthDLfzqIh9S",
-   duration: 239
+   duration: 239,
+   plays: 0, playDays: 0, loved: false
   },
   {
    title: "French Disko",
@@ -118,7 +124,8 @@ window.OJIMPO_ISSUES = [
    note: "LA移住後の衝撃",
    meta: "LAで世界が変わった",
    url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW",
-   duration: 216
+   duration: 216,
+   plays: 0, playDays: 0, loved: false
   },
   {
    title: "Bad Habit",
@@ -129,7 +136,8 @@ window.OJIMPO_ISSUES = [
    note: "ビート再現動画の対象",
    meta: "ベースが歌う2022年",
    url: "https://open.spotify.com/track/4k6Uh1HXdhtusDW5y8Gbvy",
-   duration: 232
+   duration: 232,
+   plays: 0, playDays: 0, loved: false
   },
   {
    title: "Kiss City",
@@ -140,7 +148,8 @@ window.OJIMPO_ISSUES = [
    note: "Tracyに惚れた側",
    meta: "Tracyに惚れた側の曲",
    url: "https://open.spotify.com/track/1YlqPQXvRAUzDYAkqNw89K",
-   duration: 144
+   duration: 144,
+   plays: 0, playDays: 0, loved: false
   }
  ],
  more: {
