@@ -29,6 +29,140 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ date: "2026-12-15",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-15.png",
+ kind: "dig",
+ title: "トレイシーの肖像をたどる",
+ art: "assets/covers/art-2026-12-15.png",
+ jacket: "assets/covers/jacket-2026-12-15.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-15-wide.jpg",
+  tall: "assets/bg/bg-2026-12-15-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/7M4Shr1Ztmpjb43RyPoA5r",
+ lead: "昨日の入口で一番転がったPortraits Of Tracyを掘る。名前の由来、サンプルの元、本人が挙げた愛聴先、共演の新作まで、線をたどる9曲。保留でいい。",
+ tracks: [
+  {
+   title: "Can't Get Over Losing You (feat. Portraits Of Tracy)",
+   artist: "The Avalanches",
+   album: "No Bad Memories",
+   year: 2026,
+   country: "Australia",
+   note: "Tracy客演の新作",
+   meta: "Tracy客演の2026年作",
+   url: "https://open.spotify.com/track/32oEEIjEsjx4oB2bMnNYYs",
+   duration: 170
+  },
+  {
+   title: "Master of None",
+   artist: "Beach House",
+   album: "Beach House",
+   year: 2006,
+   country: "USA",
+   note: "The Partyのサンプル元",
+   meta: "The Partyの元ネタ",
+   url: "https://open.spotify.com/track/3stWWPN41byqp8loPdy92u",
+   duration: 199
+  },
+  {
+   title: "Portrait of Tracy",
+   artist: "Jaco Pastorius",
+   album: "Jaco Pastorius",
+   year: 1976,
+   country: "USA",
+   note: "名前の由来",
+   meta: "名前の由来、1976年",
+   url: "https://open.spotify.com/track/5NBAy2oiS9OIWyAZhklsH2",
+   duration: 142
+  },
+  {
+   title: "Genius Of Love",
+   artist: "Tom Tom Club",
+   album: "Tom Tom Club",
+   year: 1981,
+   country: "USA",
+   note: "本人が挙げた愛聴先",
+   meta: "ビートの系譜の核",
+   url: "https://open.spotify.com/track/4NBzFOhtVta7Dk3mWa7jL2",
+   duration: 334
+  },
+  {
+   title: "Up The Junction",
+   artist: "Squeeze",
+   album: "Cool For Cats",
+   year: 1979,
+   country: "UK",
+   note: "本人が挙げた愛聴先",
+   meta: "UK、1979年の物語",
+   url: "https://open.spotify.com/track/1zU0kAJdEPyRs4x5gkQQER",
+   duration: 191
+  },
+  {
+   title: "Cars",
+   artist: "Gary Numan",
+   album: "The Pleasure Principle",
+   year: 1979,
+   country: "UK",
+   note: "本人が挙げた愛聴先",
+   meta: "シンセの冷たい疾走",
+   url: "https://open.spotify.com/track/4QQEzkxcONBthDLfzqIh9S",
+   duration: 239
+  },
+  {
+   title: "French Disko",
+   artist: "Stereolab",
+   album: "Refried Ectoplasm [Switched On Volume 2]",
+   year: 1995,
+   country: "UK",
+   note: "LA移住後の衝撃",
+   meta: "LAで世界が変わった",
+   url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW",
+   duration: 216
+  },
+  {
+   title: "Bad Habit",
+   artist: "Steve Lacy",
+   album: "Gemini Rights",
+   year: 2022,
+   country: "USA",
+   note: "ビート再現動画の対象",
+   meta: "ベースが歌う2022年",
+   url: "https://open.spotify.com/track/4k6Uh1HXdhtusDW5y8Gbvy",
+   duration: 232
+  },
+  {
+   title: "Kiss City",
+   artist: "Blondshell",
+   album: "Blondshell",
+   year: 2023,
+   country: "USA",
+   note: "Tracyに惚れた側",
+   meta: "Tracyに惚れた側の曲",
+   url: "https://open.spotify.com/track/1YlqPQXvRAUzDYAkqNw89K",
+   duration: 144
+  }
+ ],
+ more: {
+  title: "トレイシーの肖像をたどる",
+  intro: "Portraits Of Tracyは、ルイジアナ州バトンルージュ出身、現在ロサンゼルス在住のTracy Geneviève Amareのプロジェクト。学校のノートパソコンで作った2023年のコンセプト作『Drive Home』と、その中の「The Party」がバイラルし、2026年7月のEP『Q: From Where Do Our Primal Instincts Originate? A: MTV!』では作詞・演奏・プロデュース・ミックス・マスタリングまで一人で担った。昨日の月曜オープン便で「Caught In A Jam」を入口に置いたら、その日の午後にEPの他曲まで自分で掘っていた。今日はその先。彼女の名前、サンプル、本人が公言している愛聴先、共演相手という、実際に線の引ける隣だけをたどる。",
+  body: [
+   "## まず、共演の新作から",
+   "冒頭の{0}は、オーストラリアのThe Avalanchesが2026年10月に出した4作目『No Bad Memories』の収録曲で、Tracyが客演している。サンプルでコラージュを作るAvalanchesと、サンプルを自分の物語に変えてきたTracyの組み合わせで、ガレージロックみたいなドラムの上を彼女の声が跳ねる。Avalanches側は「2024年に書き始めて2025年に録り直した。彼女は本当に素敵に聞こえる」と語っている。アルバムには細野晴臣や池田亮司も参加していて、Tracyは池田亮司との曲にもう1曲出ている。昨日の入口から一番近い「今」の線がこれ。",
+   "## サンプルの元と、名前の由来",
+   "{1}は「The Party」のサンプル元。Beach Houseの2006年のデビュー作の曲で、The Weekndも「The Party & The After Party」で同じ曲をサンプルしていた。Tracyの「The Party」は、その系譜をもう一段先へ転がしたものとして聴くと面白い。浮遊するオルガンとVictoria Legrandの声が、彼女の手でラップの疾走に変わる。",
+   "{2}は名前の由来そのもの。ジャコ・パストリアスが1976年のソロデビュー作で妻に捧げた、フレットレスベースのハーモニクスだけで描く2分22秒の肖像画。Tracyはこの曲からプロジェクト名を取った。ヒップホップやR&Bでもよくサンプルされてきた曲で、ベースという楽器が主旋律を歌う感覚は、昨日「ベースリフに反応する耳」の話をしていたことともつながる。メロディの物差しとは別の、音と手触りの物差しで聴いてみてほしい1曲。",
+   "## 本人が挙げた愛聴先を、3曲",
+   "「Caught In A Jam」についてTracy本人が挙げたラブレターの宛先が、Squeeze、Gary Numan、Tom Tom Club、Queenだった。そのうち未聴の3組を置く。{3}はTalking HeadsのChris FrantzとTina Weymouthの別ユニットTom Tom Clubの1981年の曲で、ファンクのグルーヴにラップと合唱が乗る。後年のヒップホップやポップに何度もサンプルされてきた、ビートの系譜の核みたいな曲。{4}はSqueezeの1979年、コーラスを置かずに若い二人の生活が崩れていく物語を3分で歌い切る。メロディの良さと物語の切れ味が同居していて、UKのポップソングライティングの見本みたいな曲。{5}はGary Numanの1979年、シンセサイザーのリフが冷たく疾走する。車の中だけが安全だという歌詞の孤独と、機械的なビートの気持ちよさが同居している。Tracyのキーターとシンセの使い方は、この辺の血を引いている。",
+   "## ロサンゼルスで世界が変わった",
+   "{6}はStereolab。Tracyはロサンゼルスへ移ってからBeach BoysとStereolabに夢中になり、「世界が変わった」と語っている。フランス語の歌とモータリックな反復、オルガンの持続音。EPのサイケでスペーシーな質感はここから来ている。昨日「みんな音が良い」と言っていた耳に、音の作り方そのものが面白い1曲として置く。",
+   "## ビートを作る側の系譜と、惚れた側",
+   "{7}はSteve Lacy。TracyはYouTubeでMadlibやSteve Lacyなど影響元のビートを再現する動画で知られていった。ベースラインが歌い、ギターが合いの手を入れるこの曲は、サウンドとビートの手触りで好きになる入口としてちょうどいい。最後の{8}はBlondshell。KEXPのポッドキャストで「最近Portraits Of Tracyに惚れた」と語り、「Royal Courts (Great Misfortune)」の左折の多さを掘り下げていた側の人。2023年のデビュー作のこの曲は、2分23秒でギターが荒れて歌詞が剥き出しになる。掘る線は、影響元だけじゃなく、同じものに惚れた同世代からも引ける。",
+   "今日の9曲は、昨日の「海外を、好きなものを足がかりに掘る週」の火曜ディグ便。全部を好きになる必要はなくて、気になった線が1本でも残ればいい。分からなかった曲は保留で、木曜のダイブ便や来週のシューゲイズの週で、文脈を変えてまた会うかもしれない。"
+  ]
+ }
+},
+{
 id: "2026-12-14-extra", date: "2026-12-14", bgSharp: true,
 ornament: "assets/art/motif-2026-12-14-extra.png", kind: "request", title: "pop, pop, pop music",
 art: "assets/covers/art-2026-12-14-extra.png",
