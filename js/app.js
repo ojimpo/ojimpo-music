@@ -275,6 +275,7 @@ function applyView(push) {
   document.getElementById("pg-next").disabled = page >= pages;
   const visible = [...document.querySelectorAll(".issue:not([hidden])")];
   if (visible.length) visible[visible.length - 1].appendChild(pager);
+  alignNav();
   markNavActive();
   clampNav();
   paintPagerTone();
@@ -320,8 +321,20 @@ addEventListener("load", paintPagerTone);
 addEventListener("resize", paintPagerTone);
 setTimeout(paintPagerTone, 1500);
 function goPage(n) { page = n; applyView(true); window.scrollTo({ top: 0, behavior: "auto" }); }
-/* ナビの上端＝パネル上端の線（184px）。ジャンプ時は対象パネルの上端をこの線に合わせる */
+/* ナビの上端の線＝最初のパネル上端に合わせ、スクロールで184pxまで上がって止まる。
+   ヘッダ高さが変わってもラインがずれないよう実測で追随させる（2026-12-14 本人指摘）。
+   ジャンプ時は対象パネルの上端を184pxの線に合わせる */
 const NAV_TOP = 184;
+let navLineTop = NAV_TOP;
+function alignNav() {
+  if (!issueNav || !issueNav.offsetHeight) return;
+  const panel = document.querySelector(".issue:not([hidden]) .panel");
+  if (!panel) return;
+  const docTop = panel.getBoundingClientRect().top + window.scrollY;
+  navLineTop = Math.max(NAV_TOP, Math.min(docTop, docTop - window.scrollY));
+  issueNav.style.top = (navLineTop - 4) + "px"; /* コンテナのpadding 4px分 */
+  issueNav.style.maxHeight = `calc(100vh - ${navLineTop + 24}px)`;
+}
 function scrollToIssue(el, smooth) {
   const panel = el.querySelector(".panel");
   const y = panel.getBoundingClientRect().top + window.scrollY - NAV_TOP;
@@ -332,7 +345,7 @@ function clampNav() {
   if (!issueNav || !issueNav.offsetHeight) return;
   const last = [...document.querySelectorAll(".issue:not([hidden])")].pop();
   if (!last) return;
-  const over = (NAV_TOP + issueNav.offsetHeight) - last.querySelector(".panel").getBoundingClientRect().bottom;
+  const over = (navLineTop - 4 + issueNav.offsetHeight) - last.querySelector(".panel").getBoundingClientRect().bottom;
   issueNav.style.transform = over > 0 ? `translateY(${-over}px)` : "";
 }
 document.getElementById("pg-prev").addEventListener("click", () => goPage(page - 1));
@@ -377,7 +390,7 @@ if (issueNav) {
   let navTick = false;
   addEventListener("scroll", () => {
     if (navTick) return; navTick = true;
-    requestAnimationFrame(() => { markNavActive(); paintNavTone(); clampNav(); navTick = false; });
+    requestAnimationFrame(() => { alignNav(); markNavActive(); paintNavTone(); clampNav(); navTick = false; });
   }, { passive: true });
   /* 背景の明るさでナビの文字色を切り替える（板は敷かない、2026-12-08 本人希望）。
      ナビの裏にある号の背景画像を canvas でサンプリングして平均輝度を出し、
@@ -418,9 +431,9 @@ if (issueNav) {
     const light = issueNav.classList.contains("on-light");
     issueNav.classList.toggle("on-light", light ? L > 0.44 : L > 0.56);
   }
-  addEventListener("resize", () => { paintNavTone(); clampNav(); });
-  addEventListener("load", paintNavTone);
-  setTimeout(paintNavTone, 1500);
+  addEventListener("resize", () => { alignNav(); paintNavTone(); clampNav(); });
+  addEventListener("load", () => { alignNav(); paintNavTone(); });
+  setTimeout(() => { alignNav(); paintNavTone(); }, 1500);
   paintNavTone();
 }
 
@@ -525,6 +538,8 @@ function applyThemes(push) {
   document.getElementById("empty").classList.remove("show");
   document.querySelectorAll(".week-head").forEach(h => { h.hidden = h.dataset.week !== w.week; });
   sizeObiBg();
+  alignNav();
+  clampNav();
   fixNpTop();
   if (push) history.pushState(null, "", "/themes/" + w.week);
 }

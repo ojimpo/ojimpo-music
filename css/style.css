@@ -3845,5 +3845,14 @@ body.obi .week-head:not([hidden]) + .issue{padding-top:28px;align-items:start}
   display:inline-flex;align-items:center;justify-content:center;padding-bottom:3px}
 .week-head .wk-arrow:hover:not(:disabled){background:rgba(22,20,15,.06)}
 .week-head .wk-arrow:disabled{opacity:.25;cursor:default}
+/* 矢印は画面端ではなくコンテンツ幅（パネル）の内側に収める（2026-12-14 本人指摘） */
 .week-head .wk-prev{left:10px}
 .week-head .wk-next{right:10px}
+@media (min-width:900px){
+  .week-head .wk-prev{left:max(50px,calc((100% - 1000px)/2 + 10px))}
+  .week-head .wk-next{right:max(50px,calc((100% - 1000px)/2 + 10px))}
+}
+@media (min-width:1400px){
+  .week-head .wk-prev{left:max(50px,calc((100% - 1080px)/2 + 10px))}
+  .week-head .wk-next{right:max(50px,calc((100% - 1080px)/2 + 10px))}
+}
