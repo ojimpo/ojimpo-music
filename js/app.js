@@ -434,6 +434,13 @@ if (issueNav) {
   addEventListener("resize", () => { alignNav(); paintNavTone(); clampNav(); });
   addEventListener("load", () => { alignNav(); paintNavTone(); });
   setTimeout(() => { alignNav(); paintNavTone(); }, 1500);
+  /* 再生中バーの挿入や画像読み込みでパネル上端が動く間もラインをそろえる */
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => alignNav());
+    ro.observe(feed);
+    ro.observe(document.querySelector("header"));
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => alignNav());
   paintNavTone();
 }
 
