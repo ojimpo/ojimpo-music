@@ -518,7 +518,7 @@ addEventListener("resize", sizeObiBg);
 /* 単独ビューの戻るリンク */
 const backLink = document.createElement("a");
 backLink.id = "back-link";
-backLink.className = "back-link";
+backLink.className = "back-link pg-btn"; /* ページャーと同じピル（2026-12-14 本人指示） */
 backLink.hidden = true;
 feed.before(backLink);
 

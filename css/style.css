@@ -3802,10 +3802,24 @@ body.owner .np-label { display: none; }
 }
 .bar .chip{text-decoration:none}
 .issue h2 a.issue-link{color:inherit;text-decoration:none}
-.back-link{position:relative;z-index:1;display:block;max-width:1040px;margin:0 auto;padding:18px 22px 0;
-  font-family:var(--jp);font-size:12.5px;font-weight:700;color:var(--ink-2);text-decoration:none}
-.back-link:hover{color:var(--ink)}
+/* 戻るリンクはページャーと同じピル（.pg-btn）で、左端を号パネルの左端にそろえる
+   （2026-12-14 本人指摘：左右位置がおかしい／ページャーと同じピルに） */
+.back-link{position:relative;z-index:1;display:inline-flex;align-items:center;
+  margin:18px 0 0 max(12px,calc((100% - 460px)/2));text-decoration:none}
 .back-link[hidden]{display:none}
+/* ピル化で増えた高さぶん、号パネルの上余白を詰めてパネル位置を保つ */
+.back-link:not([hidden]) + #feed .issue.first-shown{padding-top:24px}
+@media (min-width:600px){
+  .back-link{margin-left:max(24px,calc((100% - 520px)/2))}
+  .back-link:not([hidden]) + #feed .issue.first-shown{padding-top:52px}
+}
+@media (min-width:900px){
+  .back-link{margin-left:max(40px,calc((100% - 1000px)/2))}
+  .back-link:not([hidden]) + #feed .issue.first-shown{padding-top:36px}
+}
+@media (min-width:1400px){
+  .back-link{margin-left:calc((100% - 1080px)/2)}
+}
 .week-head{position:relative;display:block;max-width:none;margin:0;padding:26px 0 10px}
 .week-head[hidden]{display:none}
 /* カタログと同じく背景はヘッダと再生中バーの後ろまで回り込む（2026-12-14 本人指示） */
