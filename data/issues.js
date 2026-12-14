@@ -37,16 +37,16 @@ bg: { wide: "assets/bg/bg-2026-12-14-extra-wide.jpg", tall: "assets/bg/bg-2026-1
 url: "https://open.spotify.com/playlist/1aNRwZz6hwPVsMZwAtgk5A",
 lead: "少年ナイフを聴きたい、という今日の一言から。カート・コバーンが愛した大阪のポップと、Nirvanaのポップな側面を往復する10曲。授業の原点から転がってきた番外編。",
 tracks: [
-{ url: "https://open.spotify.com/track/4D0wQe7yfxp31A3FWugzQp", duration: 160, title: "Twist Barbie", artist: "Shonen Knife", year: 2026, country: "Japan", album: "Let's Knife Re-Cut", note: "1992年の曲の再録", meta: "コバーンが演奏した曲"},
-{ url: "https://open.spotify.com/track/2SHTKB8YYlawTGIuJ2b2ok", duration: 168, title: "About A Girl", artist: "Nirvana", year: 1989, country: "USA", album: "Bleach", note: "初期のポップな核", meta: "Bleachのポップな核"},
-{ url: "https://open.spotify.com/track/6gYlmiXeUT61Zj1n7KW8FB", duration: 161, title: "Flying Jelly Attack", artist: "Shonen Knife", year: 2026, country: "Japan", album: "Let's Knife Re-Cut", note: "1992年の曲の再録", meta: "ゼリーの襲撃"},
-{ url: "https://open.spotify.com/track/0brL7VMo7onJJTGMSdajic", duration: 114, title: "Molly's Lips", artist: "Nirvana", year: 1992, country: "USA", album: "Incesticide", note: "ヴァセリンズのカバー", meta: "ヴァセリンズのカバー"},
-{ url: "https://open.spotify.com/track/0jGYjUpOTf8P0iaqUg8VSK", duration: 177, title: "バナナチップス", artist: "Shonen Knife", year: 1998, country: "Japan", album: "HAPPY HOUR", note: "奈良美智ジャケのアルバム", meta: "奈良美智ジャケの号"},
-{ url: "https://open.spotify.com/track/0jltYdHf56wzmdPmy1wR70", duration: 237, title: "Riding On The Rocket（ロケットにのって）", artist: "Shonen Knife", year: 2026, country: "Japan", album: "Let's Knife Re-Cut", note: "1992年の曲の再録", meta: "ロケットにのって"},
-{ url: "https://open.spotify.com/track/0nKxQeKar9oFerIGJ8H3nc", duration: 235, title: "Top Of The World", artist: "Shonen Knife", year: 1994, country: "Japan", album: "If I Were A Carpenter", note: "カーペンターズのカバー", meta: "カーペンターズのカバー"},
-{ url: "https://open.spotify.com/track/0TJ8gTy7FJtsNDI4hgUhW7", duration: 222, title: "Osaka Rock City", artist: "Shonen Knife", year: 2012, country: "Japan", album: "Pop Tune", note: "大阪へのラブレター", meta: "大阪へのラブレター"},
-{ url: "https://open.spotify.com/track/4CeeEOM32jQcH3eN9Q2dGj", duration: 302, title: "Smells Like Teen Spirit", artist: "Nirvana", year: 1991, country: "USA", album: "Nevermind", note: "1991年の宿題曲", meta: "1991年の宿題曲"},
-{ url: "https://open.spotify.com/track/1e2muf2wvXgs9xiszwpfvA", duration: 196, title: "Pop Tune", artist: "Shonen Knife", year: 2012, country: "Japan", album: "Pop Tune", note: "題名そのままの宣言", meta: "題名そのままの宣言"}
+{ url: "https://open.spotify.com/track/4D0wQe7yfxp31A3FWugzQp", duration: 160, title: "Twist Barbie", artist: "Shonen Knife", year: 2026, country: "Japan", album: "Let's Knife Re-Cut", note: "1992年の曲の再録", meta: "コバーンが演奏した曲", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/2SHTKB8YYlawTGIuJ2b2ok", duration: 168, title: "About A Girl", artist: "Nirvana", year: 1989, country: "USA", album: "Bleach", note: "初期のポップな核", meta: "Bleachのポップな核", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/6gYlmiXeUT61Zj1n7KW8FB", duration: 161, title: "Flying Jelly Attack", artist: "Shonen Knife", year: 2026, country: "Japan", album: "Let's Knife Re-Cut", note: "1992年の曲の再録", meta: "ゼリーの襲撃", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/0brL7VMo7onJJTGMSdajic", duration: 114, title: "Molly's Lips", artist: "Nirvana", year: 1992, country: "USA", album: "Incesticide", note: "ヴァセリンズのカバー", meta: "ヴァセリンズのカバー", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/0jGYjUpOTf8P0iaqUg8VSK", duration: 177, title: "バナナチップス", artist: "Shonen Knife", year: 1998, country: "Japan", album: "HAPPY HOUR", note: "奈良美智ジャケのアルバム", meta: "奈良美智ジャケの号", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/0jltYdHf56wzmdPmy1wR70", duration: 237, title: "Riding On The Rocket（ロケットにのって）", artist: "Shonen Knife", year: 2026, country: "Japan", album: "Let's Knife Re-Cut", note: "1992年の曲の再録", meta: "ロケットにのって", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/0nKxQeKar9oFerIGJ8H3nc", duration: 235, title: "Top Of The World", artist: "Shonen Knife", year: 1994, country: "Japan", album: "If I Were A Carpenter", note: "カーペンターズのカバー", meta: "カーペンターズのカバー", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/0TJ8gTy7FJtsNDI4hgUhW7", duration: 222, title: "Osaka Rock City", artist: "Shonen Knife", year: 2012, country: "Japan", album: "Pop Tune", note: "大阪へのラブレター", meta: "大阪へのラブレター", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/4CeeEOM32jQcH3eN9Q2dGj", duration: 302, title: "Smells Like Teen Spirit", artist: "Nirvana", year: 1991, country: "USA", album: "Nevermind", note: "1991年の宿題曲", meta: "1991年の宿題曲", plays: 0, playDays: 0, loved: false},
+{ url: "https://open.spotify.com/track/1e2muf2wvXgs9xiszwpfvA", duration: 196, title: "Pop Tune", artist: "Shonen Knife", year: 2012, country: "Japan", album: "Pop Tune", note: "題名そのままの宣言", meta: "題名そのままの宣言", plays: 0, playDays: 0, loved: false}
 ],
 more: {
 title: "pop, pop, pop music",
