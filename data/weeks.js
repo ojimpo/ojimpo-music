@@ -4,7 +4,7 @@
  * Themes 画面に出るのはここに載っている週だけ。旧構成の過去号は Catalog のみ。
  * テーマ週の号は Catalog 一覧には出さない（重複回避。単独URLは /themes/<号id>、
  * 週ページは /themes/week-<月曜>）。
- * 番外編（kind:"request"）は、テーマと関係あるものだけ号データに inThemes:true を
+ * 番外編・リクエスト（kind:"extra" / "request"）は、テーマと関係あるものだけ号データに inThemes:true を
  * 付けると Themes にも入る。付けなければ Catalog のみ（散歩用など）。 */
 window.OJIMPO_WEEKS = [
   { week: "2026-12-14", theme: "海外を、好きなものを足がかりに掘る週" }

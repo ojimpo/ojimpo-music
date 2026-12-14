@@ -42,6 +42,11 @@
 - 長時間の作業では、最重要の項目が止まった時点で最後まで走らせず、止めてユーザーに聞く
 - 自前ソフトの機能追加・バグ修正は、こっそり直して終わりにせず GitHub にリリースを打って明示的に記録する。バージョンは CalVer（年.月.その月の本数、例 2026.12.1）
 
+## 種別とリクエスト便（2026-12-14 本人決定）
+- ペンディング（Cosense「ojimpo music ペンディング一覧」の特集リクエスト）を週2回（水曜19時ごろ・土曜10時ごろ）自動消化する号を「リクエスト」と呼ぶ。kind:"request"、表示「リクエスト」、Catalogのみ（Themesには入れない。テーマ関係ありの場合だけ inThemes 判断）。ジャケ・プレイリスト解説文の種別表記も「<曜日>・リクエスト」
+- 散歩用・臨時増刊等の単発は kind:"extra"、表示「番外編」のまま。既存の番外編5号は extra へ移行済みで表示は変わらない。2026-12-14-extra「pop, pop, pop music」はリクエスト起点のため kind:"request" で、ジャケも「月・リクエスト」に直し済み
+- 消化の優先順位・未聴積み上がりの歯止め・通知ルールの正本は Cosense「音楽レコメンド運用マニュアル」と「ojimpo music ペンディング一覧」
+
 ## デプロイ（本番反映の手順、必須）
 - **リポジトリの正本は NAS 上の `/home/kouki/dev/ojimpo-music`**（2026-12-05 本人決定）。作業はここで行い、GitHub（ojimpo/ojimpo-music）へ push して記録する。Muse の VM 側にあったコピーは廃止済みで、二重管理しない
 - 本番は NAS の nginx コンテナ（:8540）が `/home/kouki/docker/ojimpo-music/site/` を配信している。公開入口は Cloudflare Tunnel 経由の https://music.ojimpo.com 。キャッシュの実態（2026-12-07 実測）：origin の nginx（docker/ojimpo-music/nginx.conf）は data・CSS・JS・HTML に no-cache、画像に max-age=600 を返すが、Cloudflare ゾーン側の Browser Cache TTL が max-age=14400 で上書きするため、ブラウザは4時間キャッシュする（API トークンは DNS 専用でこの設定は変更不可。恒久対処は CF ダッシュボードで Browser Cache TTL を Respect Existing Headers にすること）。そのため当面は、data だけの変更（聴取状況の定期更新を含む）でも必ず ?v= を上げること。**site/ へコピーしない限り本人の画面は変わらない**（ローカルプレビューで確認して終わりにしない）

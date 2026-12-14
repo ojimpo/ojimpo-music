@@ -17,7 +17,8 @@ window.OJIMPO_SITE = {
     { key: "news",      label: "ニュース" },
     { key: "throwback", label: "聴き返し" },
     { key: "feature",   label: "特集" },
-    { key: "request",   label: "番外編" }
+    { key: "request",   label: "リクエスト" },
+    { key: "extra",     label: "番外編" }
   ],
 
   // Guest Selector の送信先（公開受け口。投稿は未信頼データとして保存のみで、

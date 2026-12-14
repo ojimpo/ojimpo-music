@@ -243,15 +243,16 @@ const mondayOf = ds => {
   d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
   return d.toISOString().slice(0, 10);
 };
+const isExtraKind = it => it.kind === "extra" || it.kind === "request";
 const weekItems = w => ISSUES.filter(it =>
-  mondayOf(it.date) === w.week && (it.kind !== "request" || it.inThemes === true));
+  mondayOf(it.date) === w.week && (!isExtraKind(it) || it.inThemes === true));
 /* テーマ週の号は Themes に出すので Catalog 一覧には出さない（重複回避。
    2026-12-14 本人訂正）。テーマと関係ない番外編（inThemes なし）は Catalog のみ。
    URL（2026-12-14 本人決定）：週ページ /themes/week-<月曜>、Themes号の単独
    /themes/<id>、Catalog号の単独 /catalog/<id>。Themes号の旧 /catalog/<id> は
    サーバー側で /themes/<id> へリダイレクトする */
 const isThemeIssue = it => WEEKS.some(w =>
-  mondayOf(it.date) === w.week && (it.kind !== "request" || it.inThemes === true));
+  mondayOf(it.date) === w.week && (!isExtraKind(it) || it.inThemes === true));
 const issuePath = it => (isThemeIssue(it) ? "/themes/" : "/catalog/") + it.id;
 const weekPath = w => "/themes/week-" + (typeof w === "string" ? w : w.week);
 /* 号タイトルのリンク先を canonical URL にそろえる（描画時点では /catalog/ 固定） */
@@ -489,10 +490,10 @@ for (const [wi, w] of WEEKS.entries()) {
       const date = d.toISOString().slice(0, 10);
       return { date, kind, it: items.find(x => x.date === date && x.kind === kind) || null };
     });
-  const extras = items.filter(it => it.kind === "request")
+  const extras = items.filter(it => isExtraKind(it))
     .map(it => ({ date: it.date, kind: it.kind, it }));
   const pills = [...slots, ...extras]
-    .sort((a, b) => a.date.localeCompare(b.date) || (a.it && a.it.kind === "request" ? 1 : 0) - (b.it && b.it.kind === "request" ? 1 : 0))
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.it && isExtraKind(a.it) ? 1 : 0) - (b.it && isExtraKind(b.it) ? 1 : 0))
     .map(({ date, kind, it }) => {
       const label = `${dowOf(date)}・${KIND[kind] || kind}`;
       return it

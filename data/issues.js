@@ -3,13 +3,13 @@
  * id       : 号の識別子。省略した号は date と同一視される（後方互換）。同日に複数号があるときは
  *            date にサフィックスを付けた一意の id を明示する（例 "2026-12-10-extra"）。
  *            号の特定・感想の紐付け・再生中の照合はすべて id で行う
- *            同日に番外編（kind: "request"）を複数出すときは、発行順に "<date>-extra"、
+ *            同日に番外編・リクエスト（kind: "extra" / "request"）を複数出すときは、発行順に "<date>-extra"、
  *            "<date>-extra-2"、"<date>-extra-3"… とする（1件目には番号を付けない）。
  *            定期便と同日の番外編では、定期便は id 省略（=date）のままで、番外編だけが
  *            サフィックスを持つ。サフィックスは一意性のためだけのもので、表示には影響しない
  * date     : "YYYY-MM-DD"。表示用の配信日。同日に複数号があってよい（識別は id で行う）
  * kind     : data/site.js の kinds の key（週テーマ制：intro/dig/noise/deepdive/wrapup）
- * inThemes : 任意。番外編を Themes にも入れる場合だけ true（テーマ関係ありの番外編）
+ * inThemes : 任意。番外編・リクエストを Themes にも入れる場合だけ true（テーマ関係ありの場合のみ。リクエスト便は原則 Catalog のみ）
  * title    : 見出し
  * lead     : リード文（概要）
  * art      : ジャケットに使う原画（完成形カバーが無い号は CSS で色帯と文字を組む）
@@ -32,7 +32,7 @@ window.OJIMPO_ISSUES = [
 id: "2026-12-14-extra", date: "2026-12-14", bgSharp: true,
 ornament: "assets/art/motif-2026-12-14-extra.png", kind: "request", title: "pop, pop, pop music",
 art: "assets/covers/art-2026-12-14-extra.png",
-jacket: "assets/covers/jacket-2026-12-14-extra.jpg",
+jacket: "assets/covers/jacket-2026-12-14-extra.jpg?v=2",
 bg: { wide: "assets/bg/bg-2026-12-14-extra-wide.jpg", tall: "assets/bg/bg-2026-12-14-extra-tall.jpg"},
 url: "https://open.spotify.com/playlist/1aNRwZz6hwPVsMZwAtgk5A",
 lead: "少年ナイフを聴きたい、という今日の一言から。カート・コバーンが愛した大阪のポップと、Nirvanaのポップな側面を往復する10曲。授業の原点から転がってきた番外編。",
@@ -102,7 +102,7 @@ body: [
 {
 id: "2026-12-12-extra",
 date: "2026-12-12", bgSharp: true,
-ornament: "assets/art/motif-2026-12-12-extra.png", kind: "request", title: "市原までの103分",
+ornament: "assets/art/motif-2026-12-12-extra.png", kind: "extra", title: "市原までの103分",
 art: "assets/covers/art-2026-12-12-extra.png",
 jacket: "assets/covers/jacket-2026-12-12-extra.jpg",
 bg: { wide: "assets/bg/bg-2026-12-12-extra-wide.jpg", tall: "assets/bg/bg-2026-12-12-extra-tall.jpg"},
@@ -154,7 +154,7 @@ body: [
 {
 id: "2026-12-11-extra-2",
 date: "2026-12-11", bgSharp: true,
-ornament: "assets/art/motif-2026-12-11-extra-2.png", kind: "request", title: "あいだにいる人たち",
+ornament: "assets/art/motif-2026-12-11-extra-2.png", kind: "extra", title: "あいだにいる人たち",
 art: "assets/covers/art-2026-12-11-extra-2.png",
 jacket: "assets/covers/jacket-2026-12-11-extra-2.jpg?v=2",
 bg: { wide: "assets/bg/bg-2026-12-11-extra-2-wide.jpg", tall: "assets/bg/bg-2026-12-11-extra-2-tall.jpg"},
@@ -203,7 +203,7 @@ body: [
 {
 id: "2026-12-11-extra",
 date: "2026-12-11", bgSharp: true,
-ornament: "assets/art/motif-2026-12-11-extra.png", kind: "request", title: "常磐線が止まった朝の徒歩4.6km",
+ornament: "assets/art/motif-2026-12-11-extra.png", kind: "extra", title: "常磐線が止まった朝の徒歩4.6km",
 art: "assets/covers/art-2026-12-11-extra.png",
 jacket: "assets/covers/jacket-2026-12-11-extra.jpg",
 bg: { wide: "assets/bg/bg-2026-12-11-extra-wide.jpg", tall: "assets/bg/bg-2026-12-11-extra-tall.jpg"},
@@ -309,7 +309,7 @@ body: [
 {
 id: "2026-12-10-extra",
 date: "2026-12-10", bgSharp: true,
-ornament: "assets/art/motif-2026-12-10-extra.png", kind: "request", title: "心にやさしい、安らぐテクノ",
+ornament: "assets/art/motif-2026-12-10-extra.png", kind: "extra", title: "心にやさしい、安らぐテクノ",
     heard: [0, 1, 2, 3, 4, 5, 6, 7, 8],
 art: "assets/covers/art-2026-12-10-extra.png?v=2",
 jacket: "assets/covers/jacket-2026-12-10-extra.jpg?v=2",
