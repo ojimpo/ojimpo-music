@@ -446,7 +446,7 @@ body: [
     lead: "11月29日に始まった90年代ヒップホップの4曲ループ。同じ4曲が朝・昼・夜に回り、kettleは通し聴きのあと締めの2曲へ戻る。ループの続きを、同じ時代の隣の曲で辿る。",
     tracks: [
       { url: "https://open.spotify.com/track/1DIXPcTDzTj8ZMHt3PDt8p",
-      duration: 241, title: "Gangsta's Paradise", artist: "Coolio", year: 1995, country: "USA", album: "Gangsta's Paradise" , meta: "1995年作、USAから", plays: 2, playDays: 1, loved: true, lastPlayAt: 1796637146},
+      duration: 241, title: "Gangsta's Paradise", artist: "Coolio", year: 1995, country: "USA", album: "Gangsta's Paradise" , meta: "1995年作、USAから", plays: 3, playDays: 2, loved: true, lastPlayAt: 1797231146},
       { url: "https://open.spotify.com/track/0Q0IVlqMV64kNLlwjPj0Hl",
       duration: 299, title: "Killing Me Softly With His Song", artist: "Fugees", year: 1996, country: "USA", album: "The Score (Expanded Edition)" , meta: "『The Score』収録", plays: 1, playDays: 1, loved: false, lastPlayAt: 1796594886},
       { url: "https://open.spotify.com/track/7G3lxTsMfSx4yarMkfgnTC",
