@@ -53,7 +53,7 @@ window.OJIMPO_ISSUES = [
    meta: "Tracy客演の2026年作",
    url: "https://open.spotify.com/track/32oEEIjEsjx4oB2bMnNYYs",
    duration: 170,
-   plays: 0, playDays: 0, loved: false
+   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797286886
   },
   {
    title: "Master of None",
@@ -65,7 +65,7 @@ window.OJIMPO_ISSUES = [
    meta: "The Partyの元ネタ",
    url: "https://open.spotify.com/track/3stWWPN41byqp8loPdy92u",
    duration: 199,
-   plays: 0, playDays: 0, loved: false
+   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797287055
   },
   {
    title: "Portrait of Tracy",
@@ -77,7 +77,7 @@ window.OJIMPO_ISSUES = [
    meta: "名前の由来、1976年",
    url: "https://open.spotify.com/track/5NBAy2oiS9OIWyAZhklsH2",
    duration: 142,
-   plays: 0, playDays: 0, loved: false
+   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797287255
   },
   {
    title: "Genius Of Love",
@@ -89,7 +89,7 @@ window.OJIMPO_ISSUES = [
    meta: "ビートの系譜の核",
    url: "https://open.spotify.com/track/4NBzFOhtVta7Dk3mWa7jL2",
    duration: 334,
-   plays: 0, playDays: 0, loved: false
+   plays: 1, playDays: 1, loved: true, lastPlayAt: 1797287398
   },
   {
    title: "Up The Junction",
@@ -101,7 +101,7 @@ window.OJIMPO_ISSUES = [
    meta: "UK、1979年の物語",
    url: "https://open.spotify.com/track/1zU0kAJdEPyRs4x5gkQQER",
    duration: 191,
-   plays: 0, playDays: 0, loved: false
+   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797287734
   },
   {
    title: "Cars",
@@ -113,7 +113,7 @@ window.OJIMPO_ISSUES = [
    meta: "シンセの冷たい疾走",
    url: "https://open.spotify.com/track/4QQEzkxcONBthDLfzqIh9S",
    duration: 239,
-   plays: 0, playDays: 0, loved: false
+   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797287925
   },
   {
    title: "French Disko",
