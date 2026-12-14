@@ -351,7 +351,7 @@ def _parse_issues():
     if src is None:
         return []
     issues = []
-    for chunk in re.split(r"(?m)^\{$", src):
+    for chunk in re.split(r"(?m)^\s*\{\s*$", src):
         head = chunk[:3000]
         m_date = re.search(r'date:\s*"(\d{4}-\d{2}-\d{2})"', head)
         if not m_date:
@@ -359,13 +359,17 @@ def _parse_issues():
         def field(name):
             m = re.search(name + r':\s*"((?:[^"\\]|\\.)*)"', head)
             return _js_string(m.group(1)) if m else ""
+        issue_id = field("id") or m_date.group(1)
+        og = f"assets/og/og-{issue_id}.png"
         issues.append({
-            "id": field("id") or m_date.group(1),
+            "id": issue_id,
             "date": m_date.group(1),
             "kind": field("kind"),
             "title": field("title"),
             "lead": field("lead"),
             "jacket": field("jacket") or field("art"),
+            # 号ごとの横長OGP（scripts/generate_og.py で生成）。無ければジャケに落とす
+            "og": og if os.path.exists(os.path.join(SITE_DIR, og)) else "",
             "in_themes": bool(re.search(r"inThemes:\s*true", head)),
         })
     return issues
@@ -391,13 +395,13 @@ def _is_theme_issue(meta, weeks):
         (meta["kind"] != "request" or meta["in_themes"])
 
 
-def _og_page(title, description, jacket, path):
+def _og_page(title, description, image, path):
     page = _site_text("index.html")
     if page is None:
         return None
     esc = lambda v: html_mod.escape(v, quote=True)
     full_title = f"{title} — ojimpo music"
-    img = ("https://music.ojimpo.com/" + jacket.lstrip("/")) if jacket \
+    img = ("https://music.ojimpo.com/" + image.lstrip("/")) if image \
         else "https://music.ojimpo.com/assets/og/og.png?v=20261214"
     page = re.sub(r"<title>[^<]*</title>", f"<title>{esc(full_title)}</title>", page, count=1)
     page = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
@@ -411,8 +415,10 @@ def _og_page(title, description, jacket, path):
                   page, count=1)
     page = re.sub(r'(<meta property="og:image" content=")[^"]*(")',
                   lambda m: m.group(1) + esc(img) + m.group(2), page, count=1)
-    page = page.replace('<meta property="og:image:width" content="1200">\n', "")
-    page = page.replace('<meta property="og:image:height" content="630">\n', "")
+    if "/assets/og/" not in img:
+        # ジャケ（正方形）に落としたときだけ寸法メタを外す。横長OGPは1200x630のまま
+        page = page.replace('<meta property="og:image:width" content="1200">\n', "")
+        page = page.replace('<meta property="og:image:height" content="630">\n', "")
     return page
 
 
@@ -424,7 +430,8 @@ def issue_og(issue_id):
     for meta in _parse_issues():
         if meta["id"] == issue_id and meta["title"]:
             section = "themes" if _is_theme_issue(meta, weeks) else "catalog"
-            return _og_page(meta["title"], meta["lead"], meta["jacket"],
+            return _og_page(meta["title"], meta["lead"],
+                            meta["og"] or meta["jacket"],
                             f"/{section}/{issue_id}")
     return None
 
@@ -438,11 +445,11 @@ def week_og(week):
     items = [it for it in _parse_issues()
              if _monday_of(it["date"]) == week and _is_theme_issue(it, weeks)]
     items.sort(key=lambda it: (it["date"], it["id"]))
-    jacket = items[0]["jacket"] if items else ""
+    image = (items[0]["og"] or items[0]["jacket"]) if items else ""
     fri = datetime.strptime(week, "%Y-%m-%d") + timedelta(days=4)
     description = (f"{week.replace('-', '.')} — {fri.strftime('%m.%d')} の週テーマ"
                    f"「{meta_week['theme']}」")
-    return _og_page(meta_week["theme"], description, jacket,
+    return _og_page(meta_week["theme"], description, image,
                     f"/themes/week-{week}")
 
 
