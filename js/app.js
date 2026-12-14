@@ -445,10 +445,23 @@ for (const [wi, w] of WEEKS.entries()) {
   if (!first) continue;
   const fri = new Date(w.week + "T00:00:00Z"); fri.setUTCDate(fri.getUTCDate() + 4);
   const fmt = ds => ds.replaceAll("-", ".");
-  const pills = items.slice().sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id))
-    .map(it => {
-      const label = `${dowOf(it.date)}・${KIND[it.kind] || it.kind}`;
-      return `<a href="/catalog/${esc(it.id)}" data-target="${esc(it.id)}" aria-label="${fmt(it.date)} ${esc(label)}「${esc(it.title)}」へ">${esc(label)}</a>`;
+  /* ピルは平日5枠を常時表示し、未発行はグレーアウト（2026-12-14 本人指示）。
+     番外編（inThemes）はあるときだけピルが出現する */
+  const slots = [["intro", 0], ["dig", 1], ["noise", 2], ["deepdive", 3], ["wrapup", 4]]
+    .map(([kind, off]) => {
+      const d = new Date(w.week + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + off);
+      const date = d.toISOString().slice(0, 10);
+      return { date, kind, it: items.find(x => x.date === date && x.kind === kind) || null };
+    });
+  const extras = items.filter(it => it.kind === "request")
+    .map(it => ({ date: it.date, kind: it.kind, it }));
+  const pills = [...slots, ...extras]
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.it && a.it.kind === "request" ? 1 : 0) - (b.it && b.it.kind === "request" ? 1 : 0))
+    .map(({ date, kind, it }) => {
+      const label = `${dowOf(date)}・${KIND[kind] || kind}`;
+      return it
+        ? `<a href="/catalog/${esc(it.id)}" data-target="${esc(it.id)}" aria-label="${fmt(it.date)} ${esc(label)}「${esc(it.title)}」へ">${esc(label)}</a>`
+        : `<span class="wk-pill-pending" aria-disabled="true" aria-label="${fmt(date)} ${esc(label)}（未発行）">${esc(label)}</span>`;
     }).join("");
   const head = document.createElement("section");
   head.className = "week-head";
@@ -473,7 +486,7 @@ function sizeObiBg() {
   const head = document.querySelector(".week-head:not([hidden])");
   const first = document.querySelector(".issue:not([hidden])");
   const bg = head && head.querySelector(".wk-bg");
-  if (head && first && bg) bg.style.height = (head.offsetHeight + first.offsetHeight) + "px";
+  if (head && first && bg) bg.style.height = (240 + head.offsetHeight + first.offsetHeight) + "px";
 }
 addEventListener("load", sizeObiBg);
 addEventListener("resize", sizeObiBg);

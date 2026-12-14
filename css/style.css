@@ -3804,9 +3804,10 @@ body.owner .np-label { display: none; }
   font-family:var(--jp);font-size:12.5px;font-weight:700;color:var(--ink-2);text-decoration:none}
 .back-link:hover{color:var(--ink)}
 .back-link[hidden]{display:none}
-.week-head{position:relative;display:block;max-width:none;margin:0;padding:26px 0 22px}
+.week-head{position:relative;display:block;max-width:none;margin:0;padding:26px 0 10px}
 .week-head[hidden]{display:none}
-.week-head .wk-bg{position:absolute;inset:0 0 auto 0;z-index:0;pointer-events:none;overflow:clip;
+/* カタログと同じく背景はヘッダと再生中バーの後ろまで回り込む（2026-12-14 本人指示） */
+.week-head .wk-bg{position:absolute;inset:-240px 0 auto 0;z-index:0;pointer-events:none;overflow:clip;
   background:rgb(var(--tint,18 18 22))}
 .week-head .wk-bg img{position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:var(--focus,50% 50%);
@@ -3826,9 +3827,14 @@ body.obi .week-head:not([hidden]) + .issue .bg::before{
 .week-head .wk-theme{margin-top:5px;font-family:"Zen Old Mincho",serif;font-weight:900;
   font-size:clamp(20px,5.2vw,28px);line-height:1.35;color:#16140f;transform:scaleX(.88)}
 .week-head .wk-kinds{margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.week-head .wk-kinds a{font-family:var(--jp);font-size:10.5px;font-weight:700;
+.week-head .wk-kinds a,.week-head .wk-kinds .wk-pill-pending{font-family:var(--jp);font-size:10.5px;font-weight:700;
   color:rgba(22,20,15,.72);border:1px solid rgba(22,20,15,.28);border-radius:999px;
   padding:3px 10px;background:rgba(255,255,255,.28);text-decoration:none}
+.week-head .wk-kinds .wk-pill-pending{color:rgba(22,20,15,.34);border-color:rgba(22,20,15,.14);
+  background:rgba(255,255,255,.10);cursor:default}
+/* 帯と一番上の号パネルの間を詰める（2026-12-14 本人指摘：PCで余白が大きい） */
+body.obi .week-head:not([hidden]) + .issue{padding-top:28px;align-items:start}
+@media (min-width:900px){body.obi .week-head:not([hidden]) + .issue{padding-top:36px}}
 .week-head .wk-pos{margin-top:6px;font-family:var(--track);font-size:11px;
   letter-spacing:.08em;color:rgba(22,20,15,.50)}
 .week-head .wk-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;
