@@ -491,3 +491,9 @@
 - 本人決定を受け、週ページを /themes/week-<月曜>、Themes号の単独ページを /themes/<号id>、Catalog号の単独ページを /catalog/<号id> とした
 - テーマタイトルクリックで週ページへ遷移し、矢印・戻るリンク・号タイトル・ピルのリンク先も新URLにそろえた
 - Themes号の旧 /catalog/<号id> は feedback サービスで /themes/<号id> へ301リダイレクトし、週ページと号単独ページのOGP（og:url含む）も新URLで出す
+
+## 2026-12-14 15:45 JST — 号ごとのOGPを横長画像にする（案D6）
+- 本人指摘「文字が入ってる画像だと、切り取ると一部が欠ける」を受け、正方形ジャケをそのまま og:image にしていたのをやめ、1200x630の専用画像にした
+- 構図は本人採用の案D6：各号の背景をぼかして暗くし、実物ジャケ（文字は描き直さない、サイトと同じbox-shadowの白リング＋落ち影）から本番描画のレコード盤が出て浮かぶ
+- 生成は scripts/generate_og.py。headless Chromeで本番 css/style.css の .sleeve/.jacket/.vinyl/.platter/.gloss と js/app.js の grooveGaps()/label()、js/tone.js の色抽出をそのまま撮るので、盤やジャケの見た目を変えたらOGPも追随する。出力は assets/og/og-<号id>.png
+- feedback サービスは og:image に横長画像を差し込む（週ページはその週の最初の号のもの。無ければジャケにフォールバック）。あわせて data/issues.js の古い号（インデント付きの {）を _parse_issues が拾えず単独ページが404になっていたのを直した

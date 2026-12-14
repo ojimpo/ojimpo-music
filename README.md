@@ -29,6 +29,8 @@ js/guest.js           Guest Selector
 assets/covers/        ジャケット・カバー原画
 assets/bg/            背景専用画像（号ごと）
 assets/art/           挿絵（線画ヴィネット）
+assets/og/            OGP画像（サイト共通＋号ごとの横長）
+scripts/generate_og.py 号ごとのOGP横長画像の生成
 assets/fonts/         Suginami Sans（OFL.txt 同梱）
 ```
 
@@ -65,6 +67,8 @@ assets/fonts/         Suginami Sans（OFL.txt 同梱）
   }
 }
 ```
+
+3. OGP横長画像を生成する：`python3 scripts/generate_og.py <号id>`（1200x630。背景をぼかした上に実物ジャケとレコード盤が浮かぶ構図で、本番CSSの描画をheadless Chromeで撮る。出力は `assets/og/og-<号id>.png`。生成しないと og:image は正方形ジャケにフォールバックする）
 
 同日に番外編（`kind: "request"`）を複数出すときは、`id` を発行順に `<date>-extra`、`<date>-extra-2`、`<date>-extra-3`… と明示する（1件目には番号を付けない）。定期便と同日の番外編では、定期便は `id` 省略（=`date`）のままで、番外編だけがサフィックスを持つ。サフィックスは一意性のためだけのもので、表示（date・種別・タイトル）には影響しない。
 
