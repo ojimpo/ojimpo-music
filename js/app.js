@@ -498,7 +498,7 @@ backLink.className = "back-link";
 backLink.hidden = true;
 feed.before(backLink);
 
-function showOnly(ids) {
+function showOnly(ids, navIds) {
   const set = new Set(ids);
   document.querySelectorAll(".issue").forEach(el => {
     el.hidden = !set.has(el.dataset.id);
@@ -507,7 +507,8 @@ function showOnly(ids) {
   });
   document.getElementById("pager").hidden = true;
   document.getElementById("empty").classList.toggle("show", ids.length === 0);
-  document.querySelectorAll("#issue-nav a").forEach(a => { a.hidden = true; });
+  const navSet = new Set(navIds || []);
+  document.querySelectorAll("#issue-nav a").forEach(a => { a.hidden = !navSet.has(a.dataset.id); });
 }
 function applyThemes(push) {
   weekIdx = Math.max(0, Math.min(WEEKS.length - 1, weekIdx));
@@ -517,7 +518,7 @@ function applyThemes(push) {
   document.body.classList.add("obi");
   setNavPressed("themes");
   if (!w) { showOnly([]); fixNpTop(); return; }
-  showOnly(weekItems(w).map(it => it.id));
+  showOnly(weekItems(w).map(it => it.id), weekItems(w).map(it => it.id)); /* Themesにも左ナビ（2026-12-14 本人指示） */
   document.querySelectorAll(".week-head").forEach(h => { h.hidden = h.dataset.week !== w.week; });
   sizeObiBg();
   fixNpTop();
