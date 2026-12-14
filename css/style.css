@@ -3805,24 +3805,29 @@ body.owner .np-label { display: none; }
 /* 戻るリンクはページャーと同じピル（.pg-btn）で、左端を号パネルの左端にそろえる
    （2026-12-14 本人指摘：左右位置がおかしい／ページャーと同じピルに） */
 .back-link{position:relative;z-index:1;display:inline-flex;align-items:center;
-  margin:18px 0 0 max(12px,calc((100% - 460px)/2));text-decoration:none}
+  margin:21px 0 0 max(12px,calc((100% - 460px)/2));text-decoration:none}
 .back-link[hidden]{display:none}
-/* ピル化で増えた高さぶん、号パネルの上余白を詰めてパネル位置を保つ */
-.back-link:not([hidden]) + #feed .issue.first-shown{padding-top:24px}
+/* カード（号パネル）の位置はそのままに、戻るボタンの上下マージンを均等にする（2026-12-14 本人指摘。合計は不変） */
+.back-link:not([hidden]) + #feed .issue.first-shown{padding-top:21px}
 @media (min-width:600px){
-  .back-link{margin-left:max(24px,calc((100% - 520px)/2))}
-  .back-link:not([hidden]) + #feed .issue.first-shown{padding-top:52px}
+  .back-link{margin-top:35px;margin-left:max(24px,calc((100% - 520px)/2))}
+  .back-link:not([hidden]) + #feed .issue.first-shown{padding-top:35px}
 }
 @media (min-width:900px){
-  .back-link{margin-left:max(40px,calc((100% - 1000px)/2))}
-  .back-link:not([hidden]) + #feed .issue.first-shown{padding-top:36px}
+  .back-link{margin-top:27px;margin-left:max(40px,calc((100% - 1000px)/2))}
+  .back-link:not([hidden]) + #feed .issue.first-shown{padding-top:27px}
 }
 @media (min-width:1400px){
   .back-link{margin-left:calc((100% - 1080px)/2)}
 }
 /* 単独ビューでは号の背景をフッターの下端まで回り込ませる（2026-12-14 本人指摘：
    背景が途中で切れて黒地にフッターが落ちる）。伸ばす量は js/app.js が実測する */
-body.single footer{position:relative;z-index:1}
+body.single footer{position:relative;z-index:1;
+  background:linear-gradient(180deg,rgba(10,10,13,.42),rgba(10,10,13,.72) 120px);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+body.single .foot-desc{color:var(--ink)}
+body.single footer .admin-link{color:var(--ink)}
 .week-head{position:relative;display:block;max-width:none;margin:0;padding:26px 0 10px}
 .week-head[hidden]{display:none}
 /* カタログと同じく背景はヘッダと再生中バーの後ろまで回り込む（2026-12-14 本人指示） */
