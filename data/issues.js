@@ -8,7 +8,8 @@
  *            定期便と同日の番外編では、定期便は id 省略（=date）のままで、番外編だけが
  *            サフィックスを持つ。サフィックスは一意性のためだけのもので、表示には影響しない
  * date     : "YYYY-MM-DD"。表示用の配信日。同日に複数号があってよい（識別は id で行う）
- * kind     : data/site.js の kinds の key
+ * kind     : data/site.js の kinds の key（週テーマ制：intro/dig/noise/deepdive/wrapup）
+ * inThemes : 任意。番外編を Themes にも入れる場合だけ true（テーマ関係ありの番外編）
  * title    : 見出し
  * lead     : リード文（概要）
  * art      : ジャケットに使う原画（完成形カバーが無い号は CSS で色帯と文字を組む）
@@ -29,7 +30,7 @@
 window.OJIMPO_ISSUES = [
 {
 date: "2026-12-14", bgSharp: true,
-ornament: "assets/art/motif-2026-12-14.png", kind: "listening", title: "足がかりから、海外へ",
+ornament: "assets/art/motif-2026-12-14.png", kind: "intro", title: "足がかりから、海外へ",
 art: "assets/covers/art-2026-12-14.png",
 jacket: "assets/covers/jacket-2026-12-14.jpg",
 bg: { wide: "assets/bg/bg-2026-12-14-wide.jpg", tall: "assets/bg/bg-2026-12-14-tall.jpg"},
