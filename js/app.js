@@ -557,6 +557,8 @@ function applySingle(push) {
   document.body.classList.remove("obi");
   setNavPressed("catalog");
   showOnly(singleId ? [singleId] : []);
+  /* 単独ビューでも背景をヘッダと戻るリンクの後ろまで回り込ませる（2026-12-14 本人指摘） */
+  document.querySelector(".issue:not([hidden])")?.classList.add("first-shown");
   const fromThemes = singleFrom.startsWith("/themes");
   backLink.href = singleFrom;
   backLink.textContent = fromThemes ? "‹ Themes に戻る" : "‹ Catalog に戻る";
