@@ -533,23 +533,12 @@ backLink.id = "back-link";
 backLink.className = "back-link pg-btn"; /* ページャーと同じピル（2026-12-14 本人指示） */
 backLink.hidden = true;
 feed.before(backLink);
-/* 単独ビューでは号の背景をフッターの下端まで伸ばす（2026-12-14 本人指摘）。
-   フッター高さは歌詞の有無で変わるため実測し、変化にも追随する */
-function sizeSingleBg() {
-  if (!document.body.classList.contains("single")) return;
-  const issue = document.querySelector(".issue:not([hidden])");
-  const bg = issue && issue.querySelector(".bg");
-  const footer = document.querySelector("footer");
-  if (!issue || !bg || !footer) return;
-  const ext = footer.getBoundingClientRect().bottom - issue.getBoundingClientRect().bottom;
-  bg.style.bottom = (-Math.max(0, ext)) + "px";
-}
+/* 単独ページのフッターはほかのページと同じ黒地（2026-12-14 本人要望）。
+   号の背景はフッターまで伸ばさない */
+function sizeSingleBg() { resetSingleBg(); }
 function resetSingleBg() {
   document.querySelectorAll(".issue .bg").forEach(bg => { bg.style.bottom = ""; });
 }
-addEventListener("load", sizeSingleBg);
-addEventListener("resize", sizeSingleBg);
-if (window.ResizeObserver) new ResizeObserver(sizeSingleBg).observe(document.querySelector("footer"));
 
 function showOnly(ids, navIds) {
   const set = new Set(ids);
