@@ -438,6 +438,7 @@ if (issueNav) {
   if (window.ResizeObserver) {
     const ro = new ResizeObserver(() => alignNav());
     ro.observe(feed);
+    ro.observe(document.body);
     ro.observe(document.querySelector("header"));
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => alignNav());
