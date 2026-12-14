@@ -125,7 +125,7 @@ window.OJIMPO_ISSUES = [
    meta: "LAで世界が変わった",
    url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW",
    duration: 216,
-   plays: 0, playDays: 0, loved: false
+   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797288164
   },
   {
    title: "Bad Habit",
@@ -137,7 +137,7 @@ window.OJIMPO_ISSUES = [
    meta: "ベースが歌う2022年",
    url: "https://open.spotify.com/track/4k6Uh1HXdhtusDW5y8Gbvy",
    duration: 232,
-   plays: 0, playDays: 0, loved: false
+   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797288380
   },
   {
    title: "Kiss City",
@@ -149,7 +149,7 @@ window.OJIMPO_ISSUES = [
    meta: "Tracyに惚れた側の曲",
    url: "https://open.spotify.com/track/1YlqPQXvRAUzDYAkqNw89K",
    duration: 144,
-   plays: 0, playDays: 0, loved: false
+   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797288613
   }
  ],
  more: {
