@@ -440,9 +440,7 @@ function fixNpTop() {
 /* 週見出し（帯）を各週の最初の号の前に置く */
 for (const [wi, w] of WEEKS.entries()) {
   const items = weekItems(w);
-  if (!items.length) continue;
-  const first = feed.querySelector(`.issue[data-id="${CSS.escape(items[0].id)}"]`);
-  if (!first) continue;
+  const first = items.length ? feed.querySelector(`.issue[data-id="${CSS.escape(items[0].id)}"]`) : null;
   const fri = new Date(w.week + "T00:00:00Z"); fri.setUTCDate(fri.getUTCDate() + 4);
   const fmt = ds => ds.replaceAll("-", ".");
   /* ピルは平日5枠を常時表示し、未発行はグレーアウト（2026-12-14 本人指示）。
@@ -467,7 +465,7 @@ for (const [wi, w] of WEEKS.entries()) {
   head.className = "week-head";
   head.dataset.week = w.week;
   head.hidden = true;
-  const bgImg = items[0].bg
+  const bgImg = items[0] && items[0].bg
     ? `<div class="wk-bg" aria-hidden="true"><img${items[0].bgSharp ? ' class="sharp"' : ""} src="${esc(innerHeight > innerWidth ? items[0].bg.tall : items[0].bg.wide)}" alt=""></div>`
     : "";
   head.innerHTML = `${bgImg}
@@ -479,7 +477,7 @@ for (const [wi, w] of WEEKS.entries()) {
       <div class="wk-pos">${WEEKS.length - wi} / ${WEEKS.length} 週</div>
     </div>
     <button class="wk-arrow wk-next" type="button" aria-label="次の週へ" ${wi <= 0 ? "disabled" : ""}>›</button>`;
-  feed.insertBefore(head, first);
+  if (first) feed.insertBefore(head, first); else feed.prepend(head);
 }
 /* 帯の背景は見出しと最初の号を通して一枚（高さを見出し＋最初の号ぶんに伸ばす） */
 function sizeObiBg() {
@@ -519,6 +517,7 @@ function applyThemes(push) {
   setNavPressed("themes");
   if (!w) { showOnly([]); fixNpTop(); return; }
   showOnly(weekItems(w).map(it => it.id), weekItems(w).map(it => it.id)); /* Themesにも左ナビ（2026-12-14 本人指示） */
+  document.getElementById("empty").classList.remove("show");
   document.querySelectorAll(".week-head").forEach(h => { h.hidden = h.dataset.week !== w.week; });
   sizeObiBg();
   fixNpTop();
