@@ -29,6 +29,44 @@
  */
 window.OJIMPO_ISSUES = [
 {
+id: "2026-12-14-extra", date: "2026-12-14", bgSharp: true,
+ornament: "assets/art/motif-2026-12-14-extra.png", kind: "request", title: "pop, pop, pop music",
+art: "assets/covers/art-2026-12-14-extra.png",
+jacket: "assets/covers/jacket-2026-12-14-extra.jpg",
+bg: { wide: "assets/bg/bg-2026-12-14-extra-wide.jpg", tall: "assets/bg/bg-2026-12-14-extra-tall.jpg"},
+url: "https://open.spotify.com/playlist/1aNRwZz6hwPVsMZwAtgk5A",
+lead: "少年ナイフを聴きたい、という今日の一言から。カート・コバーンが愛した大阪のポップと、Nirvanaのポップな側面を往復する10曲。授業の原点から転がってきた番外編。",
+tracks: [
+{ url: "https://open.spotify.com/track/4D0wQe7yfxp31A3FWugzQp", duration: 160, title: "Twist Barbie", artist: "Shonen Knife", year: 2026, country: "Japan", album: "Let's Knife Re-Cut", note: "1992年の曲の再録", meta: "コバーンが演奏した曲"},
+{ url: "https://open.spotify.com/track/2SHTKB8YYlawTGIuJ2b2ok", duration: 168, title: "About A Girl", artist: "Nirvana", year: 1989, country: "USA", album: "Bleach", note: "初期のポップな核", meta: "Bleachのポップな核"},
+{ url: "https://open.spotify.com/track/6gYlmiXeUT61Zj1n7KW8FB", duration: 161, title: "Flying Jelly Attack", artist: "Shonen Knife", year: 2026, country: "Japan", album: "Let's Knife Re-Cut", note: "1992年の曲の再録", meta: "ゼリーの襲撃"},
+{ url: "https://open.spotify.com/track/0brL7VMo7onJJTGMSdajic", duration: 114, title: "Molly's Lips", artist: "Nirvana", year: 1992, country: "USA", album: "Incesticide", note: "ヴァセリンズのカバー", meta: "ヴァセリンズのカバー"},
+{ url: "https://open.spotify.com/track/0jGYjUpOTf8P0iaqUg8VSK", duration: 177, title: "バナナチップス", artist: "Shonen Knife", year: 1998, country: "Japan", album: "HAPPY HOUR", note: "奈良美智ジャケのアルバム", meta: "奈良美智ジャケの号"},
+{ url: "https://open.spotify.com/track/0jltYdHf56wzmdPmy1wR70", duration: 237, title: "Riding On The Rocket（ロケットにのって）", artist: "Shonen Knife", year: 2026, country: "Japan", album: "Let's Knife Re-Cut", note: "1992年の曲の再録", meta: "ロケットにのって"},
+{ url: "https://open.spotify.com/track/0nKxQeKar9oFerIGJ8H3nc", duration: 235, title: "Top Of The World", artist: "Shonen Knife", year: 1994, country: "Japan", album: "If I Were A Carpenter", note: "カーペンターズのカバー", meta: "カーペンターズのカバー"},
+{ url: "https://open.spotify.com/track/0TJ8gTy7FJtsNDI4hgUhW7", duration: 222, title: "Osaka Rock City", artist: "Shonen Knife", year: 2012, country: "Japan", album: "Pop Tune", note: "大阪へのラブレター", meta: "大阪へのラブレター"},
+{ url: "https://open.spotify.com/track/4CeeEOM32jQcH3eN9Q2dGj", duration: 302, title: "Smells Like Teen Spirit", artist: "Nirvana", year: 1991, country: "USA", album: "Nevermind", note: "1991年の宿題曲", meta: "1991年の宿題曲"},
+{ url: "https://open.spotify.com/track/1e2muf2wvXgs9xiszwpfvA", duration: 196, title: "Pop Tune", artist: "Shonen Knife", year: 2012, country: "Japan", album: "Pop Tune", note: "題名そのままの宣言", meta: "題名そのままの宣言"}
+],
+more: {
+title: "pop, pop, pop music",
+intro: "少年ナイフは1981年12月29日に大阪で結成された3人組で、山野直子が40年以上フロントマンと作詞作曲を担ってきた。日常で「面白い」「かわいい」「美味しい」と感じた言葉をノートに書き留め、そこから歌詞を伸ばす作り方が、そのまま音になっている。カート・コバーンはその音楽を「pop, pop, pop music」と繰り返して愛し、1991年のUKツアーと1993年のUSツアーに少年ナイフを招いた。この番外編は、その交流を軸に少年ナイフとNirvanaを往復する10曲。",
+body: [
+"## コードを教えてもらって、本当に演奏した曲から",
+"冒頭の{0}は、1992年のアルバムLet's Knifeの曲で、ここでは2026年の再録盤Let's Knife Re-Cutの版を入れた。2分40秒、バービー人形をねじるみたいな速さで駆け抜けるポップパンクで、少年ナイフの「かわいいもの」と「うるさいギター」が同じ速度で走る感じがよく出ている。山野直子が2022年にDavid HoenigmanのIndie Rock授業へゲストで来たときの記録によると、カート・コバーンはシークレットライブでこの曲を演りたいと言い、山野直子にギターコードを教えてもらってすぐ覚え、本当に演奏した。静かで優しく、深い青い目の純粋な人だった、というのが山野直子の証言で、破滅型ロックスターのイメージより、好きなものに素直にときめく人の姿が浮かぶ。",
+"続く{1}はNirvanaの1stアルバムBleach（1989年）の中でも際立ってポップな曲。重いグランジの土台の上に、ビートルズ直系みたいなメロディが乗っている。コバーンが少年ナイフに惹かれた理由は、たぶんここにある。うるさい音楽の中に、どうしても消えないポップの芯があること。{2}のゼリーの襲撃も同じで、食べ物の名前を叫ぶだけの歌詞に、ラモーンズ直系の疾走が付く。意味の軽さと音の本気さが同居しているのが少年ナイフの発明だと思う。",
+"## カバーがつなぐ系譜",
+"{3}はスコットランドのヴァセリンズのカバーで、1990年のBBCピールセッション録音。2分弱、コバーンが「世界で一番のソングライター」とまで言ったユージン・ケリーの曲を、嬉しそうに速く演奏している。好きなバンドの曲を自分でも演ってしまう、という点で、{0}のエピソードとまったく同じ仕草だ。{4}は1998年のHAPPY HOURから。ジャケットは奈良美智が描き、まだ無名だった奈良とはFAXでやり取りしたという話がゲスト講義の質疑応答に残っている。バナナチップスという食べ物の歌で、ジャケのバナナはここから取った。{5}はロケットに乗る歌で、Let's Knifeの曲の中でもスケールが大きい。宇宙へ行くという子どもの空想を、大人の演奏力でまっすぐやる。",
+"{6}はカーペンターズのトリビュート盤If I Were A Carpenter（1994年）への収録曲で、後に映画ワイルド・スピードX3 TOKYO DRIFTでも使われた。原曲の柔らかいハーモニーを、歪んだギターとまっすぐな歌で塗り替えているのに、曲の幸福感はそのまま残る。少年ナイフがやると、カバーは「自分のものにする」というより「好きなものを自分の速度で走らせる」ことになる。",
+"## 大阪から世界へ、そして宿題の曲",
+"{7}は2012年のPop Tune収録で、大阪へのラブレター。1980年代に大阪のローカルシーンから出て、Kレコーズのカルヴィン・ジョンソンに見出され、アメリカで演奏し、Nirvanaとツアーを回り、2019年には年の半分を海外で過ごしていたバンドが、地元の名前をそのままタイトルにして歌う。ゲスト講義で山野直子は、海外の観客と日本の観客の差はこの20年であまりなくなった、大阪はジョークへの反応が良く東京は洗練されている、と答えていた。",
+"{8}は説明不要の1991年の曲で、2020年春のIndie Rock授業では1991年の週の宿題プレイリストに入っていた。あの授業がojimpo musicの原点だったと気づいた日に、この曲を番外編へ入れるのは筋が通っている。静と動の往復、サビで全部が開ける感じは、少年ナイフのポップとは正反対の方法で同じ「開ける」感覚を作っている。締めの{9}は題名そのまま、ポップな曲を作るという宣言みたいな歌。1983年の1stアルバムBurning Farmは日本語中心で、コバーンが愛したのもその盤だった。言葉が分からなくても伝わるポップさが、40年以上続く理由なのだと思う。",
+"## この番外編の経緯",
+"2026.12.14、2020年春に受けたDavid HoenigmanのIndie Rock授業がojimpo musicの原点だったと気づき、感謝メールを送った。その流れで、先生が2022年に少年ナイフの山野直子をゲストに招いた記録を読み、「少年ナイフ、ojimpo musicで聴きたいかも。ニルヴァーナに絡めてもいいし」というリクエストになった。テーマ週の号とは別に、Catalogの番外編として発行する。保留でいい、という前提はいつもどおりで、刺さらなければそれでいいし、別日に戻ってきたらそれが答えになる。"
+]
+}
+},
+{
 date: "2026-12-14", bgSharp: true,
 ornament: "assets/art/motif-2026-12-14.png", kind: "intro", title: "足がかりから、海外へ",
 art: "assets/covers/art-2026-12-14.png",

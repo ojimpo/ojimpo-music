@@ -497,3 +497,8 @@
 - 構図は本人採用の案D6：各号の背景をぼかして暗くし、実物ジャケ（文字は描き直さない、サイトと同じbox-shadowの白リング＋落ち影）から本番描画のレコード盤が出て浮かぶ
 - 生成は scripts/generate_og.py。headless Chromeで本番 css/style.css の .sleeve/.jacket/.vinyl/.platter/.gloss と js/app.js の grooveGaps()/label()、js/tone.js の色抽出をそのまま撮るので、盤やジャケの見た目を変えたらOGPも追随する。出力は assets/og/og-<号id>.png
 - feedback サービスは og:image に横長画像を差し込む（週ページはその週の最初の号のもの。無ければジャケにフォールバック）。あわせて data/issues.js の古い号（インデント付きの {）を _parse_issues が拾えず単独ページが404になっていたのを直した
+
+## 2026-12-14 16:33 JST — 番外編「pop, pop, pop music」を発行
+- 経緯：本人が2020年春のIndie Rock授業（David Hoenigman）がojimpo musicの原点だったと気づき、先生が2022年に少年ナイフの山野直子をゲストに招いた記録を読んで「少年ナイフ、ojimpo musicで聴きたいかも。ニルヴァーナに絡めてもいいし」と依頼。Catalogの番外編（kind=request、id=2026-12-14-extra、Themesには入れない）として発行
+- 10曲・約33分、公開プレイリスト https://open.spotify.com/playlist/1aNRwZz6hwPVsMZwAtgk5A 。get_playlistで実曲数10・実曲順・公開・カバー設定を確認済み
+- ジャケ：バナナの線画（深い錆茶地 #4A2118＋クリーム＋くすんだ金、地含め3色、全面＋文字重ね、バッジ右下、日付は年号なし「12.14」）。背景は暖かい茶色の織り布（Robert Grant、Pexels写真ID 34860696、色距離11.2）。OGP横長画像も生成済み
