@@ -3845,6 +3845,7 @@ body.obi .week-head:not([hidden]) + .issue .bg::before{
   letter-spacing:.08em;color:rgba(22,20,15,.55)}
 .week-head .wk-theme{margin-top:5px;font-family:"Zen Old Mincho",serif;font-weight:900;
   font-size:clamp(20px,5.2vw,28px);line-height:1.35;color:#16140f;transform:scaleX(.88)}
+.week-head .wk-theme a{color:inherit;text-decoration:none}
 .week-head .wk-kinds{margin-top:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .week-head .wk-kinds a,.week-head .wk-kinds .wk-pill-pending{font-family:var(--jp);font-size:10.5px;font-weight:700;
   color:rgba(22,20,15,.72);border:1px solid rgba(22,20,15,.28);border-radius:999px;

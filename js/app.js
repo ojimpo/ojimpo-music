@@ -246,10 +246,20 @@ const mondayOf = ds => {
 const weekItems = w => ISSUES.filter(it =>
   mondayOf(it.date) === w.week && (it.kind !== "request" || it.inThemes === true));
 /* テーマ週の号は Themes に出すので Catalog 一覧には出さない（重複回避。
-   2026-12-14 本人訂正）。単独URL /catalog/<id> は共有用に残る。
-   テーマと関係ない番外編（inThemes なし）は Catalog のみ */
+   2026-12-14 本人訂正）。テーマと関係ない番外編（inThemes なし）は Catalog のみ。
+   URL（2026-12-14 本人決定）：週ページ /themes/week-<月曜>、Themes号の単独
+   /themes/<id>、Catalog号の単独 /catalog/<id>。Themes号の旧 /catalog/<id> は
+   サーバー側で /themes/<id> へリダイレクトする */
 const isThemeIssue = it => WEEKS.some(w =>
   mondayOf(it.date) === w.week && (it.kind !== "request" || it.inThemes === true));
+const issuePath = it => (isThemeIssue(it) ? "/themes/" : "/catalog/") + it.id;
+const weekPath = w => "/themes/week-" + (typeof w === "string" ? w : w.week);
+/* 号タイトルのリンク先を canonical URL にそろえる（描画時点では /catalog/ 固定） */
+document.querySelectorAll(".issue").forEach(el => {
+  const it = issueOf(el.dataset.id);
+  const link = el.querySelector("a.issue-link");
+  if (it && link) link.href = issuePath(it);
+});
 
 let view = "catalog", weekIdx = 0, singleId = null, singleFrom = "/catalog";
 function applyView(push) {
@@ -450,7 +460,8 @@ if (issueNav) {
    Themes：テーマ週（data/weeks.js）だけ。テーマは左右矢印で前後の週へ。
    帯はトレーシングペーパー（半透明の生成り面、テクスチャなし、下ボーダーなし）。
    番外編は inThemes:true のものだけ Themes に入る。
-   URL：/themes、/themes/<月曜>、/catalog、/catalog/<号id>（単独ビュー）、/page/N。
+   URL：/themes、/themes/week-<月曜>（週ページ）、/themes/<号id>（Themes号の単独）、
+   /catalog、/catalog/<号id>（Catalog号の単独）、/page/N。
    ルート / の既定は data/site.js の defaultView。URL はスクロールでは切り替えない
    （途中までスクロールしてリロードすると表示が崩れるため。2026-12-14 本人指摘）。 */
 function setNavPressed(v) {
@@ -485,7 +496,7 @@ for (const [wi, w] of WEEKS.entries()) {
     .map(({ date, kind, it }) => {
       const label = `${dowOf(date)}・${KIND[kind] || kind}`;
       return it
-        ? `<a href="/catalog/${esc(it.id)}" data-target="${esc(it.id)}" aria-label="${fmt(it.date)} ${esc(label)}「${esc(it.title)}」へ">${esc(label)}</a>`
+        ? `<a href="/themes/${esc(it.id)}" data-target="${esc(it.id)}" aria-label="${fmt(it.date)} ${esc(label)}「${esc(it.title)}」へ">${esc(label)}</a>`
         : `<span class="wk-pill-pending" aria-disabled="true" aria-label="${fmt(date)} ${esc(label)}（未発行）">${esc(label)}</span>`;
     }).join("");
   const head = document.createElement("section");
@@ -499,7 +510,7 @@ for (const [wi, w] of WEEKS.entries()) {
     <button class="wk-arrow wk-prev" type="button" aria-label="前の週へ" ${wi >= WEEKS.length - 1 ? "disabled" : ""}>‹</button>
     <div class="wk-main">
       <div class="wk-range">${fmt(w.week)} — ${fmt(fri.toISOString().slice(0, 10)).slice(5)}</div>
-      <div class="wk-theme">${esc(w.theme)}</div>
+      <div class="wk-theme"><a class="wk-theme-link" href="${weekPath(w)}">${esc(w.theme)}</a></div>
       <div class="wk-kinds">${pills}</div>
       <div class="wk-pos">${WEEKS.length - wi} / ${WEEKS.length} 週</div>
     </div>
@@ -569,42 +580,54 @@ function applyThemes(push) {
   alignNav();
   clampNav();
   fixNpTop();
-  if (push) history.pushState(null, "", "/themes/" + w.week);
+  if (push) history.pushState(null, "", weekPath(w));
 }
 function applySingle(push) {
   document.querySelector(".row2").hidden = true;
   document.querySelectorAll(".week-head").forEach(h => { h.hidden = true; });
   document.body.classList.remove("obi");
   document.body.classList.add("single");
-  setNavPressed("catalog");
+  const it = issueOf(singleId);
+  const themeIssue = !!(it && isThemeIssue(it));
+  setNavPressed(themeIssue ? "themes" : "catalog");
   showOnly(singleId ? [singleId] : []);
   /* 単独ビューでも背景をヘッダと戻るリンクの後ろまで回り込ませる（2026-12-14 本人指摘） */
   document.querySelector(".issue:not([hidden])")?.classList.add("first-shown");
-  const fromThemes = singleFrom.startsWith("/themes");
+  const fromThemes = themeIssue || singleFrom.startsWith("/themes");
+  if (themeIssue && !singleFrom.startsWith("/themes/week-")) singleFrom = weekPath(mondayOf(it.date));
   backLink.href = singleFrom;
   backLink.textContent = fromThemes ? "‹ Themes に戻る" : "‹ Catalog に戻る";
   backLink.hidden = false;
   sizeSingleBg();
   fixNpTop();
-  if (push) history.pushState(null, "", "/catalog/" + singleId);
+  if (push && it) history.pushState(null, "", issuePath(it));
 }
 
 /* URL から表示を決める */
 function routeFromURL() {
   const p = location.pathname.replace(/\/$/, "") || "/";
   let m;
-  if ((m = /^\/themes(?:\/(\d{4}-\d{2}-\d{2}))?$/.exec(p))) {
+  if (p === "/themes") {
+    view = "themes"; weekIdx = 0;
+  } else if ((m = /^\/themes\/week-(\d{4}-\d{2}-\d{2})$/.exec(p))) {
     view = "themes";
-    const i = m[1] ? WEEKS.findIndex(w => w.week === m[1]) : 0;
+    const i = WEEKS.findIndex(w => w.week === m[1]);
     weekIdx = i >= 0 ? i : 0;
-  } else if ((m = /^\/catalog\/(.+)$/.exec(p))) {
-    const id = decodeURIComponent(m[1]);
-    if (issueOf(id)) { view = "single"; singleId = id; }
-    else { view = "catalog"; }
+  } else if ((m = /^\/(themes|catalog)\/(.+)$/.exec(p))) {
+    const id = decodeURIComponent(m[2]);
+    const it = issueOf(id);
+    if (it) {
+      view = "single"; singleId = id;
+      singleFrom = isThemeIssue(it) ? weekPath(mondayOf(it.date)) : "/catalog";
+      /* 旧URL・逆側URLは canonical へ寄せる（サーバー側リダイレクトの保険） */
+      if (p !== issuePath(it)) history.replaceState(null, "", issuePath(it));
+    } else { view = m[1] === "themes" ? "themes" : "catalog"; weekIdx = 0; }
   } else if (p === "/catalog" || /^\/page\/\d+$/.test(p)) {
     view = "catalog"; page = pageFromURL();
   } else if (location.hash.length > 1 && issueOf(decodeURIComponent(location.hash.slice(1)))) {
     view = "single"; singleId = decodeURIComponent(location.hash.slice(1));
+    const it = issueOf(singleId);
+    singleFrom = isThemeIssue(it) ? weekPath(mondayOf(it.date)) : "/catalog";
   } else {
     view = SITE.defaultView === "catalog" ? "catalog" : "themes";
     weekIdx = 0; page = pageFromURL();
@@ -626,6 +649,16 @@ document.querySelectorAll(".bar .chip[data-view]").forEach(c =>
     window.scrollTo({ top: 0, behavior: "auto" });
   }));
 feed.addEventListener("click", e => {
+  const themeLink = e.target.closest("a.wk-theme-link");
+  if (themeLink) {
+    e.preventDefault();
+    const head = themeLink.closest(".week-head");
+    const i = head ? WEEKS.findIndex(w => w.week === head.dataset.week) : -1;
+    if (i >= 0) weekIdx = i;
+    applyThemes(location.pathname !== themeLink.getAttribute("href"));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    return;
+  }
   const pill = e.target.closest(".wk-kinds a[data-target]");
   if (pill) {
     e.preventDefault();
@@ -643,8 +676,8 @@ feed.addEventListener("click", e => {
   const link = e.target.closest("a.issue-link");
   if (link && view !== "single") {
     e.preventDefault();
-    singleFrom = view === "themes" && WEEKS[weekIdx] ? "/themes/" + WEEKS[weekIdx].week : "/catalog";
-    singleId = decodeURIComponent(link.getAttribute("href").replace("/catalog/", ""));
+    singleFrom = view === "themes" && WEEKS[weekIdx] ? weekPath(WEEKS[weekIdx]) : "/catalog";
+    singleId = decodeURIComponent(link.getAttribute("href").replace(/^\/(themes|catalog)\//, ""));
     view = "single";
     applySingle(true);
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -654,7 +687,7 @@ backLink.addEventListener("click", e => {
   e.preventDefault();
   if (singleFrom.startsWith("/themes")) {
     view = "themes";
-    const wk = singleFrom.replace("/themes/", "");
+    const wk = singleFrom.replace("/themes/week-", "");
     const i = WEEKS.findIndex(w => w.week === wk);
     weekIdx = i >= 0 ? i : 0;
     applyThemes(true);
