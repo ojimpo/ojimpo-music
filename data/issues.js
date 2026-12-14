@@ -29,6 +29,49 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ id: "2026-12-15-extra",
+ date: "2026-12-15",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-15-extra.png",
+ kind: "request",
+ title: "同じ手つき、違う声",
+ art: "assets/covers/art-2026-12-15-extra.png",
+ jacket: "assets/covers/jacket-2026-12-15-extra.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-15-extra-wide.jpg",
+  tall: "assets/bg/bg-2026-12-15-extra-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/5TDCtlAhLzHXs7SwShXisj",
+ lead: "今日出たKOZの新作で鳴っていたビートの主、Greedy Bairnを追う。本人の友人でもあるビートメイカーの手つきを、声の違うラッパー横断で9曲聴き比べる特集。",
+ tracks: [
+  { title: "Like a Dream", artist: "KOZ", album: "The Gradation", year: 2026, country: "Japan", note: "Greedy Bairnのビート", meta: "KOZ新作の入口", url: "https://open.spotify.com/track/2Kuz8xb2OdPauZ8ylvksTL", duration: 175 },
+  { title: "UPSIDE DOWN", artist: "KOZ", album: "The Gradation", year: 2026, country: "Japan", note: "復帰シングル", meta: "復帰シングルのビート", url: "https://open.spotify.com/track/5AKY7FsvlQSVOgUOgRIyUX", duration: 155 },
+  { title: "おかえり", artist: "KOZ", album: "The Gradation", year: 2026, country: "Japan", note: "Greedy Bairnのビート", meta: "KOZ、2026年作", url: "https://open.spotify.com/track/4scUjs9nAso5Rde9hs0bju", duration: 237 },
+  { title: "POP MINE", artist: "Qua", album: "FANCY POP STARS", year: 2026, country: "Japan", note: "作曲・制作Greedy Bairn", meta: "Qua、2026年作", url: "https://open.spotify.com/track/6yce2vpxLIqVWOvrz9D9ii", duration: 106 },
+  { title: "Crush On", artist: "Salvador Mani", album: "Crush On", year: 2025, country: "Japan", note: "制作Greedy Bairn", meta: "ハウスビートの疾走", url: "https://open.spotify.com/track/11Us6Iik1iFbhr41YVK9Z8", duration: 114 },
+  { title: "Jet it & Go", artist: "IR", album: "DIRTY POP", year: 2023, country: "Japan", note: "作曲Greedy Bairn", meta: "IR、2023年作", url: "https://open.spotify.com/track/0qpExCF5iQB23WdH2CkWuo", duration: 107 },
+  { title: "TöySrüs (feat. uyuni & Whoopee Bomb)", artist: "Qua", album: "FANCY POP STARS", year: 2026, country: "Japan", note: "作曲・制作Greedy Bairn", meta: "客演2人の掛け合い", url: "https://open.spotify.com/track/5PccbLaR3fMdSO8hAM4KdA", duration: 192 },
+  { title: "Lolipop - Greedy Bairn Remix", artist: "Qua, Greedy Bairn", album: "LOLIPOPPIN'S (Remixes)", year: 2022, country: "Japan", note: "リミックス", meta: "リミックスの手つき", url: "https://open.spotify.com/track/6vK9sp7zhzbsjDCp05GGLK", duration: 153 },
+  { title: "Players Note (feat. Kaddy & IR)", artist: "Greedy Bairn", album: "Players Note (feat. Kaddy & IR)", year: 2021, country: "Japan", note: "自名義の曲", meta: "自名義、2021年作", url: "https://open.spotify.com/track/5asxszZFnQ72K7dL3WTB0k", duration: 129 }
+ ],
+ more: {
+  title: "ビートメイカーを主語にして聴く",
+  intro: "Greedy Bairnは、ラッパーの名前の後ろでビートを作る人。クレジットを辿ると、Qua、Kaddy、IR、Salvador Mani、そしてKOZと、声の違う相手に曲を渡してきた足跡が見える。本人の友人でもある。今日はアーティストではなくビートメイカーを主語にして、同じ手つきが違う声の下でどう鳴るかを聴く9曲。",
+  body: [
+   "## KOZの新作から",
+   "入口は今日2026.12.15に出たKOZ『The Gradation』。13年ぶりのアルバムで、Greedy Bairnは{0}、{1}、{2}の3曲のビートを担当している。{1}は2026.04.24に出た復帰シングルで、アルバムの先触れになった曲。{0}はシングルでも出ていた曲がアルバムの3曲目に収まった形で、今日の号のきっかけそのものだ。{2}は3曲の中で一番長く、約4分。タイトルの通り帰ってきた感じを、ビートの重さと余白の置き方でどう支えているかが聴きどころになる。",
+   "KOZは2008年にHIPHOPグループS.T.Mの一員としてデビューし、2010年にDJ PMXのプロデュースで『THE ONE WAY』を出したラッパー。長い空白のあとの復帰作で、若いビートメイカーの音に乗っている、という世代の交差もこの3曲の面白さだ。",
+   "## 声が変わると、手つきはどう見えるか",
+   "Quaの{3}は1分46秒の短い曲で、アルバム『FANCY POP STARS』収録。作曲と制作の両方にGreedy Bairnの名前がある。Quaはメロディの感覚を前面に出すタイプのラッパーで、短い尺の中でビートがどこまで前に出るか、逆にどこで引くかを見ると、KOZの曲との違いが分かりやすい。",
+   "Salvador Maniの{4}は、疾走感と浮遊感のあるハウスビートにラップを乗せた曲として紹介されている。4つ打ち寄りの足取りになると、同じ作り手でも重心の置き方が変わる。IRの{5}も1分47秒と短く、アルバム『DIRTY POP』の中の1曲。短い曲が続く並びでは、イントロの置き方や、曲が終わるタイミングの決め方に手つきが出る。",
+   "{6}はuyuniとWhoopee Bombを迎えた掛け合いの曲で、約3分12秒。声が3人分増えると、ビートは交通整理の仕事も引き受ける。誰のパートで音が薄くなり、どこで戻ってくるかを追うと、制作側の判断が見えてくる。",
+   "## リミックスと、自名義",
+   "{7}は2022年のリミックス。原曲のある曲を組み直す仕事は、ゼロからビートを作るのとは別の手つきで、残すものと捨てるものの選び方に個性が出る。最後の{8}は2021年にGreedy Bairn名義で出た曲で、KaddyとIRを迎えている。今日の並びでIRは2回目、Kaddyはここで初めて声が聞こえる。後ろに控える側だった名前が表に出た一曲で締める。",
+   "メロディを追う聴き方では、ビートは伴奏として背景に下がりがちだ。でも作り手を固定して声だけを替えていくと、背景だと思っていたものに輪郭が出てくる。今日の9曲は、その輪郭を確かめるための聴き比べになっている。"
+  ]
+ }
+},
+{
  date: "2026-12-15",
  bgSharp: true,
  ornament: "assets/art/motif-2026-12-15.png",
