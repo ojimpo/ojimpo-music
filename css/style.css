@@ -3449,8 +3449,8 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .tmeta { display: block; margin-top: 3px; font-family: var(--jp); font-size: 11px; line-height: 1.35; color: var(--ink-3); white-space: nowrap; }
 .reactcol { display: flex; flex-direction: column; align-items: center; gap: 2px; align-self: center; }
 .hist { display: inline-flex; align-items: center; gap: 3px; font-family: var(--jp); font-size: 10px; color: var(--ink-2); white-space: nowrap; }
-/* N2：再生履歴は左配置。リング（真鍮色の輪）＝1回再生、2回以上は円の右上に「x2」バッジ、
-   経過時間は円の下（日本語表記、明度低め）。バッジはごく薄い暗ガラスのピルに真鍮文字 */
+/* N2：再生履歴は左配置。リング（号のアクセントカラーの輪）＝1回再生、2回以上は円の右上に「x2」バッジ、
+   経過時間は円の下（日本語表記、明度低め）。バッジはごく薄い暗ガラスのピルにアクセントカラーの文字（2026-12-14 本人決定） */
 /* 番号円の中心を行の縦中央に合わせる（2026-12-11 本人指摘：左ブロック全体の中央ではダメで、円の中心で合わせる）。
    経過時間は円の下に絶対配置で付けるので行高には影響しない */
 .lrail { position: relative; align-self: stretch; }
@@ -3465,7 +3465,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   height: 13px; padding: 0 4px; border-radius: 999px;
   font-family: var(--track); font-weight: 700; font-size: 8.5px; line-height: 1; letter-spacing: .01em;
   font-variant-numeric: tabular-nums; white-space: nowrap;
-  background: rgba(12,12,15,.38); color: #ecd9ac; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  background: rgba(12,12,15,.38); color: var(--accent, #f2f0ec); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
 .lago { font-family: var(--jp); font-size: 8.5px; line-height: 1.12; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; text-align: center; }
 .lago.none { font-family: var(--jp); opacity: .85; }
@@ -3481,14 +3481,14 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   font-family: var(--font); font-weight: 700; font-size: 11.5px; color: var(--ink-2);
 }
 /* 番号は補正なしで円の中心に収まる（Archivo Expanded 700。実測：補正 translateY(1px) があると約1px下にずれていた。2026-12-08 に削除） */
-/* 未再生は白い細い輪、1回以上再生は細い輪のまま真鍮色になる（リング＝1回再生） */
+/* 未再生は白い細い輪、1回以上再生は細い輪のまま号のアクセントカラーになる（リング＝1回再生。2026-12-14 本人決定） */
 .tk::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
   border: 1.5px solid rgba(255,255,255,.28);
 }
 .tk svg { display: none; }
 .tracks li.on .tk { color: var(--ink-2); }
-.tracks li.on .tk::after { border-color: rgba(201,168,106,.85); }
+.tracks li.on .tk::after { border-color: var(--accent, #f2f0ec); }
 
 /* 曲の素性：年・国・補足。年は数字なので欧文フォント、国と補足は日本語 */
 .info-l { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; font-family: var(--jp); font-size: 11px; line-height: 1.3; }
