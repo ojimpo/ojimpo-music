@@ -284,7 +284,8 @@ function applyView(push) {
   document.querySelector(".row2").hidden = false;
   document.querySelectorAll(".week-head").forEach(h => { h.hidden = true; });
   document.getElementById("back-link").hidden = true;
-  document.body.classList.remove("obi");
+  document.body.classList.remove("obi", "single");
+  resetSingleBg();
   setNavPressed("catalog");
   fixNpTop();
   if (push) history.pushState(null, "", page > 1 ? "/page/" + page : "/catalog");
@@ -521,6 +522,23 @@ backLink.id = "back-link";
 backLink.className = "back-link pg-btn"; /* ページャーと同じピル（2026-12-14 本人指示） */
 backLink.hidden = true;
 feed.before(backLink);
+/* 単独ビューでは号の背景をフッターの下端まで伸ばす（2026-12-14 本人指摘）。
+   フッター高さは歌詞の有無で変わるため実測し、変化にも追随する */
+function sizeSingleBg() {
+  if (!document.body.classList.contains("single")) return;
+  const issue = document.querySelector(".issue:not([hidden])");
+  const bg = issue && issue.querySelector(".bg");
+  const footer = document.querySelector("footer");
+  if (!issue || !bg || !footer) return;
+  const ext = footer.getBoundingClientRect().bottom - issue.getBoundingClientRect().bottom;
+  bg.style.bottom = (-Math.max(0, ext)) + "px";
+}
+function resetSingleBg() {
+  document.querySelectorAll(".issue .bg").forEach(bg => { bg.style.bottom = ""; });
+}
+addEventListener("load", sizeSingleBg);
+addEventListener("resize", sizeSingleBg);
+if (window.ResizeObserver) new ResizeObserver(sizeSingleBg).observe(document.querySelector("footer"));
 
 function showOnly(ids, navIds) {
   const set = new Set(ids);
@@ -540,6 +558,8 @@ function applyThemes(push) {
   document.querySelector(".row2").hidden = true;
   backLink.hidden = true;
   document.body.classList.add("obi");
+  document.body.classList.remove("single");
+  resetSingleBg();
   setNavPressed("themes");
   if (!w) { showOnly([]); fixNpTop(); return; }
   showOnly(weekItems(w).map(it => it.id), weekItems(w).map(it => it.id)); /* Themesにも左ナビ（2026-12-14 本人指示） */
@@ -555,6 +575,7 @@ function applySingle(push) {
   document.querySelector(".row2").hidden = true;
   document.querySelectorAll(".week-head").forEach(h => { h.hidden = true; });
   document.body.classList.remove("obi");
+  document.body.classList.add("single");
   setNavPressed("catalog");
   showOnly(singleId ? [singleId] : []);
   /* 単独ビューでも背景をヘッダと戻るリンクの後ろまで回り込ませる（2026-12-14 本人指摘） */
@@ -563,6 +584,7 @@ function applySingle(push) {
   backLink.href = singleFrom;
   backLink.textContent = fromThemes ? "‹ Themes に戻る" : "‹ Catalog に戻る";
   backLink.hidden = false;
+  sizeSingleBg();
   fixNpTop();
   if (push) history.pushState(null, "", "/catalog/" + singleId);
 }

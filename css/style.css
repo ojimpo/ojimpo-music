@@ -3820,6 +3820,9 @@ body.owner .np-label { display: none; }
 @media (min-width:1400px){
   .back-link{margin-left:calc((100% - 1080px)/2)}
 }
+/* 単独ビューでは号の背景をフッターの下端まで回り込ませる（2026-12-14 本人指摘：
+   背景が途中で切れて黒地にフッターが落ちる）。伸ばす量は js/app.js が実測する */
+body.single footer{position:relative;z-index:1}
 .week-head{position:relative;display:block;max-width:none;margin:0;padding:26px 0 10px}
 .week-head[hidden]{display:none}
 /* カタログと同じく背景はヘッダと再生中バーの後ろまで回り込む（2026-12-14 本人指示） */
