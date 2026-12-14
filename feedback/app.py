@@ -31,12 +31,14 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+import html as html_mod
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ALLOWED = {e.strip() for e in os.environ.get(
     "FEEDBACK_ALLOWED_EMAILS", "kou997@gmail.com").split(",") if e.strip()}
 DATA_DIR = os.environ.get("FEEDBACK_DATA_DIR", "/data")
+SITE_DIR = os.environ.get("SITE_DIR", "/site")
 LOG = os.path.join(DATA_DIR, "feedback.jsonl")
 GUEST_LOG = os.path.join(DATA_DIR, "guest.jsonl")
 GUEST_HITS = {}  # ip -> [timestamps]（Guest Selector のレート制限）
@@ -328,6 +330,54 @@ def fetch_nowplaying_public():
     return data
 
 
+def issue_og(issue_id):
+    """号ごとの OGP（2026-12-14 本人決定）。/catalog/<id> の HTML に
+    その号のタイトル・リード・ジャケを og: として差し込む。
+    データは site/data/issues.js を読む（号の追加で自動的に効く）。"""
+    try:
+        with open(os.path.join(SITE_DIR, "index.html"), encoding="utf-8") as f:
+            page = f.read()
+        with open(os.path.join(SITE_DIR, "data", "issues.js"), encoding="utf-8") as f:
+            src = f.read()
+    except OSError:
+        return None
+    meta = None
+    for chunk in re.split(r"(?m)^\{$", src):
+        head = chunk[:3000]
+        m_id = re.search(r'id:\s*"([^"]+)"', head)
+        m_date = re.search(r'date:\s*"(\d{4}-\d{2}-\d{2})"', head)
+        if not m_date:
+            continue
+        cid = m_id.group(1) if m_id else m_date.group(1)
+        if cid != issue_id:
+            continue
+        def field(name):
+            m = re.search(name + r':\s*"((?:[^"\\]|\\.)*)"', head)
+            return m.group(1) if m else ""
+        meta = {"title": field("title"), "lead": field("lead"),
+                "jacket": field("jacket") or field("art"), "date": m_date.group(1)}
+        break
+    if not meta or not meta["title"]:
+        return None
+    esc = lambda v: html_mod.escape(v, quote=True)
+    title = f'{meta["title"]} — ojimpo music'
+    img = "https://music.ojimpo.com/" + meta["jacket"].lstrip("/") if meta["jacket"] else "https://music.ojimpo.com/assets/og/og.png"
+    page = re.sub(r'<title>[^<]*</title>', f'<title>{esc(title)}</title>', page, count=1)
+    page = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                  lambda m: m.group(1) + esc(title) + m.group(2), page, count=1)
+    page = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                  lambda m: m.group(1) + esc(meta["lead"]) + m.group(2), page, count=1)
+    page = re.sub(r'(<meta name="description" content=")[^"]*(")',
+                  lambda m: m.group(1) + esc(meta["lead"]) + m.group(2), page, count=1)
+    page = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
+                  lambda m: m.group(1) + f'https://music.ojimpo.com/catalog/{esc(issue_id)}' + m.group(2), page, count=1)
+    page = re.sub(r'(<meta property="og:image" content=")[^"]*(")',
+                  lambda m: m.group(1) + esc(img) + m.group(2), page, count=1)
+    page = page.replace('<meta property="og:image:width" content="1200">\n', "")
+    page = page.replace('<meta property="og:image:height" content="630">\n', "")
+    return page
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -356,6 +406,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         self.path = self.path.rstrip("/") or "/"
+        m_og = re.fullmatch(r"/catalog/([A-Za-z0-9-]+)", self.path)
+        if m_og:
+            page = issue_og(m_og.group(1))
+            if page is None:
+                self._json(404, {"ok": False, "error": "issue not found"})
+            else:
+                self._send(200, page, "text/html; charset=utf-8")
+            return
         if self.path == "/api/feedback/login":
             if self._authed():
                 self._send(302, "", "text/plain", {"Location": "/"})
