@@ -330,52 +330,120 @@ def fetch_nowplaying_public():
     return data
 
 
-def issue_og(issue_id):
-    """号ごとの OGP（2026-12-14 本人決定）。/catalog/<id> の HTML に
-    その号のタイトル・リード・ジャケを og: として差し込む。
-    データは site/data/issues.js を読む（号の追加で自動的に効く）。"""
+def _site_text(rel):
     try:
-        with open(os.path.join(SITE_DIR, "index.html"), encoding="utf-8") as f:
-            page = f.read()
-        with open(os.path.join(SITE_DIR, "data", "issues.js"), encoding="utf-8") as f:
-            src = f.read()
+        with open(os.path.join(SITE_DIR, rel), encoding="utf-8") as f:
+            return f.read()
     except OSError:
         return None
-    meta = None
+
+
+def _js_string(value):
+    try:
+        return json.loads('"' + value + '"')
+    except Exception:
+        return value
+
+
+def _parse_issues():
+    """data/issues.js から号メタを読む（OGPとcanonical判定用）。"""
+    src = _site_text(os.path.join("data", "issues.js"))
+    if src is None:
+        return []
+    issues = []
     for chunk in re.split(r"(?m)^\{$", src):
         head = chunk[:3000]
-        m_id = re.search(r'id:\s*"([^"]+)"', head)
         m_date = re.search(r'date:\s*"(\d{4}-\d{2}-\d{2})"', head)
         if not m_date:
             continue
-        cid = m_id.group(1) if m_id else m_date.group(1)
-        if cid != issue_id:
-            continue
         def field(name):
             m = re.search(name + r':\s*"((?:[^"\\]|\\.)*)"', head)
-            return m.group(1) if m else ""
-        meta = {"title": field("title"), "lead": field("lead"),
-                "jacket": field("jacket") or field("art"), "date": m_date.group(1)}
-        break
-    if not meta or not meta["title"]:
+            return _js_string(m.group(1)) if m else ""
+        issues.append({
+            "id": field("id") or m_date.group(1),
+            "date": m_date.group(1),
+            "kind": field("kind"),
+            "title": field("title"),
+            "lead": field("lead"),
+            "jacket": field("jacket") or field("art"),
+            "in_themes": bool(re.search(r"inThemes:\s*true", head)),
+        })
+    return issues
+
+
+def _parse_weeks():
+    src = _site_text(os.path.join("data", "weeks.js"))
+    if src is None:
+        return []
+    return [{"week": m.group(1), "theme": _js_string(m.group(2))}
+            for m in re.finditer(
+                r'week:\s*"(\d{4}-\d{2}-\d{2})"\s*,\s*theme:\s*"((?:[^"\\]|\\.)*)"',
+                src)]
+
+
+def _monday_of(date):
+    d = datetime.strptime(date, "%Y-%m-%d")
+    return (d - timedelta(days=d.weekday())).strftime("%Y-%m-%d")
+
+
+def _is_theme_issue(meta, weeks):
+    return any(w["week"] == _monday_of(meta["date"]) for w in weeks) and \
+        (meta["kind"] != "request" or meta["in_themes"])
+
+
+def _og_page(title, description, jacket, path):
+    page = _site_text("index.html")
+    if page is None:
         return None
     esc = lambda v: html_mod.escape(v, quote=True)
-    title = f'{meta["title"]} — ojimpo music'
-    img = "https://music.ojimpo.com/" + meta["jacket"].lstrip("/") if meta["jacket"] else "https://music.ojimpo.com/assets/og/og.png"
-    page = re.sub(r'<title>[^<]*</title>', f'<title>{esc(title)}</title>', page, count=1)
+    full_title = f"{title} — ojimpo music"
+    img = ("https://music.ojimpo.com/" + jacket.lstrip("/")) if jacket \
+        else "https://music.ojimpo.com/assets/og/og.png"
+    page = re.sub(r"<title>[^<]*</title>", f"<title>{esc(full_title)}</title>", page, count=1)
     page = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
-                  lambda m: m.group(1) + esc(title) + m.group(2), page, count=1)
+                  lambda m: m.group(1) + esc(full_title) + m.group(2), page, count=1)
     page = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
-                  lambda m: m.group(1) + esc(meta["lead"]) + m.group(2), page, count=1)
+                  lambda m: m.group(1) + esc(description) + m.group(2), page, count=1)
     page = re.sub(r'(<meta name="description" content=")[^"]*(")',
-                  lambda m: m.group(1) + esc(meta["lead"]) + m.group(2), page, count=1)
+                  lambda m: m.group(1) + esc(description) + m.group(2), page, count=1)
     page = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
-                  lambda m: m.group(1) + f'https://music.ojimpo.com/catalog/{esc(issue_id)}' + m.group(2), page, count=1)
+                  lambda m: m.group(1) + "https://music.ojimpo.com" + esc(path) + m.group(2),
+                  page, count=1)
     page = re.sub(r'(<meta property="og:image" content=")[^"]*(")',
                   lambda m: m.group(1) + esc(img) + m.group(2), page, count=1)
     page = page.replace('<meta property="og:image:width" content="1200">\n', "")
     page = page.replace('<meta property="og:image:height" content="630">\n', "")
     return page
+
+
+def issue_og(issue_id):
+    """号ごとの OGP（2026-12-14 本人決定）。canonical URL は Themes号が
+    /themes/<id>、Catalog号が /catalog/<id>。データは site/data を読むため
+    号の追加で自動的に効く。"""
+    weeks = _parse_weeks()
+    for meta in _parse_issues():
+        if meta["id"] == issue_id and meta["title"]:
+            section = "themes" if _is_theme_issue(meta, weeks) else "catalog"
+            return _og_page(meta["title"], meta["lead"], meta["jacket"],
+                            f"/{section}/{issue_id}")
+    return None
+
+
+def week_og(week):
+    """週ページ /themes/week-<月曜> の OGP。"""
+    weeks = _parse_weeks()
+    meta_week = next((w for w in weeks if w["week"] == week), None)
+    if not meta_week:
+        return None
+    items = [it for it in _parse_issues()
+             if _monday_of(it["date"]) == week and _is_theme_issue(it, weeks)]
+    items.sort(key=lambda it: (it["date"], it["id"]))
+    jacket = items[0]["jacket"] if items else ""
+    fri = datetime.strptime(week, "%Y-%m-%d") + timedelta(days=4)
+    description = (f"{week.replace('-', '.')} — {fri.strftime('%m.%d')} の週テーマ"
+                   f"「{meta_week['theme']}」")
+    return _og_page(meta_week["theme"], description, jacket,
+                    f"/themes/week-{week}")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -406,9 +474,28 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         self.path = self.path.rstrip("/") or "/"
-        m_og = re.fullmatch(r"/catalog/([A-Za-z0-9-]+)", self.path)
+        m_week = re.fullmatch(r"/themes/week-(\d{4}-\d{2}-\d{2})", self.path)
+        if m_week:
+            page = week_og(m_week.group(1))
+            if page is None:
+                self._json(404, {"ok": False, "error": "week not found"})
+            else:
+                self._send(200, page, "text/html; charset=utf-8")
+            return
+        m_og = re.fullmatch(r"/(themes|catalog)/([A-Za-z0-9-]+)", self.path)
         if m_og:
-            page = issue_og(m_og.group(1))
+            issue_id = m_og.group(2)
+            weeks = _parse_weeks()
+            meta = next((it for it in _parse_issues() if it["id"] == issue_id), None)
+            if meta is None:
+                self._json(404, {"ok": False, "error": "issue not found"})
+                return
+            canonical = ("/themes/" if _is_theme_issue(meta, weeks) else "/catalog/") + issue_id
+            if self.path != canonical:
+                # Themes号の旧 /catalog/<id> 等を canonical へ寄せる
+                self._send(301, "", "text/plain", {"Location": canonical})
+                return
+            page = issue_og(issue_id)
             if page is None:
                 self._json(404, {"ok": False, "error": "issue not found"})
             else:
