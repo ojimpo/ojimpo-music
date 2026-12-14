@@ -197,7 +197,7 @@ duration: 152, title: "IRIS OUT", artist: "Kenshi Yonezu", year: 2025, country: 
 { url: "https://open.spotify.com/track/27udJcfu06TvbbOpgfxIlw",
 duration: 245, title: "金木犀の夜", artist: "Kinokoteikoku", year: 2018, country: "Japan", album: "タイム・ラプス", meta: "『タイム・ラプス』収録", plays: 2, playDays: 2, loved: true, lastPlayAt: 1797031499},
 { url: "https://open.spotify.com/track/64Ce9XO5NHzgPiKZ71j9Rl",
-duration: 294, title: "Flavor Of Life", artist: "Hikaru Utada", year: 2007, country: "Japan", album: "HEART STATION", note: "2007年のシングル", meta: "2007年のシングル", plays: 1, playDays: 1, loved: false, lastPlayAt: 1796948640},
+duration: 294, title: "Flavor Of Life", artist: "Hikaru Utada", year: 2007, country: "Japan", album: "HEART STATION", note: "2007年のシングル", meta: "2007年のシングル", plays: 2, playDays: 2, loved: false, lastPlayAt: 1797207044},
 { url: "https://open.spotify.com/track/2ntQxD8vf8suUCiRPzjNpv",
 duration: 271, title: "みなと", artist: "SPITZ", year: 2016, country: "Japan", album: "醒めない", note: "到着の締め", meta: "到着の締め、2016年", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796948934}
 ],
