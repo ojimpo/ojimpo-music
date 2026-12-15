@@ -43,8 +43,8 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/7E2MnOjcHkjdmf1cUshhLq",
  lead: "今日2026.12.16の発売棚から8曲。サバンナの入口、雪の華のリミックス、50周年の銀河鉄道999、北の海峡まで、テーマの外側を横切る水曜のノイズ便。",
  tracks: [
-  { title: "どれくらい", artist: "Bialystocks", album: "Savanna", year: 2026, country: "Japan", note: "新作の1曲目", meta: "Savannaの入口", url: "https://open.spotify.com/track/15JgwioS52hM86W3fz1yWt", duration: 209, plays: 0, playDays: 0, loved: false },
-  { title: "Bigger Than Big", artist: "Awich, Kohjiya, T-Pablow", album: "Bigger Than Big", year: 2026, country: "Japan", note: "今日発売の共演", meta: "今日発売の共演", url: "https://open.spotify.com/track/6C33IuIYWA4cFalYyUcjpp", duration: 171, plays: 0, playDays: 0, loved: false },
+  { title: "どれくらい", artist: "Bialystocks", album: "Savanna", year: 2026, country: "Japan", note: "新作の1曲目", meta: "Savannaの入口", url: "https://open.spotify.com/track/15JgwioS52hM86W3fz1yWt", duration: 209, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797373933 },
+  { title: "Bigger Than Big", artist: "Awich, Kohjiya, T-Pablow", album: "Bigger Than Big", year: 2026, country: "Japan", note: "今日発売の共演", meta: "今日発売の共演", url: "https://open.spotify.com/track/6C33IuIYWA4cFalYyUcjpp", duration: 171, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797374142 },
   { title: "No Pasa Nada", artist: "RHYMESTER, SOIL & “PIMP” SESSIONS", album: "No Pasa Nada", year: 2026, country: "Japan", note: "ジャズとラップ", meta: "ジャズとラップ", url: "https://open.spotify.com/track/3VmuX2r1qZiPUhu9iDC217", duration: 249, plays: 0, playDays: 0, loved: false },
   { title: "さんかくしかく", artist: "OAU", album: "さんかくしかく", year: 2026, country: "Japan", note: "結成20周年の新曲", meta: "結成20周年の新曲", url: "https://open.spotify.com/track/3xvP7ZVwx65Us9ltTuQc6k", duration: 249, plays: 0, playDays: 0, loved: false },
   { title: "LEGEND", artist: "CHANMINA", album: "LEGEND", year: 2026, country: "Japan", note: "アルバム表題曲", meta: "表題曲、CDは今日", url: "https://open.spotify.com/track/6skV0ToPcsNwnLLoBb6xDQ", duration: 223, plays: 0, playDays: 0, loved: false },
