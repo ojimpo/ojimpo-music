@@ -45,15 +45,15 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/34B2VJOm50jQO4YewxVKCB",
  lead: "月・火で刺さったStereolabとサンプリングの線を起点に、ドイツ、ニューヨーク、アイルランドへ横へ跳ぶ9曲。発散の先に、木曜と来週へ戻る糸を残した番外編。",
  tracks: [
-  { title: "Come On Let's Go", artist: "Broadcast", album: "The Noise Made By People", year: 2000, country: "UK", note: "Stereolabの暗い従妹", meta: "Stereolabの暗い従妹", url: "https://open.spotify.com/track/2omiaJwimfJMlcM6yw2YmA", duration: 197 },
-  { title: "Hallogallo", artist: "NEU!", album: "NEU!", year: 1972, country: "Germany", note: "モータリックの原点", meta: "モータリックの原点", url: "https://open.spotify.com/track/4NbIe1w78zaCY3lWZa17ZI", duration: 607 },
-  { title: "Moody", artist: "ESG", album: "ESG", year: 1981, country: "USA", note: "ハウスの土台", meta: "ハウスの土台になった", url: "https://open.spotify.com/track/6jjxVP7mXgDboCpkICaTvi", duration: 170 },
-  { title: "Juicy Fruit", artist: "Mtume", album: "Juicy Fruit", year: 1983, country: "USA", note: "Juicyの元ネタ", meta: "Juicyの元ネタ", url: "https://open.spotify.com/track/223kK8LVBwzkk3Ck7Ua0Sk", duration: 353 },
-  { title: "MAGIC", artist: "Vince Staples, Mustard", album: "RAMONA PARK BROKE MY HEART", year: 2022, country: "USA", note: "Evelyn Kingを引用", meta: "Evelynの声を引用", url: "https://open.spotify.com/track/7jN5Abri3a1crehbnlWa1F", duration: 226 },
-  { title: "Boadicea", artist: "Enya", album: "The Celts", year: 1987, country: "Ireland", note: "Fugeesの元ネタ", meta: "Fugeesの元ネタ", url: "https://open.spotify.com/track/2AUcU2mCQlEFZpvkfvIM8q", duration: 212 },
-  { title: "Tugboat", artist: "Galaxie 500", album: "Today", year: 1988, country: "USA", note: "ドリームポップの源流", meta: "ドリームポップの源流", url: "https://open.spotify.com/track/2wSmwBjoS5skbNYAMBi5qG", duration: 237 },
-  { title: "Horror Head", artist: "Curve", album: "Doppelgänger", year: 1992, country: "UK", note: "シューゲイズとビート", meta: "シューゲイズ×ビート", url: "https://open.spotify.com/track/1SoPOB7wsqbR9wDPU1KapO", duration: 223 },
-  { title: "Des Goblin", artist: "Gurriers", album: "Come And See", year: 2024, country: "Ireland", note: "ダブリン発ダンスパンク", meta: "Fontainesの隣の熱", url: "https://open.spotify.com/track/3wDKP0WgT24CSeYS79Ye90", duration: 257 }
+  { title: "Come On Let's Go", artist: "Broadcast", album: "The Noise Made By People", year: 2000, country: "UK", note: "Stereolabの暗い従妹", meta: "Stereolabの暗い従妹", url: "https://open.spotify.com/track/2omiaJwimfJMlcM6yw2YmA", duration: 197, plays: 0, playDays: 0, loved: false },
+  { title: "Hallogallo", artist: "NEU!", album: "NEU!", year: 1972, country: "Germany", note: "モータリックの原点", meta: "モータリックの原点", url: "https://open.spotify.com/track/4NbIe1w78zaCY3lWZa17ZI", duration: 607, plays: 0, playDays: 0, loved: false },
+  { title: "Moody", artist: "ESG", album: "ESG", year: 1981, country: "USA", note: "ハウスの土台", meta: "ハウスの土台になった", url: "https://open.spotify.com/track/6jjxVP7mXgDboCpkICaTvi", duration: 170, plays: 0, playDays: 0, loved: false },
+  { title: "Juicy Fruit", artist: "Mtume", album: "Juicy Fruit", year: 1983, country: "USA", note: "Juicyの元ネタ", meta: "Juicyの元ネタ", url: "https://open.spotify.com/track/223kK8LVBwzkk3Ck7Ua0Sk", duration: 353, plays: 0, playDays: 0, loved: false },
+  { title: "MAGIC", artist: "Vince Staples, Mustard", album: "RAMONA PARK BROKE MY HEART", year: 2022, country: "USA", note: "Evelyn Kingを引用", meta: "Evelynの声を引用", url: "https://open.spotify.com/track/7jN5Abri3a1crehbnlWa1F", duration: 226, plays: 0, playDays: 0, loved: false },
+  { title: "Boadicea", artist: "Enya", album: "The Celts", year: 1987, country: "Ireland", note: "Fugeesの元ネタ", meta: "Fugeesの元ネタ", url: "https://open.spotify.com/track/2AUcU2mCQlEFZpvkfvIM8q", duration: 212, plays: 0, playDays: 0, loved: false },
+  { title: "Tugboat", artist: "Galaxie 500", album: "Today", year: 1988, country: "USA", note: "ドリームポップの源流", meta: "ドリームポップの源流", url: "https://open.spotify.com/track/2wSmwBjoS5skbNYAMBi5qG", duration: 237, plays: 0, playDays: 0, loved: false },
+  { title: "Horror Head", artist: "Curve", album: "Doppelgänger", year: 1992, country: "UK", note: "シューゲイズとビート", meta: "シューゲイズ×ビート", url: "https://open.spotify.com/track/1SoPOB7wsqbR9wDPU1KapO", duration: 223, plays: 0, playDays: 0, loved: false },
+  { title: "Des Goblin", artist: "Gurriers", album: "Come And See", year: 2024, country: "Ireland", note: "ダブリン発ダンスパンク", meta: "Fontainesの隣の熱", url: "https://open.spotify.com/track/3wDKP0WgT24CSeYS79Ye90", duration: 257, plays: 0, playDays: 0, loved: false }
  ],
  more: {
   title: "発散は、糸を切ることじゃない",
@@ -92,11 +92,11 @@ window.OJIMPO_ISSUES = [
  tracks: [
   { title: "どれくらい", artist: "Bialystocks", album: "Savanna", year: 2026, country: "Japan", note: "新作の1曲目", meta: "Savannaの入口", url: "https://open.spotify.com/track/15JgwioS52hM86W3fz1yWt", duration: 209, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797373933 },
   { title: "Bigger Than Big", artist: "Awich, Kohjiya, T-Pablow", album: "Bigger Than Big", year: 2026, country: "Japan", note: "今日発売の共演", meta: "今日発売の共演", url: "https://open.spotify.com/track/6C33IuIYWA4cFalYyUcjpp", duration: 171, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797374142 },
-  { title: "No Pasa Nada", artist: "RHYMESTER, SOIL & “PIMP” SESSIONS", album: "No Pasa Nada", year: 2026, country: "Japan", note: "ジャズとラップ", meta: "ジャズとラップ", url: "https://open.spotify.com/track/3VmuX2r1qZiPUhu9iDC217", duration: 249, plays: 0, playDays: 0, loved: false },
+  { title: "No Pasa Nada", artist: "RHYMESTER, SOIL & “PIMP” SESSIONS", album: "No Pasa Nada", year: 2026, country: "Japan", note: "ジャズとラップ", meta: "ジャズとラップ", url: "https://open.spotify.com/track/3VmuX2r1qZiPUhu9iDC217", duration: 249, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797374313 },
   { title: "さんかくしかく", artist: "OAU", album: "さんかくしかく", year: 2026, country: "Japan", note: "結成20周年の新曲", meta: "結成20周年の新曲", url: "https://open.spotify.com/track/3xvP7ZVwx65Us9ltTuQc6k", duration: 249, plays: 0, playDays: 0, loved: false },
-  { title: "LEGEND", artist: "CHANMINA", album: "LEGEND", year: 2026, country: "Japan", note: "アルバム表題曲", meta: "表題曲、CDは今日", url: "https://open.spotify.com/track/6skV0ToPcsNwnLLoBb6xDQ", duration: 223, plays: 0, playDays: 0, loved: false },
-  { title: "雪の華 - Night Tempo Piano House Remix", artist: "Mika Nakashima, Night Tempo", album: "雪の華 (Night Tempo Piano House Remix)", year: 2026, country: "Japan", note: "2003年の曲を再構築", meta: "雪の華、ハウス化", url: "https://open.spotify.com/track/2DGgmZRWKBIU3PWqsfD2X1", duration: 336, plays: 0, playDays: 0, loved: false },
-  { title: "銀河鉄道999 - シン・ミックス", artist: "Godiego", album: "ゴダイゴ The 50th Anniversary EP -Christmas- & シン・ミックスBEST \"GODIEGO Pop Legends : New Mix Selection\"", year: 2026, country: "Japan", note: "50周年の新ミックス", meta: "50周年の新ミックス", url: "https://open.spotify.com/track/6Zupx4e0SfUUkSr9DM2sBq", duration: 217, plays: 0, playDays: 0, loved: false },
+  { title: "LEGEND", artist: "CHANMINA", album: "LEGEND", year: 2026, country: "Japan", note: "アルバム表題曲", meta: "表題曲、CDは今日", url: "https://open.spotify.com/track/6skV0ToPcsNwnLLoBb6xDQ", duration: 223, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797374812 },
+  { title: "雪の華 - Night Tempo Piano House Remix", artist: "Mika Nakashima, Night Tempo", album: "雪の華 (Night Tempo Piano House Remix)", year: 2026, country: "Japan", note: "2003年の曲を再構築", meta: "雪の華、ハウス化", url: "https://open.spotify.com/track/2DGgmZRWKBIU3PWqsfD2X1", duration: 336, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797375036 },
+  { title: "銀河鉄道999 - シン・ミックス", artist: "Godiego", album: "ゴダイゴ The 50th Anniversary EP -Christmas- & シン・ミックスBEST \"GODIEGO Pop Legends : New Mix Selection\"", year: 2026, country: "Japan", note: "50周年の新ミックス", meta: "50周年の新ミックス", url: "https://open.spotify.com/track/6Zupx4e0SfUUkSr9DM2sBq", duration: 217, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797375372 },
   { title: "北の海峡", artist: "彩青", album: "北の海峡", year: 2026, country: "Japan", note: "9枚目のシングル", meta: "彩青、9枚目", url: "https://open.spotify.com/track/3pOeRPjiFFB30m2eD1zFlQ", duration: 266, plays: 0, playDays: 0, loved: false }
  ],
  more: {
