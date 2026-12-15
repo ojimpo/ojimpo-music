@@ -398,7 +398,7 @@ lead: "亀有の人身事故で常磐線各駅停車が止まった金曜の朝�
 heard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
 tracks: [
 { url: "https://open.spotify.com/track/3L7ISJTvKx56uhsF28aJ4p",
-duration: 228, title: "きらり", artist: "Fujii Kaze", year: 2022, country: "Japan", album: "LOVE ALL SERVE ALL", note: "歩き出しの一曲目", meta: "歩き出しの一曲目", plays: 1, playDays: 1, loved: false, lastPlayAt: 1796945136},
+duration: 228, title: "きらり", artist: "Fujii Kaze", year: 2022, country: "Japan", album: "LOVE ALL SERVE ALL", note: "歩き出しの一曲目", meta: "歩き出しの一曲目", plays: 2, playDays: 2, loved: false, lastPlayAt: 1797297050},
 { url: "https://open.spotify.com/track/3P2aSkjcbUYbcYr13EFE8n",
 duration: 271, title: "空も飛べるはず", artist: "SPITZ", year: 1994, country: "Japan", album: "CYCLE HIT 1991-1997 Spitz Complete Single Collection", note: "1994年のシングル", meta: "1994年のシングル", plays: 1, playDays: 1, loved: false, lastPlayAt: 1796945364},
 { url: "https://open.spotify.com/track/734EMcGt57JKYQzejY1uGQ",
