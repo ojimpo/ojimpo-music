@@ -29,6 +29,53 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ id: "2026-12-16-extra",
+ date: "2026-12-16",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-16-extra.png",
+ kind: "extra",
+ inThemes: true,
+ title: "糸を残して、横へ跳ぶ",
+ art: "assets/covers/art-2026-12-16-extra.png",
+ jacket: "assets/covers/jacket-2026-12-16-extra.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-16-extra-wide.jpg",
+  tall: "assets/bg/bg-2026-12-16-extra-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/34B2VJOm50jQO4YewxVKCB",
+ lead: "月・火で刺さったStereolabとサンプリングの線を起点に、ドイツ、ニューヨーク、アイルランドへ横へ跳ぶ9曲。発散の先に、木曜と来週へ戻る糸を残した番外編。",
+ tracks: [
+  { title: "Come On Let's Go", artist: "Broadcast", album: "The Noise Made By People", year: 2000, country: "UK", note: "Stereolabの暗い従妹", meta: "Stereolabの暗い従妹", url: "https://open.spotify.com/track/2omiaJwimfJMlcM6yw2YmA", duration: 197 },
+  { title: "Hallogallo", artist: "NEU!", album: "NEU!", year: 1972, country: "Germany", note: "モータリックの原点", meta: "モータリックの原点", url: "https://open.spotify.com/track/4NbIe1w78zaCY3lWZa17ZI", duration: 607 },
+  { title: "Moody", artist: "ESG", album: "ESG", year: 1981, country: "USA", note: "ハウスの土台", meta: "ハウスの土台になった", url: "https://open.spotify.com/track/6jjxVP7mXgDboCpkICaTvi", duration: 170 },
+  { title: "Juicy Fruit", artist: "Mtume", album: "Juicy Fruit", year: 1983, country: "USA", note: "Juicyの元ネタ", meta: "Juicyの元ネタ", url: "https://open.spotify.com/track/223kK8LVBwzkk3Ck7Ua0Sk", duration: 353 },
+  { title: "MAGIC", artist: "Vince Staples, Mustard", album: "RAMONA PARK BROKE MY HEART", year: 2022, country: "USA", note: "Evelyn Kingを引用", meta: "Evelynの声を引用", url: "https://open.spotify.com/track/7jN5Abri3a1crehbnlWa1F", duration: 226 },
+  { title: "Boadicea", artist: "Enya", album: "The Celts", year: 1987, country: "Ireland", note: "Fugeesの元ネタ", meta: "Fugeesの元ネタ", url: "https://open.spotify.com/track/2AUcU2mCQlEFZpvkfvIM8q", duration: 212 },
+  { title: "Tugboat", artist: "Galaxie 500", album: "Today", year: 1988, country: "USA", note: "ドリームポップの源流", meta: "ドリームポップの源流", url: "https://open.spotify.com/track/2wSmwBjoS5skbNYAMBi5qG", duration: 237 },
+  { title: "Horror Head", artist: "Curve", album: "Doppelgänger", year: 1992, country: "UK", note: "シューゲイズとビート", meta: "シューゲイズ×ビート", url: "https://open.spotify.com/track/1SoPOB7wsqbR9wDPU1KapO", duration: 223 },
+  { title: "Des Goblin", artist: "Gurriers", album: "Come And See", year: 2024, country: "Ireland", note: "ダブリン発ダンスパンク", meta: "Fontainesの隣の熱", url: "https://open.spotify.com/track/3wDKP0WgT24CSeYS79Ye90", duration: 257 }
+ ],
+ more: {
+  title: "発散は、糸を切ることじゃない",
+  intro: "今週のテーマは「海外を、好きなものを足がかりに掘る週」。月曜は海外インディの入口を並べ、火曜はPortraits Of Tracyの系譜をたどって、Tom Tom ClubとStereolabが保存まで届いた。昨夜はIce Cubeの元ネタからEvelyn \"Champagne\" Kingへ遡る聴き方も生まれた。今日の番外編は、その反応を起点に横へ跳ぶ。新しい曲であることは条件にしない。どの曲も、今週のどこから発散して、木曜や来週のどこへ戻れるかを持っている。",
+  body: [
+   "## Stereolabの線を、横と源流へ",
+   "入口の{0}は、バーミンガムのBroadcast。古いシンセと女性ボーカルという道具立てはStereolabに近いが、明るいラウンジ感より、少し暗くて夢のなかの放送みたいな質感が前に出る。火曜に「Stereolab側がよかった」と答えた線を、同じ英国の隣の部屋へずらす一曲で、木曜ダイブでStereolab側を太くするときの比較対象にもなる。",
+   "次は一気に源流へ跳んで、ドイツのNEU!の{1}。約10分、ほとんど変わらない4つ打ちの脈の上を、ギターの雲みたいな層が漂う。Stereolabが1990年代に持ち直したモータリックな反復の原点で、「French Disko」の緊張感がどこから来たのかを、ビートそのものを主役にして聴ける。発散先は1972年のドイツだが、戻る糸は火曜の反応に直結している。",
+   "## ビートを種に、引用の往復へ",
+   "ニューヨークのESGの{2}は、ベースとパーカッションと声だけに削ぎ落としたファンク。同じEPの「UFO」はヒップホップで500回以上サンプリングされ、「Moody」はハウスDJの定番になった。昨夜の「ヒップホップに引用されがちなアーティストは親和性が高そう」という気づきを、ディスコ側ではなくノーウェイヴ側から確かめる曲で、ビートを種に掘る週の材料にもなる。",
+   "Mtumeの{3}は、The Notorious B.I.G.「Juicy」の元ネタ。冷たいシンセベースとドラムマシンの上でTawatha Ageeが柔らかく歌う、1983年のR&B。原曲を知ると、「Juicy」のメロディの気持ちよさがどこから来たのかが分かるし、逆に原曲の余白の多さが、引用される理由そのものだと見えてくる。",
+   "Vince StaplesとMustardの{4}は、昨夜聴いたEvelyn \"Champagne\" King「The Show Is Over」を引用している。Ice Cube「You Know How We Do It」と同じ素材が、2022年の西海岸ではもっと乾いて軽い足取りになる。同じ声が時代を変えて鳴るのを聴き比べるのが、この曲の糸口だ。",
+   "Enyaの{5}は一番遠くへ跳ぶ曲で、キーボードと幾重にも重ねた声だけの、霧みたいな小品。ところがFugees「Ready or Not」はこの曲をサンプリングして土台にしている。引用されがちな音楽は、ファンクやディスコだけではない、という発散で、ビートの種は意外な場所にも落ちている。",
+   "## 来週のシューゲイズへ橋を架ける",
+   "Galaxie 500の{6}は、ゆっくりしたテンポと大きなリバーブのなかで、素朴なメロディが浮かぶアメリカのドリームポップ。月曜にSlowdiveとAlcestで触れたシューゲイズの線を、大西洋の反対側の源流へずらす。来週シューゲイズを掘るなら、英国側だけでなくこの緩さも入口になる。",
+   "Curveの{7}は逆に、シューゲイズのギターの壁に電子的なビートと太いベースをぶつけた英国の曲。Toni Hallidayの声がノイズのなかを泳ぐ感じは、火曜のStereolabの反復とも、来週のシューゲイズともつながる。ビートとシューゲイズが交差する場所として置いた。",
+   "最後はダブリンのGurriersの{8}。月曜に保存まで届いたFontaines D.C.と同じアイルランドのシーンから、ダンスミュージックの影響を強く受けたパンクを持ってきた。歪んだベースと喋るようなボーカルが前に出る、現在の海外インディの熱で締める。月曜の入口から始まった週が、まだ掘っていない隣のバンドへ開いている、という終わり方だ。",
+   "今日の9曲は、ニュースでも新譜でもなく、月・火の選曲と反応から跳んだ先ばかりを並べた。発散した先で気になる糸があれば、それが木曜ダイブや来週のテーマの入口になる。"
+  ]
+ }
+},
+{
  date: "2026-12-16",
  bgSharp: true,
  ornament: "assets/art/motif-2026-12-16.png",
