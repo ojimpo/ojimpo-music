@@ -25,6 +25,7 @@ const npNorm = s => (s || "").toLowerCase().replace(/[\s　・'"’“”「」�
 const fbForFree = (title, artist) => fbMine.filter(e => !e.issueDate && npNorm(e.trackTitle) === npNorm(title) && npNorm(e.trackArtist || "") === npNorm(artist || ""));
 
 function fbPaint() {
+  if (typeof npPaintFb === "function") npPaintFb();
   document.querySelectorAll(".issue").forEach(el => {
     const id = el.dataset.id;
     el.querySelectorAll(".tracks").forEach(ol => ol.querySelectorAll("li").forEach((li, k) => {
@@ -160,6 +161,16 @@ function npInit() {
   fbBtn.setAttribute("aria-label", "この曲に感想を書く");
   fbBtn.innerHTML = ICON.comment;
   bar.append(likeBtn, fbBtn);
+  // 再生中バーの感想ボタンも、カタログの曲行と同じく件数バッジで表示を変える
+  // （2026-12-16 本人報告：コメントを入れても再生中バーだけ表示が変わらなかった）
+  window.npPaintFb = () => {
+    if (!npCur) return;
+    const n = npMatch ? fbFor(npMatch.id, npMatch.idx).length
+                      : fbForFree(npCur.title, npCur.artist).length;
+    fbBtn.classList.toggle("has", n > 0);
+    fbBtn.innerHTML = ICON.comment + (n ? '<span class="fb-n">' + n + '</span>' : '');
+    fbBtn.setAttribute("aria-label", n ? 'この曲の感想（' + n + '件）を見る・書く' : 'この曲に感想を書く');
+  };
   let npSid = null, npSaved = null, npKey = "";
   const renderLike = () => {
     likeBtn.innerHTML = npSaved ? NP_ICON.check : NP_ICON.plus;
@@ -221,6 +232,7 @@ function npInit() {
       }
       npCur = j; npMatch = findMatch(j);
       fbBtn.hidden = false;
+      window.npPaintFb();
       const key = (j.spotifyId || "") + "|" + j.title + "|" + j.artist;
       if (key !== npKey) {
         npKey = key; npSid = null; npSaved = null; likeBtn.hidden = true;
