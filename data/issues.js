@@ -29,6 +29,55 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ id: "2026-12-16-extra-2",
+ date: "2026-12-16",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-16-extra-2.png",
+ kind: "extra",
+ inThemes: true,
+ title: "月火の隣の部屋",
+ art: "assets/covers/art-2026-12-16-extra-2.png",
+ jacket: "assets/covers/jacket-2026-12-16-extra-2.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-16-extra-2-wide.jpg",
+  tall: "assets/bg/bg-2026-12-16-extra-2-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/6fQEtq0OmiNZl3iXS55x4K",
+ lead: "月曜のUK indieとシューゲイズ、火曜のStereolabへの反応から横へ跳ぶ9曲。発散の先に、木曜のダイブと来週のテーマへ戻る糸口を置いた、作り直しの番外編。",
+ tracks: [
+  { title: "The World’s Biggest Paving Slab", artist: "English Teacher", album: "This Could Be Texas", year: 2024, country: "UK", note: "リーズ発のUK indie", meta: "リーズ発、2024年", url: "https://open.spotify.com/track/0QZwfrjDdVGKjKfIzopBfL", duration: 186 },
+  { title: "Vitamin C", artist: "CAN", album: "Ege Bamyasi", year: 1972, country: "Germany", note: "ケルンの反復", meta: "ケルンの反復、1972年", url: "https://open.spotify.com/track/4zdsBics0asw0gj4L5wu5v", duration: 212 },
+  { title: "Vapour Trail - 2001 Remaster", artist: "Ride", album: "Nowhere (Expanded)", year: 1990, country: "UK", note: "Nowhereの締め", meta: "Nowhereの締め、1990年", url: "https://open.spotify.com/track/58AWfmYbSeMywgJtXkey7Q", duration: 258 },
+  { title: "She's Leaving You", artist: "MJ Lenderman", album: "Manning Fireworks", year: 2024, country: "USA", note: "アッシュビルの歌", meta: "アッシュビル、2024年", url: "https://open.spotify.com/track/4hJ5jWbqstdYt555NhdtNk", duration: 278 },
+  { title: "Andromeda", artist: "Weyes Blood", album: "Titanic Rising", year: 2019, country: "USA", note: "大きな室内楽ポップ", meta: "Titanic Rising、2019年", url: "https://open.spotify.com/track/51EMSRpNm9Rg5rGViVCczv", duration: 280 },
+  { title: "One Rizla", artist: "shame", album: "Songs of Praise", year: 2018, country: "UK", note: "南ロンドンの初期曲", meta: "南ロンドン、2018年", url: "https://open.spotify.com/track/5McXC8UIDBlBciOLyRVZ7E", duration: 215 },
+  { title: "Death Is A Relief", artist: "Holy Fawn", album: "Dimensional Bleed", year: 2022, country: "USA", note: "フェニックスの轟音", meta: "フェニックス、2022年", url: "https://open.spotify.com/track/547Io2VkgfeN4SPRMiDGRt", duration: 354 },
+  { title: "Chosen to Deserve", artist: "Wednesday", album: "Rat Saw God", year: 2023, country: "USA", note: "カントリーと轟音", meta: "Rat Saw God、2023年", url: "https://open.spotify.com/track/1c2meJL1RaGILGSw9Lnj0P", duration: 332 },
+  { title: "September Gurls", artist: "Big Star", album: "Radio City", year: 1974, country: "USA", note: "パワーポップの源流", meta: "Radio City、1974年", url: "https://open.spotify.com/track/74njazGdnO2igjEkb0mGiy", duration: 168 }
+ ],
+ more: {
+  title: "発散の起点は、月火のプレイリスト",
+  intro: "今週のテーマは「海外を、好きなものを足がかりに掘る週」。月曜はbar italia、mary in the junkyard、Westside Cowboy、Fontaines D.C.、Slowdive、Alcestが保存まで届き、火曜はPortraits Of Tracyの系譜からStereolab「French Disko」が刺さって、「Stereolab側がよかった」という反応が残った。この番外編は、その月・火の選曲と反応だけを起点に横へ跳ぶ。新しい曲であることは条件にしない。どの曲も、月曜か火曜のどこから発散して、木曜ダイブや来週のシューゲイズへどう戻れるかを持っている。",
+  body: [
+   "## 月曜のUK indieから、別の街へ",
+   "入口の{0}は、リーズのEnglish Teacher。月曜にbar italiaとmary in the junkyardで触れたUK indieの線を、ロンドンではなくリーズの隣の部屋へずらす。ギターとシンセが細かく絡む演奏の上で、Lily Fontaineが喋るように歌い、故郷の巨大な舗装石を自分の比喩にしてしまう。デビュー作『This Could Be Texas』は2024年のMercury Prizeを取ったが、この曲自体は賞の重さより、街の景色をそのまま歌に変える軽さが先に立つ。木曜以降、英国の新しいバンドをもう少し掘るなら、ここが入口になる。",
+   "Fontaines D.C.「Starburster」からは、南ロンドンのshameの{5}へ。ただし置き場所は後半で、まず曲の話をすると、ジャングリーなギターのリフにCharlie Steenの投げやりな声が乗る、バンドが最初に書いた曲だという。2014年にパブの上の練習場所で生まれ、歌詞は学校の教科書に書かれたという逸話まで含めて、若さの粗さがそのまま残っている。Fontaines D.C.の緊張感とは別の、ロンドンのポストパンクの初期衝動として聴ける。",
+   "## 火曜のStereolabから、反復の源流へ",
+   "火曜の反応で一番はっきりしていたのは「Stereolab側がよかった」で、「French Disko」には緊張感があるという感想も残った。そこで{1}は、1972年のケルンのCAN。Jaki Liebezeitのドラムがほとんど機械みたいに正確な脈を刻み、その上をDamo Suzukiの声とギターとキーボードが漂う。Stereolabの反復がどこから来たのかを、ポップな表面を剥がして聴くような曲で、木曜ダイブでStereolab線を太くするときの物差しになる。発散先は半世紀前のドイツだが、戻る糸は火曜の反応に直結している。",
+   "## 月曜のシューゲイズから、来週へ橋を架ける",
+   "月曜のAlcest「Solar Song」には「これは結構そのままライドじゃないか、良い意味で」という感想が付いた。なら本家のRideの{2}を置くのが一番素直な発散だ。1990年の『Nowhere』の締めで、2本の12弦ギターが渦巻くリフを繰り返し、フィル多めのドラムが前へ押し、最後は弦楽のモチーフだけが残る。Slowdive「Sugar for the Pill」の浮遊感とは違い、こちらはメロディがはっきり歌として立つ。来週シューゲイズを掘るなら、英国側の入口として真ん中に置ける曲だ。",
+   "Deafheaven「Heathen」からは、フェニックスのHoly Fawnの{6}へ。静かな歌とドローンから始まって、轟音の壁と叫びへ開いていく約6分で、ブラックメタルとシューゲイズのあいだにある音だ。2022年の『Dimensional Bleed』の先行曲で、同年の春にはDeafheavenのツアーに同行していたというつながりもある。月曜の重い側をもう一段先へ進める発散で、来週のシューゲイズが轟音側へ寄る場合の糸口になる。",
+   "## 火曜の夢の質感から、アメリカの歌へ",
+   "火曜のBeach House「Master of None」とPortraits Of Tracyの夢みたいな質感からは、Weyes Bloodの{4}へ横へ跳ぶ。Natalie Meringの大きな声が、ピアノと弦とLinnDrumの上でゆっくり開いていく、2019年の『Titanic Rising』の先行曲。アンドロメダ座と銀河にちなんだラブソングで、1970年代のFMラジオみたいな温かさがある。火曜の浮遊感を、バンドの音ではなく一人の歌の大きさで受け直す曲だ。",
+   "Blondshell「Kiss City」が保存まで届いた線からは、ノースカロライナのWednesdayの{7}。Karly Hartzmanが、自分の最悪の話を先に全部話してしまう歌を、カントリーの手触りと轟音のギターで歌う。『Rat Saw God』はMy Bloody Valentineを初めて聴いた記憶と南部の景色を重ねたアルバムで、この曲はそのなかでも一番歌として開けている。シューゲイズとカントリーが交差する場所として、来週への橋にもなる。",
+   "Westside Cowboy「Don't Throw Rocks」には「ストロークスっぽい」という感想が付いた。そのギターバンドの気持ちよさを、アメリカ側の別の形で受けるとMJ Lendermanの{3}になる。アッシュビルの歌い手が、ラスベガスで浮気がばれた中年男を、乾いたユーモアと伸びるギターソロで描く。Wednesdayのギタリストでもあるので、前の曲と地続きのシーンから出てきた歌としても聴ける。月曜の軽快さが、少し苦い歌に変わる発散だ。",
+   "## 締めは、メロディの源流へ",
+   "最後はTeenage Fanclub「Sparky's Dream」と火曜のSqueeze「Up The Junction」、どちらも保存や好反応のあったメロディの線から、1974年のBig Starの{8}へ遡る。Alex Chiltonが書いた、ジャングリーなギターと甘いハーモニーのパワーポップで、タイトルはBeach Boys「California Girls」への目配せだという。当時はほとんど売れなかった『Radio City』の曲が、後のギターポップの源流として残った。月・火で刺さったメロディの気持ちよさが、どこから来ているのかを確かめる締め方だ。",
+   "今日の9曲は、ニュースでも新譜でもなく、月・火のプレイリストとその反応から跳んだ先だけを並べた。気になる隣の部屋があれば、それが木曜ダイブや来週のテーマの入口になる。"
+  ]
+ }
+},
+{
  id: "2026-12-16-extra",
  date: "2026-12-16",
  bgSharp: true,
