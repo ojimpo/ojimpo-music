@@ -29,6 +29,46 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ date: "2026-12-16",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-16.png",
+ kind: "noise",
+ title: "発売日の棚から、雪と列車",
+ art: "assets/covers/art-2026-12-16.png",
+ jacket: "assets/covers/jacket-2026-12-16.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-16-wide.jpg",
+  tall: "assets/bg/bg-2026-12-16-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/7E2MnOjcHkjdmf1cUshhLq",
+ lead: "今日2026.12.16の発売棚から8曲。サバンナの入口、雪の華のリミックス、50周年の銀河鉄道999、北の海峡まで、テーマの外側を横切る水曜のノイズ便。",
+ tracks: [
+  { title: "どれくらい", artist: "Bialystocks", album: "Savanna", year: 2026, country: "Japan", note: "新作の1曲目", meta: "Savannaの入口", url: "https://open.spotify.com/track/15JgwioS52hM86W3fz1yWt", duration: 209 },
+  { title: "Bigger Than Big", artist: "Awich, Kohjiya, T-Pablow", album: "Bigger Than Big", year: 2026, country: "Japan", note: "今日発売の共演", meta: "今日発売の共演", url: "https://open.spotify.com/track/6C33IuIYWA4cFalYyUcjpp", duration: 171 },
+  { title: "No Pasa Nada", artist: "RHYMESTER, SOIL & “PIMP” SESSIONS", album: "No Pasa Nada", year: 2026, country: "Japan", note: "ジャズとラップ", meta: "ジャズとラップ", url: "https://open.spotify.com/track/3VmuX2r1qZiPUhu9iDC217", duration: 249 },
+  { title: "さんかくしかく", artist: "OAU", album: "さんかくしかく", year: 2026, country: "Japan", note: "結成20周年の新曲", meta: "結成20周年の新曲", url: "https://open.spotify.com/track/3xvP7ZVwx65Us9ltTuQc6k", duration: 249 },
+  { title: "LEGEND", artist: "CHANMINA", album: "LEGEND", year: 2026, country: "Japan", note: "アルバム表題曲", meta: "表題曲、CDは今日", url: "https://open.spotify.com/track/6skV0ToPcsNwnLLoBb6xDQ", duration: 223 },
+  { title: "雪の華 - Night Tempo Piano House Remix", artist: "Mika Nakashima, Night Tempo", album: "雪の華 (Night Tempo Piano House Remix)", year: 2026, country: "Japan", note: "2003年の曲を再構築", meta: "雪の華、ハウス化", url: "https://open.spotify.com/track/2DGgmZRWKBIU3PWqsfD2X1", duration: 336 },
+  { title: "銀河鉄道999 - シン・ミックス", artist: "Godiego", album: "ゴダイゴ The 50th Anniversary EP -Christmas- & シン・ミックスBEST \"GODIEGO Pop Legends : New Mix Selection\"", year: 2026, country: "Japan", note: "50周年の新ミックス", meta: "50周年の新ミックス", url: "https://open.spotify.com/track/6Zupx4e0SfUUkSr9DM2sBq", duration: 217 },
+  { title: "北の海峡", artist: "彩青", album: "北の海峡", year: 2026, country: "Japan", note: "9枚目のシングル", meta: "彩青、9枚目", url: "https://open.spotify.com/track/3pOeRPjiFFB30m2eD1zFlQ", duration: 266 }
+ ],
+ more: {
+  title: "発売日の棚から、雪と列車",
+  intro: "水曜はテーマの外側から拾う日。今日2026.12.16は発売が重なっていて、Bialystocksの新作、ゴダイゴの50周年、ちゃんみなのCD発売、雪の華のリミックスが同じ棚に並んでいる。普段の掘り方ではまず並ばない8曲を、発売日という一点だけで束ねた。",
+  body: [
+   "## 今日の棚から",
+   "冒頭の{0}は、Bialystocksが今日出した4枚目のアルバム『Savanna』の1曲目。前作から約2年2カ月ぶりで、報道番組のテーマ曲「一瞬」やアニメのエンディング「言伝」など既発曲を含む全9曲の入口に置かれた新曲だ。アルバムの顔になる1曲目がどういう温度で始まるか、そこだけでも今日聴く理由になる。",
+   "{1}も今日発売。Awich、Kohjiya、T-Pablowの3人が並ぶ共演で、2分51秒。声の圧とフロウの切り替えが主役の曲で、メロディを追う耳とは別の場所を刺激する。続く{2}はRHYMESTERとSOIL & “PIMP” SESSIONSの共演で、2026.11.25に出た曲。生バンドのジャズの疾走の上にラップが乗る形で、ビートの手触りという意味では昨日の話とも遠くでつながっている。",
+   "{3}はOAUが今日出した新曲。結成20周年を迎えたバンドで、「マルバツじゃ収まらない何か」というメッセージが込められているという。アコースティックな編成の温かさと、20年続けてきたバンドの足取りを聴く1曲。年明けにはビルボードライブ東阪公演も控えている。",
+   "## 雪と、列車と、海峡",
+   "{4}はちゃんみなのアルバム『LEGEND』の表題曲。配信は2026.11.11で、CDは今日発売。メジャー・デビュー10周年の集大成とされるアルバムの核で、ラップと歌唱の振れ幅が大きい。普段の棚にはまず無い種類の圧を、ノイズとして置く。",
+   "{5}は中島美嘉の2003年の「雪の華」を、韓国人プロデューサーNight Tempoがピアノハウスに組み直したリミックスで、今日配信。冬の定番として知られる曲の骨格が、ダンスミュージックの足取りに乗るとどう変わるか。原曲の記憶があるほど、ずらし方が聞こえるはずだ。",
+   "{6}はゴダイゴ。デビュー50周年の今日、11年ぶりの新曲4曲入りEP『ゴダイゴ 50th Anniversary EP -Christmas-』と、マスターテープから新たにミックスしたベスト盤が同時発売された。ここに入れたのは、そのベスト盤側の「銀河鉄道999」のシン・ミックス。1979年の曲が50周年の手つきでどう鳴り直すか、列車のジャケはここから来ている。",
+   "最後の{7}は彩青の9枚目のシングルで、今日発売。演歌の歌唱と海峡という題材は、今週の海外digの対極にある。ノイズ便の締めとして、聴き慣れた方向から一番遠い場所に置いた。発売日の棚は、好みの地図の外側をそのまま見せてくれる。"
+  ]
+ }
+},
+{
  id: "2026-12-15-extra",
  date: "2026-12-15",
  bgSharp: true,
