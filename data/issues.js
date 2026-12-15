@@ -46,7 +46,7 @@ window.OJIMPO_ISSUES = [
  tracks: [
   { title: "Like a Dream", artist: "KOZ", album: "The Gradation", year: 2026, country: "Japan", note: "Greedy Bairnのビート", meta: "KOZ新作の入口", url: "https://open.spotify.com/track/2Kuz8xb2OdPauZ8ylvksTL", duration: 175, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797289668 },
   { title: "UPSIDE DOWN", artist: "KOZ", album: "The Gradation", year: 2026, country: "Japan", note: "復帰シングル", meta: "復帰シングルのビート", url: "https://open.spotify.com/track/5AKY7FsvlQSVOgUOgRIyUX", duration: 155, plays: 2, playDays: 1, loved: false, lastPlayAt: 1797292476 },
-  { title: "おかえり", artist: "KOZ", album: "The Gradation", year: 2026, country: "Japan", note: "Greedy Bairnのビート", meta: "KOZ、2026年作", url: "https://open.spotify.com/track/4scUjs9nAso5Rde9hs0bju", duration: 237, plays: 2, playDays: 1, loved: false, lastPlayAt: 1797292632 },
+  { title: "おかえり", artist: "KOZ", album: "The Gradation", year: 2026, country: "Japan", note: "Greedy Bairnのビート", meta: "KOZ、2026年作", url: "https://open.spotify.com/track/4scUjs9nAso5Rde9hs0bju", duration: 237, plays: 2, playDays: 1, loved: true, lastPlayAt: 1797292632 },
   { title: "POP MINE", artist: "Qua", album: "FANCY POP STARS", year: 2026, country: "Japan", note: "作曲・制作Greedy Bairn", meta: "Qua、2026年作", url: "https://open.spotify.com/track/6yce2vpxLIqVWOvrz9D9ii", duration: 106, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797292869 },
   { title: "Crush On", artist: "Salvador Mani", album: "Crush On", year: 2025, country: "Japan", note: "制作Greedy Bairn", meta: "ハウスビートの疾走", url: "https://open.spotify.com/track/11Us6Iik1iFbhr41YVK9Z8", duration: 114, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797295651 },
   { title: "Jet it & Go", artist: "IR", album: "DIRTY POP", year: 2023, country: "Japan", note: "作曲Greedy Bairn", meta: "IR、2023年作", url: "https://open.spotify.com/track/0qpExCF5iQB23WdH2CkWuo", duration: 107, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797295766 },
@@ -144,7 +144,7 @@ window.OJIMPO_ISSUES = [
    meta: "UK、1979年の物語",
    url: "https://open.spotify.com/track/1zU0kAJdEPyRs4x5gkQQER",
    duration: 191,
-   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797287734
+   plays: 1, playDays: 1, loved: true, lastPlayAt: 1797287734
   },
   {
    title: "Cars",
@@ -168,7 +168,7 @@ window.OJIMPO_ISSUES = [
    meta: "LAで世界が変わった",
    url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW",
    duration: 216,
-   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797288164
+   plays: 1, playDays: 1, loved: true, lastPlayAt: 1797288164
   },
   {
    title: "Bad Habit",
@@ -180,7 +180,7 @@ window.OJIMPO_ISSUES = [
    meta: "ベースが歌う2022年",
    url: "https://open.spotify.com/track/4k6Uh1HXdhtusDW5y8Gbvy",
    duration: 232,
-   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797288380
+   plays: 1, playDays: 1, loved: true, lastPlayAt: 1797288380
   },
   {
    title: "Kiss City",
@@ -192,7 +192,7 @@ window.OJIMPO_ISSUES = [
    meta: "Tracyに惚れた側の曲",
    url: "https://open.spotify.com/track/1YlqPQXvRAUzDYAkqNw89K",
    duration: 144,
-   plays: 1, playDays: 1, loved: false, lastPlayAt: 1797288613
+   plays: 1, playDays: 1, loved: true, lastPlayAt: 1797288613
   }
  ],
  more: {
