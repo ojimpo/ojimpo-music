@@ -43,14 +43,14 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/7E2MnOjcHkjdmf1cUshhLq",
  lead: "今日2026.12.16の発売棚から8曲。サバンナの入口、雪の華のリミックス、50周年の銀河鉄道999、北の海峡まで、テーマの外側を横切る水曜のノイズ便。",
  tracks: [
-  { title: "どれくらい", artist: "Bialystocks", album: "Savanna", year: 2026, country: "Japan", note: "新作の1曲目", meta: "Savannaの入口", url: "https://open.spotify.com/track/15JgwioS52hM86W3fz1yWt", duration: 209 },
-  { title: "Bigger Than Big", artist: "Awich, Kohjiya, T-Pablow", album: "Bigger Than Big", year: 2026, country: "Japan", note: "今日発売の共演", meta: "今日発売の共演", url: "https://open.spotify.com/track/6C33IuIYWA4cFalYyUcjpp", duration: 171 },
-  { title: "No Pasa Nada", artist: "RHYMESTER, SOIL & “PIMP” SESSIONS", album: "No Pasa Nada", year: 2026, country: "Japan", note: "ジャズとラップ", meta: "ジャズとラップ", url: "https://open.spotify.com/track/3VmuX2r1qZiPUhu9iDC217", duration: 249 },
-  { title: "さんかくしかく", artist: "OAU", album: "さんかくしかく", year: 2026, country: "Japan", note: "結成20周年の新曲", meta: "結成20周年の新曲", url: "https://open.spotify.com/track/3xvP7ZVwx65Us9ltTuQc6k", duration: 249 },
-  { title: "LEGEND", artist: "CHANMINA", album: "LEGEND", year: 2026, country: "Japan", note: "アルバム表題曲", meta: "表題曲、CDは今日", url: "https://open.spotify.com/track/6skV0ToPcsNwnLLoBb6xDQ", duration: 223 },
-  { title: "雪の華 - Night Tempo Piano House Remix", artist: "Mika Nakashima, Night Tempo", album: "雪の華 (Night Tempo Piano House Remix)", year: 2026, country: "Japan", note: "2003年の曲を再構築", meta: "雪の華、ハウス化", url: "https://open.spotify.com/track/2DGgmZRWKBIU3PWqsfD2X1", duration: 336 },
-  { title: "銀河鉄道999 - シン・ミックス", artist: "Godiego", album: "ゴダイゴ The 50th Anniversary EP -Christmas- & シン・ミックスBEST \"GODIEGO Pop Legends : New Mix Selection\"", year: 2026, country: "Japan", note: "50周年の新ミックス", meta: "50周年の新ミックス", url: "https://open.spotify.com/track/6Zupx4e0SfUUkSr9DM2sBq", duration: 217 },
-  { title: "北の海峡", artist: "彩青", album: "北の海峡", year: 2026, country: "Japan", note: "9枚目のシングル", meta: "彩青、9枚目", url: "https://open.spotify.com/track/3pOeRPjiFFB30m2eD1zFlQ", duration: 266 }
+  { title: "どれくらい", artist: "Bialystocks", album: "Savanna", year: 2026, country: "Japan", note: "新作の1曲目", meta: "Savannaの入口", url: "https://open.spotify.com/track/15JgwioS52hM86W3fz1yWt", duration: 209, plays: 0, playDays: 0, loved: false },
+  { title: "Bigger Than Big", artist: "Awich, Kohjiya, T-Pablow", album: "Bigger Than Big", year: 2026, country: "Japan", note: "今日発売の共演", meta: "今日発売の共演", url: "https://open.spotify.com/track/6C33IuIYWA4cFalYyUcjpp", duration: 171, plays: 0, playDays: 0, loved: false },
+  { title: "No Pasa Nada", artist: "RHYMESTER, SOIL & “PIMP” SESSIONS", album: "No Pasa Nada", year: 2026, country: "Japan", note: "ジャズとラップ", meta: "ジャズとラップ", url: "https://open.spotify.com/track/3VmuX2r1qZiPUhu9iDC217", duration: 249, plays: 0, playDays: 0, loved: false },
+  { title: "さんかくしかく", artist: "OAU", album: "さんかくしかく", year: 2026, country: "Japan", note: "結成20周年の新曲", meta: "結成20周年の新曲", url: "https://open.spotify.com/track/3xvP7ZVwx65Us9ltTuQc6k", duration: 249, plays: 0, playDays: 0, loved: false },
+  { title: "LEGEND", artist: "CHANMINA", album: "LEGEND", year: 2026, country: "Japan", note: "アルバム表題曲", meta: "表題曲、CDは今日", url: "https://open.spotify.com/track/6skV0ToPcsNwnLLoBb6xDQ", duration: 223, plays: 0, playDays: 0, loved: false },
+  { title: "雪の華 - Night Tempo Piano House Remix", artist: "Mika Nakashima, Night Tempo", album: "雪の華 (Night Tempo Piano House Remix)", year: 2026, country: "Japan", note: "2003年の曲を再構築", meta: "雪の華、ハウス化", url: "https://open.spotify.com/track/2DGgmZRWKBIU3PWqsfD2X1", duration: 336, plays: 0, playDays: 0, loved: false },
+  { title: "銀河鉄道999 - シン・ミックス", artist: "Godiego", album: "ゴダイゴ The 50th Anniversary EP -Christmas- & シン・ミックスBEST \"GODIEGO Pop Legends : New Mix Selection\"", year: 2026, country: "Japan", note: "50周年の新ミックス", meta: "50周年の新ミックス", url: "https://open.spotify.com/track/6Zupx4e0SfUUkSr9DM2sBq", duration: 217, plays: 0, playDays: 0, loved: false },
+  { title: "北の海峡", artist: "彩青", album: "北の海峡", year: 2026, country: "Japan", note: "9枚目のシングル", meta: "彩青、9枚目", url: "https://open.spotify.com/track/3pOeRPjiFFB30m2eD1zFlQ", duration: 266, plays: 0, playDays: 0, loved: false }
  ],
  more: {
   title: "発売日の棚から、雪と列車",
