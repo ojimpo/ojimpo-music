@@ -349,7 +349,7 @@ lead: "好きな領地と領地のあいだに、まだ聴いていない人た�
 heard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
 tracks: [
 { url: "https://open.spotify.com/track/7lncoC6OYbsvQIHItcDryl",
-duration: 289, title: "天使さん", artist: "rubens", year: 2024, country: "Japan", album: "天使さん", note: "tiny yawnの隣人", meta: "tiny yawnの隣人", plays: 2, playDays: 1, loved: false, lastPlayAt: 1796980251},
+duration: 289, title: "天使さん", artist: "rubens", year: 2024, country: "Japan", album: "天使さん", note: "tiny yawnの隣人", meta: "tiny yawnの隣人", plays: 3, playDays: 2, loved: false, lastPlayAt: 1797324776},
 { url: "https://open.spotify.com/track/7tGBp2myJBSbzSSja17np0",
 duration: 215, title: "メトロポリタン", artist: "なきごと", year: 2023, country: "Japan", album: "NAKIGOTO,", note: "yonigeとLauraの間", meta: "yonigeとLauraの間", plays: 2, playDays: 1, loved: false, lastPlayAt: 1796980540},
 { url: "https://open.spotify.com/track/0aaZG5azeJei81A2WptwC8",
