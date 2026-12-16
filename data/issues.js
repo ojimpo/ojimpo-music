@@ -51,7 +51,7 @@ window.OJIMPO_ISSUES = [
   { title: "STAR FRUITS SURF RIDER", artist: "Cornelius", album: "FANTASMA", year: 1997, country: "Japan", note: "東京側の反復", meta: "東京側の反復", url: "https://open.spotify.com/track/5RWtoXiVyAzH0iW3lqQNby", duration: 344, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797461654 },
   { title: "Find Me the Pulse of the Universe", artist: "Laetitia Sadier", album: "Silencio", year: 2012, country: "France", note: "歌い手のソロ", meta: "歌い手のソロ", url: "https://open.spotify.com/track/11RqWN8Z8G2L7JnwAT4VUN", duration: 173, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797461972 },
   { title: "Tailwhip", artist: "Men I Trust", album: "Tailwhip", year: 2017, country: "Canada", note: "再会の枠", meta: "再会、2017年", url: "https://open.spotify.com/track/7fax7NlxOq2X9kMZw8QLE2", duration: 225, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797462146 },
-  { title: "Miss Modular", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "締めの浮遊感", meta: "締めの浮遊感", url: "https://open.spotify.com/track/3VDsr2U5zGlr97uQtN6mDq", duration: 269, plays: 0, playDays: 0, loved: false }
+  { title: "Miss Modular", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "締めの浮遊感", meta: "締めの浮遊感", url: "https://open.spotify.com/track/3VDsr2U5zGlr97uQtN6mDq", duration: 269, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797462372 }
  ],
  more: {
   title: "止まらない反復の上で、歌だけが自由に漂う",
@@ -443,7 +443,7 @@ window.OJIMPO_ISSUES = [
    meta: "LAで世界が変わった",
    url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW",
    duration: 216,
-   plays: 1, playDays: 1, loved: true, lastPlayAt: 1797288164
+   plays: 2, playDays: 2, loved: true, lastPlayAt: 1797463035
   },
   {
    title: "Bad Habit",
