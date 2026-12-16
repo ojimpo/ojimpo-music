@@ -29,6 +29,54 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ id: "2026-12-16-extra-3",
+ date: "2026-12-16",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-16-extra-3.png",
+ kind: "request",
+ title: "めぐりめぐって、歌う",
+ art: "assets/covers/art-2026-12-16-extra-3.png",
+ jacket: "assets/covers/jacket-2026-12-16-extra-3.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-16-extra-3-wide.jpg",
+  tall: "assets/bg/bg-2026-12-16-extra-3-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/3EVY5vVm0F5hIwByfTV9zo",
+ lead: "歌手志望が作家になり、作家の息抜きから歌う場所へ戻った芦田菜名子。提供曲と7coの曲を交互に置き、2020年の作家仕事から今までの巡り巡る足跡を10曲で辿る特集。",
+ tracks: [
+  { title: "SHELLY", artist: "WATWING", album: "SHELLY", year: 2020, country: "Japan", note: "作詞・共作曲、編曲RYUJA", meta: "作詞・共作曲、2020年", url: "https://open.spotify.com/track/2sOdc1zyQziMDRae0cBwik", duration: 214, plays: 0, playDays: 0, loved: false },
+  { title: "APPLE PIE", artist: "7co", album: "APPLE PIE", year: 2022, country: "Japan", note: "7coの1stシングル", meta: "7coの1曲目、2022年", url: "https://open.spotify.com/track/12st2vDht1Eqyt2NCUvH12", duration: 242, plays: 0, playDays: 0, loved: false },
+  { title: "Stand by you", artist: "RIKU", album: "HiGH&LOW THE WORST BEST ALBUM", year: 2022, country: "Japan", note: "共作曲・共編曲", meta: "映画劇中歌の作曲", url: "https://open.spotify.com/track/2myMaSQa9EM2dvvkNJIXZS", duration: 265, plays: 0, playDays: 0, loved: false },
+  { title: "TOMATO", artist: "7co", album: "TOMATO", year: 2023, country: "Japan", note: "作詞・共作曲", meta: "元カレへの毒、2023年", url: "https://open.spotify.com/track/0t1KmhSF38ocsO3QL8ODdd", duration: 192, plays: 0, playDays: 0, loved: false },
+  { title: "控えめに言ってシンデレラ", artist: "LIT MOON", album: "控えめに言ってシンデレラ", year: 2023, country: "Japan", note: "共作詞・共作曲", meta: "デビュー曲の作詞作曲", url: "https://open.spotify.com/track/5THihhQykiYDSCkeEFbXYj", duration: 202, plays: 0, playDays: 0, loved: false },
+  { title: "hi cheese", artist: "7co", album: "hi cheese", year: 2024, country: "Japan", note: "作詞・共作曲", meta: "妄想癖女子の歌", url: "https://open.spotify.com/track/2x2Ojszzjzd36mUK2hfoxX", duration: 161, plays: 0, playDays: 0, loved: false },
+  { title: "KAGUYA", artist: "@onefive", album: "KAGUYA", year: 2024, country: "Japan", note: "作詞・共作曲", meta: "ヒップホップ×EDM", url: "https://open.spotify.com/track/3LRvA2TuKAPaViyqNZgn0L", duration: 234, plays: 0, playDays: 0, loved: false },
+  { title: "0.0000%", artist: "7co", album: "0.0000%", year: 2025, country: "Japan", note: "作詞・共作曲", meta: "中国で1位になった曲", url: "https://open.spotify.com/track/6tJmPnHeCidKixJ7VEdGgy", duration: 156, plays: 0, playDays: 0, loved: false },
+  { title: "sayonara radio", artist: "7co, oceanfromtheblue", album: "sayonara radio", year: 2026, country: "Japan", note: "韓国R&Bシンガーと共演", meta: "韓国R&Bとの共演", url: "https://open.spotify.com/track/5tTT9ClnbfuVRhGUMd3EIa", duration: 236, plays: 0, playDays: 0, loved: false },
+  { title: "エクレアボーイ", artist: "7co", album: "エクレアボーイ", year: 2026, country: "Japan", note: "作詞・共作曲", meta: "酔っ払いのラブソング", url: "https://open.spotify.com/track/6DBEAEnL4qp0qtDetTqmqA", duration: 171, plays: 0, playDays: 0, loved: false }
+ ],
+ more: {
+  title: "夢破れて、作る側へ。それから歌う側へ",
+  intro: "芦田菜名子は、7coのボーカルであり、他アーティストへ曲を渡す作家でもある。3歳でバイオリンを始め、11歳で離れ、中学で歌に戻って歌詞を書き、高校で作曲も始めた。大阪・京都・兵庫で路上ライブをしながらレコード会社のオーディションを受け続け、落ち続けた。音楽専門学校で上京し、DTMに触れたら作ることが楽しくなった。2018年にオーディションでグランプリを取り、一度はレコード会社に所属したが、すぐに辞めて作家に転向した。作家事務所で出会ったのが、安室奈美恵やBTS、ちゃんみななどを手がけてきたトラックメイカーRYUJAで、3年後の2022年に2人は7coを始めた。もともとは職業作家同士の息抜きだったという。今日は提供曲と7coの曲を交互に置いて、その巡り巡る足跡を聴く。",
+  body: [
+   "## 作家としての足跡から始める",
+   "入口の{0}は2020年、WATWINGの4枚目のデジタルシングルで、グループ初のサマーチューンとして出た曲。作詞は芦田菜名子、作曲はRYUJAと芦田菜名子、編曲はRYUJA。つまり7coが始まる2年前に、すでにこの2人は同じクレジットに並んでいる。夏のドライブデートを歌うアップテンポなダンスボーカル曲で、英語のフレーズを細かく刻む歌詞の手触りは、後の7coの饒舌さの原型みたいにも聞こえる。作家としての仕事が、後のユニットの下地になっていたことが分かる1曲目だ。",
+   "次は2022.03.18、7coの1stシングル{1}。浮気癖のある相手への怒りを、アップルパイを顔面に投げたいという物騒で可笑しい比喩で歌う。作詞は芦田菜名子、作曲は芦田菜名子とRYUJA。提供曲では相手の声に合わせて整えていた言葉が、自分の声になると一気に具体的で毒のある日常語になる。息抜きで始めたはずのプロジェクトの1曲目から、その個性ははっきりしていた。",
+   "## 映画の劇中歌と、元カレへの毒",
+   "{2}は映画『HiGH&LOW THE WORST X』の劇中歌で、THE RAMPAGEのRIKUにとって初のソロ楽曲であり、作詞もRIKU自身が手がけた。芦田菜名子は宮﨑志音と共に作曲と編曲を担当している。立ちはだかる現実の前で、仲間を守ることが本当の強さだという歌詞を、まっすぐなバラードのメロディで支える仕事だ。自分の歌では毒を吐く人が、他人の物語ではこういう真っ直ぐさも書ける。その振れ幅が作家の腕になる。",
+   "2023年の{3}は逆に、7co側の毒が全開の曲。タバコの匂いがようやく消えた部屋、Instagramでアピる元カレ、君が嫌いなトマト、という具合に、別れた相手への未練と軽蔑が具体的な小物で積み上がっていく。作詞は芦田菜名子、作曲はRYUJAと芦田菜名子。提供曲の整った言葉と並べると、自分の名前で出す曲ではどこまで素の言葉を許しているかがよく見える。",
+   "その5日後にあたる2023.07.12に出た{4}は、LIT MOONのデビュー曲。芦田菜名子はShuya Masayoshiと共に作詞し、Ryotaro Koga、Shuya Masayoshiと共に作曲している。女神に主役へ選んでほしいと願いながら、通行人ABCD、その他大勢のetc.と自分を数える歌詞は、アイドルのデビュー曲でありながら、主役になれない側の気持ちを正確に書いている。オーディションに落ち続けた経験が、こういう場所で効いているのかもしれない。",
+   "## 妄想と、かぐや姫と、0.0000%",
+   "2024年の{5}は、妄想癖の女子を歌ったアーバンポップで、7co初のMVも作られた曲。反省点は恋に落ちてしまったこと、という言い回しに象徴されるように、恋の痛みを笑いに変える距離感が持ち味になっている。作詞は芦田菜名子、作曲はRYUJAと芦田菜名子、編曲はRYUJA。ヒップホップやR&Bをベースにしたトラックの上で、ポップスのメロディが軽く跳ねる、7coの標準形と言っていい1曲だ。",
+   "同じ2024年の{6}は@onefiveへの提供曲で、作詞は芦田菜名子、作曲はRyotaro Kogaと芦田菜名子。ヒップホップとEDMと日本の伝統的な音楽を融合させた曲と説明されていて、かぐや姫という題材をダンスミュージックの速度で転がす。アイドルへの提供でも、言葉の刻み方とメロディのキャッチーさは7coと地続きだ。作家仕事と自分のプロジェクトが、別々の顔ではなく同じ手つきの表裏であることが分かる。",
+   "{7}は2025.02.14に出た7coの曲で、中国のQQ MusicのJ-POP週間チャートで1位を取ったという実績がある。タイトルの数字の冷たさとは裏腹に、恋の確率みたいなものを歌う曲で、2分36秒と短い。息抜きから始まったプロジェクトが、国境を越えて届くところまで来た。作家として食えるようになった人が、趣味のつもりで始めた歌でここまで来る、という巡り方がこの曲に表れている。",
+   "## 韓国へ広がって、酔っ払いの歌へ",
+   "{8}は韓国のR&Bシンガーoceanfromtheblueとの共演曲。7coは韓国でのイベント出演など海外へ活動を広げていて、この曲もその流れの中にある。デュエットとしての空気感が前に出る分、芦田菜名子の歌詞の具体性は少し後ろに下がるが、声の質感そのものが国境を越える道具になっている。作家として他人の声に曲を渡してきた人が、今度は自分の声を他人の音楽に渡している、とも読める。",
+   "締めの{9}は2026.11.11に出た新曲で、心地よいローファイビートに人生の迷いや照れ隠しの冗談を乗せたラブソング。こんばんわん、酔っ払いの者です、と名乗る主人公が、億万長者だったら、親友がオザケンだったら、39で独身だったら家でビションフリーゼ飼うか、と仮定法を積み重ねていく。作詞は芦田菜名子、作曲はRYUJAと芦田菜名子、編曲はRYUJA。歌手として夢破れた人が、作る側に回り、結局また歌う場所に戻ってきて、こういう具体的な歌詞を自分の声で歌っている。今日の10曲は、その遠回りそのものの記録になっている。"
+  ]
+ }
+},
+{
  id: "2026-12-16-extra-2",
  date: "2026-12-16",
  bgSharp: true,
