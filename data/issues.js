@@ -43,8 +43,8 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/5X6AZMQBlRfnydNOgWN1sG",
  lead: "火曜に「緊張感があっていい」と言ったStereolabの線を太くする木曜。モータリックな反復の上で歌がどう浮くか、9曲でたどる。",
  tracks: [
-  { title: "Ping Pong", artist: "Stereolab", album: "Mars Audiac Quintet", year: 1994, country: "UK", note: "反復のポップ", meta: "反復と歌、1994年", url: "https://open.spotify.com/track/1L2WnvgGTcT51ecdXOVAWA", duration: 182, plays: 0, playDays: 0, loved: false },
-  { title: "ISI", artist: "NEU!", album: "NEU! 75", year: 1975, country: "Germany", note: "モータリックの源流", meta: "モータリック源流", url: "https://open.spotify.com/track/0vKwN94q5JCFZZjpOggTkg", duration: 307, plays: 0, playDays: 0, loved: false },
+  { title: "Ping Pong", artist: "Stereolab", album: "Mars Audiac Quintet", year: 1994, country: "UK", note: "反復のポップ", meta: "反復と歌、1994年", url: "https://open.spotify.com/track/1L2WnvgGTcT51ecdXOVAWA", duration: 182, plays: 1, playDays: 1, loved: true, lastPlayAt: 1797460288 },
+  { title: "ISI", artist: "NEU!", album: "NEU! 75", year: 1975, country: "Germany", note: "モータリックの源流", meta: "モータリック源流", url: "https://open.spotify.com/track/0vKwN94q5JCFZZjpOggTkg", duration: 307, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797460470 },
   { title: "Papercuts", artist: "Broadcast", album: "The Noise Made By People", year: 2000, country: "UK", note: "電子音と囁き", meta: "電子音と囁き", url: "https://open.spotify.com/track/4LHF7lmjy9bmap895FaH7U", duration: 271, plays: 0, playDays: 0, loved: false },
   { title: "Cavern", artist: "Liquid Liquid", album: "Liquid Liquid", year: 1983, country: "USA", note: "引用され続けるベース", meta: "引用されるベース", url: "https://open.spotify.com/track/6j370rNNGiu8zOnoSTioPk", duration: 320, plays: 0, playDays: 0, loved: false },
   { title: "The Conservation of Energy", artist: "Vanishing Twin", album: "Choose Your Own Adventure", year: 2016, country: "UK", note: "現代の継承者", meta: "現代の継承者", url: "https://open.spotify.com/track/0r32Vbx3YyKfNLLvvR0OIE", duration: 253, plays: 0, playDays: 0, loved: false },
