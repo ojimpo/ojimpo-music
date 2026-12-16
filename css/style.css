@@ -3363,11 +3363,11 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .more-pl h3 .pc { margin-left: 8px; font-family: var(--font); letter-spacing: .02em; color: var(--ink-2); }
 .more-pl .tracks { margin-top: 6px; }
 @media (min-width: 900px) { .more-pl .tracks li { break-inside: avoid; } }
-/* PC：解説本文の右にプレイリストを置き、スクロールに追従させる（sticky が効くよう .more-in の overflow は clip） */
+/* PC：解説本文の右にプレイリストを置く。スクロール追従はせず、解説の開始位置と上端をそろえる（2026-12-16 本人指示） */
 @media (min-width: 900px) {
   .more-btn { width: min(100%, calc(38em + 344px)); margin-inline: auto; padding-left: 0; padding-right: 0; }
   .more-in { display: grid; grid-template-columns: minmax(0, 38em) minmax(240px, 300px); column-gap: 44px; width: min(100%, calc(38em + 344px)); margin-inline: auto; padding-left: 0; padding-right: 0; }
-  .more .more-pl { margin-top: 0; padding-top: 10px; position: sticky; top: 100px; align-self: start; }
+  .more .more-pl { margin-top: 0; padding-top: 10px; align-self: start; }
 }
 
 .actions { display: flex; gap: 10px; margin-top: 18px; }
