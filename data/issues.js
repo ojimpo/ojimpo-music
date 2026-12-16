@@ -52,7 +52,7 @@ window.OJIMPO_ISSUES = [
   { title: "Baby, It's Cold Outside", artist: "Jimmy Smith, Wes Montgomery", album: "Jimmy And Wes (The Dynamic Duo)", year: 1966, country: "USA", note: "オルガンとギター", meta: "オルガン×ギター", url: "https://open.spotify.com/track/3vTgsy05toM4SYKCV899UL", duration: 357, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797418626 },
   { title: "The Little Drummer Boy", artist: "Kenny Burrell", album: "Have Yourself a Soulful Little Christmas", year: 1966, country: "USA", note: "ギターの静かな行進", meta: "ギター、1966年", url: "https://open.spotify.com/track/6nOUh6zbuVBVUSxjcRVE32", duration: 212, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797418984 },
   { title: "God Rest Ye Merry, Gentlemen", artist: "Oscar Peterson", album: "An Oscar Peterson Christmas", year: 1995, country: "Canada", note: "ピアノの疾走", meta: "ピアノ、1995年", url: "https://open.spotify.com/track/4g4CiZQyCf9Mt1CfPIiD3M", duration: 206, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797419196 },
-  { title: "Blue Xmas (To Whom It May Concern)", artist: "Miles Davis, Gil Evans", album: "Jingle Bell Swing", year: 1962, country: "USA", note: "ギル・エヴァンス編曲", meta: "マイルスの毒、1962年", url: "https://open.spotify.com/track/4xaYrhNS7U8tc7baaWdT8Z", duration: 160, plays: 0, playDays: 0, loved: false }
+  { title: "Blue Xmas (To Whom It May Concern)", artist: "Miles Davis, Gil Evans", album: "Jingle Bell Swing", year: 1962, country: "USA", note: "ギル・エヴァンス編曲", meta: "マイルスの毒、1962年", url: "https://open.spotify.com/track/4xaYrhNS7U8tc7baaWdT8Z", duration: 160, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797419402 }
  ],
  more: {
   title: "定番は、ジャズに渡すと少し大人になる",
