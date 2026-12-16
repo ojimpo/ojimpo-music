@@ -263,12 +263,20 @@ def fetch_nowplaying_lastfm():
 def fetch_nowplaying():
     """再生中の取得：Spotify 優先（正確な URI・文脈・保存状態）、
     再生していない／トークンが無い時は Last.fm にフォールバック
-    （Plex 再生の受け皿）。10秒キャッシュ。公開帯もこの同じ取得結果から
+    （Plex 再生の受け皿）。10秒キャッシュ（曲の終わり際だけ1秒。完了直後に
+    未聴管理を切り替え、途中スキップと区別するため）。公開帯もこの同じ取得結果から
     派生させる（2026-12-16 本人報告：曲名表示と保存ボタンの更新タイミングが
     ずれていた。従来は公開30秒／本人15秒の別キャッシュ＋別取得だった）。"""
     now = time.time()
-    if _NP["data"] is not None and now - _NP["at"] < 10:
-        return _NP["data"]
+    if _NP["data"] is not None:
+        ttl = 10
+        d = _NP["data"]
+        if d.get("playing") and d.get("progressMs") is not None and d.get("durationMs") is not None:
+            remain_ms = d["durationMs"] - d["progressMs"] - (now - _NP["at"]) * 1000
+            if remain_ms < 8000:
+                ttl = 1
+        if now - _NP["at"] < ttl:
+            return _NP["data"]
     sp = fetch_nowplaying_spotify()
     data = sp if (sp and sp.get("playing")) else fetch_nowplaying_lastfm()
     data = {**data, "fetchedAt": int(now * 1000), "recent": fetch_recent_tracks()}
@@ -326,7 +334,7 @@ def fetch_nowplaying_public():
     """公開帯用：曲名・アーティスト・アルバムだけを返す（ID・保存状態は出さない）。
     再生中は本人用と同じ取得結果（fetch_nowplaying、10秒キャッシュ）から派生し、
     曲名と保存ボタンの更新がずれないようにする。停止中だけ Last.fm の最新
-    トラック（30秒キャッシュ）を引く。"""
+    トラック（5秒キャッシュ）を引く。"""
     np = fetch_nowplaying()
     if np.get("playing") and np.get("title"):
         data = {"playing": True, "title": np["title"],
@@ -351,7 +359,7 @@ def fetch_nowplaying_public():
                 data["artistUrl"] = "https://open.spotify.com/artist/" + aid
         return data
     now = time.time()
-    if _NPP["data"] is not None and now - _NPP["at"] < 30:
+    if _NPP["data"] is not None and now - _NPP["at"] < 5:
         return _NPP["data"]
     data = {"playing": False, "fetchedAt": int(now * 1000),
             "recent": fetch_recent_tracks()}

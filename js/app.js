@@ -33,10 +33,12 @@ const dowOf = ds => DOW[new Date(ds + "T00:00:00Z").getUTCDay()];
 
 /* ---------- 聴取の記録（表示のみ・読み取り専用）：配信後の再生で判定する（2026-12-11 本人決定）。
    各曲の plays（配信後の再生回数）があればそこから導出し、無い号だけ heard: [曲番号, …] を読む ---------- */
-/* ライブ上書き（2026-12-16 本人要望：曲リストを見ながら聴くので未聴管理の間隔を詰めたい）。
+/* ライブ上書き（2026-12-16 本人要望：曲リストを見ながら聴くので未聴管理の間隔を詰めたい。
+   同日本人訂正：完了してすぐに切り替わってほしいのであって、完了前に切り替わるのは気持ち悪い）。
    正本は従来どおり heard refresh（30分ごと）が issues.js に書く plays。
-   ここでは再生中バーの15秒取得＋直近再生履歴（Last.fm直近20件、サーバ側60秒キャッシュ）から
-   「いま聴いている／聴き終えた」曲を表示だけ即時に再生済みへ切り替える。
+   ここでは再生中バーの取得で曲の終了を検知し、完了直後だけ表示を再生済みへ切り替える。
+   途中でやめた／スキップした曲は切り替えない。ページを開く前に聴き終えた曲は
+   直近再生履歴（Last.fm直近20件、サーバ側60秒キャッシュ）で拾う。
    x2バッジの回数は正本側の確定を待つ（上書きは未再生→再生済みと経過時間だけ）。 */
 const liveHeardAt = new Map(); // "号id:曲番号" -> 再生開始時刻(unix秒)
 const heardSet = id => {
@@ -250,12 +252,80 @@ function markLiveByTitle(title, artist, atUnix) {
       markLiveHeard(it.id, k, atUnix);
   }));
 }
+/* 完了検知：再生中の曲を観測し続け、次の曲／停止への遷移が
+   「終了直前（残り4秒以内）まで再生していた」あとの出来事なら完了とみなす。
+   終わり際は取得間隔とサーバ側キャッシュを詰める（js/nowplaying.js / feedback/app.py）ので、
+   最後の観測は残り数秒以内に寄る。途中でスキップした遷移は残り時間が大きいため完了にしない。
+   Last.fm は半分聴いた時点で scrobble するため、再生中／途中終了した曲の直近履歴は
+   完了前に再生済みにしないよう抑制する（正本の plays 確定は従来どおり）。 */
+let livePrev = null;
+const liveSuppressed = []; // 途中終了した再生 {t, a, startAt(ms)}
+const liveKeyOf = j => j.spotifyId ? "sp:" + j.spotifyId
+  : liveNorm(j.title) + "|" + liveNorm(j.artist);
+function liveSuppress(p) {
+  if (!p || !p.startAt) return;
+  liveSuppressed.push({ t: liveNorm(p.title), a: liveNorm(p.artist), startAt: p.startAt });
+  if (liveSuppressed.length > 20) liveSuppressed.shift();
+}
+function liveFinishPrev(atMs) {
+  const p = livePrev; if (!p) return;
+  livePrev = null;
+  const completed = p.endAt != null && p.lastRemainMs != null
+    && p.lastRemainMs <= 4000 && atMs >= p.endAt - 2500;
+  if (completed) {
+    const at = Math.floor(p.startAt / 1000);
+    if (p.match) markLiveHeard(p.match.id, p.match.idx, at);
+    else markLiveByTitle(p.title, p.artist, at);
+  } else liveSuppress(p);
+}
+function liveObserve(j) {
+  if (!j || !j.title) return;
+  const fetchedAt = j.fetchedAt || Date.now();
+  if (!j.playing) { liveFinishPrev(fetchedAt); return; }
+  const progress = j.progressMs, duration = j.durationMs, key = liveKeyOf(j);
+  // 同じ曲のリピート再生（終了時刻付近で progress が巻き戻る）は前の再生の完了として扱う
+  const restarted = livePrev && livePrev.key === key && progress != null
+    && livePrev.progressMs != null && progress < livePrev.progressMs - 5000
+    && livePrev.endAt != null && fetchedAt >= livePrev.endAt - 2500;
+  if (livePrev && (livePrev.key !== key || restarted)) liveFinishPrev(fetchedAt);
+  if (!livePrev) {
+    livePrev = {
+      key, title: j.title, artist: j.artist || "", match: j.match || null,
+      progressMs: progress, durationMs: duration,
+      startAt: progress != null ? fetchedAt - progress : fetchedAt,
+      endAt: progress != null && duration != null ? fetchedAt + (duration - progress) : null,
+      lastRemainMs: progress != null && duration != null ? duration - progress : null,
+      lastFetchedAt: fetchedAt,
+    };
+    return;
+  }
+  if (fetchedAt <= livePrev.lastFetchedAt) return; // キャッシュされた同じ取得結果で進めない
+  livePrev.lastFetchedAt = fetchedAt;
+  if (j.match) livePrev.match = j.match;
+  if (progress != null && duration != null) {
+    livePrev.progressMs = progress;
+    livePrev.durationMs = duration;
+    livePrev.endAt = fetchedAt + (duration - progress);
+    livePrev.lastRemainMs = duration - progress;
+  }
+}
+const liveRecentSuppressed = r => {
+  const t = liveNorm(r.title), a = liveNorm(r.artist), at = r.playedAt * 1000;
+  const samePlay = s => s.t === t && Math.abs(at - s.startAt) <= 180000
+    && (!s.a || !a || s.a.includes(a) || a.includes(s.a));
+  if (livePrev && samePlay({ t: liveNorm(livePrev.title), a: liveNorm(livePrev.artist), startAt: livePrev.startAt }))
+    return true; // 再生中の曲は scrobble 済みでも完了までは切り替えない
+  return liveSuppressed.some(samePlay);
+};
 function markLiveRecent(list) {
-  (list || []).forEach(r => { if (r && r.playedAt) markLiveByTitle(r.title, r.artist, r.playedAt); });
+  (list || []).forEach(r => {
+    if (r && r.playedAt && !liveRecentSuppressed(r)) markLiveByTitle(r.title, r.artist, r.playedAt);
+  });
 }
 window.ojimpoMarkLiveHeard = markLiveHeard;
 window.ojimpoMarkLiveByTitle = markLiveByTitle;
 window.ojimpoMarkLiveRecent = markLiveRecent;
+window.ojimpoLiveObserve = liveObserve;
 // ライブ上書きした曲の経過時間（1分前→2分前…）を進める
 setInterval(() => {
   if (!liveHeardAt.size || document.hidden) return;

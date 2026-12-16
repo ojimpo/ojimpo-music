@@ -235,22 +235,19 @@ function npInit() {
         if (!pj || !pj.title) { npCur = null; npMatch = null; npKey = ""; likeBtn.hidden = true; fbBtn.hidden = true; npTimer = setTimeout(poll, delay); return; }
         j = { playing: false, title: pj.title, artist: pj.artist || "", album: pj.album || "", spotifyId: null, saved: null, playedAt: pj.playedAt || null, fetchedAt: pj.fetchedAt || null, recent: pj.recent || null };
       }
-      // 曲名表示も同じ取得結果で描く（ボタンと同時に切り替わる）
+      npCur = j; npMatch = findMatch(j);
+      // 曲名表示も同じ取得結果で描く（ボタンと同時に切り替わる）。
+      // 曲リストの未聴管理は完了検知（js/app.js）へ、URI照合の正確な号・曲番号つきで渡す
+      // （完了直後にだけ再生済みへ切り替える。2026-12-16 本人訂正）
       if (window.npPaint) window.npPaint({
         playing: !!j.playing, title: j.title, artist: j.artist || "",
         url: j.spotifyId ? "https://open.spotify.com/track/" + j.spotifyId : null,
         artistUrl: j.artistId ? "https://open.spotify.com/artist/" + j.artistId : null,
         playedAt: j.playedAt || null, fetchedAt: j.fetchedAt || null,
         progressMs: j.progressMs ?? null, durationMs: j.durationMs ?? null,
-        recent: j.recent || null,
+        recent: j.recent || null, spotifyId: j.spotifyId || null, match: npMatch,
       });
       if (window.npNextDelay) delay = window.npNextDelay(j);
-      npCur = j; npMatch = findMatch(j);
-      // 曲リストの未聴管理を即時に寄せる（帯の描画側でも名前照合するが、
-      // 本人表示ではURI照合の正確な号・曲番号でも上書きする）
-      if (j.playing && npMatch && window.ojimpoMarkLiveHeard)
-        window.ojimpoMarkLiveHeard(npMatch.id, npMatch.idx,
-          Math.floor(Date.now() / 1000 - (j.progressMs || 0) / 1000));
       fbBtn.hidden = false;
       window.npPaintFb();
       const key = (j.spotifyId || "") + "|" + j.title + "|" + j.artist;
