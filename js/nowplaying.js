@@ -74,6 +74,14 @@
       paintAgo();
     }
     bar.hidden = false;
+    // 曲リストの未聴管理を即時に寄せる（2026-12-16 本人要望）。
+    // 直近履歴（聴き終えた曲）と再生中の曲を表示だけ再生済みに切り替える
+    if (window.ojimpoMarkLiveRecent) window.ojimpoMarkLiveRecent(j.recent);
+    if (window.ojimpoMarkLiveByTitle) {
+      if (j.playing) window.ojimpoMarkLiveByTitle(j.title, j.artist,
+        Math.floor(Date.now() / 1000 - (j.progressMs || 0) / 1000));
+      else if (j.playedAt) window.ojimpoMarkLiveByTitle(j.title, j.artist, j.playedAt);
+    }
   };
   window.npPaint = paint;
   // 次回取得までの待ち時間：基本15秒、曲の終わりが近ければ終了+1.2秒に寄せる

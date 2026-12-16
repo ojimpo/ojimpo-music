@@ -33,11 +33,19 @@ const dowOf = ds => DOW[new Date(ds + "T00:00:00Z").getUTCDay()];
 
 /* ---------- 聴取の記録（表示のみ・読み取り専用）：配信後の再生で判定する（2026-12-11 本人決定）。
    各曲の plays（配信後の再生回数）があればそこから導出し、無い号だけ heard: [曲番号, …] を読む ---------- */
+/* ライブ上書き（2026-12-16 本人要望：曲リストを見ながら聴くので未聴管理の間隔を詰めたい）。
+   正本は従来どおり heard refresh（30分ごと）が issues.js に書く plays。
+   ここでは再生中バーの15秒取得＋直近再生履歴（Last.fm直近20件、サーバ側60秒キャッシュ）から
+   「いま聴いている／聴き終えた」曲を表示だけ即時に再生済みへ切り替える。
+   x2バッジの回数は正本側の確定を待つ（上書きは未再生→再生済みと経過時間だけ）。 */
+const liveHeardAt = new Map(); // "号id:曲番号" -> 再生開始時刻(unix秒)
 const heardSet = id => {
   const it = issueOf(id);
-  if (it.tracks.some(t => t.plays != null))
-    return new Set(it.tracks.map((t, k) => t.plays > 0 ? k : -1).filter(k => k >= 0));
-  return new Set((it.heard || []).filter(k => Number.isInteger(k)));
+  const set = it.tracks.some(t => t.plays != null)
+    ? new Set(it.tracks.map((t, k) => t.plays > 0 ? k : -1).filter(k => k >= 0))
+    : new Set((it.heard || []).filter(k => Number.isInteger(k)));
+  it.tracks.forEach((t, k) => { if (liveHeardAt.has(id + ":" + k)) set.add(k); });
+  return set;
 };
 
 /* ---------- 種別フィルタのチップ ---------- */
@@ -211,9 +219,52 @@ function paintHeard(el) {
   el.querySelectorAll(".c-n").forEach(x => (x.textContent = n));
   el.querySelectorAll(".segs i").forEach((s, k) => s.classList.toggle("on", set.has(k)));
   // 中段と解説内の曲行は同じ並び。k は各リスト内の位置
-  el.querySelectorAll(".tracks").forEach(ol => ol.querySelectorAll("li").forEach((li, k) => li.classList.toggle("on", set.has(k))));
+  el.querySelectorAll(".tracks").forEach(ol => ol.querySelectorAll("li").forEach((li, k) => {
+    li.classList.toggle("on", set.has(k));
+    const at = liveHeardAt.get(id + ":" + k), lago = li.querySelector(".lago");
+    if (at && lago && !tr[k].plays) { lago.textContent = agoJa(at); lago.classList.remove("none"); }
+  }));
 }
 document.querySelectorAll(".issue").forEach(paintHeard);
+
+/* ライブ上書きの入口（js/nowplaying.js / js/owner.js から呼ぶ）。
+   配信時刻（号の日付 04:30 JST）より前の再生は数えない（配信後の再生のみ、という定義を守る） */
+const liveCutoff = it => Date.parse(it.date + "T04:30:00+09:00") / 1000;
+function markLiveHeard(id, idx, atUnix) {
+  const it = issueOf(id); if (!it || !it.tracks[idx]) return false;
+  const at = atUnix || Math.floor(Date.now() / 1000);
+  if (at < liveCutoff(it)) return false;
+  const key = id + ":" + idx, prev = liveHeardAt.get(key);
+  if (prev && prev >= at) return false;
+  liveHeardAt.set(key, at);
+  const el = document.querySelector('.issue[data-id="' + id + '"]');
+  if (el) paintHeard(el);
+  return true;
+}
+const liveNorm = s => (s || "").toLowerCase().replace(/[\s　・'\"’“”「」『』（）()\[\]【】.,、。!！?？:：;；\-–—~〜]/g, "");
+function markLiveByTitle(title, artist, atUnix) {
+  const t = liveNorm(title), a = liveNorm(artist);
+  if (!t) return;
+  ISSUES.forEach(it => it.tracks.forEach((tr, k) => {
+    if (liveNorm(tr.title) === t && (!a || liveNorm(tr.artist).includes(a) || a.includes(liveNorm(tr.artist))))
+      markLiveHeard(it.id, k, atUnix);
+  }));
+}
+function markLiveRecent(list) {
+  (list || []).forEach(r => { if (r && r.playedAt) markLiveByTitle(r.title, r.artist, r.playedAt); });
+}
+window.ojimpoMarkLiveHeard = markLiveHeard;
+window.ojimpoMarkLiveByTitle = markLiveByTitle;
+window.ojimpoMarkLiveRecent = markLiveRecent;
+// ライブ上書きした曲の経過時間（1分前→2分前…）を進める
+setInterval(() => {
+  if (!liveHeardAt.size || document.hidden) return;
+  const ids = new Set([...liveHeardAt.keys()].map(k => k.slice(0, k.lastIndexOf(":"))));
+  ids.forEach(id => {
+    const el = document.querySelector('.issue[data-id="' + id + '"]');
+    if (el) paintHeard(el);
+  });
+}, 60000);
 
 /* ---------- 解説の開閉 ---------- */
 feed.addEventListener("click", e => {

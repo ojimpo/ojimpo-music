@@ -58,6 +58,7 @@ SPOTIFY_SCOPES = "user-library-read user-library-modify user-read-currently-play
 SPOTIFY_API = "https://api.spotify.com/v1"
 _NP = {"at": 0.0, "data": None}
 _NPP = {"at": 0.0, "data": None}
+_RECENT = {"at": 0.0, "data": []}
 
 
 def read_entries():
@@ -270,38 +271,52 @@ def fetch_nowplaying():
         return _NP["data"]
     sp = fetch_nowplaying_spotify()
     data = sp if (sp and sp.get("playing")) else fetch_nowplaying_lastfm()
-    data = {**data, "fetchedAt": int(now * 1000)}
+    data = {**data, "fetchedAt": int(now * 1000), "recent": fetch_recent_tracks()}
     _NP.update(at=now, data=data)
     return data
 
 
-def fetch_recent_lastfm():
-    """Last.fm の最新トラック（再生中でなくても返す）。公開帯の「最後に聴いた曲」用。"""
+def fetch_recent_tracks():
+    """Last.fm の直近20件（60秒キャッシュ）。曲リストの未聴管理を
+    heard refresh（30分ごと）より細かく寄せるためのライブ上書き材料
+    （2026-12-16 本人要望：曲リストを見ながら聴いている）。
+    再生中の曲は playedAt=None で入る。失敗時は前回値を返す。"""
+    now = time.time()
+    if now - _RECENT["at"] < 60:
+        return _RECENT["data"]
     if not (LASTFM_KEY and LASTFM_USER):
-        return None
+        return _RECENT["data"]
     try:
         q = urllib.parse.urlencode({
             "method": "user.getrecenttracks", "user": LASTFM_USER,
-            "api_key": LASTFM_KEY, "format": "json", "limit": "1"})
+            "api_key": LASTFM_KEY, "format": "json", "limit": "20"})
         req = urllib.request.Request(
             "https://ws.audioscrobbler.com/2.0/?" + q,
             headers={"User-Agent": "ojimpo-music-feedback/1.0"})
         with urllib.request.urlopen(req, timeout=6) as r:
             j = json.load(r)
         tracks = (j.get("recenttracks") or {}).get("track") or []
-        if not tracks:
-            return None
-        t0 = tracks[0]
-        uts = (t0.get("date") or {}).get("uts")
-        return {
-            "title": t0.get("name") or "",
-            "artist": ((t0.get("artist") or {}).get("#text") or ""),
-            "album": ((t0.get("album") or {}).get("#text") or ""),
-            "playedAt": int(uts) if uts else None,
-            "nowplaying": (t0.get("@attr") or {}).get("nowplaying") == "true",
-        }
+        out = []
+        for t0 in tracks:
+            uts = (t0.get("date") or {}).get("uts")
+            out.append({
+                "title": t0.get("name") or "",
+                "artist": ((t0.get("artist") or {}).get("#text") or ""),
+                "album": ((t0.get("album") or {}).get("#text") or ""),
+                "playedAt": int(uts) if uts else None,
+                "nowplaying": (t0.get("@attr") or {}).get("nowplaying") == "true",
+            })
+        _RECENT.update(at=now, data=out)
+        return out
     except Exception:
-        return None
+        _RECENT["at"] = now  # 失敗時も60秒は再試行しない（Last.fmへの連打回避）
+        return _RECENT["data"]
+
+
+def fetch_recent_lastfm():
+    """Last.fm の最新トラック（再生中でなくても返す）。公開帯の「最後に聴いた曲」用。"""
+    tracks = fetch_recent_tracks()
+    return tracks[0] if tracks else None
 
 
 _RESOLVE_CACHE = {}
@@ -318,7 +333,8 @@ def fetch_nowplaying_public():
                 "artist": np.get("artist", ""), "album": np.get("album", ""),
                 "fetchedAt": np.get("fetchedAt"),
                 "progressMs": np.get("progressMs"),
-                "durationMs": np.get("durationMs")}
+                "durationMs": np.get("durationMs"),
+                "recent": np.get("recent") or []}
         if np.get("spotifyId"):
             data["url"] = "https://open.spotify.com/track/" + np["spotifyId"]
         if np.get("artistId"):
@@ -337,12 +353,13 @@ def fetch_nowplaying_public():
     now = time.time()
     if _NPP["data"] is not None and now - _NPP["at"] < 30:
         return _NPP["data"]
-    data = {"playing": False, "fetchedAt": int(now * 1000)}
+    data = {"playing": False, "fetchedAt": int(now * 1000),
+            "recent": fetch_recent_tracks()}
     r = fetch_recent_lastfm()
     if r and r["playedAt"]:
         data = {"playing": False, "title": r["title"], "artist": r["artist"],
                 "album": r["album"], "playedAt": r["playedAt"],
-                "fetchedAt": int(now * 1000)}
+                "fetchedAt": int(now * 1000), "recent": fetch_recent_tracks()}
     _NPP.update(at=now, data=data)
     return data
 
