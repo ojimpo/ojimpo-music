@@ -99,9 +99,9 @@ window.OJIMPO_ISSUES = [
   { title: "She's Leaving You", artist: "MJ Lenderman", album: "Manning Fireworks", year: 2024, country: "USA", note: "アッシュビルの歌", meta: "アッシュビル、2024年", url: "https://open.spotify.com/track/4hJ5jWbqstdYt555NhdtNk", duration: 278, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797400452 },
   { title: "Andromeda", artist: "Weyes Blood", album: "Titanic Rising", year: 2019, country: "USA", note: "大きな室内楽ポップ", meta: "Titanic Rising、2019年", url: "https://open.spotify.com/track/51EMSRpNm9Rg5rGViVCczv", duration: 280, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797400731 },
   { title: "One Rizla", artist: "shame", album: "Songs of Praise", year: 2018, country: "UK", note: "南ロンドンの初期曲", meta: "南ロンドン、2018年", url: "https://open.spotify.com/track/5McXC8UIDBlBciOLyRVZ7E", duration: 215, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797401011 },
-  { title: "Death Is A Relief", artist: "Holy Fawn", album: "Dimensional Bleed", year: 2022, country: "USA", note: "フェニックスの轟音", meta: "フェニックス、2022年", url: "https://open.spotify.com/track/547Io2VkgfeN4SPRMiDGRt", duration: 354, plays: 0, playDays: 0, loved: false },
-  { title: "Chosen to Deserve", artist: "Wednesday", album: "Rat Saw God", year: 2023, country: "USA", note: "カントリーと轟音", meta: "Rat Saw God、2023年", url: "https://open.spotify.com/track/1c2meJL1RaGILGSw9Lnj0P", duration: 332, plays: 0, playDays: 0, loved: false },
-  { title: "September Gurls", artist: "Big Star", album: "Radio City", year: 1974, country: "USA", note: "パワーポップの源流", meta: "Radio City、1974年", url: "https://open.spotify.com/track/74njazGdnO2igjEkb0mGiy", duration: 168, plays: 0, playDays: 0, loved: false }
+  { title: "Death Is A Relief", artist: "Holy Fawn", album: "Dimensional Bleed", year: 2022, country: "USA", note: "フェニックスの轟音", meta: "フェニックス、2022年", url: "https://open.spotify.com/track/547Io2VkgfeN4SPRMiDGRt", duration: 354, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797401226 },
+  { title: "Chosen to Deserve", artist: "Wednesday", album: "Rat Saw God", year: 2023, country: "USA", note: "カントリーと轟音", meta: "Rat Saw God、2023年", url: "https://open.spotify.com/track/1c2meJL1RaGILGSw9Lnj0P", duration: 332, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797401580 },
+  { title: "September Gurls", artist: "Big Star", album: "Radio City", year: 1974, country: "USA", note: "パワーポップの源流", meta: "Radio City、1974年", url: "https://open.spotify.com/track/74njazGdnO2igjEkb0mGiy", duration: 168, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797401913 }
  ],
  more: {
   title: "発散の起点は、月火のプレイリスト",
@@ -142,7 +142,7 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/34B2VJOm50jQO4YewxVKCB",
  lead: "月・火で刺さったStereolabとサンプリングの線を起点に、ドイツ、ニューヨーク、アイルランドへ横へ跳ぶ9曲。発散の先に、木曜と来週へ戻る糸を残した番外編。",
  tracks: [
-  { title: "Come On Let's Go", artist: "Broadcast", album: "The Noise Made By People", year: 2000, country: "UK", note: "Stereolabの暗い従妹", meta: "Stereolabの暗い従妹", url: "https://open.spotify.com/track/2omiaJwimfJMlcM6yw2YmA", duration: 197, plays: 0, playDays: 0, loved: false },
+  { title: "Come On Let's Go", artist: "Broadcast", album: "The Noise Made By People", year: 2000, country: "UK", note: "Stereolabの暗い従妹", meta: "Stereolabの暗い従妹", url: "https://open.spotify.com/track/2omiaJwimfJMlcM6yw2YmA", duration: 197, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797402612 },
   { title: "Hallogallo", artist: "NEU!", album: "NEU!", year: 1972, country: "Germany", note: "モータリックの原点", meta: "モータリックの原点", url: "https://open.spotify.com/track/4NbIe1w78zaCY3lWZa17ZI", duration: 607, plays: 0, playDays: 0, loved: false },
   { title: "Moody", artist: "ESG", album: "ESG", year: 1981, country: "USA", note: "ハウスの土台", meta: "ハウスの土台になった", url: "https://open.spotify.com/track/6jjxVP7mXgDboCpkICaTvi", duration: 170, plays: 0, playDays: 0, loved: false },
   { title: "Juicy Fruit", artist: "Mtume", album: "Juicy Fruit", year: 1983, country: "USA", note: "Juicyの元ネタ", meta: "Juicyの元ネタ", url: "https://open.spotify.com/track/223kK8LVBwzkk3Ck7Ua0Sk", duration: 353, plays: 0, playDays: 0, loved: false },
@@ -376,7 +376,7 @@ window.OJIMPO_ISSUES = [
    meta: "Tracyに惚れた側の曲",
    url: "https://open.spotify.com/track/1YlqPQXvRAUzDYAkqNw89K",
    duration: 144,
-   plays: 1, playDays: 1, loved: true, lastPlayAt: 1797288613
+   plays: 2, playDays: 2, loved: true, lastPlayAt: 1797402521
   }
  ],
  more: {
