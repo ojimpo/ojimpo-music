@@ -29,6 +29,51 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ date: "2026-12-17",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-17.png",
+ kind: "deepdive",
+ title: "反復のなかで、歌が浮く",
+ art: "assets/covers/art-2026-12-17.png",
+ jacket: "assets/covers/jacket-2026-12-17.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-17-wide.jpg",
+  tall: "assets/bg/bg-2026-12-17-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/5X6AZMQBlRfnydNOgWN1sG",
+ lead: "火曜に「緊張感があっていい」と言ったStereolabの線を太くする木曜。モータリックな反復の上で歌がどう浮くか、9曲でたどる。",
+ tracks: [
+  { title: "Ping Pong", artist: "Stereolab", album: "Mars Audiac Quintet", year: 1994, country: "UK", note: "反復のポップ", meta: "反復と歌、1994年", url: "https://open.spotify.com/track/1L2WnvgGTcT51ecdXOVAWA", duration: 182 },
+  { title: "ISI", artist: "NEU!", album: "NEU! 75", year: 1975, country: "Germany", note: "モータリックの源流", meta: "モータリック源流", url: "https://open.spotify.com/track/0vKwN94q5JCFZZjpOggTkg", duration: 307 },
+  { title: "Papercuts", artist: "Broadcast", album: "The Noise Made By People", year: 2000, country: "UK", note: "電子音と囁き", meta: "電子音と囁き", url: "https://open.spotify.com/track/4LHF7lmjy9bmap895FaH7U", duration: 271 },
+  { title: "Cavern", artist: "Liquid Liquid", album: "Liquid Liquid", year: 1983, country: "USA", note: "引用され続けるベース", meta: "引用されるベース", url: "https://open.spotify.com/track/6j370rNNGiu8zOnoSTioPk", duration: 320 },
+  { title: "The Conservation of Energy", artist: "Vanishing Twin", album: "Choose Your Own Adventure", year: 2016, country: "UK", note: "現代の継承者", meta: "現代の継承者", url: "https://open.spotify.com/track/0r32Vbx3YyKfNLLvvR0OIE", duration: 253 },
+  { title: "STAR FRUITS SURF RIDER", artist: "Cornelius", album: "FANTASMA", year: 1997, country: "Japan", note: "東京側の反復", meta: "東京側の反復", url: "https://open.spotify.com/track/5RWtoXiVyAzH0iW3lqQNby", duration: 344 },
+  { title: "Find Me the Pulse of the Universe", artist: "Laetitia Sadier", album: "Silencio", year: 2012, country: "France", note: "歌い手のソロ", meta: "歌い手のソロ", url: "https://open.spotify.com/track/11RqWN8Z8G2L7JnwAT4VUN", duration: 173 },
+  { title: "Tailwhip", artist: "Men I Trust", album: "Tailwhip", year: 2017, country: "Canada", note: "再会の枠", meta: "再会、2017年", url: "https://open.spotify.com/track/7fax7NlxOq2X9kMZw8QLE2", duration: 225 },
+  { title: "Miss Modular", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "締めの浮遊感", meta: "締めの浮遊感", url: "https://open.spotify.com/track/3VDsr2U5zGlr97uQtN6mDq", duration: 269 }
+ ],
+ more: {
+  title: "止まらない反復の上で、歌だけが自由に漂う",
+  intro: "火曜のディグ便でStereolab「French Disko」に「緊張感があっていい」と反応があり、水曜の例示番外編ではNEU!「Hallogallo」で「モータリックってなに？」という問いが出た。木曜はその二つが交差するところを掘る。一定のビートが止まらずに回り続ける音楽の系譜を、1975年のドイツから現代のロンドンと東京までたどる9曲。",
+  body: [
+   "## 入口はStereolabのポップな反復から",
+   "{0}は1994年の『Mars Audiac Quintet』収録で、Stereolabの中でも一番ポップに開けた曲の一つ。同じコード進行が淡々と回り続ける上に、ラエティシア・サディエの歌が力の抜けた調子で乗る。火曜の「French Disko」の緊張感とは少し違って、こちらは反復が気持ちよさに転ぶ側のStereolabで、今日の入口に置いた。",
+   "その反復の源流が{1}。NEU!は1970年代のデュッセルドルフの二人組で、ドラムが一定のビートを機械のように刻み続ける「モータリック・ビート」の発明者とされる。昨日聴いた「Hallogallo」がその代表で、「Isi」は1975年の『NEU! 75』から、ピアノの旋律が反復の上に浮かぶ、より歌に近い一曲。モータリックは高速道路を走り続ける感覚のことで、止まらないことがそのまま推進力になる。",
+   "## 電子音の囁きと、引用され続けるベース",
+   "バーミンガムのBroadcastは、Stereolabの隣の部屋にいるようなバンドだった。{2}は2000年の『The Noise Made by People』からで、古い電子音の質感とトリッシュ・キーナンの囁くような歌が、反復するリズムの上を漂う。昨日は「Come On Let's Go」を聴いたので、今日はもう少し深いところへ。",
+   "中盤でビートの種の話に寄せる。ニューヨークのLiquid Liquidの{3}は1983年の曲で、そのベースラインはグランドマスター・フラッシュ「White Lines」にそのまま使われたことで有名になった。サンプリング元として引用され続けるビートという、火曜の感想で出てきた掘り方の実例そのもので、反復するベースが曲の主役になる形はStereolabの系譜とも地続きにある。",
+   "## 現代の継承者と、東京側の反復",
+   "ロンドンのVanishing Twinは、StereolabやBroadcastの系譜を現代に引き継ぐバンドとして語られることが多い。{4}は2016年のデビューアルバムからで、反復するリズムと浮遊する歌の組み合わせが、30年以上前の源流とどうつながっているかが聴きどころになる。",
+   "日本側にも同じ血は流れている。Corneliusの{5}は1997年の『FANTASMA』からで、サンプリングと反復で組み立てられた音の上を、軽やかな歌が滑っていく。渋谷系とロンドンのインディーが同じラウンジ／エレクトロニカの水脈を共有していた時期の記録で、海外digの週に東京側の足がかりとして置いた。",
+   "## 歌い手のソロ、再会の枠、そして締め",
+   "{6}はStereolabの歌い手ラエティシア・サディエの2012年のソロ作『Silencio』から。バンドの反復から離れて、歌と最低限の伴奏だけになったときに何が残るか。今日の並びの中で一番静かな曲で、反復の緊張感が歌そのものの力に置き換わる瞬間が聴ける。",
+   "8曲目は再会の枠。Men I Trustの{7}は、2026.11.09の便で一度出して1回再生だった曲を、文脈を変えてもう一度置いた。モントリオールのバンドの、ゆるく反復するグルーヴと浮遊する歌は、今日のStereolabの系譜の並びの中で聴くと、また違って聞こえるはず。",
+   "締めはStereolabに戻って{8}、1997年の『Dots and Loops』から。ジャズやラウンジの要素が増えて、反復がより滑らかになった時期の曲で、入口の「Ping Pong」の硬さと比べると、同じバンドの中で反復の質感がどう変わったかが分かる。止まらないビートの上で歌が浮く、という今日の型の完成形として最後に置いた。"
+  ]
+ }
+},
+{
  id: "2026-12-16-extra-4",
  date: "2026-12-16",
  bgSharp: true,
