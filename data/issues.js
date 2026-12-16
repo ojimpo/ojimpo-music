@@ -29,6 +29,52 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ id: "2026-12-16-extra-4",
+ date: "2026-12-16",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-16-extra-4.png",
+ kind: "request",
+ title: "雪の夜に、スウィングを",
+ art: "assets/covers/art-2026-12-16-extra-4.png",
+ jacket: "assets/covers/jacket-2026-12-16-extra-4.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-16-extra-4-wide.jpg",
+  tall: "assets/bg/bg-2026-12-16-extra-4-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/3pxtlg3unAJv0qjDYTMpmv",
+ lead: "チャーリー・ブラウンのピアノからマイルスの毒まで。クリスマスの定番をジャズの手つきで聴き直す9曲、雪の夜のスウィング特集。",
+ tracks: [
+  { title: "Christmas Time Is Here - Vocal", artist: "Vince Guaraldi Trio", album: "A Charlie Brown Christmas", year: 1965, country: "USA", note: "スヌーピーのクリスマス", meta: "チャーリー・ブラウン", url: "https://open.spotify.com/track/06Pfxmp9TtC2H00apclouT", duration: 166 },
+  { title: "Sugar Rum Cherry (Dance of the Sugar-Plum Fairy)", artist: "Duke Ellington", album: "The Nutcracker Suite", year: 1960, country: "USA", note: "くるみ割り人形のジャズ化", meta: "くるみ割り、1960年", url: "https://open.spotify.com/track/4N5hYVvwSBXowJ6zYB63xX", duration: 184 },
+  { title: "Have Yourself A Merry Little Christmas", artist: "Ella Fitzgerald", album: "Ella Wishes You A Swinging Christmas", year: 1960, country: "USA", note: "歌の温かさ", meta: "エラの歌、1960年", url: "https://open.spotify.com/track/1ta7346unwX9mJOqbSB9wD", duration: 176 },
+  { title: "Christmas In New Orleans", artist: "Louis Armstrong, Benny Carter", album: "The Decca Singles 1949-1958", year: 1955, country: "USA", note: "故郷のクリスマス", meta: "ニューオーリンズ", url: "https://open.spotify.com/track/6K9qv0rAJ0QUjPnlRpMwvd", duration: 175 },
+  { title: "Here Comes Santa Claus", artist: "Ramsey Lewis Trio", album: "Sound Of Christmas", year: 1961, country: "USA", note: "ピアノトリオの軽快さ", meta: "ピアノトリオ、1961年", url: "https://open.spotify.com/track/3D2uwNConeiGJmzopkVkCU", duration: 159 },
+  { title: "Baby, It's Cold Outside", artist: "Jimmy Smith, Wes Montgomery", album: "Jimmy And Wes (The Dynamic Duo)", year: 1966, country: "USA", note: "オルガンとギター", meta: "オルガン×ギター", url: "https://open.spotify.com/track/3vTgsy05toM4SYKCV899UL", duration: 357 },
+  { title: "The Little Drummer Boy", artist: "Kenny Burrell", album: "Have Yourself a Soulful Little Christmas", year: 1966, country: "USA", note: "ギターの静かな行進", meta: "ギター、1966年", url: "https://open.spotify.com/track/6nOUh6zbuVBVUSxjcRVE32", duration: 212 },
+  { title: "God Rest Ye Merry, Gentlemen", artist: "Oscar Peterson", album: "An Oscar Peterson Christmas", year: 1995, country: "Canada", note: "ピアノの疾走", meta: "ピアノ、1995年", url: "https://open.spotify.com/track/4g4CiZQyCf9Mt1CfPIiD3M", duration: 206 },
+  { title: "Blue Xmas (To Whom It May Concern)", artist: "Miles Davis, Gil Evans", album: "Jingle Bell Swing", year: 1962, country: "USA", note: "ギル・エヴァンス編曲", meta: "マイルスの毒、1962年", url: "https://open.spotify.com/track/4xaYrhNS7U8tc7baaWdT8Z", duration: 160 }
+ ],
+ more: {
+  title: "定番は、ジャズに渡すと少し大人になる",
+  intro: "クリスマスの曲は、誰もが知っているメロディをどう着せるかで決まる。ピアノトリオの静けさ、ビッグバンドの厚み、歌の温かさ、オルガンとギターの掛け合い。1955年から1995年まで、ジャズの側からクリスマスを聴き直す9曲を並べた。入口は一番やさしいところから、締めは少し毒のあるところへ。",
+  body: [
+   "## 入口はチャーリー・ブラウンから",
+   "{0}は1965年のテレビアニメ『A Charlie Brown Christmas』の曲で、ヴィンス・ガラルディ・トリオのピアノに子供たちの合唱が重なる。クリスマスソングなのに、どこか物悲しいコードの響きが残るのがこの曲の核で、華やかさより静かな夜の空気が先に立つ。ジャズのクリスマス盤の入口として、これ以上ない1曲目だ。",
+   "次はデューク・エリントンがチャイコフスキーの『くるみ割り人形』をジャズ化した1960年の組曲から{1}。金平糖の精の踊りが、サックスとブラスの厚い響きでラム酒漬けのチェリーみたいに大人びた味になる。クラシックの原曲を知っていても知らなくても、エリントンのオーケストラの色そのものが聴きどころになる。",
+   "## 歌の温かさと、故郷のクリスマス",
+   "{2}は1960年のエラ・フィッツジェラルドのクリスマス盤から。ビッグバンドを背に、歌い回しはあくまで自然で、メロディの良さがそのまま届く。ジャズの即興の派手さではなく、歌の器の大きさで聴かせるタイプのクリスマスで、前の2曲の器楽のあとに声が入ると、部屋の温度が一段上がる。",
+   "ルイ・アームストロングの{3}は、故郷ニューオーリンズのクリスマスを歌う1955年の録音。雪とは縁のない南部の港町のクリスマスで、トランペットとあの声が、クリスマスの風景が土地ごとに違うことを教えてくれる。ベニー・カーターの編曲の上を、サッチモの声が楽しそうに転がっていく。",
+   "## ピアノトリオ、オルガン、ギター",
+   "ラムゼイ・ルイス・トリオの{4}は1961年の『Sound Of Christmas』から。ピアノ、ベース、ドラムの3人だけで、サンタの到来を軽やかに跳ねさせる。シカゴのピアノトリオらしい、ゴスペルとブルースの手触りが混ざったスウィングで、曲の短さも含めて気持ちよく進む。",
+   "中盤の山はジミー・スミスとウェス・モンゴメリーの{5}。ハモンドオルガンとギターという、ジャズで一番相性のいい組み合わせの一つで、冬の夜に引き止める歌詞の曲を、言葉なしの掛け合いに置き換えている。約6分、オルガンのうねりとギターの親指弾きの丸い音が、交互に主役を譲り合う。",
+   "ケニー・バレルの{6}は1966年のクリスマス盤から。ギターを中心にした静かな行進で、太鼓を叩く少年の曲が、派手な演出なしに凛として進んでいく。バレルのギターはブルースの語彙を持ちながら品があって、クリスマスの曲との相性がいい。",
+   "## 締めはピアノの疾走と、マイルスの毒",
+   "オスカー・ピーターソンの{7}は1995年のクリスマス盤からで、この並びでは一番新しい録音。キャロルの旋律を、圧倒的なピアノの技術で疾走させる。カナダ出身のピアニストが晩年に残したクリスマス盤で、若い頃の勢いとは別の、円熟した速さが聴ける。",
+   "締めはマイルス・デイヴィスとギル・エヴァンスの{8}、1962年の録音。クリスマスへの皮肉を歌うボブ・ドローのボーカルに、マイルスのトランペットが短く刺すように入る。甘いクリスマスばかりではない、という締め方で、入口のチャーリー・ブラウンの物悲しさと円を描いて戻ってくる。雪の夜のスウィングは、少しの毒があるくらいがちょうどいい。"
+  ]
+ }
+},
+{
  id: "2026-12-16-extra-3",
  date: "2026-12-16",
  bgSharp: true,
