@@ -149,6 +149,9 @@ let npCur = null, npMatch = null;
 function npInit() {
   const bar = document.getElementById("np-bar");
   if (!bar) return;
+  // 本人表示時はこちらの取得で帯（曲名）も描き、公開ポーリングを止める
+  // （2026-12-16 本人報告：曲名表示と保存ボタンの更新がずれていた）
+  window.npOwnerActive = true;
   const NP_ICON = {
     plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8.6v6.8M8.6 12h6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#1DB954"/><path d="M8.1 12.6l2.5 2.5 5.3-5.6" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -215,11 +218,13 @@ function npInit() {
     }
     return null;
   };
+  let npTimer = null;
   const poll = async () => {
-    if (document.hidden) return;
-    try {
+    clearTimeout(npTimer);
+    let delay = 15000;
+    if (!document.hidden) try {
       const r = await fetch(FB_API + "/nowplaying");
-      if (!r.ok) return;
+      if (!r.ok) throw new Error("nowplaying");
       let j = await r.json();
       if (!j.playing) {
         // 停止中は帯に出ている「最後に聴いた曲」に対しても保存・感想ボタンを出す
@@ -227,9 +232,17 @@ function npInit() {
         // 停止後に再読み込みするとチェックだけ消え、感想ボタンはCSSの都合で残る不整合があった）
         const pr = await fetch("/api/nowplaying").catch(() => null);
         const pj = pr && pr.ok ? await pr.json().catch(() => null) : null;
-        if (!pj || !pj.title) { npCur = null; npMatch = null; npKey = ""; likeBtn.hidden = true; fbBtn.hidden = true; return; }
-        j = { playing: false, title: pj.title, artist: pj.artist || "", album: pj.album || "", spotifyId: null, saved: null };
+        if (!pj || !pj.title) { npCur = null; npMatch = null; npKey = ""; likeBtn.hidden = true; fbBtn.hidden = true; npTimer = setTimeout(poll, delay); return; }
+        j = { playing: false, title: pj.title, artist: pj.artist || "", album: pj.album || "", spotifyId: null, saved: null, playedAt: pj.playedAt || null, fetchedAt: pj.fetchedAt || null };
       }
+      // 曲名表示も同じ取得結果で描く（ボタンと同時に切り替わる）
+      if (window.npPaint) window.npPaint({
+        playing: !!j.playing, title: j.title, artist: j.artist || "",
+        url: j.spotifyId ? "https://open.spotify.com/track/" + j.spotifyId : null,
+        artistUrl: j.artistId ? "https://open.spotify.com/artist/" + j.artistId : null,
+        playedAt: j.playedAt || null, fetchedAt: j.fetchedAt || null,
+      });
+      if (window.npNextDelay) delay = window.npNextDelay(j);
       npCur = j; npMatch = findMatch(j);
       fbBtn.hidden = false;
       window.npPaintFb();
@@ -251,13 +264,13 @@ function npInit() {
         }
       }
     } catch (_) { /* 取れない時はボタンを出さない */ }
+    npTimer = setTimeout(poll, delay);
   };
   fbBtn.addEventListener("click", () => {
     if (!npCur) return;
     if (npMatch) fbOpen(npMatch.id, npMatch.idx); else fbOpenFree(npCur);
   });
   poll();
-  setInterval(poll, 30000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 }
 

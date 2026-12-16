@@ -5,6 +5,10 @@
    認証時のだけこの帯へ足す。データは認証なしの /api/nowplaying
    （Spotify 優先・Last.fm フォールバック、再生が無い時は
    Last.fm の最終再生＋時刻）から取る。
+   更新は15秒間隔＋曲の終わり際は終了直後に寄せる（2026-12-16 本人報告：
+   曲名表示が保存ボタンより遅れてずれていた。従来は帯60秒／ボタン30秒の
+   別ポーリング＋サーバ側も別キャッシュだった。本人表示時は owner.js が
+   同じ取得結果で帯も描き直すので、曲名とボタンは同時に切り替わる）。
    ============================================================ */
 (() => {
   const bar = document.createElement("div");
@@ -34,48 +38,73 @@
     return min < 60 ? min + "分前" : min < 1440 ? Math.floor(min / 60) + "時間前"
       : min < 10080 ? Math.floor(min / 1440) + "日前" : Math.floor(min / 10080) + "週間前";
   };
-  let lastPlayedAt = null;
+  let lastPlayedAt = null, lastFetchedAt = 0;
   const paintAgo = () => {
     if (lastPlayedAt) { agoEl.textContent = fmtAgo(lastPlayedAt); agoEl.hidden = false; }
     else agoEl.hidden = true;
   };
+  // 帯の描画本体。owner.js も同じ取得結果でこれを呼ぶ（曲名とボタンの同時切替）
+  const paint = j => {
+    if (!j || !j.title) { bar.hidden = true; return; }
+    if (j.fetchedAt && j.fetchedAt < lastFetchedAt) return; // 古い応答で巻き戻さない
+    if (j.fetchedAt) lastFetchedAt = j.fetchedAt;
+    titleEl.textContent = j.title;
+    if (j.playing && j.url) {
+      titleEl.href = j.url; titleEl.target = "_blank"; titleEl.rel = "noopener";
+    } else {
+      titleEl.removeAttribute("href"); titleEl.removeAttribute("target");
+    }
+    artistEl.textContent = j.artist || "";
+    if (j.playing && j.artistUrl) {
+      artistEl.href = j.artistUrl; artistEl.target = "_blank"; artistEl.rel = "noopener";
+    } else {
+      artistEl.removeAttribute("href"); artistEl.removeAttribute("target");
+    }
+    if (j.playing) {
+      labelEl.textContent = "再生中";
+      lastPlayedAt = null;
+      disc.classList.add("spin");
+      bar.classList.remove("idle");
+      agoEl.hidden = true;
+    } else {
+      labelEl.textContent = "最後に聴いた曲";
+      lastPlayedAt = j.playedAt || null;
+      disc.classList.remove("spin");
+      bar.classList.add("idle");
+      paintAgo();
+    }
+    bar.hidden = false;
+  };
+  window.npPaint = paint;
+  // 次回取得までの待ち時間：基本15秒、曲の終わりが近ければ終了+1.2秒に寄せる
+  const nextDelay = j => {
+    if (j && j.playing && j.durationMs != null && j.progressMs != null) {
+      const age = j.fetchedAt ? Date.now() - j.fetchedAt : 0;
+      const remain = j.durationMs - j.progressMs - age;
+      if (remain < 15000) return Math.max(1500, remain + 1200);
+    }
+    return 15000;
+  };
+  window.npNextDelay = nextDelay;
+  let timer = null;
   const poll = async () => {
-    if (document.hidden) return;
-    try {
-      const r = await fetch("/api/nowplaying");
-      if (!r.ok) return;
-      const j = await r.json();
-      if (!j.title) { bar.hidden = true; return; }
-      titleEl.textContent = j.title;
-      if (j.playing && j.url) {
-        titleEl.href = j.url; titleEl.target = "_blank"; titleEl.rel = "noopener";
-      } else {
-        titleEl.removeAttribute("href"); titleEl.removeAttribute("target");
-      }
-      artistEl.textContent = j.artist || "";
-      if (j.playing && j.artistUrl) {
-        artistEl.href = j.artistUrl; artistEl.target = "_blank"; artistEl.rel = "noopener";
-      } else {
-        artistEl.removeAttribute("href"); artistEl.removeAttribute("target");
-      }
-      if (j.playing) {
-        labelEl.textContent = "再生中";
-        lastPlayedAt = null;
-        disc.classList.add("spin");
-        bar.classList.remove("idle");
-        agoEl.hidden = true;
-      } else {
-        labelEl.textContent = "最後に聴いた曲";
-        lastPlayedAt = j.playedAt || null;
-        disc.classList.remove("spin");
-        bar.classList.add("idle");
-        paintAgo();
-      }
-      bar.hidden = false;
-    } catch (_) { /* 取れない時は帯を出さない */ }
+    clearTimeout(timer);
+    let delay = 15000;
+    // 本人表示時は owner.js が同じ取得で帯も描くので、公開ポーリングは止める
+    // （別々に引くと曲名だけ先に／遅れて切り替わるずれが戻るため）
+    if (!document.hidden && !window.npOwnerActive) {
+      try {
+        const r = await fetch("/api/nowplaying");
+        if (r.ok) {
+          const j = await r.json();
+          paint(j);
+          delay = nextDelay(j);
+        }
+      } catch (_) { /* 取れない時は帯を出さない */ }
+    }
+    timer = setTimeout(poll, delay);
   };
   poll();
-  setInterval(poll, 60000);
   setInterval(() => { if (!document.hidden && lastPlayedAt) paintAgo(); }, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) poll(); });
 })();

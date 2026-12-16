@@ -184,6 +184,8 @@ def fetch_nowplaying_spotify():
         "spotifyId": item["id"], "playlistId": playlist_id,
         "artistId": (item.get("artists") or [{}])[0].get("id"),
         "saved": _sp_saved(item["id"]),
+        "progressMs": got.get("progress_ms"),
+        "durationMs": item.get("duration_ms"),
     }
 
 
@@ -260,12 +262,15 @@ def fetch_nowplaying_lastfm():
 def fetch_nowplaying():
     """再生中の取得：Spotify 優先（正確な URI・文脈・保存状態）、
     再生していない／トークンが無い時は Last.fm にフォールバック
-    （Plex 再生の受け皿）。15秒キャッシュ。"""
+    （Plex 再生の受け皿）。10秒キャッシュ。公開帯もこの同じ取得結果から
+    派生させる（2026-12-16 本人報告：曲名表示と保存ボタンの更新タイミングが
+    ずれていた。従来は公開30秒／本人15秒の別キャッシュ＋別取得だった）。"""
     now = time.time()
-    if _NP["data"] is not None and now - _NP["at"] < 15:
+    if _NP["data"] is not None and now - _NP["at"] < 10:
         return _NP["data"]
     sp = fetch_nowplaying_spotify()
     data = sp if (sp and sp.get("playing")) else fetch_nowplaying_lastfm()
+    data = {**data, "fetchedAt": int(now * 1000)}
     _NP.update(at=now, data=data)
     return data
 
@@ -299,36 +304,47 @@ def fetch_recent_lastfm():
         return None
 
 
+_RESOLVE_CACHE = {}
+
+
 def fetch_nowplaying_public():
     """公開帯用：曲名・アーティスト・アルバムだけを返す（ID・保存状態は出さない）。
-    Spotify で再生中ならそれを、無ければ Last.fm の最新トラック
-    （再生中なら playing、終わっていれば playedAt つき）。30秒キャッシュ。"""
-    now = time.time()
-    if _NPP["data"] is not None and now - _NPP["at"] < 30:
-        return _NPP["data"]
-    data = {"playing": False}
-    sp = fetch_nowplaying_spotify()
-    if sp and sp.get("playing"):
-        data = {"playing": True, "title": sp["title"],
-                "artist": sp["artist"], "album": sp["album"],
-                "url": "https://open.spotify.com/track/" + sp["spotifyId"],
-                "artistUrl": ("https://open.spotify.com/artist/" + sp["artistId"]) if sp.get("artistId") else None}
-    else:
-        r = fetch_recent_lastfm()
-        if r and r["nowplaying"]:
-            data = {"playing": True, "title": r["title"],
-                    "artist": r["artist"], "album": r["album"]}
-            sid, aid = resolve_spotify_pair(r["title"], r["artist"])
+    再生中は本人用と同じ取得結果（fetch_nowplaying、10秒キャッシュ）から派生し、
+    曲名と保存ボタンの更新がずれないようにする。停止中だけ Last.fm の最新
+    トラック（30秒キャッシュ）を引く。"""
+    np = fetch_nowplaying()
+    if np.get("playing") and np.get("title"):
+        data = {"playing": True, "title": np["title"],
+                "artist": np.get("artist", ""), "album": np.get("album", ""),
+                "fetchedAt": np.get("fetchedAt"),
+                "progressMs": np.get("progressMs"),
+                "durationMs": np.get("durationMs")}
+        if np.get("spotifyId"):
+            data["url"] = "https://open.spotify.com/track/" + np["spotifyId"]
+        if np.get("artistId"):
+            data["artistUrl"] = "https://open.spotify.com/artist/" + np["artistId"]
+        if not data.get("url"):
+            key = (np["title"], np.get("artist", ""))
+            if key not in _RESOLVE_CACHE:
+                _RESOLVE_CACHE.clear()
+                _RESOLVE_CACHE[key] = resolve_spotify_pair(*key)
+            sid, aid = _RESOLVE_CACHE[key]
             if sid:
                 data["url"] = "https://open.spotify.com/track/" + sid
             if aid:
                 data["artistUrl"] = "https://open.spotify.com/artist/" + aid
-        elif r and r["playedAt"]:
-            data = {"playing": False, "title": r["title"], "artist": r["artist"],
-                    "album": r["album"], "playedAt": r["playedAt"]}
+        return data
+    now = time.time()
+    if _NPP["data"] is not None and now - _NPP["at"] < 30:
+        return _NPP["data"]
+    data = {"playing": False, "fetchedAt": int(now * 1000)}
+    r = fetch_recent_lastfm()
+    if r and r["playedAt"]:
+        data = {"playing": False, "title": r["title"], "artist": r["artist"],
+                "album": r["album"], "playedAt": r["playedAt"],
+                "fetchedAt": int(now * 1000)}
     _NPP.update(at=now, data=data)
     return data
-
 
 def _site_text(rel):
     try:
