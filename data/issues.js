@@ -43,7 +43,7 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/5X6AZMQBlRfnydNOgWN1sG",
  lead: "火曜に「緊張感があっていい」と言ったStereolabの線を太くする木曜。モータリックな反復の上で歌がどう浮くか、9曲でたどる。",
  tracks: [
-  { title: "Ping Pong", artist: "Stereolab", album: "Mars Audiac Quintet", year: 1994, country: "UK", note: "反復のポップ", meta: "反復と歌、1994年", url: "https://open.spotify.com/track/1L2WnvgGTcT51ecdXOVAWA", duration: 182, plays: 2, playDays: 1, loved: true, lastPlayAt: 1797476781 },
+  { title: "Ping Pong", artist: "Stereolab", album: "Mars Audiac Quintet", year: 1994, country: "UK", note: "反復のポップ", meta: "反復と歌、1994年", url: "https://open.spotify.com/track/1L2WnvgGTcT51ecdXOVAWA", duration: 182, plays: 3, playDays: 1, loved: true, lastPlayAt: 1797480410 },
   { title: "ISI", artist: "NEU!", album: "NEU! 75", year: 1975, country: "Germany", note: "モータリックの源流", meta: "モータリック源流", url: "https://open.spotify.com/track/0vKwN94q5JCFZZjpOggTkg", duration: 307, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797460470 },
   { title: "Papercuts", artist: "Broadcast", album: "The Noise Made By People", year: 2000, country: "UK", note: "電子音と囁き", meta: "電子音と囁き", url: "https://open.spotify.com/track/4LHF7lmjy9bmap895FaH7U", duration: 271, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797460777 },
   { title: "Cavern", artist: "Liquid Liquid", album: "Liquid Liquid", year: 1983, country: "USA", note: "引用され続けるベース", meta: "引用されるベース", url: "https://open.spotify.com/track/6j370rNNGiu8zOnoSTioPk", duration: 320, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797461049 },
@@ -142,7 +142,7 @@ window.OJIMPO_ISSUES = [
   { title: "控えめに言ってシンデレラ", artist: "LIT MOON", album: "控えめに言ってシンデレラ", year: 2023, country: "Japan", note: "共作詞・共作曲", meta: "デビュー曲の作詞作曲", url: "https://open.spotify.com/track/5THihhQykiYDSCkeEFbXYj", duration: 202, plays: 0, playDays: 0, loved: false },
   { title: "hi cheese", artist: "7co", album: "hi cheese", year: 2024, country: "Japan", note: "作詞・共作曲", meta: "妄想癖女子の歌", url: "https://open.spotify.com/track/2x2Ojszzjzd36mUK2hfoxX", duration: 161, plays: 0, playDays: 0, loved: false },
   { title: "KAGUYA", artist: "@onefive", album: "KAGUYA", year: 2024, country: "Japan", note: "作詞・共作曲", meta: "ヒップホップ×EDM", url: "https://open.spotify.com/track/3LRvA2TuKAPaViyqNZgn0L", duration: 234, plays: 0, playDays: 0, loved: false },
-  { title: "0.0000%", artist: "7co", album: "0.0000%", year: 2025, country: "Japan", note: "作詞・共作曲", meta: "中国で1位になった曲", url: "https://open.spotify.com/track/6tJmPnHeCidKixJ7VEdGgy", duration: 156, plays: 2, playDays: 2, loved: true, lastPlayAt: 1797477976 },
+  { title: "0.0000%", artist: "7co", album: "0.0000%", year: 2025, country: "Japan", note: "作詞・共作曲", meta: "中国で1位になった曲", url: "https://open.spotify.com/track/6tJmPnHeCidKixJ7VEdGgy", duration: 156, plays: 4, playDays: 2, loved: true, lastPlayAt: 1797481528 },
   { title: "sayonara radio", artist: "7co, oceanfromtheblue", album: "sayonara radio", year: 2026, country: "Japan", note: "韓国R&Bシンガーと共演", meta: "韓国R&Bとの共演", url: "https://open.spotify.com/track/5tTT9ClnbfuVRhGUMd3EIa", duration: 236, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797390185 },
   { title: "エクレアボーイ", artist: "7co", album: "エクレアボーイ", year: 2026, country: "Japan", note: "作詞・共作曲", meta: "酔っ払いのラブソング", url: "https://open.spotify.com/track/6DBEAEnL4qp0qtDetTqmqA", duration: 171, plays: 6, playDays: 1, loved: true, lastPlayAt: 1797391575 }
  ],
