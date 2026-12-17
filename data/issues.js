@@ -44,8 +44,8 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/1v6gDI253sqIsufELRlpwD",
  lead: "整ったラウンジの質感の上で、ギターやシンセやハープのソロが情的にうねる10曲。1979年のYMOと渡辺香津美を軸に、午後の仕事に流れるラウンジ×フュージョン特集。",
  tracks: [
-  { title: "Soul Sauce", artist: "Cal Tjader", album: "Soul Sauce", year: 1964, country: "USA", note: "ヴィブラフォンのラテン", meta: "ヴィブラフォン、1964年", url: "https://open.spotify.com/track/7rs02j1JLO1fZgOPrkuy0D", duration: 147, plays: 0, playDays: 0, loved: false },
-  { title: "Soul Vibrations", artist: "Dorothy Ashby", album: "Afro-Harping", year: 1968, country: "USA", note: "ハープとファンク", meta: "ハープ、1968年", url: "https://open.spotify.com/track/2EYLIdBeJZrQqFA0xkzQnu", duration: 200, plays: 0, playDays: 0, loved: false },
+  { title: "Soul Sauce", artist: "Cal Tjader", album: "Soul Sauce", year: 1964, country: "USA", note: "ヴィブラフォンのラテン", meta: "ヴィブラフォン、1964年", url: "https://open.spotify.com/track/7rs02j1JLO1fZgOPrkuy0D", duration: 147, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797483805 },
+  { title: "Soul Vibrations", artist: "Dorothy Ashby", album: "Afro-Harping", year: 1968, country: "USA", note: "ハープとファンク", meta: "ハープ、1968年", url: "https://open.spotify.com/track/2EYLIdBeJZrQqFA0xkzQnu", duration: 200, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797483952 },
   { title: "コズミック・サーフィン", artist: "YELLOW MAGIC ORCHESTRA", album: "イエロー・マジック・オーケストラ（US版）", year: 1979, country: "Japan", note: "エキゾチカとシンセ", meta: "エキゾチカ、1979年", url: "https://open.spotify.com/track/4ngCkr56fx3yPCTt99rtQD", duration: 267, plays: 0, playDays: 0, loved: false },
   { title: "Estrelar", artist: "Marcos Valle", album: "Marcos Valle", year: 1983, country: "Brazil", note: "ブギーの歌もの", meta: "ブギー、1983年", url: "https://open.spotify.com/track/2koS4fD3kzizdnzWzyrxyT", duration: 313, plays: 0, playDays: 0, loved: false },
   { title: "Jazz Carnival", artist: "Azymuth", album: "Light as a Feather", year: 1979, country: "Brazil", note: "サンバ・フュージョン", meta: "サンバ、1979年", url: "https://open.spotify.com/track/3qVGz2hYGmfoDCcrjMkJRJ", duration: 573, plays: 0, playDays: 0, loved: false },
@@ -99,8 +99,8 @@ window.OJIMPO_ISSUES = [
   { title: "The Conservation of Energy", artist: "Vanishing Twin", album: "Choose Your Own Adventure", year: 2016, country: "UK", note: "現代の継承者", meta: "現代の継承者", url: "https://open.spotify.com/track/0r32Vbx3YyKfNLLvvR0OIE", duration: 253, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797461369 },
   { title: "STAR FRUITS SURF RIDER", artist: "Cornelius", album: "FANTASMA", year: 1997, country: "Japan", note: "東京側の反復", meta: "東京側の反復", url: "https://open.spotify.com/track/5RWtoXiVyAzH0iW3lqQNby", duration: 344, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797461654 },
   { title: "Find Me the Pulse of the Universe", artist: "Laetitia Sadier", album: "Silencio", year: 2012, country: "France", note: "歌い手のソロ", meta: "歌い手のソロ", url: "https://open.spotify.com/track/11RqWN8Z8G2L7JnwAT4VUN", duration: 173, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797461972 },
-  { title: "Tailwhip", artist: "Men I Trust", album: "Tailwhip", year: 2017, country: "Canada", note: "再会の枠", meta: "再会、2017年", url: "https://open.spotify.com/track/7fax7NlxOq2X9kMZw8QLE2", duration: 225, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797462146 },
-  { title: "Miss Modular", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "締めの浮遊感", meta: "締めの浮遊感", url: "https://open.spotify.com/track/3VDsr2U5zGlr97uQtN6mDq", duration: 269, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797462372 }
+  { title: "Tailwhip", artist: "Men I Trust", album: "Tailwhip", year: 2017, country: "Canada", note: "再会の枠", meta: "再会、2017年", url: "https://open.spotify.com/track/7fax7NlxOq2X9kMZw8QLE2", duration: 225, plays: 1, playDays: 1, loved: true, lastPlayAt: 1797462146 },
+  { title: "Miss Modular", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "締めの浮遊感", meta: "締めの浮遊感", url: "https://open.spotify.com/track/3VDsr2U5zGlr97uQtN6mDq", duration: 269, plays: 1, playDays: 1, loved: true, lastPlayAt: 1797462372 }
  ],
  more: {
   title: "止まらない反復の上で、歌だけが自由に漂う",
