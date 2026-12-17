@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lineage — ojimpo music</title>
 <link rel="icon" type="image/svg+xml" href="/assets/icon/wave-ring.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -10,20 +10,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 <style>
-  body { background: var(--base); }
-  header .bar a { color: var(--ink); text-decoration: none; }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 18px 64px; }
-  .kicker { font-family: var(--jp); font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #c9a86a; }
-  h2.title { font-family: var(--serif); font-weight: 900; font-size: 34px; letter-spacing: .02em; margin-top: 6px; transform: scaleX(.94); transform-origin: left; }
-  .lead { font-family: var(--jp); font-size: 13px; line-height: 1.95; color: var(--ink-2); max-width: 44em; margin-top: 10px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-family: var(--jp); font-size: 11.5px; color: var(--ink-2); }
-  .legend .sw { display: inline-block; width: 26px; border-top: 3px solid #e8e2d4; vertical-align: middle; margin-right: 7px; }
+  html, body { height: 100%; }
+  body { background: var(--base); margin: 0; overflow: hidden; height: 100dvh; }
+  .stage { position: fixed; inset: 0; height: 100dvh; background: var(--base); }
+  #tree { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+  #tree.panning { cursor: grabbing; }
+  .hud { position: fixed; z-index: 10; font-family: var(--jp); }
+  .hud-top { top: 0; left: 0; right: 0; display: flex; align-items: baseline; gap: 14px; padding: 12px 16px; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(10,10,13,.82), rgba(10,10,13,0)); }
+  .hud-top a { pointer-events: auto; color: var(--ink-2); text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+  .hud-top a:hover { color: var(--ink); }
+  .hud-top h2 { font-family: var(--serif); font-weight: 900; font-size: 22px; letter-spacing: .02em; margin: 0; transform: scaleX(.94); transform-origin: left; }
+  .hud-top .kicker { font-size: 10px; font-weight: 700; letter-spacing: .14em; color: #c9a86a; }
+  .hud-top .hint { margin-left: auto; font-size: 11px; color: var(--ink-3); text-align: right; }
+  .controls { right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .controls button { width: 40px; height: 40px; border: 1px solid var(--hair); background: rgba(20,20,25,.88); color: var(--ink);
+    font-family: var(--jp); font-size: 17px; line-height: 1; cursor: pointer; border-radius: 0; }
+  .controls button:hover, .controls button:focus-visible { border-color: rgba(201,168,106,.7); color: #ecd9ac; outline: none; }
+  .controls button.reset { width: auto; padding: 0 10px; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+  .legend { left: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; max-width: min(560px, calc(100vw - 90px));
+    font-size: 11px; color: var(--ink-2); background: rgba(20,20,25,.72); border: 1px solid var(--hair); padding: 8px 12px; pointer-events: none; }
+  .legend .sw { display: inline-block; width: 24px; border-top: 3px solid #e8e2d4; vertical-align: middle; margin-right: 6px; }
   .legend .sw.undug { border-top: 2px dashed rgba(245,244,242,.45); }
   .legend .sw.merge { border-top: 2px dotted #c9a86a; }
-  .legend .sw.tip { width: 11px; height: 11px; border: 2px solid #c9a86a; border-radius: 50%; background: transparent; }
-  .layout { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 18px; margin-top: 18px; align-items: start; }
-  .scroll { overflow-x: auto; border: 1px solid var(--hair); background: rgba(255,255,255,.025); -webkit-overflow-scrolling: touch; }
-  .scroll svg { display: block; min-width: 1080px; width: 100%; height: auto; }
+  .legend .sw.tip { width: 10px; height: 10px; border: 2px solid #c9a86a; border-radius: 50%; background: transparent; }
+  .band rect { stroke: rgba(245,244,242,.18); }
+  .band text { font-family: var(--jp); font-size: 15px; font-weight: 700; letter-spacing: .1em; fill: rgba(245,244,242,.94); }
+  .band .band-sub { font-size: 10.5px; font-weight: 500; letter-spacing: .04em; fill: rgba(245,244,242,.66); }
   .lane { font-family: var(--jp); font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: rgba(245,244,242,.62); }
   .lane-sub { font-family: var(--jp); font-size: 10.5px; fill: rgba(245,244,242,.38); }
   .edge { fill: none; stroke: rgba(232,226,212,.78); stroke-width: 2.4; }
@@ -37,48 +50,56 @@
   .node.undug circle { stroke: rgba(245,244,242,.45); stroke-dasharray: 4 4; }
   .node.tip circle { fill: rgba(201,168,106,.16); stroke: #c9a86a; stroke-width: 2.4; }
   .node.selected circle { fill: #c9a86a; stroke: #ecd9ac; }
+  .node:focus-visible circle { stroke: #ecd9ac; stroke-width: 3.4; }
   .node text { font-family: var(--track); font-size: 13px; font-weight: 500; letter-spacing: -.02em; fill: var(--ink); }
   .node .sub { font-family: var(--jp); font-size: 10.5px; fill: rgba(245,244,242,.55); }
   .node.undug text { fill: rgba(245,244,242,.62); }
-  .panel { position: sticky; top: 84px; border: 1px solid var(--hair); background: rgba(255,255,255,.035); padding: 18px 20px; }
-  .panel .tag { display: inline-block; font-family: var(--jp); font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #ecd9ac; border: 1px solid rgba(201,168,106,.55); padding: 2px 9px; border-radius: 999px; }
-  .panel h3 { font-family: var(--track); font-size: 19px; font-weight: 700; letter-spacing: -.02em; margin-top: 10px; line-height: 1.35; }
-  .panel p { font-family: var(--jp); font-size: 12.5px; line-height: 1.9; color: var(--ink-2); margin-top: 8px; }
+  .panel { position: fixed; z-index: 11; top: 58px; right: 14px; width: min(320px, calc(100vw - 28px));
+    max-height: calc(100dvh - 130px); overflow-y: auto; border: 1px solid var(--hair);
+    background: rgba(18,18,22,.94); padding: 16px 18px 18px; font-family: var(--jp); }
+  .panel[hidden] { display: none; }
+  .panel .close { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 0; background: transparent;
+    color: var(--ink-2); font-size: 18px; line-height: 1; cursor: pointer; }
+  .panel .close:hover, .panel .close:focus-visible { color: #ecd9ac; outline: none; }
+  .panel .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #ecd9ac;
+    border: 1px solid rgba(201,168,106,.55); padding: 2px 9px; border-radius: 999px; margin-right: 28px; }
+  .panel h3 { font-family: var(--track); font-size: 19px; font-weight: 700; letter-spacing: -.02em; margin: 10px 0 0; line-height: 1.35; }
+  .panel p { font-size: 12.5px; line-height: 1.9; color: var(--ink-2); margin: 8px 0 0; }
   .panel .next { border-top: 1px solid var(--hair); margin-top: 14px; padding-top: 12px; }
-  .panel .next b { font-family: var(--jp); font-size: 11px; letter-spacing: .1em; color: var(--ink-3); }
-  .note { font-family: var(--jp); font-size: 11.5px; line-height: 1.9; color: var(--ink-3); margin-top: 16px; }
-  @media (max-width: 820px) {
-    .layout { grid-template-columns: 1fr; }
-    .panel { position: static; order: -1; }
-    h2.title { font-size: 27px; }
+  .panel .next b { font-size: 11px; letter-spacing: .1em; color: var(--ink-3); }
+  @media (max-width: 640px) {
+    .hud-top { padding: 10px 12px; gap: 10px; }
+    .hud-top h2 { font-size: 19px; }
+    .hud-top .kicker { display: none; }
+    .hud-top .hint { font-size: 10px; }
+    .legend { display: none; }
+    .panel { top: auto; right: 10px; left: 10px; bottom: 10px; width: auto; max-height: 44dvh; }
+    .controls { right: 10px; bottom: auto; top: 54px; }
   }
 </style>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <h1><a href="/">ojimpo music</a></h1>
-    <nav class="filters" aria-label="表示"><a class="chip" href="/themes" style="text-decoration:none">Themes</a><a class="chip" href="/catalog" style="text-decoration:none">Catalog</a><a class="chip" href="/map" style="text-decoration:none">Map</a></nav>
-  </div>
-</header>
-<main class="wrap">
-  <div class="kicker">実験的ページ・未掲載・試作</div>
-  <h2 class="title">Lineage</h2>
-  <p class="lead">週で区切るのではなく、掘った枝を残したまま地図を育てる試作。左から右へ時間が流れ、枝は分かれたり合流したりする。枝の先端（真鍮色の丸）を選ぶと、その枝が「明日の方向」になる。</p>
-  <div class="legend">
-    <span><span class="sw"></span>掘り済み</span>
-    <span><span class="sw undug"></span>未dig</span>
-    <span><span class="sw merge"></span>合流</span>
-    <span><span class="sw tip"></span>枝の先端（次に伸ばせる候補）</span>
-  </div>
-  <div class="layout">
-    <div class="scroll" aria-label="Lineage（横スクロールできます）">
-      <svg id="tree" viewBox="0 0 1500 1260" role="img" aria-label="digの系譜"></svg>
-    </div>
-    <aside class="panel" id="panel" aria-live="polite"></aside>
-  </div>
-  <p class="note">試作のため、節と線は手書きの初期値。再生履歴やカタログの実データとはまだ連携していない。節のメモは、2026-12-17までの会話で出た材料の範囲で書いている。</p>
+<main class="stage">
+  <svg id="tree" role="img" aria-label="digの系譜（ドラッグで移動、ホイールまたはピンチで拡大縮小）"><g id="viewport"></g></svg>
 </main>
+<div class="hud hud-top">
+  <a href="/">← ojimpo music</a>
+  <h2>Lineage</h2>
+  <span class="kicker">実験的ページ・未掲載・試作</span>
+  <span class="hint">ドラッグで移動／ホイール・ピンチで拡大</span>
+</div>
+<div class="hud legend" aria-hidden="true">
+  <span><span class="sw"></span>掘り済み</span>
+  <span><span class="sw undug"></span>未dig</span>
+  <span><span class="sw merge"></span>合流</span>
+  <span><span class="sw tip"></span>枝の先端（次に伸ばせる候補）</span>
+</div>
+<div class="hud controls" role="group" aria-label="表示倍率">
+  <button type="button" id="zoom-in" aria-label="拡大">＋</button>
+  <button type="button" id="zoom-out" aria-label="縮小">−</button>
+  <button type="button" id="zoom-reset" class="reset">全体表示</button>
+</div>
+<aside class="panel" id="panel" aria-live="polite" hidden></aside>
 <script>
 const branches = {
   indie:   { label: "海外インディー", sub: "今週のテーマ" },
@@ -139,8 +160,29 @@ const edges = [
   ["slowdive","ride","dug"],["alcest","ride","dug"],["alcest","holyfawn","dug"],
   ["pizzicato","cornelius","undug"],["cornelius","buffalo","undug"],["buffalo","cibomatto","undug"]
 ];
+let suppressClick = null; // ドラッグ直後のクリックだけを、位置と時刻で判定して無効化する
 const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
-const svg = document.getElementById("tree");
+
+// 縦型クラドグラム配置: 先端（現在）が上、根（古い起点）が下。時間は下から上へ。
+const POS = {
+  englishteacher:[122,260], shame:[258,260], tracy:[394,260],
+  mary:[122,520], fontaines:[258,520], baritalia:[122,780],
+  menitrust:[530,260], vanishing:[666,260], mildlife:[802,260],
+  stereolab:[666,520], neu:[666,780],
+  ymo1979:[1006,260], tjader:[938,520], ashby:[1074,520], lounge:[1006,780],
+  icecube:[1210,260], big:[1346,260], fugees:[1482,260],
+  evelyn:[1210,520], mtume:[1346,520], enya:[1482,520],
+  ride:[1618,260], holyfawn:[1754,260], slowdive:[1618,520], alcest:[1686,520],
+  cibomatto:[2026,260], buffalo:[1958,520], cornelius:[1890,780], pizzicato:[1822,1040]
+};
+for (const n of nodes) { const q = POS[n.id]; if (q) { n.x = q[0]; n.y = q[1]; } }
+const BANDS = [
+  ["indie", 54, 462, "#46586e"], ["motorik", 476, 870, "#6e5638"],
+  ["lounge", 884, 1142, "#4f6146"], ["hiphop", 1156, 1550, "#63465a"],
+  ["shoe", 1564, 1822, "#415863"], ["japan", 1836, 2094, "#6e4638"]
+];
+const svgRoot = document.getElementById("tree");
+const svg = document.getElementById("viewport");
 const NS = "http://www.w3.org/2000/svg";
 function el(tag, attrs, text) {
   const e = document.createElementNS(NS, tag);
@@ -148,24 +190,27 @@ function el(tag, attrs, text) {
   if (text) e.textContent = text;
   return e;
 }
-// 枝ラベル（左端）
-const laneY = { indie:60, motorik:300, lounge:478, hiphop:678, shoe:928, japan:1108 };
-for (const key in branches) {
-  svg.appendChild(el("text", {x:24, y:laneY[key], class:"lane"}, branches[key].label));
-  svg.appendChild(el("text", {x:24, y:laneY[key]+18, class:"lane-sub"}, branches[key].sub));
+// 上部のグループ帯（分類学の系統樹の大きな帯）
+for (const [key, x1, x2, color] of BANDS) {
+  const g = el("g", {class:"band"});
+  g.appendChild(el("rect", {x:x1, y:22, width:x2-x1, height:56, fill:color}));
+  g.appendChild(el("text", {x:(x1+x2)/2, y:47, "text-anchor":"middle"}, branches[key].label));
+  g.appendChild(el("text", {x:(x1+x2)/2, y:67, "text-anchor":"middle", class:"band-sub"}, branches[key].sub));
+  svg.appendChild(g);
 }
-// 時間の矢印
-svg.appendChild(el("text", {x:1400, y:34, class:"lane-sub", "text-anchor":"end"}, "時間 →"));
+// 時間の向き（下から上へ）
+svg.appendChild(el("text", {x:2120, y:660, class:"lane-sub", "text-anchor":"middle", transform:"rotate(-90 2120 660)"}, "時間 ↑（根が下、先端が上）"));
 // 線
 const edgeEls = [];
 for (const [a,b,type,label] of edges) {
   const A = byId[a], B = byId[b];
   const mx = (A.x + B.x) / 2;
-  const p = el("path", {d:`M ${A.x} ${A.y} C ${mx} ${A.y}, ${mx} ${B.y}, ${B.x} ${B.y}`, class:"edge " + type});
+  const my = (A.y + B.y) / 2;
+  const p = el("path", {d:`M ${A.x} ${A.y} V ${my} H ${B.x} V ${B.y}`, class:"edge " + type});
   p.dataset.branch = B.b; p.dataset.from = a; p.dataset.to = b;
   svg.appendChild(p); edgeEls.push(p);
   if (label) {
-    svg.appendChild(el("text", {x:mx, y:(A.y+B.y)/2 - 8, class:"merge-label", "text-anchor":"middle"}, "合流"));
+    svg.appendChild(el("text", {x:mx, y:my - 8, class:"merge-label", "text-anchor":"middle"}, "合流"));
     const t = el("title", {}, label); p.appendChild(t);
   }
 }
@@ -175,9 +220,17 @@ for (const n of nodes) {
   const g = el("g", {class:"node " + n.status, tabindex:"0", role:"button", "aria-label":n.name});
   g.dataset.id = n.id; g.dataset.branch = n.b;
   g.appendChild(el("circle", {cx:n.x, cy:n.y, r: n.status==="tip" ? 11 : 8}));
-  g.appendChild(el("text", {x:n.x+16, y:n.y+1}, n.name));
-  g.appendChild(el("text", {x:n.x+16, y:n.y+17, class:"sub"}, n.sub));
-  g.addEventListener("click", () => select(n));
+  if (n.y <= 260) { // 先端ラベルは縦書き（下から上へ読む）
+    g.appendChild(el("text", {x:n.x, y:n.y-18, "text-anchor":"end", transform:`rotate(-90 ${n.x} ${n.y-18})`}, n.name));
+  } else {
+    g.appendChild(el("text", {x:n.x+16, y:n.y+1}, n.name));
+    g.appendChild(el("text", {x:n.x+16, y:n.y+17, class:"sub"}, n.sub));
+  }
+  g.addEventListener("click", e => {
+    if (suppressClick && Date.now() - suppressClick.t < 350 &&
+        Math.hypot(e.clientX - suppressClick.x, e.clientY - suppressClick.y) < 24) return;
+    select(n);
+  });
   g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(n); } });
   svg.appendChild(g); nodeEls[n.id] = g;
 }
@@ -195,15 +248,130 @@ function select(n, initial) {
     const g = nodeEls[id];
     g.classList.toggle("dim", isTip && g.dataset.branch !== n.b && id !== n.id);
   }
+  panel.hidden = false;
   panel.innerHTML =
+    '<button type="button" class="close" aria-label="パネルを閉じる">×</button>' +
     '<span class="tag">' + branches[n.b].label + (n.status === "tip" ? "・枝の先端" : n.status === "undug" ? "・未dig" : "・掘り済み") + "</span>" +
     "<h3></h3><p class='note-text'></p>" +
     '<div class="next"><b>次に伸ばすなら</b><p class="next-text"></p></div>';
   panel.querySelector("h3").textContent = n.name;
   panel.querySelector(".note-text").textContent = n.note;
   panel.querySelector(".next-text").textContent = n.next;
+  panel.querySelector(".close").addEventListener("click", () => { panel.hidden = true; });
 }
+
+// ---- 全画面パン／ズーム ----
+const WORLD = { w: 2160, h: 1140 };
+const view = { x: 0, y: 0, k: 1 };
+function applyView() {
+  svg.setAttribute("transform", `translate(${view.x} ${view.y}) scale(${view.k})`);
+}
+function fitView() {
+  const r = svgRoot.getBoundingClientRect();
+  view.k = Math.min(r.width / WORLD.w, r.height / WORLD.h) * 0.98;
+  view.x = (r.width - WORLD.w * view.k) / 2;
+  view.y = (r.height - WORLD.h * view.k) / 2;
+  applyView();
+}
+function zoomAt(cx, cy, factor) {
+  const k2 = Math.min(4, Math.max(0.15, view.k * factor));
+  const f = k2 / view.k;
+  view.x = cx - (cx - view.x) * f;
+  view.y = cy - (cy - view.y) * f;
+  view.k = k2;
+  applyView();
+}
+function centerZoom(factor) {
+  const r = svgRoot.getBoundingClientRect();
+  zoomAt(r.width / 2, r.height / 2, factor);
+}
+document.getElementById("zoom-in").addEventListener("click", () => centerZoom(1.35));
+document.getElementById("zoom-out").addEventListener("click", () => centerZoom(1 / 1.35));
+document.getElementById("zoom-reset").addEventListener("click", fitView);
+svgRoot.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = svgRoot.getBoundingClientRect();
+  zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0016));
+}, { passive: false });
+svgRoot.addEventListener("dblclick", e => {
+  const r = svgRoot.getBoundingClientRect();
+  zoomAt(e.clientX - r.left, e.clientY - r.top, e.shiftKey ? 1 / 1.6 : 1.6);
+});
+// ポインタ: 1本=パン（移動量が小さい間はタップとして節クリックを通す）、2本=ピンチ
+const pointers = new Map();
+let dragStart = null, pinchStart = null, moved = false;
+svgRoot.addEventListener("pointerdown", e => {
+  // ここでキャプチャすると節のclickが奪われるので、ドラッグ確定後にキャプチャする
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  moved = false;
+  if (pointers.size === 1) {
+    dragStart = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+  } else if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    pinchStart = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, vx: view.x, vy: view.y, k: view.k };
+    dragStart = null;
+  }
+});
+svgRoot.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2 && pinchStart) {
+    const [a, b] = [...pointers.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const r = svgRoot.getBoundingClientRect();
+    // ピンチ開始時点の状態から、中心の移動＋距離比で再計算する
+    view.x = pinchStart.vx; view.y = pinchStart.vy; view.k = pinchStart.k;
+    view.x += mx - pinchStart.mx; view.y += my - pinchStart.my;
+    if (pinchStart.d > 0) zoomAt(mx - r.left, my - r.top, d / pinchStart.d);
+    moved = true;
+    try { svgRoot.setPointerCapture(e.pointerId); } catch (_) {}
+    svgRoot.classList.add("panning");
+  } else if (pointers.size === 1 && dragStart) {
+    const dx = e.clientX - dragStart.x, dy = e.clientY - dragStart.y;
+    if (Math.hypot(dx, dy) > 6) moved = true;
+    if (moved) {
+      try { svgRoot.setPointerCapture(e.pointerId); } catch (_) {}
+      view.x = dragStart.vx + dx; view.y = dragStart.vy + dy;
+      applyView();
+      svgRoot.classList.add("panning");
+    }
+  }
+});
+function endPointer(e) {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.delete(e.pointerId);
+  if (moved) suppressClick = { t: Date.now(), x: e.clientX, y: e.clientY };
+  if (pointers.size < 2) pinchStart = null;
+  if (pointers.size === 1) { // ピンチから1本に戻ったら、その位置からパン再開
+    const [a] = [...pointers.values()];
+    dragStart = { x: a.x, y: a.y, vx: view.x, vy: view.y };
+    moved = true;
+  }
+  if (pointers.size === 0) { dragStart = null; svgRoot.classList.remove("panning"); }
+}
+svgRoot.addEventListener("pointerup", endPointer);
+svgRoot.addEventListener("pointercancel", endPointer);
+// キーボード: + / - / 0（節のフォーカス中も含む。入力欄は無いページ）
+document.addEventListener("keydown", e => {
+  if (e.key === "+" || e.key === "=") centerZoom(1.35);
+  else if (e.key === "-") centerZoom(1 / 1.35);
+  else if (e.key === "0") fitView();
+  else if (e.key === "Escape") panel.hidden = true;
+});
+function initialView() {
+  const r = svgRoot.getBoundingClientRect();
+  if (r.width < r.height) {
+    view.k = (r.height / WORLD.h) * 0.98;
+    view.x = (r.width - WORLD.w * view.k) / 2;
+    view.y = (r.height - WORLD.h * view.k) / 2;
+    applyView();
+  } else fitView();
+}
+initialView();
+
 select(byId["mildlife"], true);
+panel.hidden = true; // 初期表示は地図を全画面で見せ、節を選んだらパネルを出す
 </script>
 </body>
 </html>
