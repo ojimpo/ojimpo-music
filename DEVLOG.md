@@ -528,3 +528,4 @@
 ## 2026-12-17 09:06 JST — 系統樹マップ試作の名前を Lineage に決定
 - 本人が名前を「Lineage」と決定。ページタイトル／見出しを Lineage にし、URLは https://music.ojimpo.com/lineage （lineage/index.html、nginxのrewrite追加なしで開ける形。/lineage は /lineage/ へリダイレクトされる）
 - 旧 tree.html は削除。メニューには追加しない、は変わらず
+- 追記：/lineage がディレクトリリダイレクトで http:// へ落ちたため、docker/ojimpo-music/nginx.conf（git外）に location = /lineage の rewrite を追加し、ojimpo-music コンテナを再起動した。バックアップは nginx.conf.bak-20261217-lineage
