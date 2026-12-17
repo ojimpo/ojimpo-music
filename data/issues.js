@@ -51,9 +51,9 @@ window.OJIMPO_ISSUES = [
   { title: "Jazz Carnival", artist: "Azymuth", album: "Light as a Feather", year: 1979, country: "Brazil", note: "サンバ・フュージョン", meta: "サンバ、1979年", url: "https://open.spotify.com/track/3qVGz2hYGmfoDCcrjMkJRJ", duration: 573, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797484734 },
   { title: "OH! TENGO SUERTE", artist: "Masayoshi Takanaka", album: "SEYCHELLES", year: 1976, country: "Japan", note: "南国のギター", meta: "ギター、1976年", url: "https://open.spotify.com/track/7E4qUlNYocWix5FKBdw5CN", duration: 253, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797485308 },
   { title: "アカサカ・ムーン", artist: "Kazumi Watanabe", album: "KYLYN", year: 1979, country: "Japan", note: "渡辺香津美と坂本龍一", meta: "香津美×坂本、1979年", url: "https://open.spotify.com/track/5779mign9u9escKMXLgL6w", duration: 273, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797485561 },
-  { title: "スーパー・ストラット", artist: "デオダート", album: "デオダート2 -ラプソディー・イン・ブルー-", year: 1973, country: "Brazil", note: "オーケストラ・ファンク", meta: "管弦ファンク、1973年", url: "https://open.spotify.com/track/5eMiimQqa2O8sWgZgFVAqj", duration: 540, plays: 0, playDays: 0, loved: false },
-  { title: "Rare Air", artist: "Mildlife", album: "Automatic", year: 2020, country: "Australia", note: "シンセのうねり", meta: "シンセ、2020年", url: "https://open.spotify.com/track/7sVN5FA6DWPMrPU6yoreKp", duration: 413, plays: 0, playDays: 0, loved: false },
-  { title: "Maria También", artist: "Khruangbin", album: "Con Todo El Mundo", year: 2018, country: "USA", note: "残響ギターの締め", meta: "残響ギター、2018年", url: "https://open.spotify.com/track/5EvSpCCDpZOJvFwr4ZWSk0", duration: 191, plays: 0, playDays: 0, loved: false }
+  { title: "スーパー・ストラット", artist: "デオダート", album: "デオダート2 -ラプソディー・イン・ブルー-", year: 1973, country: "Brazil", note: "オーケストラ・ファンク", meta: "管弦ファンク、1973年", url: "https://open.spotify.com/track/5eMiimQqa2O8sWgZgFVAqj", duration: 540, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797485834 },
+  { title: "Rare Air", artist: "Mildlife", album: "Automatic", year: 2020, country: "Australia", note: "シンセのうねり", meta: "シンセ、2020年", url: "https://open.spotify.com/track/7sVN5FA6DWPMrPU6yoreKp", duration: 413, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797486374 },
+  { title: "Maria También", artist: "Khruangbin", album: "Con Todo El Mundo", year: 2018, country: "USA", note: "残響ギターの締め", meta: "残響ギター、2018年", url: "https://open.spotify.com/track/5EvSpCCDpZOJvFwr4ZWSk0", duration: 191, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797486836 }
  ],
  more: {
   title: "整然とした伴奏の上で、誰かが一人で熱くなる",
