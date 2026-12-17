@@ -524,3 +524,7 @@
 - tree.html を1枚追加（https://music.ojimpo.com/tree.html）。既存ビュー（Themes/Catalog/Map）とヘッダーナビは無変更。nginxのrewriteは足さず、ファイル直アクセスにした
 - 中身は手書き初期値：海外インディー、Stereolab／モータリック、ラウンジ×フュージョン、ヒップホップ／サンプリング元、シューゲイズ、日本のアヴァンポップ／渋谷系の6枝。合流はMildlife（モータリック×ラウンジ×フュージョン）、サンプリング元（ラウンジ側とヒップホップ）、Portraits Of Tracy→Stereolabなど。枝の先端を選ぶと「明日の方向」として枝が強調され、脇にメモが出る
 - 実データ（再生履歴・カタログ）とは未連携。index.htmlの?v=は、既存ページの資産を変更していないため今回は上げていない
+
+## 2026-12-17 09:06 JST — 系統樹マップ試作の名前を Lineage に決定
+- 本人が名前を「Lineage」と決定。ページタイトル／見出しを Lineage にし、URLは https://music.ojimpo.com/lineage （lineage/index.html、nginxのrewrite追加なしで開ける形。/lineage は /lineage/ へリダイレクトされる）
+- 旧 tree.html は削除。メニューには追加しない、は変わらず
