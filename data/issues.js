@@ -29,6 +29,55 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ id: "2026-12-17-extra",
+ date: "2026-12-17",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-17-extra.png",
+ kind: "extra",
+ title: "整ったラウンジ、情的なソロ",
+ art: "assets/covers/art-2026-12-17-extra.png",
+ jacket: "assets/covers/jacket-2026-12-17-extra.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-17-extra-wide.jpg",
+  tall: "assets/bg/bg-2026-12-17-extra-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/1v6gDI253sqIsufELRlpwD",
+ lead: "整ったラウンジの質感の上で、ギターやシンセやハープのソロが情的にうねる10曲。1979年のYMOと渡辺香津美を軸に、午後の仕事に流れるラウンジ×フュージョン特集。",
+ tracks: [
+  { title: "Soul Sauce", artist: "Cal Tjader", album: "Soul Sauce", year: 1964, country: "USA", note: "ヴィブラフォンのラテン", meta: "ヴィブラフォン、1964年", url: "https://open.spotify.com/track/7rs02j1JLO1fZgOPrkuy0D", duration: 147, plays: 0, playDays: 0, loved: false },
+  { title: "Soul Vibrations", artist: "Dorothy Ashby", album: "Afro-Harping", year: 1968, country: "USA", note: "ハープとファンク", meta: "ハープ、1968年", url: "https://open.spotify.com/track/2EYLIdBeJZrQqFA0xkzQnu", duration: 200, plays: 0, playDays: 0, loved: false },
+  { title: "コズミック・サーフィン", artist: "YELLOW MAGIC ORCHESTRA", album: "イエロー・マジック・オーケストラ（US版）", year: 1979, country: "Japan", note: "エキゾチカとシンセ", meta: "エキゾチカ、1979年", url: "https://open.spotify.com/track/4ngCkr56fx3yPCTt99rtQD", duration: 267, plays: 0, playDays: 0, loved: false },
+  { title: "Estrelar", artist: "Marcos Valle", album: "Marcos Valle", year: 1983, country: "Brazil", note: "ブギーの歌もの", meta: "ブギー、1983年", url: "https://open.spotify.com/track/2koS4fD3kzizdnzWzyrxyT", duration: 313, plays: 0, playDays: 0, loved: false },
+  { title: "Jazz Carnival", artist: "Azymuth", album: "Light as a Feather", year: 1979, country: "Brazil", note: "サンバ・フュージョン", meta: "サンバ、1979年", url: "https://open.spotify.com/track/3qVGz2hYGmfoDCcrjMkJRJ", duration: 573, plays: 0, playDays: 0, loved: false },
+  { title: "OH! TENGO SUERTE", artist: "Masayoshi Takanaka", album: "SEYCHELLES", year: 1976, country: "Japan", note: "南国のギター", meta: "ギター、1976年", url: "https://open.spotify.com/track/7E4qUlNYocWix5FKBdw5CN", duration: 253, plays: 0, playDays: 0, loved: false },
+  { title: "アカサカ・ムーン", artist: "Kazumi Watanabe", album: "KYLYN", year: 1979, country: "Japan", note: "渡辺香津美と坂本龍一", meta: "香津美×坂本、1979年", url: "https://open.spotify.com/track/5779mign9u9escKMXLgL6w", duration: 273, plays: 0, playDays: 0, loved: false },
+  { title: "スーパー・ストラット", artist: "デオダート", album: "デオダート2 -ラプソディー・イン・ブルー-", year: 1973, country: "Brazil", note: "オーケストラ・ファンク", meta: "管弦ファンク、1973年", url: "https://open.spotify.com/track/5eMiimQqa2O8sWgZgFVAqj", duration: 540, plays: 0, playDays: 0, loved: false },
+  { title: "Rare Air", artist: "Mildlife", album: "Automatic", year: 2020, country: "Australia", note: "シンセのうねり", meta: "シンセ、2020年", url: "https://open.spotify.com/track/7sVN5FA6DWPMrPU6yoreKp", duration: 413, plays: 0, playDays: 0, loved: false },
+  { title: "Maria También", artist: "Khruangbin", album: "Con Todo El Mundo", year: 2018, country: "USA", note: "残響ギターの締め", meta: "残響ギター、2018年", url: "https://open.spotify.com/track/5EvSpCCDpZOJvFwr4ZWSk0", duration: 191, plays: 0, playDays: 0, loved: false }
+ ],
+ more: {
+  title: "整然とした伴奏の上で、誰かが一人で熱くなる",
+  intro: "1979年のYMOのツアーみたいなやつ、という言葉から組んだ番外編。整ったラウンジやエキゾチカの質感が土台にあって、その上でギターやシンセ、ハープのソロが情的にうねる。歌ものは最小限で、午後の仕事に流しても集中を邪魔しにくいのに、耳を寄せると誰かが一人で熱くなっている。1964年から2020年まで、その型の10曲を並べた。",
+  body: [
+   "## 入口はヴィブラフォンとハープから",
+   "{0}は1964年のカル・ジェイダーの代表曲で、ディジー・ガレスピーの「Guachi Guaro」を下敷きにしたラテン・ジャズ。ヴィブラフォンの金属的な響きが、整ったリズムの上を軽やかに滑っていく。2分半で終わる短さも含めて、ラウンジの入口としてこれ以上ないくらい潔い。",
+   "ドロシー・アシュビーの{1}は1968年の『Afro-Harping』から。クラシックの楽器であるハープを、ファンクのグルーヴの中に置いた人で、指で弾かれる弦の粒立ちが、太いベースとドラムの上を転がっていく。優雅なはずの楽器が、ここでは一番ファンキーなソロを取っている。",
+   "## 1979年の東京、エキゾチカとシンセ",
+   "{2}はYMOのデビュー作から、1979年のUS版の録音。細野晴臣のエキゾチカ趣味とシンセサイザーが出会った曲で、南国のラウンジの意匠を、機械の正確さで再演している。整っているのに少し変、というこの号の型の原点がここにある。",
+   "歌ものは一曲だけ、マルコス・ヴァーリの{3}、1983年。ブラジルのボサノヴァ世代がブギーとフュージョンに寄った時期の曲で、跳ねるベースとシンセの上で、ポルトガル語の歌が軽やかに踊る。言葉の意味が分からなくても、声そのものが楽器として気持ちいい。",
+   "## 中盤は長尺のサンバ・フュージョン",
+   "アジムスの{4}は1979年の『Light as a Feather』から、9分半の長尺。リオのトリオがロサンゼルスで録音したサンバ・フュージョンで、ジョゼ・ロベルト・ベルトラミのキーボードが、サンバのリズムの上を長くうねっていく。仕事中に流すと、気づいたら曲の真ん中にいるタイプの没入感がある。",
+   "高中正義の{5}は1976年のソロ・デビュー作『SEYCHELLES』から。南国の海を思わせる整った伴奏の上で、ギターが歌うように鳴る。日本のフュージョンが、ラウンジの意匠とギター・ヒーローの情熱を同居させていた時期の記録で、音の明るさが午後の光に合う。",
+   "## この号の核、1979年の渡辺香津美と坂本龍一",
+   "{6}は1979年の『KYLYN』から。渡辺香津美のギターと坂本龍一の鍵盤が双頭リーダーで、矢野顕子や高橋幸宏も参加した、日本のフュージョン史の転換点とされるアルバムの一曲。整ったアンサンブルの上で、香津美のギターが一番情的に泣くのがここで、この号の核に置いた。",
+   "デオダートの{7}は1973年、ブラジル出身の編曲家エウミール・デオダートが、オーケストラとファンクのリズム隊を合体させた9分。管弦の厚みが整然と並ぶ中を、エレピとギターが前に出てくる。ラウンジの優雅さとファンクの熱が、同じ曲の中で喧嘩せずに同居している。",
+   "## 現代の継承者で締める",
+   "メルボルンのMildlifeの{8}は2020年の『Automatic』から。「The Magnificent Moon」で気に入られたシンセの音色が、ここでは7分弱のうねりとして続いていく。1970年代のフュージョンの意匠を、現代のインディーの手つきで再演した音で、古さではなく質感として残っている。",
+   "締めはヒューストンのKhruangbinの{9}、2018年。残響の深いギターが、タイのファンクや中東の旋律の記憶を引いて、ゆっくりと歌う。整ったリズムの上でギターだけが遠くまで響く形は、この号の型そのもので、午後の仕事の終わりに向けて静かに閉じていく。"
+  ]
+ }
+},
+{
  date: "2026-12-17",
  bgSharp: true,
  ornament: "assets/art/motif-2026-12-17.png",
