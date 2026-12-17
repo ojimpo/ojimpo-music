@@ -43,8 +43,8 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/4MG2uwLbtMuWEt7414XgKL",
  lead: "海外を好きなものを足がかりに掘った一週間。UKインディーとシューゲイズ、反復の上で浮く歌を、10曲で閉じる金曜クローズ便。",
  tracks: [
-  { title: "Ankle Injuries", artist: "Fujiya & Miyagi", album: "Transparent Things", year: 2006, country: "UK", note: "モータリックな囁き", meta: "反復と囁き、2006年", url: "https://open.spotify.com/track/4FnRRY3oEAor3gMEvsuBrp", duration: 305, plays: 0, playDays: 0, loved: false },
-  { title: "Sight of You", artist: "Pale Saints", album: "The Comforts of Madness", year: 1990, country: "UK", note: "4ADのドリームポップ", meta: "4AD、1990年", url: "https://open.spotify.com/track/7fectUUMiPjZijOJIJaN3S", duration: 338, plays: 0, playDays: 0, loved: false },
+  { title: "Ankle Injuries", artist: "Fujiya & Miyagi", album: "Transparent Things", year: 2006, country: "UK", note: "モータリックな囁き", meta: "反復と囁き、2006年", url: "https://open.spotify.com/track/4FnRRY3oEAor3gMEvsuBrp", duration: 305, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797546374 },
+  { title: "Sight of You", artist: "Pale Saints", album: "The Comforts of Madness", year: 1990, country: "UK", note: "4ADのドリームポップ", meta: "4AD、1990年", url: "https://open.spotify.com/track/7fectUUMiPjZijOJIJaN3S", duration: 338, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797546813 },
   { title: "Pearl", artist: "Chapterhouse", album: "Whirlpool", year: 1991, country: "UK", note: "シューゲイズの疾走", meta: "疾走する残響", url: "https://open.spotify.com/track/7gVcaSCDGYVuOALeSlvjHJ", duration: 304, plays: 0, playDays: 0, loved: false },
   { title: "This Must Be the Place (Naive Melody)", artist: "Talking Heads", album: "Speaking in Tongues", year: 1983, country: "USA", note: "Tom Tom Clubの母体", meta: "母体の歌、1983年", url: "https://open.spotify.com/track/5FAN3M34V4lID5m39SIYDZ", duration: 295, plays: 0, playDays: 0, loved: false },
   { title: "Sugar Water", artist: "Cibo Matto", album: "Viva! La Woman", year: 1996, country: "Japan", note: "ニューヨークのアヴァンポップ", meta: "東京×NY、1996年", url: "https://open.spotify.com/track/2mQnPuVeoJXwS8p9J4JUIb", duration: 270, plays: 0, playDays: 0, loved: false },
