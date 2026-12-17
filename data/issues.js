@@ -29,6 +29,53 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ id: "2026-12-18-extra",
+ date: "2026-12-18",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-18-extra.png",
+ kind: "extra",
+ title: "反復の蛍光、午前の仕事",
+ art: "assets/covers/art-2026-12-18-extra.png",
+ jacket: "assets/covers/jacket-2026-12-18-extra.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-18-extra-wide.jpg",
+  tall: "assets/bg/bg-2026-12-18-extra-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/2PiYbDOjbFU5JBLG2VMtgp",
+ lead: "公式の代表曲集ではなく、反復の上で歌が浮く質感とホーン、シンセの音色に寄せたStereolab単独12曲。1995年から2025年まで、仕事中に小音量でも残る54分。",
+ tracks: [
+  { title: "Fluorescences", artist: "Stereolab", album: "Oscillons From The Anti-Sun", year: 1996, country: "UK", note: "蛍光色の反復", meta: "蛍光の反復、1996年", url: "https://open.spotify.com/track/4Zulz8294593pYbNEcqShW", duration: 203, plays: 0, playDays: 0, loved: false },
+  { title: "The Noise Of Carpet", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "短く跳ねるギター", meta: "カーペットのノイズ", url: "https://open.spotify.com/track/0e6mmWkezsU1oXBtmKhZUu", duration: 185, plays: 0, playDays: 0, loved: false },
+  { title: "Brakhage", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "ホーンとループ", meta: "ホーンと反復、1997年", url: "https://open.spotify.com/track/7FEbd1KOgIhaZyqmLMBJSV", duration: 331, plays: 0, playDays: 0, loved: false },
+  { title: "Percolator", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "沸くような律動", meta: "パーコレーターの律動", url: "https://open.spotify.com/track/2jb4UXfvv5wtPGvNcG5o6L", duration: 255, plays: 0, playDays: 0, loved: false },
+  { title: "French Disko", artist: "Stereolab", album: "Refried Ectoplasm [Switched On Volume 2]", year: 1995, country: "UK", note: "緊張感のある反復", meta: "緊張感の定番、1995年", url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW", duration: 216, plays: 0, playDays: 0, loved: true },
+  { title: "Come And Play In The Milky Night", artist: "Stereolab", album: "Cobra And Phases Group Play Voltage In The Milky Night", year: 1999, country: "UK", note: "夜の浮遊感", meta: "ミルキー・ナイト", url: "https://open.spotify.com/track/1UuYnDfAji9CYbwPEYIswL", duration: 279, plays: 0, playDays: 0, loved: false },
+  { title: "Baby Lulu", artist: "Stereolab", album: "Sound-Dust", year: 2001, country: "UK", note: "甘く揺れる歌", meta: "甘い浮遊、2001年", url: "https://open.spotify.com/track/0XvTBL737qtxG5HJR7ApHr", duration: 314, plays: 0, playDays: 0, loved: false },
+  { title: "Vonal Declosion", artist: "Stereolab", album: "Margerine Eclipse", year: 2004, country: "UK", note: "跳ねるシンセ", meta: "2004年の跳ねる歌", url: "https://open.spotify.com/track/2RnqVWuk4Hf46qcO4UZmGi", duration: 212, plays: 0, playDays: 0, loved: false },
+  { title: "Aerial Troubles", artist: "Stereolab", album: "Instant Holograms On Metal Film", year: 2025, country: "UK", note: "2025年の新作", meta: "2025年の新作から", url: "https://open.spotify.com/track/4Qnub0myMdKdCdymx5cS3d", duration: 201, plays: 0, playDays: 0, loved: false },
+  { title: "Miss Modular", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "ホーンの世界観", meta: "ホーンの世界観", url: "https://open.spotify.com/track/3VDsr2U5zGlr97uQtN6mDq", duration: 269, plays: 0, playDays: 0, loved: true },
+  { title: "Margerine Melodie", artist: "Stereolab", album: "Margerine Eclipse", year: 2004, country: "UK", note: "長くうねる旋律", meta: "マーガリンの旋律", url: "https://open.spotify.com/track/23a9dpI8iU3AyvRo5oLEcO", duration: 378, plays: 0, playDays: 0, loved: false },
+  { title: "Lo Boob Oscillator", artist: "Stereolab", album: "Refried Ectoplasm [Switched On Volume 2]", year: 1995, country: "UK", note: "モータリックな締め", meta: "オシレーターの締め", url: "https://open.spotify.com/track/5uriUCTByK25sTt1zp2UeK", duration: 397, plays: 0, playDays: 0, loved: false }
+ ],
+ more: {
+  title: "代表曲ではなく、耳に残った質感から組む",
+  intro: "Spotifyの公式プレイリストではなく、今週の反応から組んだStereolab単独の番外編。火曜の「French Disko」の緊張感、木曜の「Ping Pong」「Miss Modular」の保存、そして「モータリックを知れたのも良かった」という言葉が入口になっている。初期の荒いノイズ寄りは避け、反復の上で歌が浮くこと、ホーンの世界観、シンセの音色、甘いメロディが残る曲を、1995年から2025年の新作まで12曲54分に並べた。仕事中に音量を絞っても、律動と質感だけは手元に残るはず。",
+  body: [
+   "## 入口は蛍光色の反復から",
+   "{0}は1996年のEPで知られる曲で、明るいシンセの反復の上を、ラエティシア・サディエとメアリー・ハンセンの声が軽く重なっていく。Stereolabの入口として、ノイズではなく蛍光色のポップから入るのがこの号の狙いで、仕事の始まりに置いても耳を引っ張りすぎない。続く{1}は1996年の『Emperor Tomato Ketchup』から、短く跳ねるギターと歌の掛け合いが、反復に少しだけ荒い手触りを戻す。",
+   "{2}は1997年の『Dots And Loops』の冒頭曲。ホーンの短いフレーズとループするリズムが少しずつ層を増やしていき、「Miss Modular」で気に入られたホーンの世界観が、ここではもっと開けた形で鳴る。タイトルは実験映画作家スタン・ブラッケージへの参照で、音の断片を貼り合わせる感覚も含めてStereolabらしい一曲。{3}は同じく『Emperor Tomato Ketchup』から、沸騰するようなシンセとベースの律動が、題名どおりパーコレーターみたいに泡立っていく。",
+   "## 既知のアンカーは二つだけ",
+   "この号で既知のアンカーは{4}と後半の「Miss Modular」の二つだけ。{4}は火曜に「緊張感があっていい」と残った曲で、止まらないビートとフランス語の歌の切迫感が、仕事中の集中を少しだけ前に押す。代表曲だから入れたのではなく、今週の耳の足がかりとして置いた。",
+   "中盤は浮遊の側へ寄せる。{5}は1999年の『Cobra And Phases Group Play Voltage In The Milky Night』から、夜のミルキーな質感の中で歌と管楽器がゆっくり回る。{6}は2001年の『Sound-Dust』からで、甘いメロディと揺れるアンサンブルが、反復の上でも歌の芯が消えないStereolabの強さを見せる。音量を絞ると細部は引くけれど、揺れそのものは残るタイプの曲。",
+   "## 2004年から2025年へ、温故知新の線",
+   "{7}は2004年の『Margerine Eclipse』から。跳ねるシンセと明るい歌が、1990年代の反復を2000年代のポップへ運んだ形で、古さではなく質感として残っている。そこから一気に{8}、2025年の新作『Instant Holograms On Metal Film』へ跳ぶ。三十年近く経っても、反復と浮く歌とシンセの色合いは同じ手つきで、温故知新という言葉がそのまま当てはまる並びにした。",
+   "後半のアンカー{9}は木曜に保存された曲で、「このホーンの感じ世界観があって好き」という反応の中心。ここで一度、知っている景色に戻ってから、{10}の長くうねる旋律へ入る。2004年の曲だが、後半の長尺として仕事の流れに沈むにはちょうどいい長さで、メロディが反復の中で少しずつ姿を変えていく。",
+   "## 締めはオシレーターの脈で",
+   "最後は{11}、1995年のシングルで知られる6分半。モータリックな脈が止まらずに回り続け、歌とシンセがその上を漂う。木曜に知ったモータリックという言葉の、Stereolab側の答えみたいな締めで、54分の仕事の区切りまで律動だけが残る。公式の代表曲集とは違う並びだけど、今週の耳から組むならこの順番が一番近い。"
+  ]
+ }
+},
+{
  date: "2026-12-18",
  bgSharp: true,
  ornament: "assets/art/motif-2026-12-18.png",
