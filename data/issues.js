@@ -456,7 +456,7 @@ window.OJIMPO_ISSUES = [
    meta: "ビートの系譜の核",
    url: "https://open.spotify.com/track/4NBzFOhtVta7Dk3mWa7jL2",
    duration: 334,
-   plays: 1, playDays: 1, loved: true, lastPlayAt: 1797287398
+   plays: 2, playDays: 2, loved: true, lastPlayAt: 1797491774
   },
   {
    title: "Up The Junction",
@@ -492,7 +492,7 @@ window.OJIMPO_ISSUES = [
    meta: "LAで世界が変わった",
    url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW",
    duration: 216,
-   plays: 2, playDays: 2, loved: true, lastPlayAt: 1797463035
+   plays: 3, playDays: 2, loved: true, lastPlayAt: 1797491558
   },
   {
    title: "Bad Habit",
@@ -742,7 +742,7 @@ duration: 224, title: "seasons", artist: "kurayamisaka", year: 2022, country: "J
 { url: "https://open.spotify.com/track/4m7P0cmkECx4ClKV0VIAX4",
 duration: 198, title: "Synergy", artist: "Satoko Shibata", year: 2024, country: "Japan", album: "Your Favorite Things", meta: "2024年作、歩く速さ", plays: 1, playDays: 1, loved: false, lastPlayAt: 1796947432},
 { url: "https://open.spotify.com/track/59hVbgr8rfYkDbHfr8RcGI",
-duration: 152, title: "IRIS OUT", artist: "Kenshi Yonezu", year: 2025, country: "Japan", album: "IRIS OUT", note: "2025年のシングル", meta: "2025年のシングル", plays: 1, playDays: 1, loved: false, lastPlayAt: 1796947630},
+duration: 152, title: "IRIS OUT", artist: "Kenshi Yonezu", year: 2025, country: "Japan", album: "IRIS OUT", note: "2025年のシングル", meta: "2025年のシングル", plays: 3, playDays: 2, loved: false, lastPlayAt: 1797491407},
 { url: "https://open.spotify.com/track/27udJcfu06TvbbOpgfxIlw",
 duration: 245, title: "金木犀の夜", artist: "Kinokoteikoku", year: 2018, country: "Japan", album: "タイム・ラプス", meta: "『タイム・ラプス』収録", plays: 2, playDays: 2, loved: true, lastPlayAt: 1797031499},
 { url: "https://open.spotify.com/track/64Ce9XO5NHzgPiKZ71j9Rl",
@@ -915,7 +915,7 @@ tracks: [
 { url: "https://open.spotify.com/track/2NiM0Zoxu0knDbJOARicU1",
 duration: 264, title: "tryna", artist: "Laura day romance", year: null, country: "Japan", note: "「車輪」の参考音源", meta: "「車輪」の参考音源", plays: 39, playDays: 9, loved: true, lastPlayAt: 1797458556},
 { url: "https://open.spotify.com/track/59hVbgr8rfYkDbHfr8RcGI",
-duration: 152, title: "IRIS OUT", artist: "米津玄師", year: 2025, country: "Japan", note: "「春が灯り」の参考音源", meta: "「春が灯り」の参考音源", plays: 2, playDays: 2, loved: false, lastPlayAt: 1796947630},
+duration: 152, title: "IRIS OUT", artist: "米津玄師", year: 2025, country: "Japan", note: "「春が灯り」の参考音源", meta: "「春が灯り」の参考音源", plays: 4, playDays: 3, loved: false, lastPlayAt: 1797491407},
 { url: "https://open.spotify.com/track/43EeCJAnw8N3iDOlWdqAa3",
 duration: 263, title: "鬼ヶ島", artist: "Bialystocks", year: 2026, country: "Japan", album: "Savanna", meta: "2026年作、『Savanna』", plays: 3, playDays: 3, loved: false, lastPlayAt: 1797029678},
 { url: "https://open.spotify.com/track/4cZmqx53yxuKUeCO6QADtD",
