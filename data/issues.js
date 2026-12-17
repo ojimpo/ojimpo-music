@@ -43,16 +43,16 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/4MG2uwLbtMuWEt7414XgKL",
  lead: "海外を好きなものを足がかりに掘った一週間。UKインディーとシューゲイズ、反復の上で浮く歌を、10曲で閉じる金曜クローズ便。",
  tracks: [
-  { title: "Ankle Injuries", artist: "Fujiya & Miyagi", album: "Transparent Things", year: 2006, country: "UK", note: "モータリックな囁き", meta: "反復と囁き、2006年", url: "https://open.spotify.com/track/4FnRRY3oEAor3gMEvsuBrp", duration: 305 },
-  { title: "Sight of You", artist: "Pale Saints", album: "The Comforts of Madness", year: 1990, country: "UK", note: "4ADのドリームポップ", meta: "4AD、1990年", url: "https://open.spotify.com/track/7fectUUMiPjZijOJIJaN3S", duration: 338 },
-  { title: "Pearl", artist: "Chapterhouse", album: "Whirlpool", year: 1991, country: "UK", note: "シューゲイズの疾走", meta: "疾走する残響", url: "https://open.spotify.com/track/7gVcaSCDGYVuOALeSlvjHJ", duration: 304 },
-  { title: "This Must Be the Place (Naive Melody)", artist: "Talking Heads", album: "Speaking in Tongues", year: 1983, country: "USA", note: "Tom Tom Clubの母体", meta: "母体の歌、1983年", url: "https://open.spotify.com/track/5FAN3M34V4lID5m39SIYDZ", duration: 295 },
-  { title: "Sugar Water", artist: "Cibo Matto", album: "Viva! La Woman", year: 1996, country: "Japan", note: "ニューヨークのアヴァンポップ", meta: "東京×NY、1996年", url: "https://open.spotify.com/track/2mQnPuVeoJXwS8p9J4JUIb", duration: 270 },
-  { title: "Checking In, Checking Out", artist: "The High Llamas", album: "Gideon Gaye", year: 1994, country: "UK", note: "Stereolabの隣人", meta: "ラウンジの隣人", url: "https://open.spotify.com/track/1Gx4ZWQOA11lekHxOy9vcF", duration: 346 },
-  { title: "Medicine", artist: "Momma", album: "Household Name", year: 2022, country: "USA", note: "Blondshellの近傍", meta: "ギター、2022年", url: "https://open.spotify.com/track/3SI5APT0Vc1jMwhUL25qdL", duration: 254 },
-  { title: "Is There Something in the Movies?", artist: "Samia", album: "The Baby", year: 2020, country: "USA", note: "映画への問い", meta: "歌の芯、2020年", url: "https://open.spotify.com/track/1n96oXchJtgq5FGyvVLrvE", duration: 210 },
-  { title: "Locket", artist: "Crumb", album: "Locket", year: 2017, country: "USA", note: "浮遊するグルーヴ", meta: "浮遊、2017年", url: "https://open.spotify.com/track/2vfPsGhqMbqmhjMGQ52dYf", duration: 318 },
-  { title: "Cybele's Reverie", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "ホーンと反復の締め", meta: "締めのホーン", url: "https://open.spotify.com/track/34Z7cKjpyRP9DToijk5S6K", duration: 283 }
+  { title: "Ankle Injuries", artist: "Fujiya & Miyagi", album: "Transparent Things", year: 2006, country: "UK", note: "モータリックな囁き", meta: "反復と囁き、2006年", url: "https://open.spotify.com/track/4FnRRY3oEAor3gMEvsuBrp", duration: 305, plays: 0, playDays: 0, loved: false },
+  { title: "Sight of You", artist: "Pale Saints", album: "The Comforts of Madness", year: 1990, country: "UK", note: "4ADのドリームポップ", meta: "4AD、1990年", url: "https://open.spotify.com/track/7fectUUMiPjZijOJIJaN3S", duration: 338, plays: 0, playDays: 0, loved: false },
+  { title: "Pearl", artist: "Chapterhouse", album: "Whirlpool", year: 1991, country: "UK", note: "シューゲイズの疾走", meta: "疾走する残響", url: "https://open.spotify.com/track/7gVcaSCDGYVuOALeSlvjHJ", duration: 304, plays: 0, playDays: 0, loved: false },
+  { title: "This Must Be the Place (Naive Melody)", artist: "Talking Heads", album: "Speaking in Tongues", year: 1983, country: "USA", note: "Tom Tom Clubの母体", meta: "母体の歌、1983年", url: "https://open.spotify.com/track/5FAN3M34V4lID5m39SIYDZ", duration: 295, plays: 0, playDays: 0, loved: false },
+  { title: "Sugar Water", artist: "Cibo Matto", album: "Viva! La Woman", year: 1996, country: "Japan", note: "ニューヨークのアヴァンポップ", meta: "東京×NY、1996年", url: "https://open.spotify.com/track/2mQnPuVeoJXwS8p9J4JUIb", duration: 270, plays: 0, playDays: 0, loved: false },
+  { title: "Checking In, Checking Out", artist: "The High Llamas", album: "Gideon Gaye", year: 1994, country: "UK", note: "Stereolabの隣人", meta: "ラウンジの隣人", url: "https://open.spotify.com/track/1Gx4ZWQOA11lekHxOy9vcF", duration: 346, plays: 0, playDays: 0, loved: false },
+  { title: "Medicine", artist: "Momma", album: "Household Name", year: 2022, country: "USA", note: "Blondshellの近傍", meta: "ギター、2022年", url: "https://open.spotify.com/track/3SI5APT0Vc1jMwhUL25qdL", duration: 254, plays: 0, playDays: 0, loved: false },
+  { title: "Is There Something in the Movies?", artist: "Samia", album: "The Baby", year: 2020, country: "USA", note: "映画への問い", meta: "歌の芯、2020年", url: "https://open.spotify.com/track/1n96oXchJtgq5FGyvVLrvE", duration: 210, plays: 0, playDays: 0, loved: false },
+  { title: "Locket", artist: "Crumb", album: "Locket", year: 2017, country: "USA", note: "浮遊するグルーヴ", meta: "浮遊、2017年", url: "https://open.spotify.com/track/2vfPsGhqMbqmhjMGQ52dYf", duration: 318, plays: 0, playDays: 0, loved: false },
+  { title: "Cybele's Reverie", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "ホーンと反復の締め", meta: "締めのホーン", url: "https://open.spotify.com/track/34Z7cKjpyRP9DToijk5S6K", duration: 283, plays: 0, playDays: 0, loved: false }
  ],
  more: {
   title: "知らない曲の向こうに、知っている耳があった",
