@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系統樹マップ（試作） — ojimpo music</title>
+<link rel="icon" type="image/svg+xml" href="/assets/icon/wave-ring.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { background: var(--base); }
+  header .bar a { color: var(--ink); text-decoration: none; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 18px 64px; }
+  .kicker { font-family: var(--jp); font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #c9a86a; }
+  h2.title { font-family: var(--serif); font-weight: 900; font-size: 34px; letter-spacing: .02em; margin-top: 6px; transform: scaleX(.94); transform-origin: left; }
+  .lead { font-family: var(--jp); font-size: 13px; line-height: 1.95; color: var(--ink-2); max-width: 44em; margin-top: 10px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-family: var(--jp); font-size: 11.5px; color: var(--ink-2); }
+  .legend .sw { display: inline-block; width: 26px; border-top: 3px solid #e8e2d4; vertical-align: middle; margin-right: 7px; }
+  .legend .sw.undug { border-top: 2px dashed rgba(245,244,242,.45); }
+  .legend .sw.merge { border-top: 2px dotted #c9a86a; }
+  .legend .sw.tip { width: 11px; height: 11px; border: 2px solid #c9a86a; border-radius: 50%; background: transparent; }
+  .layout { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 18px; margin-top: 18px; align-items: start; }
+  .scroll { overflow-x: auto; border: 1px solid var(--hair); background: rgba(255,255,255,.025); -webkit-overflow-scrolling: touch; }
+  .scroll svg { display: block; min-width: 1080px; width: 100%; height: auto; }
+  .lane { font-family: var(--jp); font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: rgba(245,244,242,.62); }
+  .lane-sub { font-family: var(--jp); font-size: 10.5px; fill: rgba(245,244,242,.38); }
+  .edge { fill: none; stroke: rgba(232,226,212,.78); stroke-width: 2.4; }
+  .edge.undug { stroke: rgba(245,244,242,.34); stroke-width: 1.8; stroke-dasharray: 6 6; }
+  .edge.merge { stroke: #c9a86a; stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+  .edge.dim, .node.dim { opacity: .22; }
+  .edge.hot { stroke: #ecd9ac; stroke-width: 3.6; }
+  .merge-label { font-family: var(--jp); font-size: 10.5px; font-weight: 700; fill: #c9a86a; }
+  .node { cursor: pointer; outline: none; }
+  .node circle { fill: #17171c; stroke: #e8e2d4; stroke-width: 2; }
+  .node.undug circle { stroke: rgba(245,244,242,.45); stroke-dasharray: 4 4; }
+  .node.tip circle { fill: rgba(201,168,106,.16); stroke: #c9a86a; stroke-width: 2.4; }
+  .node.selected circle { fill: #c9a86a; stroke: #ecd9ac; }
+  .node text { font-family: var(--track); font-size: 13px; font-weight: 500; letter-spacing: -.02em; fill: var(--ink); }
+  .node .sub { font-family: var(--jp); font-size: 10.5px; fill: rgba(245,244,242,.55); }
+  .node.undug text { fill: rgba(245,244,242,.62); }
+  .panel { position: sticky; top: 84px; border: 1px solid var(--hair); background: rgba(255,255,255,.035); padding: 18px 20px; }
+  .panel .tag { display: inline-block; font-family: var(--jp); font-size: 10px; font-weight: 700; letter-spacing: .1em; color: #ecd9ac; border: 1px solid rgba(201,168,106,.55); padding: 2px 9px; border-radius: 999px; }
+  .panel h3 { font-family: var(--track); font-size: 19px; font-weight: 700; letter-spacing: -.02em; margin-top: 10px; line-height: 1.35; }
+  .panel p { font-family: var(--jp); font-size: 12.5px; line-height: 1.9; color: var(--ink-2); margin-top: 8px; }
+  .panel .next { border-top: 1px solid var(--hair); margin-top: 14px; padding-top: 12px; }
+  .panel .next b { font-family: var(--jp); font-size: 11px; letter-spacing: .1em; color: var(--ink-3); }
+  .note { font-family: var(--jp); font-size: 11.5px; line-height: 1.9; color: var(--ink-3); margin-top: 16px; }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; }
+    .panel { position: static; order: -1; }
+    h2.title { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1><a href="/">ojimpo music</a></h1>
+    <nav class="filters" aria-label="表示"><a class="chip" href="/themes" style="text-decoration:none">Themes</a><a class="chip" href="/catalog" style="text-decoration:none">Catalog</a><a class="chip" href="/map" style="text-decoration:none">Map</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="kicker">実験的ページ・未掲載・試作</div>
+  <h2 class="title">系統樹マップ</h2>
+  <p class="lead">週で区切るのではなく、掘った枝を残したまま地図を育てる試作。左から右へ時間が流れ、枝は分かれたり合流したりする。枝の先端（真鍮色の丸）を選ぶと、その枝が「明日の方向」になる。</p>
+  <div class="legend">
+    <span><span class="sw"></span>掘り済み</span>
+    <span><span class="sw undug"></span>未dig</span>
+    <span><span class="sw merge"></span>合流</span>
+    <span><span class="sw tip"></span>枝の先端（次に伸ばせる候補）</span>
+  </div>
+  <div class="layout">
+    <div class="scroll" aria-label="系統樹マップ（横スクロールできます）">
+      <svg id="tree" viewBox="0 0 1500 1260" role="img" aria-label="digの系統樹"></svg>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <p class="note">試作のため、節と線は手書きの初期値。再生履歴やカタログの実データとはまだ連携していない。節のメモは、2026-12-17までの会話で出た材料の範囲で書いている。</p>
+</main>
+<script>
+const branches = {
+  indie:   { label: "海外インディー", sub: "今週のテーマ" },
+  motorik: { label: "Stereolab／モータリック", sub: "反復の上で歌が浮く" },
+  lounge:  { label: "ラウンジ×フュージョン", sub: "整った質感の上で情的なソロ" },
+  hiphop:  { label: "ヒップホップ／サンプリング元", sub: "原曲と引用先を往復する" },
+  shoe:    { label: "シューゲイズ", sub: "来週テーマ候補" },
+  japan:   { label: "日本のアヴァンポップ／渋谷系", sub: "未digの棚" }
+};
+// status: dug=掘り済み / undug=未dig / tip=枝の先端
+const nodes = [
+  // 海外インディー
+  {id:"baritalia", b:"indie", x:330,y:120, name:"bar italia", sub:"「Nurse!」保存まで届いた足がかり", status:"dug", note:"月曜オープンの入口。保存まで届いた海外の曲を足がかりに、隣の部屋をのぞいた。", next:"mary in the junkyard側のUK indieをもう少し"},
+  {id:"mary", b:"indie", x:590,y:85, name:"mary in the junkyard", sub:"UK indieは良さそうだった", status:"dug", note:"月曜に聴いて「UK indieは良さそうだった」「みんな音が良い」という反応。", next:"English Teacherなど、同じ棚の隣"},
+  {id:"englishteacher", b:"indie", x:880,y:80, name:"English Teacher", sub:"水曜の作り直し番外編で登場", status:"tip", note:"月曜のUK indieへの反応から横へ跳んだ先。ここを伸ばすとUK indieの枝が太くなる。", next:"English Teacherを入口に、Leeds周辺のバンドへ"},
+  {id:"fontaines", b:"indie", x:590,y:175, name:"Fontaines D.C.", sub:"「Starburster」保存", status:"dug", note:"足がかりのひとつ。緊張感のある側。", next:"shame側の、歌えるパンクかどうか"},
+  {id:"shame", b:"indie", x:880,y:180, name:"shame", sub:"「One Rizla」現在インディーロックな感じ", status:"tip", note:"「確かにパンクではあるが現在インディーロックな感じ」という反応。歌えるパンク方向か、もっと荒いパンクかは未回答。", next:"shameの先で、歌えるパンクの枝を伸ばす"},
+  {id:"tracy", b:"indie", x:330,y:245, name:"Portraits Of Tracy", sub:"「側を掘って」と言われた起点", status:"dug", note:"火曜ディグの起点。彼女の愛するアーティストをたどってStereolabへ合流した。", next:"Stereolab／モータリックの枝へ"},
+  // モータリック
+  {id:"neu", b:"motorik", x:330,y:360, name:"NEU!", sub:"「ISI」「Hallogallo」モータリック", status:"dug", note:"モータリックを知れたのが良かった、という反応。通勤にも読書にも向く反復。", next:"CANなど、クラウトロックの隣"},
+  {id:"stereolab", b:"motorik", x:620,y:360, name:"Stereolab", sub:"「French Disko」「Ping Pong」「Miss Modular」", status:"dug", note:"火曜に「緊張感があっていい」、木曜に「ステレオラボいいかも」。型を固定せず探求を続ける長寿バンド、という話にもなった。", next:"『Dots and Loops』の滑らかな側を深める"},
+  {id:"menitrust", b:"motorik", x:920,y:315, name:"Men I Trust", sub:"「Tailwhip」既にライクしてた", status:"tip", note:"Stereolab方面と並んで気に入っている方向。浮く歌と滑らかな反復。", next:"Men I Trustのアルバム単位のdig"},
+  {id:"vanishing", b:"motorik", x:920,y:405, name:"Vanishing Twin", sub:"古い音だが衣装感はない", status:"tip", note:"「全然衣装感ない」「温故知新な音楽が好き」という物差しが出てきた節。", next:"Broadcastなど、古い文法を今の歌でやる側へ"},
+  {id:"mildlife", b:"motorik", x:1210,y:470, name:"Mildlife", sub:"「The Magnificent Moon」シンセの音色", status:"tip", note:"気持ちよさは音階の動きよりシンセの音色、という答え。本人たちも「音色のフック」を狙っている。モータリックとラウンジ×フュージョンの合流点。", next:"Mildlifeから、音色のフックで作るバンドへ"},
+  // ラウンジ×フュージョン
+  {id:"lounge", b:"lounge", x:330,y:560, name:"ラウンジ／エキゾチカ", sub:"整った質感、世界観の記号", status:"undug", note:"「Miss Modular」のホーンが世界観を作っていた、という話から出てきた棚。まだ本格的には掘っていない。", next:"Cal Tjader / Dorothy Ashbyから入る"},
+  {id:"tjader", b:"lounge", x:590,y:515, name:"Cal Tjader", sub:"ビブラフォン、ラテンジャズ", status:"undug", note:"ラウンジとフュージョンの融合として挙がった候補。情的なソロの側。", next:"Cal Tjaderを入口にビブラフォンの枝へ"},
+  {id:"ashby", b:"lounge", x:590,y:610, name:"Dorothy Ashby", sub:"ハープでジャズ、浮遊感と即興", status:"undug", note:"ラウンジ×フュージョン候補。浮遊感と即興が両立する側。", next:"Dorothy Ashbyからハープ／浮遊の枝へ"},
+  {id:"ymo1979", b:"lounge", x:900,y:560, name:"YMO 1979ツアー", sub:"渡辺香津美の情的ソロ、坂本龍一のシンセソロ", status:"tip", note:"本人の言語化は「1979ツアーのYMOみたいなやつ」。シーケンサーの整った質感の上で、フュージョンのソロが暴れる形。", next:"渡辺香津美『KYLYN』など、その周辺のセッションへ"},
+  // ヒップホップ
+  {id:"evelyn", b:"hiphop", x:330,y:715, name:"Evelyn “Champagne” King", sub:"「The Show Is Over」", status:"dug", note:"「ヒップホップに引用されがちなアーティストは俺と親和性が高そう」という自己分析の起点。", next:"引用されがちなソウル／R&Bの棚へ"},
+  {id:"icecube", b:"hiphop", x:620,y:715, name:"Ice Cube", sub:"「You Know How We Do It」", status:"dug", note:"Evelyn Kingの声とコードの流れの上に、QDIIIのビートとG-funkのシンセが乗る。", next:"西海岸の、引用の手つきが緩やかな側へ"},
+  {id:"mtume", b:"hiphop", x:330,y:790, name:"Mtume", sub:"「Juicy Fruit」", status:"dug", note:"「これそのままじゃん！」という反応。インストをほぼそのまま使う引用。", next:"Mtume周辺の、歌ものソウルの棚へ"},
+  {id:"big", b:"hiphop", x:620,y:790, name:"Notorious B.I.G.", sub:"「Juicy」", status:"dug", note:"Mtume「Juicy Fruit」が原曲。サンプリング元によくなるビートはdigのタネ、という話の実例。", next:"ビートを種に、原曲と引用先を往復する"},
+  {id:"enya", b:"hiphop", x:330,y:865, name:"Enya", sub:"「Boadicea」", status:"dug", note:"Fugees「Ready or Not」のサンプリング元として登場。", next:"Enyaの浮遊感が、どこで引用されるか"},
+  {id:"fugees", b:"hiphop", x:620,y:865, name:"Fugees", sub:"「Ready or Not」", status:"tip", note:"Enyaの浮遊感を土台にした引用。ここから先は、引用元の質感で選ぶヒップホップの枝。", next:"Fugeesから、歌と引用が前に出る側へ"},
+  // シューゲイズ
+  {id:"slowdive", b:"shoe", x:330,y:965, name:"Slowdive", sub:"「Sugar for the Pill」「kisses」", status:"dug", note:"「あまり聴いてないけど俺は好きになれるのかもしれない」という反応。来週テーマ候補の材料。", next:"Slowdiveをアルバム単位で"},
+  {id:"alcest", b:"shoe", x:330,y:1035, name:"Alcest", sub:"「Solar Song」そのままライド、良い意味で", status:"dug", note:"「耳馴染み感しかない」という反応。シューゲイズ側の足がかり。", next:"Rideへ戻るか、Holy Fawnの重い側へ"},
+  {id:"ride", b:"shoe", x:620,y:965, name:"Ride", sub:"「Vapour Trail」", status:"tip", note:"Alcestへの反応から横へ跳んだ先。UKシューゲイズの入口。", next:"RideからUKシューゲイズの棚へ"},
+  {id:"holyfawn", b:"shoe", x:620,y:1045, name:"Holy Fawn", sub:"「Death Is A Relief」", status:"tip", note:"DeafheavenとAlcest／Slowdiveの線から出た、重い側の糸口。", next:"Holy Fawnから、重さと浮遊が同居する側へ"},
+  // 日本のアヴァンポップ／渋谷系
+  {id:"pizzicato", b:"japan", x:330,y:1145, name:"Pizzicato Five", sub:"聴き込んだわけではない", status:"undug", note:"ラウンジ引用と世界観の作り方で、Stereolabに近い日本の存在として挙がった。未digの棚。", next:"Pizzicato Fiveから渋谷系の棚へ"},
+  {id:"cornelius", b:"japan", x:560,y:1145, name:"Cornelius", sub:"聴き込んだわけではない", status:"undug", note:"ポップの構造の中で音響実験をやる側。未digの棚。", next:"Corneliusから音響実験の枝へ"},
+  {id:"buffalo", b:"japan", x:800,y:1145, name:"Buffalo Daughter", sub:"名前は知ってるけど聴いたことないかも", status:"undug", note:"反復と電子音と女性ボーカルで、音の近さではStereolab寄りとして挙がった。dig候補に追加済み。", next:"Buffalo Daughterを入口に"},
+  {id:"cibomatto", b:"japan", x:1050,y:1145, name:"Cibo Matto", sub:"名前は知ってるけど聴いたことないかも", status:"undug", note:"日本人でNY、変なポップ。dig候補に追加済み。", next:"Cibo Mattoから、変なポップの枝へ"}
+];
+const edges = [
+  ["baritalia","mary","dug"],["fontaines","shame","dug"],["mary","englishteacher","undug"],
+  ["tracy","stereolab","merge","Portraits Of Tracyの愛するアーティスト経由で合流"],
+  ["neu","stereolab","dug"],["stereolab","menitrust","dug"],["stereolab","vanishing","dug"],
+  ["stereolab","mildlife","dug"],
+  ["lounge","tjader","undug"],["lounge","ashby","undug"],["tjader","ymo1979","undug"],["ashby","ymo1979","undug"],
+  ["ymo1979","mildlife","merge","ラウンジ×フュージョンとモータリックが合流"],
+  ["lounge","evelyn","merge","サンプリング元でソウル／ラウンジ側と合流"],
+  ["lounge","mtume","merge",""],["lounge","enya","merge",""],
+  ["evelyn","icecube","dug"],["mtume","big","dug"],["enya","fugees","dug"],
+  ["slowdive","ride","dug"],["alcest","ride","dug"],["alcest","holyfawn","dug"],
+  ["pizzicato","cornelius","undug"],["cornelius","buffalo","undug"],["buffalo","cibomatto","undug"],
+  ["stereolab","buffalo","merge","音の近さで日本の棚へ"]
+];
+const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+const svg = document.getElementById("tree");
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text) e.textContent = text;
+  return e;
+}
+// 枝ラベル（左端）
+const laneY = { indie:60, motorik:300, lounge:478, hiphop:678, shoe:928, japan:1108 };
+for (const key in branches) {
+  svg.appendChild(el("text", {x:24, y:laneY[key], class:"lane"}, branches[key].label));
+  svg.appendChild(el("text", {x:24, y:laneY[key]+18, class:"lane-sub"}, branches[key].sub));
+}
+// 時間の矢印
+svg.appendChild(el("text", {x:1400, y:34, class:"lane-sub", "text-anchor":"end"}, "時間 →"));
+// 線
+const edgeEls = [];
+for (const [a,b,type,label] of edges) {
+  const A = byId[a], B = byId[b];
+  const mx = (A.x + B.x) / 2;
+  const p = el("path", {d:`M ${A.x} ${A.y} C ${mx} ${A.y}, ${mx} ${B.y}, ${B.x} ${B.y}`, class:"edge " + type});
+  p.dataset.branch = B.b; p.dataset.from = a; p.dataset.to = b;
+  svg.appendChild(p); edgeEls.push(p);
+  if (label) {
+    svg.appendChild(el("text", {x:mx, y:(A.y+B.y)/2 - 8, class:"merge-label", "text-anchor":"middle"}, "合流"));
+    const t = el("title", {}, label); p.appendChild(t);
+  }
+}
+// 節
+const nodeEls = {};
+for (const n of nodes) {
+  const g = el("g", {class:"node " + n.status, tabindex:"0", role:"button", "aria-label":n.name});
+  g.dataset.id = n.id; g.dataset.branch = n.b;
+  g.appendChild(el("circle", {cx:n.x, cy:n.y, r: n.status==="tip" ? 11 : 8}));
+  g.appendChild(el("text", {x:n.x+16, y:n.y+1}, n.name));
+  g.appendChild(el("text", {x:n.x+16, y:n.y+17, class:"sub"}, n.sub));
+  g.addEventListener("click", () => select(n));
+  g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(n); } });
+  svg.appendChild(g); nodeEls[n.id] = g;
+}
+const panel = document.getElementById("panel");
+function select(n) {
+  for (const id in nodeEls) nodeEls[id].classList.toggle("selected", id === n.id);
+  const isTip = n.status === "tip";
+  // 選んだ節の枝を太く、他を薄く（先端を選んだときだけ枝全体を強調）
+  for (const p of edgeEls) {
+    const hot = isTip && (p.dataset.branch === n.b || p.dataset.to === n.id);
+    p.classList.toggle("hot", !!hot);
+    p.classList.toggle("dim", isTip && !hot);
+  }
+  for (const id in nodeEls) {
+    const g = nodeEls[id];
+    g.classList.toggle("dim", isTip && g.dataset.branch !== n.b && id !== n.id);
+  }
+  panel.innerHTML =
+    '<span class="tag">' + branches[n.b].label + (isTip ? "・明日の方向" : n.status === "undug" ? "・未dig" : "・掘り済み") + "</span>" +
+    "<h3></h3><p class='note-text'></p>" +
+    '<div class="next"><b>次に伸ばすなら</b><p class="next-text"></p></div>';
+  panel.querySelector("h3").textContent = n.name;
+  panel.querySelector(".note-text").textContent = n.note;
+  panel.querySelector(".next-text").textContent = n.next;
+}
+select(byId["mildlife"]);
+</script>
+</body>
+</html>
