@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flow — ojimpo music</title>
+<link rel="icon" type="image/svg+xml" href="/assets/icon/wave-ring.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=4429a1f">
+<style>
+.flow-wrap { max-width: 1040px; margin: 0 auto; padding: 28px 14px 90px; }
+.flow-panel { padding: 30px 26px 26px; }
+.flow-kicker { font-family: var(--font); font-weight: 700; letter-spacing: .14em; font-size: 12px; color: var(--ink-2); text-transform: uppercase; }
+.flow-greeting { font-family: var(--serif); font-size: clamp(22px, 4vw, 34px); font-weight: 700; line-height: 1.35; margin: 10px 0 26px; }
+.flow-now { display: flex; gap: 22px; align-items: flex-start; }
+.flow-art { width: 168px; height: 168px; flex: none; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); object-fit: cover; }
+.flow-meta { min-width: 0; flex: 1; }
+.flow-state { font-size: 12.5px; color: var(--ink-2); margin-bottom: 6px; }
+.flow-title { font-family: var(--track); font-size: clamp(22px, 3.6vw, 34px); font-weight: 500; letter-spacing: -.036em; line-height: 1.25; overflow-wrap: anywhere; }
+.flow-artist { font-family: var(--track); font-size: 17px; color: var(--ink-2); margin-top: 4px; overflow-wrap: anywhere; }
+.flow-lineage { margin-top: 14px; font-size: 13.5px; color: var(--ink-2); }
+.flow-lineage b { color: var(--ink); font-weight: 700; }
+.flow-bar { height: 3px; background: rgba(255,255,255,.14); margin: 22px 0 8px; }
+.flow-bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .3s linear; }
+.flow-time { display: flex; justify-content: space-between; font-family: var(--text); font-size: 12px; color: var(--ink-3); }
+.flow-controls { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.flow-btn { border: 1px solid rgba(255,255,255,.22); padding: 10px 18px; font-size: 14px; font-weight: 700; background: rgba(255,255,255,.05); }
+.flow-btn:hover { background: rgba(255,255,255,.12); }
+.flow-btn[aria-pressed="true"] { background: var(--ink); color: #0c0c0f; }
+.flow-steer { margin-top: 30px; border-top: 1px solid var(--hair); padding-top: 20px; }
+.flow-steer h2 { font-size: 13px; letter-spacing: .08em; color: var(--ink-2); margin-bottom: 12px; }
+.flow-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.flow-chip { border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 7px 14px; font-size: 13px; background: rgba(255,255,255,.04); }
+.flow-chip:hover { background: rgba(255,255,255,.12); }
+.flow-form { display: flex; gap: 8px; margin-top: 14px; }
+.flow-form input { flex: 1; min-width: 0; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.18); color: var(--ink); padding: 11px 13px; font: inherit; font-size: 14px; border-radius: 0; }
+.flow-next { margin-top: 22px; font-size: 13.5px; color: var(--ink-2); }
+.flow-next b { color: var(--ink); }
+.flow-status { margin-top: 16px; font-size: 13px; color: var(--ink-2); min-height: 1.6em; }
+.flow-status a { text-decoration: underline; }
+.flow-start { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(12,12,15,.72); backdrop-filter: blur(10px); cursor: pointer; text-align: center; padding: 24px; }
+.flow-start[hidden] { display: none; }
+.flow-start .big { font-family: var(--font); font-size: clamp(34px, 8vw, 64px); font-weight: 700; letter-spacing: -.02em; }
+.flow-start p { color: var(--ink-2); margin-top: 10px; font-size: 14px; }
+@media (max-width: 640px) {
+  .flow-now { flex-direction: column; }
+  .flow-art { width: 100%; height: auto; aspect-ratio: 1; }
+  .flow-panel { padding: 22px 16px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1><a href="/">ojimpo music</a></h1>
+    <nav class="filters" aria-label="表示"><a class="chip" href="/themes">Themes</a><a class="chip" href="/catalog">Catalog</a><a class="chip" href="/map">Map</a></nav>
+  </div>
+  <div class="row2"><nav class="filters" aria-label="試作"><span class="chip" aria-pressed="true">Flow</span></nav></div>
+</header>
+
+<main class="flow-wrap">
+  <section class="flow-panel glass">
+    <p class="flow-kicker">Flow</p>
+    <p class="flow-greeting" id="greeting">候補プールを読み込んでるよ</p>
+    <div class="flow-now">
+      <img class="flow-art" id="art" alt="">
+      <div class="flow-meta">
+        <p class="flow-state" id="state">停止中</p>
+        <p class="flow-title" id="title">—</p>
+        <p class="flow-artist" id="artist"></p>
+        <p class="flow-lineage" id="lineage"></p>
+      </div>
+    </div>
+    <div class="flow-bar"><i id="progress"></i></div>
+    <div class="flow-time"><span id="pos">0:00</span><span id="dur">0:00</span></div>
+    <div class="flow-controls">
+      <button class="flow-btn" id="btn-toggle" type="button">再生</button>
+      <button class="flow-btn" id="btn-skip" type="button">次の曲へ</button>
+      <button class="flow-btn" id="btn-save" type="button" aria-pressed="false">保存</button>
+    </div>
+    <div class="flow-steer">
+      <h2>方向を変える（次の曲から反映）</h2>
+      <div class="flow-chips" id="chips">
+        <button class="flow-chip" type="button" data-steer="quiet">静かに</button>
+        <button class="flow-chip" type="button" data-steer="same">この系統で</button>
+        <button class="flow-chip" type="button" data-steer="change">変えて</button>
+        <button class="flow-chip" type="button" data-steer="work">仕事中だから静かに</button>
+        <button class="flow-chip" type="button" data-steer="novocal">歌もの減らして</button>
+      </div>
+      <form class="flow-form" id="steer-form">
+        <input id="steer-text" type="text" maxlength="500" placeholder="自由に書いてもいい。例：ビート寄りで、でも歌は残して" autocomplete="off">
+        <button class="flow-btn" type="submit">送る</button>
+      </form>
+      <p class="flow-next" id="next"></p>
+      <p class="flow-status" id="status" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<div class="flow-start" id="start-overlay" hidden>
+  <div><p class="big">Flow</p><p id="start-note">タップで流れ始めるよ</p></div>
+</div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const demo = new URLSearchParams(location.search).has("demo");
+const sessionId = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()));
+let pool = [], played = new Set(), current = null, nextTrack = null;
+let player = null, deviceId = null, started = false, paused = true;
+let steer = { mode: null, text: "" };
+let lastState = null, advancing = false;
+
+const DEMO_POOL = { greeting: "今日は「反復のなかで、歌が浮く」の系統から流すよ", tracks: [
+  { uri: "spotify:track:1L2WnvgGTcT51ecdXOVAWA", title: "Ping Pong", artist: "Stereolab", lineage: "反復のなかで、歌が浮く", reason: "反復と歌、1994年", quiet: .45, vocal: true, familiarity: .8 },
+  { uri: "spotify:track:0vKwN94q5JCFZZjpOggTkg", title: "ISI", artist: "NEU!", lineage: "反復のなかで、歌が浮く", reason: "モータリック源流", quiet: .4, vocal: false, familiarity: .45 },
+  { uri: "spotify:track:4LHF7lmjy9bmap895FaH7U", title: "Papercuts", artist: "Broadcast", lineage: "糸を残して、横へ跳ぶ", reason: "電子音と囁き", quiet: .7, vocal: true, familiarity: .45 }
+]};
+
+function status(html) { $("status").innerHTML = html; }
+function fmt(ms) { const s = Math.max(0, Math.floor(ms / 1000)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+async function post(path, body) {
+  if (demo) return { ok: true };
+  try {
+    const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    return await r.json().catch(() => ({}));
+  } catch (e) { return {}; }
+}
+function logEvent(type, extra) {
+  post("/api/feedback/flow/event", Object.assign({ type, sessionId,
+    uri: current ? current.uri : "", title: current ? current.title : "",
+    artist: current ? current.artist : "", lineage: current ? current.lineage : "" }, extra || {}));
+}
+function score(t) {
+  let s = Math.random() * 0.15;
+  if (steer.mode === "quiet" || steer.mode === "work") s += (t.quiet || 0) * 2;
+  if (steer.mode === "work") s += (t.familiarity || 0) * 1.2;
+  if (steer.mode === "novocal") s += t.vocal ? -1.5 : 1.5;
+  if (steer.mode === "same" && current) s += t.lineage === current.lineage ? 2 : -0.5;
+  if (steer.mode === "change" && current) s += t.lineage !== current.lineage ? 1.5 : -1.5;
+  if (steer.text) {
+    const hay = (t.title + " " + t.artist + " " + t.lineage + " " + (t.tags || []).join(" ")).toLowerCase();
+    for (const w of steer.text.toLowerCase().split(/[\s、。・]+/).filter(x => x.length >= 2))
+      if (hay.includes(w)) s += 1.2;
+  }
+  return s;
+}
+function pickNext() {
+  let cands = pool.filter(t => !played.has(t.uri) && (!current || t.uri !== current.uri));
+  if (!cands.length) { played.clear(); cands = pool.filter(t => !current || t.uri !== current.uri); }
+  cands.sort((a, b) => score(b) - score(a));
+  return cands[0] || null;
+}
+function showTrack(t, stateLabel) {
+  current = t;
+  $("title").textContent = t ? t.title : "—";
+  $("artist").textContent = t ? t.artist : "";
+  $("lineage").innerHTML = t ? "系統 <b></b> ／ " + (t.reason || "") : "";
+  if (t) $("lineage").querySelector("b").textContent = t.lineage || "";
+  $("state").textContent = stateLabel || (paused ? "停止中" : "再生中");
+  nextTrack = pickNext();
+  $("next").innerHTML = nextTrack ? "次は <b></b>（" + (nextTrack.lineage || "") + "）" : "";
+  if (nextTrack) $("next").querySelector("b").textContent = nextTrack.title + " / " + nextTrack.artist;
+  $("btn-save").setAttribute("aria-pressed", "false");
+}
+async function token() {
+  const r = await fetch("/api/feedback/flow/token");
+  const d = await r.json().catch(() => ({}));
+  if (!d.ok) {
+    status('Spotifyの認可が要るよ。<a href="' + (d.authUrl || "/api/feedback/spotify/start") + '">認可ページを開く</a>（本人アカウントで許可して、戻ってきて再読み込み）');
+    throw new Error("needAuth");
+  }
+  return d.accessToken;
+}
+async function playTrack(t) {
+  if (!t || !deviceId) return;
+  const at = await token();
+  const r = await fetch("https://api.spotify.com/v1/me/player/play?device_id=" + encodeURIComponent(deviceId), {
+    method: "PUT", headers: { Authorization: "Bearer " + at, "Content-Type": "application/json" },
+    body: JSON.stringify({ uris: [t.uri] }) });
+  if (!r.ok && r.status !== 204) { status("再生に失敗した（" + r.status + "）。Premiumと認可を確認してね"); return; }
+  played.add(t.uri); paused = false; advancing = false;
+  showTrack(t, "再生中"); $("btn-toggle").textContent = "一時停止";
+  logEvent("play");
+}
+async function advance(reason) {
+  if (advancing) return; advancing = true;
+  if (reason === "skip") logEvent("skip", { positionMs: lastState ? lastState.position : null });
+  if (reason === "complete") logEvent("complete");
+  const t = nextTrack || pickNext();
+  await playTrack(t);
+}
+function initPlayer() {
+  player = new Spotify.Player({ name: "ojimpo music Flow", volume: 0.8,
+    getOAuthToken: cb => token().then(cb).catch(() => {}) });
+  player.addListener("ready", ({ device_id }) => {
+    deviceId = device_id;
+    $("start-overlay").hidden = false;
+    status("準備できた。画面をタップすると流れ始めるよ");
+  });
+  player.addListener("not_ready", () => status("再生デバイスが切れた。再読み込みしてね"));
+  player.addListener("initialization_error", ({ message }) => status("初期化エラー: " + message));
+  player.addListener("authentication_error", ({ message }) => status('認可エラー。<a href="/api/feedback/spotify/start">認可し直す</a>'));
+  player.addListener("account_error", () => status("Premiumアカウントが必要だよ"));
+  player.addListener("player_state_changed", st => {
+    if (!st) return;
+    lastState = st; paused = st.paused;
+    const item = st.track_window && st.track_window.current_track;
+    if (item && item.album && item.album.images && item.album.images[0]) $("art").src = item.album.images[0].url;
+    $("state").textContent = paused ? "一時停止中" : "再生中";
+    $("btn-toggle").textContent = paused ? "再生" : "一時停止";
+    $("progress").style.width = st.duration ? (100 * st.position / st.duration) + "%" : "0";
+    $("pos").textContent = fmt(st.position); $("dur").textContent = fmt(st.duration);
+  });
+  player.connect();
+  setInterval(async () => {
+    if (!player || !started || paused || advancing) return;
+    const st = await player.getCurrentState().catch(() => null);
+    if (!st) return;
+    lastState = st;
+    $("progress").style.width = st.duration ? (100 * st.position / st.duration) + "%" : "0";
+    $("pos").textContent = fmt(st.position);
+    if (st.duration && st.duration - st.position <= 600) advance("complete");
+  }, 300);
+}
+window.onSpotifyWebPlaybackSDKReady = () => { if (!demo) initPlayer(); };
+
+async function loadPool() {
+  let data;
+  if (demo) data = DEMO_POOL;
+  else {
+    const r = await fetch("/api/feedback/flow/pool");
+    if (r.status === 401) {
+      $("greeting").textContent = "Flowは本人専用だよ";
+      status('<a href="/api/feedback/login">管理者ログイン</a>してから、もう一度開いてね');
+      return;
+    }
+    data = await r.json().catch(() => ({}));
+  }
+  pool = data.tracks || [];
+  $("greeting").textContent = data.greeting || "今日も掘っていくよ";
+  if (pool.length) showTrack(pool[0], "開始待ち");
+  logEvent("session-start");
+  if (demo) { $("start-overlay").hidden = false; $("start-note").textContent = "試作画面（デモ表示）"; }
+}
+$("start-overlay").addEventListener("click", async () => {
+  $("start-overlay").hidden = true;
+  if (demo) { started = true; paused = false; showTrack(current, "再生中（デモ）"); return; }
+  started = true;
+  if (player) await player.activateElement().catch(() => {});
+  await playTrack(current || pool[0]);
+});
+$("btn-toggle").addEventListener("click", async () => {
+  if (demo) { paused = !paused; $("state").textContent = paused ? "一時停止中" : "再生中（デモ）"; $("btn-toggle").textContent = paused ? "再生" : "一時停止"; return; }
+  if (!started) { $("start-overlay").hidden = false; return; }
+  if (player) { await player.togglePlay(); logEvent(paused ? "resume" : "pause"); }
+});
+$("btn-skip").addEventListener("click", () => {
+  if (demo) { played.add(current.uri); showTrack(pickNext(), "再生中（デモ）"); return; }
+  if (started) advance("skip");
+});
+$("btn-save").addEventListener("click", async () => {
+  if (!current) return;
+  const id = current.uri.split(":").pop();
+  const save = $("btn-save").getAttribute("aria-pressed") !== "true";
+  const d = await post("/api/feedback/like", { spotifyId: id, save });
+  if (demo || d.ok) { $("btn-save").setAttribute("aria-pressed", String(save)); if (save) logEvent("save"); }
+});
+function applySteer(mode, text) {
+  steer = { mode, text: text || "" };
+  if (/静か|仕事/.test(text || "")) steer.mode = /仕事/.test(text) ? "work" : "quiet";
+  if (/歌.*減|歌なし|インスト/.test(text || "")) steer.mode = "novocal";
+  if (/変え|違う/.test(text || "")) steer.mode = "change";
+  if (/この系統|このまま/.test(text || "")) steer.mode = "same";
+  nextTrack = pickNext();
+  if (nextTrack) { $("next").innerHTML = "次は <b></b>（" + (nextTrack.lineage || "") + "）"; $("next").querySelector("b").textContent = nextTrack.title + " / " + nextTrack.artist; }
+  status("了解、次の曲から寄せるよ");
+  post("/api/feedback/flow/steer", { text: text || mode, sessionId, lineage: current ? current.lineage : "" });
+}
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest("[data-steer]"); if (!b) return;
+  applySteer(b.dataset.steer, b.textContent.trim());
+});
+$("steer-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("steer-text").value.trim(); if (!v) return;
+  applySteer(null, v); $("steer-text").value = "";
+});
+loadPool();
+</script>
+<script src="https://sdk.scdn.co/spotify-player.js"></script>
+</body>
+</html>

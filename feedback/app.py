@@ -43,6 +43,9 @@ LOG = os.path.join(DATA_DIR, "feedback.jsonl")
 GUEST_LOG = os.path.join(DATA_DIR, "guest.jsonl")
 GUEST_HITS = {}  # ip -> [timestamps]（Guest Selector のレート制限）
 PROCESSED = os.path.join(DATA_DIR, "processed.json")
+FLOW_POOL = os.path.join(DATA_DIR, "flow-pool.json")
+FLOW_LOG = os.path.join(DATA_DIR, "flow-sessions.jsonl")
+FLOW_STEER = os.path.join(DATA_DIR, "flow-steer-request.json")
 JST = timezone(timedelta(hours=9))
 LOCK = threading.Lock()
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -54,12 +57,24 @@ SPOTIFY_CLIENT_SECRET = os.environ.get("SPOTIFY_CLIENT_SECRET", "")
 SPOTIFY_TOKEN_PATH = os.path.join(DATA_DIR, "spotify-token.json")
 SPOTIFY_REDIRECT_URI = "https://music.ojimpo.com/api/feedback/spotify/callback"
 SPOTIFY_AUTH_STATE = os.path.join(DATA_DIR, "spotify-auth-state.json")
-SPOTIFY_SCOPES = "user-library-read user-library-modify user-read-currently-playing"
+SPOTIFY_SCOPES = ("user-library-read user-library-modify user-read-currently-playing "
+                  "streaming user-read-email user-read-private "
+                  "user-read-playback-state user-modify-playback-state")  # Flow用に2026-12-17拡張
 SPOTIFY_API = "https://api.spotify.com/v1"
 _NP = {"at": 0.0, "data": None}
 _NPP = {"at": 0.0, "data": None}
 _RECENT = {"at": 0.0, "data": []}
 
+
+
+def _flow_append(entry):
+    entry = {"id": uuid.uuid4().hex,
+             "ts": datetime.now(JST).isoformat(timespec="seconds"), **entry}
+    with LOCK:
+        os.makedirs(DATA_DIR, exist_ok=True)
+        with open(FLOW_LOG, "a", encoding="utf-8") as f:
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    return entry
 
 def read_entries():
     out = []
@@ -652,6 +667,36 @@ class Handler(BaseHTTPRequestHandler):
             except FileNotFoundError:
                 self._json(404, {"ok": False, "error": "not generated yet"})
             return
+        if self.path == "/api/feedback/flow/pool":
+            if not self._authed():
+                self._json(401, {"ok": False})
+                return
+            try:
+                with open(FLOW_POOL, encoding="utf-8") as f:
+                    self._send(200, f.read(), "application/json; charset=utf-8")
+            except FileNotFoundError:
+                self._json(404, {"ok": False, "error": "pool not generated yet"})
+            return
+        if self.path == "/api/feedback/flow/token":
+            # Flow（Web Playback SDK）用アクセストークン。本人認証済みブラウザにだけ渡す。
+            # streaming スコープが無い旧トークンでは再認可を促す。
+            if not self._authed():
+                self._json(401, {"ok": False})
+                return
+            tok = _sp_load_token() or {}
+            if "streaming" not in (tok.get("scope") or ""):
+                self._json(200, {"ok": False, "needAuth": True,
+                                 "authUrl": "/api/feedback/spotify/start"})
+                return
+            at = _sp_access_token()
+            if not at:
+                self._json(200, {"ok": False, "needAuth": True,
+                                 "authUrl": "/api/feedback/spotify/start"})
+                return
+            tok = _sp_load_token() or {}
+            self._json(200, {"ok": True, "accessToken": at,
+                             "expiresAt": tok.get("expiresAt")})
+            return
         if self.path == "/api/feedback/list":
             if not self._authed():
                 self._json(401, {"ok": False})
@@ -678,6 +723,44 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         self.path = self.path.rstrip("/") or "/"
+        if self.path in ("/api/feedback/flow/event", "/api/feedback/flow/steer"):
+            if not self._authed():
+                self._json(401, {"ok": False, "error": "unauthorized"})
+                return
+            body = self._read_body()
+            if body is None or not isinstance(body, dict):
+                self._json(400, {"ok": False, "error": "bad body"})
+                return
+            if self.path.endswith("/steer"):
+                text = str(body.get("text", ""))[:500]
+                if not text.strip():
+                    self._json(400, {"ok": False, "error": "bad text"})
+                    return
+                entry = _flow_append({"type": "steer", "text": text.strip(),
+                                      "sessionId": str(body.get("sessionId", ""))[:64],
+                                      "lineage": str(body.get("lineage", ""))[:200]})
+                # プール再生成の入口: エンジン側が読んで次プールに反映する
+                with LOCK:
+                    with open(FLOW_STEER, "w", encoding="utf-8") as f:
+                        json.dump({"ts": entry["ts"], "text": text.strip(),
+                                   "sessionId": entry["sessionId"]}, f, ensure_ascii=False)
+                self._json(200, {"ok": True, "id": entry["id"]})
+                return
+            etype = str(body.get("type", ""))
+            if etype not in ("play", "skip", "complete", "save", "pause", "resume", "session-start"):
+                self._json(400, {"ok": False, "error": "bad type"})
+                return
+            entry = _flow_append({
+                "type": etype,
+                "sessionId": str(body.get("sessionId", ""))[:64],
+                "uri": str(body.get("uri", ""))[:80],
+                "title": str(body.get("title", ""))[:300],
+                "artist": str(body.get("artist", ""))[:300],
+                "lineage": str(body.get("lineage", ""))[:200],
+                "positionMs": body.get("positionMs") if isinstance(body.get("positionMs"), int) else None,
+            })
+            self._json(200, {"ok": True, "id": entry["id"]})
+            return
         if self.path in ("/api/feedback/resolve", "/api/feedback/like"):
             if not self._authed():
                 self._json(401, {"ok": False, "error": "unauthorized"})

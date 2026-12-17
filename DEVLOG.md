@@ -551,3 +551,8 @@
 - 強調はカーソルのある系統だけ（帯の縁＋系統内の線）。他系統は薄くしすぎず並行して見える。海外インディーが今週伸びた分は小枝＋括弧で引き続き表示
 - カーソルへの指示コメント追加：パネルに自由文入力欄。「こんな感じで進めてほしい」を書くと自動保存され、系統ごとに保持されるのでカーソルを移しても前の指示は消えない。保存形式は localStorage の ojimpo-lineage-state に {cursorId, lane, comment, updatedAt, comments:{系統:{cursorId, comment, updatedAt}}}。将来定期便が読める想定の素直な構造で、サーバー連携はまだしていない（試作）。指示がある系統の先端には印が付く
 - 文字は横書き、ヘッダーとフォントは既存ページのまま、全画面パン／ズーム維持。メニューには追加しない
+
+## 2026-12-17 10:34 JST — Flow試作を実装
+- 本人決定（名称Flow、起動したらラジオのように流れる、声なし文字の一言、コメントは次の曲から、仕事中専用ではなく明示時に寄せる）を受けて試作を実装。/flow、メニュー未掲載
+- Spotify Web Playback SDKでページ自体が再生デバイスになる。候補プール方式で、scripts/flow_pool.py が直近6号の実曲48曲からタグ付きプール（系統・理由・quiet・vocal・familiarity）を feedback-data/flow-pool.json へ生成。方向ボタン＋自由文コメントで次曲選択が寄る
+- APIは /api/feedback/flow/{pool,token,event,steer}（Access配下）。セッション記録は flow-sessions.jsonl、方向指示は flow-steer-request.json にも残しプール再生成の入口にした。Spotifyスコープにstreaming等を追加したため本人の再認可が一度必要（リダイレクトURIは既存登録のまま）
