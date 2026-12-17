@@ -29,6 +29,51 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ date: "2026-12-18",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-18.png",
+ kind: "wrapup",
+ title: "足がかりから、線が伸びた",
+ art: "assets/covers/art-2026-12-18.png",
+ jacket: "assets/covers/jacket-2026-12-18.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-18-wide.jpg",
+  tall: "assets/bg/bg-2026-12-18-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/4MG2uwLbtMuWEt7414XgKL",
+ lead: "海外を好きなものを足がかりに掘った一週間。UKインディーとシューゲイズ、反復の上で浮く歌を、10曲で閉じる金曜クローズ便。",
+ tracks: [
+  { title: "Ankle Injuries", artist: "Fujiya & Miyagi", album: "Transparent Things", year: 2006, country: "UK", note: "モータリックな囁き", meta: "反復と囁き、2006年", url: "https://open.spotify.com/track/4FnRRY3oEAor3gMEvsuBrp", duration: 305 },
+  { title: "Sight of You", artist: "Pale Saints", album: "The Comforts of Madness", year: 1990, country: "UK", note: "4ADのドリームポップ", meta: "4AD、1990年", url: "https://open.spotify.com/track/7fectUUMiPjZijOJIJaN3S", duration: 338 },
+  { title: "Pearl", artist: "Chapterhouse", album: "Whirlpool", year: 1991, country: "UK", note: "シューゲイズの疾走", meta: "疾走する残響", url: "https://open.spotify.com/track/7gVcaSCDGYVuOALeSlvjHJ", duration: 304 },
+  { title: "This Must Be the Place (Naive Melody)", artist: "Talking Heads", album: "Speaking in Tongues", year: 1983, country: "USA", note: "Tom Tom Clubの母体", meta: "母体の歌、1983年", url: "https://open.spotify.com/track/5FAN3M34V4lID5m39SIYDZ", duration: 295 },
+  { title: "Sugar Water", artist: "Cibo Matto", album: "Viva! La Woman", year: 1996, country: "Japan", note: "ニューヨークのアヴァンポップ", meta: "東京×NY、1996年", url: "https://open.spotify.com/track/2mQnPuVeoJXwS8p9J4JUIb", duration: 270 },
+  { title: "Checking In, Checking Out", artist: "The High Llamas", album: "Gideon Gaye", year: 1994, country: "UK", note: "Stereolabの隣人", meta: "ラウンジの隣人", url: "https://open.spotify.com/track/1Gx4ZWQOA11lekHxOy9vcF", duration: 346 },
+  { title: "Medicine", artist: "Momma", album: "Household Name", year: 2022, country: "USA", note: "Blondshellの近傍", meta: "ギター、2022年", url: "https://open.spotify.com/track/3SI5APT0Vc1jMwhUL25qdL", duration: 254 },
+  { title: "Is There Something in the Movies?", artist: "Samia", album: "The Baby", year: 2020, country: "USA", note: "映画への問い", meta: "歌の芯、2020年", url: "https://open.spotify.com/track/1n96oXchJtgq5FGyvVLrvE", duration: 210 },
+  { title: "Locket", artist: "Crumb", album: "Locket", year: 2017, country: "USA", note: "浮遊するグルーヴ", meta: "浮遊、2017年", url: "https://open.spotify.com/track/2vfPsGhqMbqmhjMGQ52dYf", duration: 318 },
+  { title: "Cybele's Reverie", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "ホーンと反復の締め", meta: "締めのホーン", url: "https://open.spotify.com/track/34Z7cKjpyRP9DToijk5S6K", duration: 283 }
+ ],
+ more: {
+  title: "知らない曲の向こうに、知っている耳があった",
+  intro: "「海外を、好きなものを足がかりに掘る週」の締め。月曜はUKインディーとシューゲイズの入口、火曜は系譜をたどってStereolabとBlondshellに保存が集まり、水曜の発散を経て、木曜はモータリックな反復の上で歌が浮く質感が残った。金曜はその線をもう少しだけ伸ばす。新しい名前ばかりでも、耳の足がかりは今週聴いた曲のどこかにある、という並びの10曲。",
+  body: [
+   "## 入口は、止まらないビートの囁きから",
+   "ブライトンのFujiya & Miyagiの{0}は2006年の『Transparent Things』から。NEU!以来のモータリックな反復を、2000年代のインディーが囁くような歌で受け継いだ形で、木曜に「モータリックは読書に向いてるかも」と出た感覚の、もう一つの答えみたいな曲。止まらないのにうるさくない、という反復の美徳がここにもある。",
+   "月曜のシューゲイズの線からは2曲。リーズのPale Saintsの{1}は1990年、4ADからのデビュー作『The Comforts of Madness』収録で、残響の海の中でメロディだけがはっきり立っている。続くChapterhouseの{2}は1991年の『Whirlpool』からで、疾走するギターの壁にSlowdiveのレイチェル・ゴスウェルの声が重なる。月曜に「耳馴染み感しかない」と言われたAlcestの感覚は、この辺の血を引いている。",
+   "## 系譜を戻ると、歌の芯に着く",
+   "火曜に保存されたTom Tom Club「Genius Of Love」の母体がTalking Headsで、その{3}は1983年の『Speaking in Tongues』から。ファンクのグルーヴの上に、素朴なメロディと愛の歌がそのまま乗っている。ビートの系譜を掘っていくと、結局は歌の芯に着く、という今週のもう一つの発見がこの曲に集まっている。",
+   "中盤は東京とニューヨークの鏡。Cibo Mattoの{4}は、羽鳥美保と本田ゆかがニューヨークで組んだユニットの1996年のデビュー作『Viva! La Woman』から。サンプリングとラウンジとポップが同じ皿に乗るアヴァンポップで、Stereolabの話から名前が挙がった日本の側の近しい存在として、ここに置いた。",
+   "The High Llamasの{5}は1994年の『Gideon Gaye』から。中心人物のショーン・オヘイガンはStereolabの編曲にも関わった人で、ラウンジの意匠と緻密なポップの組み立ては、木曜の反復と番外編のラウンジ×フュージョンの、ちょうど中間にいる。整っているのに少し変、という質感の系譜は国境を越えてつながっている。",
+   "## 現行のギターポップへ、線を伸ばす",
+   "後半は今の海外インディーへ。Mommaの{6}は2022年の『Household Name』からで、火曜に別日リピートまで進んだBlondshellの近傍にいる、ギターの歪みと歌の近さが同居する音。Samiaの{7}は2020年の『The Baby』からで、映画の中に何かあるのか、と問いかける歌の芯の強さが、メロディ重視の耳にまっすぐ届くタイプの曲。",
+   "Crumbの{8}は2017年のEP表題曲。ゆっくりうねるグルーヴの上で歌が浮遊する質感は、木曜に気に入られたMen I Trustの隣の部屋で、ジャズやサイケデリアの手触りが少し混ざっている。反復と浮遊という今週の型は、現行のバンドにも静かに続いている。",
+   "## 締めはStereolabに戻る",
+   "最後はStereolabの{9}、1996年の『Emperor Tomato Ketchup』から。木曜の「Miss Modular」で「このホーンの感じ世界観があって好き」と出たホーンの響きが、ここではより開けたポップの形で鳴る。火曜の「French Disko」の緊張感、木曜の「Ping Pong」の反復、その先にある滑らかさで一週間を閉じる。足がかりから伸びた線は、まだ掘りきれてはいないけれど、次に掘る場所の目印にはなったはず。"
+  ]
+ }
+},
+{
  id: "2026-12-17-extra",
  date: "2026-12-17",
  bgSharp: true,
