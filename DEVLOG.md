@@ -568,3 +568,7 @@
 - 実装：カードDOMはThemes/Catalog/単独で共有され、ラベルは共通マップ（data/site.js の kinds → js/app.js の KIND）で描画時に焼き込まれていたため、文脈別に塗り替える paintKindLabels を追加。Catalog表示では extra も「リクエスト」、Themes表示では「番外編」。単独ページは Themes文脈（テーマ号・Themesから遷移）なら番外編、Catalog文脈ならリクエスト。左ナビとCSSジャケットの種別、Guest Selectorの文脈ラベルも同じ文脈に追随
 - Catalogのフィルタチップは「リクエスト」1つに統合し、extra/request 両方に一致させる（extra は data/site.js で filter:false）
 - kindの値・号ID・URL・Themes/Catalogの振り分け・フィードバック連携は変更なし。ジャケット画像内に焼き込まれた「番外編」表記は作り直していない
+
+## 2026-12-18 コメントボタンの形
+- 本人指摘：コメントボタンは普段は正円で、件数が入るとオーバルになる形が可愛くて好きだった。固定列化で54px固定のオーバルになっていた
+- 実装：件数なしは32px正円、.has で54pxオーバル。margin-left:auto で右端を固定列の右端にそろえ、Liked列・再生時間・矢印の位置は動かさない。幅の遷移アニメーション付き
