@@ -3467,8 +3467,9 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   font-variant-numeric: tabular-nums; white-space: nowrap;
   background: rgba(12,12,15,.38); color: var(--accent, #f2f0ec); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
-.lago { font-family: var(--jp); font-size: 8.5px; line-height: 1.12; color: var(--ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; text-align: center; }
-.lago.none { font-family: var(--jp); opacity: .85; }
+/* 状態テキストは色だけで判別する（2026-12-18 本人決定）：再生済みの経過時間は号のアクセントを明るい文字色へ寄せて太字、未再生は沈める。記号は付けない */
+.lago { font-family: var(--jp); font-size: 8.5px; line-height: 1.12; font-weight: 700; color: color-mix(in srgb, var(--accent, #f2f0ec) 55%, var(--ink)); white-space: nowrap; font-variant-numeric: tabular-nums; text-align: center; }
+.lago.none { font-family: var(--jp); font-weight: 400; color: var(--ink-3); opacity: .72; }
 .tracks .go { width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-3); }
 .tracks .tl:hover .go { color: var(--ink); }
 .tracks .go svg { width: 13px; height: 13px; }
@@ -3481,14 +3482,14 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
   font-family: var(--font); font-weight: 700; font-size: 11.5px; color: var(--ink-2);
 }
 /* 番号は補正なしで円の中心に収まる（Archivo Expanded 700。実測：補正 translateY(1px) があると約1px下にずれていた。2026-12-08 に削除） */
-/* 未再生は白い細い輪、1回以上再生は細い輪のまま号のアクセントカラーになる（リング＝1回再生。2026-12-14 本人決定） */
+/* 未再生は白い細い輪（1.5px）、1回以上再生は少し太い輪（2px）で号のアクセントカラーになる（リング＝1回再生。2026-12-14 本人決定、太さは2026-12-18 本人決定） */
 .tk::after {
   content: ""; position: absolute; inset: 0; border-radius: 50%;
   border: 1.5px solid rgba(255,255,255,.28);
 }
 .tk svg { display: none; }
 .tracks li.on .tk { color: var(--ink-2); }
-.tracks li.on .tk::after { border-color: var(--accent, #f2f0ec); }
+.tracks li.on .tk::after { border-width: 2px; border-color: var(--accent, #f2f0ec); }
 
 /* 曲の素性：年・国・補足。年は数字なので欧文フォント、国と補足は日本語 */
 .info-l { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 6px; font-family: var(--jp); font-size: 11px; line-height: 1.3; }
