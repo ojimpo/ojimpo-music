@@ -548,7 +548,7 @@ window.OJIMPO_ISSUES = [
    meta: "ビートの系譜の核",
    url: "https://open.spotify.com/track/4NBzFOhtVta7Dk3mWa7jL2",
    duration: 334,
-   plays: 2, playDays: 2, loved: true, lastPlayAt: 1797491774
+   plays: 3, playDays: 3, loved: true, lastPlayAt: 1797566511
   },
   {
    title: "Up The Junction",
@@ -724,7 +724,7 @@ tracks: [
 { url: "https://open.spotify.com/track/4wOgBRh7btZbfiERDDYweM", duration: 269, title: "恋におちたら", artist: "Crystal Kay", year: 2005, country: "Japan", album: "恋におちたら", note: "橋候補から", meta: "橋候補から", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797028813},
 { url: "https://open.spotify.com/track/4REdESsPwdig5dM8wwn3bH", duration: 262, title: "ミカヅキ", artist: "さユり", year: 2017, country: "Japan", album: "ミカヅキの航海", note: "絶対好き枠", meta: "絶対好き枠", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797029082},
 { url: "https://open.spotify.com/track/006u4CXVO2cusq08RrMElQ", duration: 332, title: "10月無口な君を忘れる", artist: "あたらよ", year: 2021, country: "Japan", album: "10月無口な君を忘れる", note: "絶対好き枠の首位", meta: "絶対好き枠首位", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797029345},
-{ url: "https://open.spotify.com/track/43EeCJAnw8N3iDOlWdqAa3", duration: 263, title: "鬼ヶ島", artist: "Bialystocks", year: 2026, country: "Japan", album: "Savanna", note: "別日リピート組", meta: "別日リピート組", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797029678},
+{ url: "https://open.spotify.com/track/43EeCJAnw8N3iDOlWdqAa3", duration: 263, title: "鬼ヶ島", artist: "Bialystocks", year: 2026, country: "Japan", album: "Savanna", note: "別日リピート組", meta: "別日リピート組", plays: 2, playDays: 2, loved: false, lastPlayAt: 1797566293},
 { url: "https://open.spotify.com/track/24LdCqA8eGxtKGKaxFhSpO", duration: 237, title: "Bilemedim Ki", artist: "Derya Yıldırım & Grup Şimşek", year: 2025, country: "Turkey", album: "Yarın Yoksa", note: "感想のあった曲", meta: "感想のあった曲", plays: 1, playDays: 1, loved: true, lastPlayAt: 1797029942},
 { url: "https://open.spotify.com/track/5RnlUyTKgmd7V6tXdQcKVK", duration: 119, title: "Ready or Not Here I Come (Can't Hide from Love)", artist: "The Delfonics", year: 1969, country: "USA", album: "The Sound Of Sexy Soul", note: "系譜の元ネタ", meta: "系譜の元ネタ", plays: 1, playDays: 1, loved: true, lastPlayAt: 1797030179},
 { url: "https://open.spotify.com/track/3vZO25GdYuqFrR1kzZADnp", duration: 227, title: "Ready or Not", artist: "Fugees", year: 1996, country: "USA", album: "The Score", note: "系譜の先", meta: "系譜の先", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797030299},
@@ -1009,7 +1009,7 @@ duration: 264, title: "tryna", artist: "Laura day romance", year: null, country:
 { url: "https://open.spotify.com/track/59hVbgr8rfYkDbHfr8RcGI",
 duration: 152, title: "IRIS OUT", artist: "米津玄師", year: 2025, country: "Japan", note: "「春が灯り」の参考音源", meta: "「春が灯り」の参考音源", plays: 4, playDays: 3, loved: false, lastPlayAt: 1797491407},
 { url: "https://open.spotify.com/track/43EeCJAnw8N3iDOlWdqAa3",
-duration: 263, title: "鬼ヶ島", artist: "Bialystocks", year: 2026, country: "Japan", album: "Savanna", meta: "2026年作、『Savanna』", plays: 3, playDays: 3, loved: false, lastPlayAt: 1797029678},
+duration: 263, title: "鬼ヶ島", artist: "Bialystocks", year: 2026, country: "Japan", album: "Savanna", meta: "2026年作、『Savanna』", plays: 4, playDays: 4, loved: false, lastPlayAt: 1797566293},
 { url: "https://open.spotify.com/track/4cZmqx53yxuKUeCO6QADtD",
 duration: 149, title: "Chair", artist: "きゃりーぱみゅぱみゅ", year: 2026, country: "Japan", album: "原宿のマザー", meta: "『原宿のマザー』収録", plays: 1, playDays: 1, loved: false, lastPlayAt: 1796768017},
 { url: "https://open.spotify.com/track/6A1LL1iufmp1YYKLmue3wC",
@@ -1102,7 +1102,7 @@ body: [
       { url: "https://open.spotify.com/track/0uEp9E98JB5awlA084uaIg",
       duration: 320, title: "Doo Wop (That Thing)", artist: "Ms. Lauryn Hill", year: 1998, country: "USA", album: "The Miseducation of Lauryn Hill" , meta: "1998年作、ソロ作", plays: 1, playDays: 1, loved: false, lastPlayAt: 1796596538},
       { url: "https://open.spotify.com/track/08dLQF2mZa9rKVaYyl41XL",
-      duration: 230, title: "kettle", artist: "スピッツ", year: 2026, country: "Japan", album: "kettle" , meta: "2026年作、新作から", plays: 10, playDays: 7, loved: false, lastPlayAt: 1797415892}
+      duration: 230, title: "kettle", artist: "スピッツ", year: 2026, country: "Japan", album: "kettle" , meta: "2026年作、新作から", plays: 11, playDays: 8, loved: false, lastPlayAt: 1797565821}
     ],
     more: {
       title: "90年代の4曲ループと、kettleの締め",
