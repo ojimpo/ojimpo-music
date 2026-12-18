@@ -55,7 +55,7 @@ window.OJIMPO_ISSUES = [
   { title: "Aerial Troubles", artist: "Stereolab", album: "Instant Holograms On Metal Film", year: 2025, country: "UK", note: "2025年の新作", meta: "2025年の新作から", url: "https://open.spotify.com/track/4Qnub0myMdKdCdymx5cS3d", duration: 201, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797575129 },
   { title: "Miss Modular", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "ホーンの世界観", meta: "ホーンの世界観", url: "https://open.spotify.com/track/3VDsr2U5zGlr97uQtN6mDq", duration: 269, plays: 1, playDays: 1, loved: true, lastPlayAt: 1797575330 },
   { title: "Margerine Melodie", artist: "Stereolab", album: "Margerine Eclipse", year: 2004, country: "UK", note: "長くうねる旋律", meta: "マーガリンの旋律", url: "https://open.spotify.com/track/23a9dpI8iU3AyvRo5oLEcO", duration: 378, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797575600 },
-  { title: "Lo Boob Oscillator", artist: "Stereolab", album: "Refried Ectoplasm [Switched On Volume 2]", year: 1995, country: "UK", note: "モータリックな締め", meta: "オシレーターの締め", url: "https://open.spotify.com/track/5uriUCTByK25sTt1zp2UeK", duration: 397, plays: 0, playDays: 0, loved: false }
+  { title: "Lo Boob Oscillator", artist: "Stereolab", album: "Refried Ectoplasm [Switched On Volume 2]", year: 1995, country: "UK", note: "モータリックな締め", meta: "オシレーターの締め", url: "https://open.spotify.com/track/5uriUCTByK25sTt1zp2UeK", duration: 397, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797575978 }
  ],
  more: {
   title: "代表曲ではなく、耳に残った質感から組む",
