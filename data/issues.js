@@ -1102,7 +1102,7 @@ body: [
       { url: "https://open.spotify.com/track/0uEp9E98JB5awlA084uaIg",
       duration: 320, title: "Doo Wop (That Thing)", artist: "Ms. Lauryn Hill", year: 1998, country: "USA", album: "The Miseducation of Lauryn Hill" , meta: "1998年作、ソロ作", plays: 1, playDays: 1, loved: false, lastPlayAt: 1796596538},
       { url: "https://open.spotify.com/track/08dLQF2mZa9rKVaYyl41XL",
-      duration: 230, title: "kettle", artist: "スピッツ", year: 2026, country: "Japan", album: "kettle" , meta: "2026年作、新作から", plays: 11, playDays: 8, loved: false, lastPlayAt: 1797565821}
+      duration: 230, title: "kettle", artist: "スピッツ", year: 2026, country: "Japan", album: "kettle" , meta: "2026年作、新作から", plays: 12, playDays: 8, loved: false, lastPlayAt: 1797596271}
     ],
     more: {
       title: "90年代の4曲ループと、kettleの締め",
