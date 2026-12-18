@@ -3430,7 +3430,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 /* 曲行の上下パディングは14px（2026-12-11 本人決定 S2：円中心合わせ後に詰まって見えたため、行間は変えず上下の余白だけ広げる） */
 .tracks li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: start; gap: 8px; padding: 14px 4px 14px 0; }
 .tracks .tl {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; align-items: start; gap: 6px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 36px 28px; align-items: start; gap: 6px;
   padding: 1px 4px 1px 8px; margin: -1px 0; border-radius: 0;
   transition: background .2s, opacity .3s;
 }
@@ -3447,7 +3447,15 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .titleline .liked-ic { display: inline-flex; width: 15px; height: 15px; margin-left: 7px; vertical-align: -2px; }
 .liked-ic svg { width: 100%; height: 100%; display: block; }
 .tmeta { display: block; margin-top: 3px; font-family: var(--jp); font-size: 11px; line-height: 1.35; color: var(--ink-3); white-space: nowrap; }
-.reactcol { display: flex; flex-direction: column; align-items: center; gap: 2px; align-self: center; }
+.reactcol { display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 6px; align-self: center; width: 32px; }
+body.owner .reactcol { width: 92px; }
+.like-btn { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-3); display: grid; place-items: center; cursor: pointer; }
+.like-btn .liked-ic, .like-btn .like-plus { display: inline-flex; width: 20px; height: 20px; }
+.like-btn .like-plus svg { width: 100%; height: 100%; display: block; }
+body:not(.owner) .like-btn { pointer-events: none; cursor: default; }
+body:not(.owner) .like-btn:not(.saved) .like-plus { opacity: 0; }
+body.owner .like-btn:not(.saved):hover { color: var(--ink); }
+.like-btn:active { transform: scale(.92); }
 .hist { display: inline-flex; align-items: center; gap: 3px; font-family: var(--jp); font-size: 10px; color: var(--ink-2); white-space: nowrap; }
 /* N2：再生履歴は左配置。リング（号のアクセントカラーの輪）＝1回再生、2回以上は円の右上に「x2」バッジ、
    経過時間は円の下（日本語表記、明度低め）。バッジはごく薄い暗ガラスのピルにアクセントカラーの文字（2026-12-14 本人決定） */
@@ -3473,7 +3481,7 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .tracks .go { width: 28px; height: 28px; margin-top: 2px; border-radius: 50%; display: grid; place-items: center; color: var(--ink-3); }
 .tracks .tl:hover .go { color: var(--ink); }
 .tracks .go svg { width: 13px; height: 13px; }
-.tracks .dur { font-family: var(--track); font-weight: 500; font-size: 11.5px; color: var(--ink-2); padding-top: 6px; font-variant-numeric: tabular-nums; }
+.tracks .dur { font-family: var(--track); font-weight: 500; font-size: 11.5px; color: var(--ink-2); padding-top: 6px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 /* 本文の減光は廃止（2026-12-11 本人決定：統合版）。再生したかどうかはリングとバッジが担う */
 
 /* 聴取状況の静的な表示（操作不可）：番号は常時表示。聴いた曲は枠線が濃く太くなる（2026-12-04 本人指示） */
@@ -3720,7 +3728,7 @@ body.owner .np-label { display: none; }
 .fb-btn {
   align-self: center; font-family: var(--jp); font-size: 11.5px; font-weight: 700; color: var(--ink-2);
   display: inline-flex; align-items: center; justify-content: center; gap: 2px;
-  min-width: 32px; height: 32px; padding: 0 8px; border-radius: 999px; white-space: nowrap; cursor: pointer;
+  width: 54px; flex: none; height: 32px; padding: 0 8px; border-radius: 999px; white-space: nowrap; cursor: pointer;
   background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
 }
 .fb-btn:active { transform: translateY(1px); }

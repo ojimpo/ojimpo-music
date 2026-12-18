@@ -97,6 +97,7 @@ function totalDur(it) {
 // 曲行 v5（2026-12-11 本人採用）：曲名とアーティストは別行（アーティスト行は単独、省略なし全文）、
 // Likedは曲名の直後に緑丸・黒チェック、メタ行は全曲に必ず1行（meta。LLMが書く）、
 // 再生履歴（配信後の回数と最終再生からの経過）は左配置（リング＝1回、x2バッジ、経過時間は円の下）。metaが無い曲は従来の情報行にフォールバック
+const LIKE_PLUS = '<span class="like-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8.6v6.8M8.6 12h6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>';
 const LIKED = '<span class="liked-ic" role="img" aria-label="Liked" title="Liked"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#1DB954"/><path d="M8.1 12.6l2.5 2.5 5.3-5.6" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 // 再生履歴 N2（2026-12-11 本人決定）：左配置。リング（真鍮色の輪）＝1回再生、
 // 2回以上は円の右上に「x2」バッジ、経過時間は円の下。経過時間は閲覧時刻基準、
@@ -113,7 +114,8 @@ const histAgo = t => !t.plays
   : t.lastPlayAt ? `<span class="lago">${agoJa(t.lastPlayAt)}</span>` : "";
 function trackRows(it) {
   return it.tracks.map((t, k) => {
-    const titleHtml = t.loved ? (() => { const m = t.title.match(/^(.*\s)(\S+)$/) || t.title.match(/^(.*)(.{3})$/); return m ? `${esc(m[1])}<span class="tw">${esc(m[2])}${LIKED}</span>` : `<span class="tw">${esc(t.title)}${LIKED}</span>`; })() : esc(t.title);
+    const titleHtml = esc(t.title);
+    const sid = ((t.url || "").match(/track\/([A-Za-z0-9]{22})/) || [])[1] || "";
     const meta = t.meta
       ? `<span class="tmeta">${esc(t.meta)}</span>`
       : `<span class="info-l">${t.year ? `<span class="y">${esc(t.year)}</span>` : `<span class="y na">Unknown</span>`}<span class="c">${esc(t.country)}</span>${t.album ? `<span class="x a">${DISC}${esc(t.album)}</span>` : ""}${t.note ? `<span class="x">${esc(t.note)}</span>` : ""}</span>`;
@@ -123,7 +125,7 @@ function trackRows(it) {
       <a class="tl" href="${esc(t.url)}" target="_blank" rel="noopener" aria-label="${esc(t.title)} / ${esc(t.artist)} を開く">
         <span class="t">${t.guest !== undefined ? `<span class="gs-badge">${ICON.pen}<span>Guest Selector${t.guest ? " by " + esc(t.guest) : ""}</span></span>` : ""}<b class="titleline">${titleHtml}</b><small>${esc(t.artist)}</small>${meta}</span>
         ${t.duration != null ? `<span class="dur">${fmtDur(t.duration)}</span>` : ""}<span class="go">${ICON.out}</span></a>
-      <span class="reactcol"><button class="fb-btn" type="button" aria-label="感想を書く">${ICON.comment}</button></span>
+      <span class="reactcol"><button class="like-btn${t.loved ? " saved" : ""}" type="button" data-sid="${sid}" data-saved="${t.loved ? 1 : 0}" aria-label="${t.loved ? "Liked済み（押すと外す）" : "Likedする"}">${t.loved ? LIKED : LIKE_PLUS}</button><button class="fb-btn" type="button" aria-label="感想を書く">${ICON.comment}</button></span>
     </li>`;
   }).join("");
 }

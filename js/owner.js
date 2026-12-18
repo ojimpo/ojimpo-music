@@ -63,7 +63,7 @@ function fbCtxRow(id, track) {
   const src = list && list.children[track];
   if (!src) return null;
   const c = src.cloneNode(true);
-  const b = c.querySelector(".fb-btn"); if (b) b.remove();
+  c.querySelectorAll(".fb-btn, .like-btn").forEach(b => b.remove());
   const a = c.querySelector("a.tl");
   if (a) { const s = document.createElement("span"); s.className = "tl"; s.innerHTML = a.innerHTML; a.replaceWith(s); }
   return fbRowEl(c);
@@ -105,7 +105,45 @@ document.getElementById("fb-close").addEventListener("click", fbClose);
 document.getElementById("fb-back").addEventListener("click", fbClose);
 document.addEventListener("keydown", e => { if (e.key === "Escape") fbClose(); });
 
-feed.addEventListener("click", e => {
+
+/* ---------- 曲リストのLiked（右側の固定列。本人認証時のみ操作可） ---------- */
+const LIKE_ICON = {
+  plus: '<span class="like-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 8.6v6.8M8.6 12h6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>',
+  check: '<span class="liked-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4" fill="#1DB954"/><path d="M8.1 12.6l2.5 2.5 5.3-5.6" fill="none" stroke="#121212" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>',
+};
+function likePaint(sid, saved) {
+  document.querySelectorAll('.like-btn[data-sid="' + sid + '"]').forEach(b => {
+    b.dataset.saved = saved ? "1" : "0";
+    b.classList.toggle("saved", !!saved);
+    b.innerHTML = saved ? LIKE_ICON.check : LIKE_ICON.plus;
+    b.setAttribute("aria-label", saved ? "Liked済み（押すと外す）" : "Likedする");
+  });
+}
+async function likeSync() {
+  const ids = [...new Set([...document.querySelectorAll(".like-btn[data-sid]")].map(b => b.dataset.sid).filter(Boolean))];
+  for (let i = 0; i < ids.length; i += 50) {
+    try {
+      const r = await fetch(FB_API + "/saved?ids=" + ids.slice(i, i + 50).join(","));
+      if (!r.ok) continue;
+      const g = await r.json();
+      Object.entries(g.saved || {}).forEach(([sid, saved]) => likePaint(sid, saved));
+    } catch (_) {}
+  }
+}
+
+feed.addEventListener("click", async e => {
+  const lb = e.target.closest(".like-btn");
+  if (lb && lb.dataset.sid) {
+    const sid = lb.dataset.sid, target = lb.dataset.saved !== "1";
+    likePaint(sid, target);
+    try {
+      const r = await fetch(FB_API + "/like", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ spotifyId: sid, save: target }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error("like");
+      likePaint(sid, !!j.saved);
+    } catch (_) { likePaint(sid, !target); }
+    return;
+  }
   const tb = e.target.closest(".fb-btn");
   if (tb) {
     const ol = tb.closest(".tracks"), li = tb.closest("li");
@@ -291,6 +329,7 @@ function npInit() {
     if (link) link.textContent = "管理者ログイン済み";
     const lr = await fetch(FB_API + "/list");
     if (lr.ok) { fbMine = (await lr.json()).entries || []; fbPaint(); }
+    likeSync();
     npInit();
   } catch (_) { /* 未認証・未接続では何もしない */ }
 })();
