@@ -5,6 +5,25 @@
    ============================================================ */
 const SITE = window.OJIMPO_SITE;
 const KIND = Object.fromEntries(SITE.kinds.map(k => [k.key, k.label]));
+/* 種別ラベルは表示文脈で呼び分ける（2026-12-18 本人決定）：kind:"extra" は
+   Catalog では「リクエスト」に統一し、Themes では「番外編」のまま。
+   カードDOMは Themes/Catalog/単独で共有されるため、ビュー切替のたびに塗り替える */
+const kindLabelFor = (kind, context) =>
+  context === "catalog" && kind === "extra" ? "リクエスト" : (KIND[kind] || kind);
+function paintKindLabels(context) {
+  document.body.dataset.kindContext = context;
+  document.querySelectorAll(".issue").forEach(el => {
+    const it = issueOf(el.dataset.id); if (!it) return;
+    const text = dowOf(it.date) + "・" + kindLabelFor(it.kind, context);
+    const k = el.querySelector(".head .kind"); if (k) k.textContent = text;
+    const jk = el.querySelector(".j-kind"); if (jk) jk.textContent = text;
+  });
+  document.querySelectorAll("#issue-nav a").forEach(a => {
+    const it = issueOf(a.dataset.id); if (!it) return;
+    const nk = a.querySelector(".nkind");
+    if (nk) nk.textContent = kindLabelFor(it.kind, context);
+  });
+}
 const ASSET_ORNAMENT = "assets/art/vinyl.png";
 // アルバム名の頭に付けるレコード盤の線画（言語に関係なく「アルバム名」と分かるように。2026-12-07 本人決定）
 const DISC = '<svg class="disc" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="6" cy="6" r="5.2"/><circle cx="6" cy="6" r="1.4"/></svg>';
@@ -387,7 +406,9 @@ let view = "catalog", weekIdx = 0, singleId = null, singleFrom = "/catalog";
 function applyView(push) {
   if (view === "themes") return applyThemes(push);
   if (view === "single") return applySingle(push);
-  const list = ISSUES.filter(it => !isThemeIssue(it) && (kind === "all" || it.kind === kind));
+  paintKindLabels("catalog");
+  const list = ISSUES.filter(it => !isThemeIssue(it) &&
+    (kind === "all" || it.kind === kind || (kind === "request" && it.kind === "extra")));
   const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   if (page > pages) page = pages;
   if (page < 1) page = 1;
@@ -683,6 +704,7 @@ function showOnly(ids, navIds) {
   document.querySelectorAll("#issue-nav a").forEach(a => { a.hidden = !navSet.has(a.dataset.id); });
 }
 function applyThemes(push) {
+  paintKindLabels("themes");
   weekIdx = Math.max(0, Math.min(WEEKS.length - 1, weekIdx));
   const w = WEEKS[weekIdx];
   document.querySelector(".row2").hidden = true;
@@ -713,6 +735,7 @@ function applySingle(push) {
   /* 単独ビューでも背景をヘッダと戻るリンクの後ろまで回り込ませる（2026-12-14 本人指摘） */
   document.querySelector(".issue:not([hidden])")?.classList.add("first-shown");
   const fromThemes = themeIssue || singleFrom.startsWith("/themes");
+  paintKindLabels(fromThemes ? "themes" : "catalog");
   if (themeIssue && !singleFrom.startsWith("/themes/week-")) singleFrom = weekPath(mondayOf(it.date));
   backLink.href = singleFrom;
   backLink.textContent = fromThemes ? "‹ Themes に戻る" : "‹ Catalog に戻る";

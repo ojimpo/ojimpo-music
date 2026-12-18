@@ -18,7 +18,10 @@ window.OJIMPO_SITE = {
     { key: "throwback", label: "聴き返し" },
     { key: "feature",   label: "特集" },
     { key: "request",   label: "リクエスト" },
-    { key: "extra",     label: "番外編" }
+    // extra は表示文脈で呼び分ける（2026-12-18 本人決定）：Catalog では「リクエスト」に統一し、
+    // Themes では「番外編」のまま。label は Themes 側の表記。Catalog のフィルタチップは
+    // リクエスト1つに統合する（extra/request 両方に一致させるのは js/app.js）ため filter:false
+    { key: "extra",     label: "番外編", filter: false }
   ],
 
   // Guest Selector の送信先（公開受け口。投稿は未信頼データとして保存のみで、

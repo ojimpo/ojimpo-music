@@ -30,7 +30,7 @@ function gsVisibleIssue() {
   if (idx < 0) return null;
   const it = ISSUES[idx];
   return {
-    id: it.id, date: it.date, kind: it.kind, kindLabel: KIND[it.kind] || it.kind, title: it.title,
+    id: it.id, date: it.date, kind: it.kind, kindLabel: kindLabelFor(it.kind, document.body.dataset.kindContext), title: it.title,
     index: idx + 1, total: ISSUES.length,   // 通し番号（data/issues.js の並び＝新しい順、1 始まり）
     visibleRatio: +(bestPx / Math.min(vh, bestH)).toFixed(2)   // 1 に近いほど、その号が画面を占めていた
   };

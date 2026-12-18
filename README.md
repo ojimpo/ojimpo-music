@@ -76,7 +76,7 @@ assets/fonts/         Suginami Sans（OFL.txt 同梱）
 |---|---|---|
 | `date` | 必須 | `YYYY-MM-DD`。表示用の配信日。同日に複数号があってよい |
 | `id` | 任意 | 号の識別子。省略時は `date` と同一視される。同日に複数号があるときは `date` にサフィックスを付けた一意の値を明示する（例 `2026-12-10-extra`）。号の特定・感想の紐付けは `id` で行う。同日に番外編（`kind: "request"`）を複数出すときは発行順に `<date>-extra`、`<date>-extra-2`、`<date>-extra-3`… とする（1件目には番号を付けない）。定期便と同日の番外編では定期便は `id` 省略（=`date`）のままで、番外編だけがサフィックスを持つ。サフィックスは一意性のためだけのもので、表示には影響しない |
-| `kind` | 必須 | `data/site.js` の `kinds` の `key` |
+| `kind` | 必須 | `data/site.js` の `kinds` の `key`。`extra` の表示は Catalog では「リクエスト」、Themes では「番外編」（2026-12-18 本人決定。`js/app.js` の `kindLabelFor` が文脈で呼び分ける） |
 | `title` / `lead` | 必須 | 見出し／リード文 |
 | `art` | 必須 | ジャケット原画。色の抽出元でもある |
 | `tracks` | 必須 | 曲の配列。`year` が分からなければ `null`（「Unknown」と出る）。曲ごとに `url` を足せば Spotify の検索リンクの代わりにその URL へ飛ぶ |
