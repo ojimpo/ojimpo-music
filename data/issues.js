@@ -44,11 +44,11 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/2PiYbDOjbFU5JBLG2VMtgp",
  lead: "公式の代表曲集ではなく、反復の上で歌が浮く質感とホーン、シンセの音色に寄せたStereolab単独12曲。1995年から2025年まで、仕事中に小音量でも残る54分。",
  tracks: [
-  { title: "Fluorescences", artist: "Stereolab", album: "Oscillons From The Anti-Sun", year: 1996, country: "UK", note: "蛍光色の反復", meta: "蛍光の反復、1996年", url: "https://open.spotify.com/track/4Zulz8294593pYbNEcqShW", duration: 203, plays: 0, playDays: 0, loved: false },
-  { title: "The Noise Of Carpet", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "短く跳ねるギター", meta: "カーペットのノイズ", url: "https://open.spotify.com/track/0e6mmWkezsU1oXBtmKhZUu", duration: 185, plays: 0, playDays: 0, loved: false },
-  { title: "Brakhage", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "ホーンとループ", meta: "ホーンと反復、1997年", url: "https://open.spotify.com/track/7FEbd1KOgIhaZyqmLMBJSV", duration: 331, plays: 0, playDays: 0, loved: false },
-  { title: "Percolator", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "沸くような律動", meta: "パーコレーターの律動", url: "https://open.spotify.com/track/2jb4UXfvv5wtPGvNcG5o6L", duration: 255, plays: 0, playDays: 0, loved: false },
-  { title: "French Disko", artist: "Stereolab", album: "Refried Ectoplasm [Switched On Volume 2]", year: 1995, country: "UK", note: "緊張感のある反復", meta: "緊張感の定番、1995年", url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW", duration: 216, plays: 0, playDays: 0, loved: true },
+  { title: "Fluorescences", artist: "Stereolab", album: "Oscillons From The Anti-Sun", year: 1996, country: "UK", note: "蛍光色の反復", meta: "蛍光の反復、1996年", url: "https://open.spotify.com/track/4Zulz8294593pYbNEcqShW", duration: 203, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797573018 },
+  { title: "The Noise Of Carpet", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "短く跳ねるギター", meta: "カーペットのノイズ", url: "https://open.spotify.com/track/0e6mmWkezsU1oXBtmKhZUu", duration: 185, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797573335 },
+  { title: "Brakhage", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "ホーンとループ", meta: "ホーンと反復、1997年", url: "https://open.spotify.com/track/7FEbd1KOgIhaZyqmLMBJSV", duration: 331, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797573520 },
+  { title: "Percolator", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "沸くような律動", meta: "パーコレーターの律動", url: "https://open.spotify.com/track/2jb4UXfvv5wtPGvNcG5o6L", duration: 255, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797573851 },
+  { title: "French Disko", artist: "Stereolab", album: "Refried Ectoplasm [Switched On Volume 2]", year: 1995, country: "UK", note: "緊張感のある反復", meta: "緊張感の定番、1995年", url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW", duration: 216, plays: 1, playDays: 1, loved: true, lastPlayAt: 1797574106 },
   { title: "Come And Play In The Milky Night", artist: "Stereolab", album: "Cobra And Phases Group Play Voltage In The Milky Night", year: 1999, country: "UK", note: "夜の浮遊感", meta: "ミルキー・ナイト", url: "https://open.spotify.com/track/1UuYnDfAji9CYbwPEYIswL", duration: 279, plays: 0, playDays: 0, loved: false },
   { title: "Baby Lulu", artist: "Stereolab", album: "Sound-Dust", year: 2001, country: "UK", note: "甘く揺れる歌", meta: "甘い浮遊、2001年", url: "https://open.spotify.com/track/0XvTBL737qtxG5HJR7ApHr", duration: 314, plays: 0, playDays: 0, loved: false },
   { title: "Vonal Declosion", artist: "Stereolab", album: "Margerine Eclipse", year: 2004, country: "UK", note: "跳ねるシンセ", meta: "2004年の跳ねる歌", url: "https://open.spotify.com/track/2RnqVWuk4Hf46qcO4UZmGi", duration: 212, plays: 0, playDays: 0, loved: false },
@@ -584,7 +584,7 @@ window.OJIMPO_ISSUES = [
    meta: "LAで世界が変わった",
    url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW",
    duration: 216,
-   plays: 3, playDays: 2, loved: true, lastPlayAt: 1797491558
+   plays: 4, playDays: 3, loved: true, lastPlayAt: 1797574106
   },
   {
    title: "Bad Habit",
