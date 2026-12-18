@@ -217,10 +217,6 @@ ISSUES.forEach((it, i) => {
         <div class="more-body" id="m${i}"${i === 0 ? "" : " inert"}>
           <div class="more-in">
             <div class="essay">${it.more.body.map(p => p.startsWith("## ") ? "<h4><span class=\"cnd\">" + esc(p.slice(3)) + "</span></h4>" : "<p>" + essayLine(it, p) + "</p>").join("")}<div class="essay-end" aria-hidden="true"><img src="${esc(it.ornament)}" alt="" loading="lazy" decoding="async"></div></div>
-            <div class="more-pl">
-              <h3>プレイリスト<span class="pc"><span class="c-n">0</span> / ${it.tracks.length}${totalDur(it) != null ? ` ・ ${fmtDur(totalDur(it))}` : ""}</span></h3>
-              <ol class="tracks">${trackRows(it)}</ol>
-            </div>
           </div>
         </div>
       </section>
@@ -241,7 +237,7 @@ function paintHeard(el) {
   el.querySelector(".state .lbl").textContent = done ? "再生済み" : part ? "一部再生済み" : "未再生";
   el.querySelectorAll(".c-n").forEach(x => (x.textContent = n));
   el.querySelectorAll(".segs i").forEach((s, k) => s.classList.toggle("on", set.has(k)));
-  // 中段と解説内の曲行は同じ並び。k は各リスト内の位置
+  // k は曲リスト内の位置
   el.querySelectorAll(".tracks").forEach(ol => ol.querySelectorAll("li").forEach((li, k) => {
     li.classList.toggle("on", set.has(k));
     const at = liveHeardAt.get(id + ":" + k), lago = li.querySelector(".lago");
