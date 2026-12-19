@@ -95,7 +95,7 @@ window.OJIMPO_ISSUES = [
   { title: "The Noise Of Carpet", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "短く跳ねるギター", meta: "カーペットのノイズ", url: "https://open.spotify.com/track/0e6mmWkezsU1oXBtmKhZUu", duration: 185, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797573335 },
   { title: "Brakhage", artist: "Stereolab", album: "Dots And Loops", year: 1997, country: "UK", note: "ホーンとループ", meta: "ホーンと反復、1997年", url: "https://open.spotify.com/track/7FEbd1KOgIhaZyqmLMBJSV", duration: 331, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797573520 },
   { title: "Percolator", artist: "Stereolab", album: "Emperor Tomato Ketchup", year: 1996, country: "UK", note: "沸くような律動", meta: "パーコレーターの律動", url: "https://open.spotify.com/track/2jb4UXfvv5wtPGvNcG5o6L", duration: 255, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797573851 },
-  { title: "French Disko", artist: "Stereolab", album: "Refried Ectoplasm [Switched On Volume 2]", year: 1995, country: "UK", note: "緊張感のある反復", meta: "緊張感の定番、1995年", url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW", duration: 216, plays: 1, playDays: 1, loved: true, lastPlayAt: 1797574106 },
+  { title: "French Disko", artist: "Stereolab", album: "Refried Ectoplasm [Switched On Volume 2]", year: 1995, country: "UK", note: "緊張感のある反復", meta: "緊張感の定番、1995年", url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW", duration: 216, plays: 2, playDays: 2, loved: true, lastPlayAt: 1797683866 },
   { title: "Come And Play In The Milky Night", artist: "Stereolab", album: "Cobra And Phases Group Play Voltage In The Milky Night", year: 1999, country: "UK", note: "夜の浮遊感", meta: "ミルキー・ナイト", url: "https://open.spotify.com/track/1UuYnDfAji9CYbwPEYIswL", duration: 279, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797574322 },
   { title: "Baby Lulu", artist: "Stereolab", album: "Sound-Dust", year: 2001, country: "UK", note: "甘く揺れる歌", meta: "甘い浮遊、2001年", url: "https://open.spotify.com/track/0XvTBL737qtxG5HJR7ApHr", duration: 314, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797574601 },
   { title: "Vonal Declosion", artist: "Stereolab", album: "Margerine Eclipse", year: 2004, country: "UK", note: "跳ねるシンセ", meta: "2004年の跳ねる歌", url: "https://open.spotify.com/track/2RnqVWuk4Hf46qcO4UZmGi", duration: 212, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797574916 },
@@ -631,7 +631,7 @@ window.OJIMPO_ISSUES = [
    meta: "LAで世界が変わった",
    url: "https://open.spotify.com/track/1zlSbHws6z78V66ju87pwW",
    duration: 216,
-   plays: 4, playDays: 3, loved: true, lastPlayAt: 1797574106
+   plays: 5, playDays: 4, loved: true, lastPlayAt: 1797683866
   },
   {
    title: "Bad Habit",
@@ -781,7 +781,7 @@ tracks: [
 { url: "https://open.spotify.com/track/1ZIhuqlZhs9iJGxiG66UPV", duration: 235, title: "slowboat", artist: "Homecomings", year: 2024, country: "Japan", album: "see you frail angel. sea adore you.", note: "別日リピート組", meta: "別日リピート組", plays: 2, playDays: 2, loved: false, lastPlayAt: 1797472956},
 { url: "https://open.spotify.com/track/27udJcfu06TvbbOpgfxIlw", duration: 245, title: "金木犀の夜", artist: "きのこ帝国", year: 2018, country: "Japan", album: "タイム・ラプス", note: "夜明け前の残り香", meta: "夜明け前の残り香", plays: 2, playDays: 2, loved: true, lastPlayAt: 1797497022},
 { url: "https://open.spotify.com/track/1xRYcOjkWUT0p9juSMqjcG", duration: 217, title: "Intentions", artist: "宇多田ヒカル", year: 2026, country: "Japan", album: "Intentions", note: "別日リピート組", meta: "別日リピート組", plays: 2, playDays: 2, loved: false, lastPlayAt: 1797327622},
-{ url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1", duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", note: "到着前のギア上げ", meta: "到着前のギア上げ", plays: 12, playDays: 5, loved: false, lastPlayAt: 1797496841},
+{ url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1", duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", note: "到着前のギア上げ", meta: "到着前のギア上げ", plays: 13, playDays: 6, loved: false, lastPlayAt: 1797682663},
 { url: "https://open.spotify.com/track/08WMcRBYuUEzTnbQ5v9wuq", duration: 265, title: "ら･ら･ら", artist: "大黒摩季", year: 1995, country: "Japan", album: "LA.LA.LA", note: "橋候補から", meta: "橋候補から", plays: 2, playDays: 1, loved: false, lastPlayAt: 1797034878},
 { url: "https://open.spotify.com/track/3KyXkORcoKrjWi0ig3jSef", duration: 313, title: "ひとつだけ", artist: "矢野顕子", year: 1980, country: "Japan", album: "ごはんができたよ", note: "到着の開放感", meta: "到着の開放感", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797033116}
 ],
@@ -867,7 +867,7 @@ duration: 271, title: "空も飛べるはず", artist: "SPITZ", year: 1994, coun
 { url: "https://open.spotify.com/track/734EMcGt57JKYQzejY1uGQ",
 duration: 192, title: "Sad number", artist: "Laura day romance", year: 2019, country: "Japan", album: "Sad number/ランドリー", meta: "2019年のシングル", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796945637},
 { url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1",
-duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", meta: "ヘビロテ中の2022年作", plays: 16, playDays: 6, loved: false, lastPlayAt: 1797496841},
+duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", meta: "ヘビロテ中の2022年作", plays: 17, playDays: 7, loved: false, lastPlayAt: 1797682663},
 { url: "https://open.spotify.com/track/1KNtWqY7PTkDywG27CKYT6",
 duration: 292, title: "Cakes", artist: "Homecomings", year: 2019, country: "Japan", album: "Cakes", meta: "歩く速さに合う2019年作", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796946013},
 { url: "https://open.spotify.com/track/4Q3exidwhXA6YNtEiikmtw",
