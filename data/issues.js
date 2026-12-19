@@ -29,6 +29,53 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ id: "2026-12-19-extra",
+ date: "2026-12-19",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-19-extra.png",
+ kind: "request",
+ title: "太陽の息子と、甘いビート",
+ art: "assets/covers/art-2026-12-19-extra.png",
+ jacket: "assets/covers/jacket-2026-12-19-extra.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-19-extra-wide.jpg",
+  tall: "assets/bg/bg-2026-12-19-extra-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/55tjjRtohNQG8KkGZdEKie",
+ lead: "Nujabesの盟友Uyama Hirotoと、メロディックなビートのSweet William。ジャズの生演奏とサンプリングの手つきが往復する9曲のリクエスト特集。",
+ tracks: [
+  { title: "81Summer", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "デビュー作の入口", meta: "太陽の息子、2008年", url: "https://open.spotify.com/track/7BTaTzwmOpQ2LMcoUiBqMk", duration: 242 },
+  { title: "Beat Theme", artist: "Sweet William", album: "Beat Theme", year: 2021, country: "Japan", note: "ビートが主役の表題曲", meta: "表題曲、2021年", url: "https://open.spotify.com/track/7HjR3zGjP56nnhj2dJxkBd", duration: 215 },
+  { title: "Waltz For Life Will Born", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "ジャズ・ワルツ", meta: "生まれる命のワルツ", url: "https://open.spotify.com/track/6coAgeZQCltMaK46O4eCGQ", duration: 291 },
+  { title: "からかひ", artist: "Sweet William, Ichiko Aoba", album: "からかひ", year: 2018, country: "Japan", note: "青葉市子との共作", meta: "青葉市子と、2018年", url: "https://open.spotify.com/track/2FRXvyA5CJGnqFpH7f27Qn", duration: 242 },
+  { title: "Ribbon In the Sea", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "Nujabes制作", meta: "Nujabes制作、2008年", url: "https://open.spotify.com/track/5qcSDCBD2dymKZ81IRgZQn", duration: 264 },
+  { title: "Walkin", artist: "Sweet William", album: "Jasmine Instrumentals", year: 2019, country: "Japan", note: "インスト版の追加曲", meta: "歩くビート、2019年", url: "https://open.spotify.com/track/5wSPiGcjOITIWQ9nu9LMY9", duration: 169 },
+  { title: "Soul Of Freedom feat. Cise Starr", artist: "Uyama Hiroto, Cise Starr", album: "freedom of the son", year: 2014, country: "Japan", note: "6年ぶりの2作目から", meta: "自由の魂、2014年", url: "https://open.spotify.com/track/3oQqC98i1EhNRcXqIMoWQD", duration: 302 },
+  { title: "Gloria", artist: "Sweet William", album: "Beat Theme", year: 2021, country: "Japan", note: "ジャジーなピアノの締め", meta: "ピアノの締め", url: "https://open.spotify.com/track/6alxkctz5kA8DN4Qh8sszK", duration: 217 },
+  { title: "Walk In The Sunset", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "夕景の長尺", meta: "夕日を歩く、2008年", url: "https://open.spotify.com/track/3QY0phoYpRrmPyb5BH6deU", duration: 315 }
+ ],
+ more: {
+  title: "生演奏のジャズと、サンプリングの甘さのあいだ",
+  intro: "Uyama HirotoはNujabesの盟友として知られるマルチ奏者で、サックスや鍵盤を自分で弾きながら、ヒップホップのビートにジャズの生演奏を重ねてきた人。Sweet Williamは1990年生まれ愛知県出身のビートメーカーで、唾奇との『Jasmine』（2017年）で知られ、メロディックで優しい質感のトラックに定評がある。世代も手つきも違う二人だが、どちらも「ビートの上で旋律が歌う」音楽を作っている。2008年から2021年まで、その往復を9曲でたどる。",
+  body: [
+   "## 入口は太陽の息子から",
+   "{0}は2008年のデビュー作『a son of the sun』の冒頭曲。Nujabesがエグゼクティブ・プロデュースとマスタリングを担ったアルバムで、ピアノやギター、サックスの生演奏が、サンプリング中心だったジャジー・ヒップホップに演奏の呼吸を持ち込んだ。夏の題名どおり、明るく開けた入口になっている。",
+   "対するSweet Williamの{1}は2021年の『Beat Theme』の表題曲で、本人いわく「インストゥルメンタルやビートが主役のアルバムを初めて作った」作品の顔。ピアノとパーカッションの反復が、90年代ヒップホップやゲーム音楽の記憶を横切りながら進む。Uyamaの生演奏の厚みに対して、こちらは削ぎ落としたループの甘さが持ち味だ。",
+   "## ワルツと、青葉市子の歌",
+   "{2}は、もともと2006年のhydeout productionsのコンピレーションに収められたジャズ・ワルツで、デビュー作にも再録されたUyamaの代表曲の一つ。三拍子の揺れの中で旋律がゆっくり生まれてくる感覚は、ビート音楽でありながらジャズの作曲として聴ける。サックス奏者としてのUyamaの顔が一番よく出る曲でもある。",
+   "Sweet William側の歌ものは{3}、青葉市子との共作シングル（2018年）。ささやくような歌と、和楽器の響きを思わせる静かなビートが重なって、ヒップホップの文脈から少し離れた場所に着地する。ビートメーカーが歌い手と組むとき、伴奏に徹するのではなく景色そのものを作る、というSweet Williamの記名性がよく分かる一曲。",
+   "## Nujabesの手つきと、インストの歩み",
+   "{4}はデビュー作の中でNujabes自身が制作を手がけた曲。盟友のアルバムに一曲だけ自分のビートを置く、という形で、二人の関係が音に残っている。Uyamaの演奏の多層さとNujabesのループの簡潔さが、同じアルバムの中で聴き比べられるのがこの号の小さな仕掛けでもある。",
+   "続く{5}は、唾奇との『Jasmine』のインストゥルメンタル版（2019年）にだけ入った追加曲。ラップを抜いたことで、ベルベットみたいな鍵盤とサンプルの継ぎ目が前に出てくる。『Jasmine』は沖縄のさんぴん茶にちなんだ題名で、日本のヒップホップの名盤として語られることが多いアルバム。その骨格だけを聴く3分弱は、Sweet Williamのトラックの強さを確かめるのにちょうどいい。",
+   "## 6年ぶりの自由と、ピアノの締め",
+   "{6}は2014年の2作目『freedom of the son』から。Nujabesの死後、レーベルroph recordingsを立ち上げて出した、6年ぶりのアルバムで、Cise StarrのラップがUyamaの演奏の上を滑っていく。『a son of the sun』から『freedom of the son』へ、題名の変化そのものが、太陽の息子が自分の足で歩き出す物語になっている。",
+   "Sweet Williamの{7}は『Beat Theme』の最後を飾る、ジャジーなピアノが前面に出る曲。ビートが主役のアルバムの締めが、結局はピアノの旋律で閉じていくところに、この二人を並べた理由が集まっている。サンプリングでも生演奏でも、最後に残るのは旋律の歌だ、という共通点。",
+   "## 締めは夕日を歩く",
+   "最後はUyamaに戻って{8}、デビュー作の終盤の5分超え。夕景の中を歩くようなテンポで、サックスと鍵盤が長くうねっていく。土曜の午前に聴くには少し夕方の曲だけど、一週間の終わりに向けて静かに閉じていく並びとして置いた。ジャズの生演奏とサンプリングの甘さ、そのあいだを行き来する耳の足がかりになればと思う。"
+  ]
+ }
+},
+{
  id: "2026-12-18-extra",
  date: "2026-12-18",
  bgSharp: true,
