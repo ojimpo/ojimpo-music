@@ -44,15 +44,15 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/55tjjRtohNQG8KkGZdEKie",
  lead: "Nujabesの盟友Uyama Hirotoと、メロディックなビートのSweet William。ジャズの生演奏とサンプリングの手つきが往復する9曲のリクエスト特集。",
  tracks: [
-  { title: "81Summer", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "デビュー作の入口", meta: "太陽の息子、2008年", url: "https://open.spotify.com/track/7BTaTzwmOpQ2LMcoUiBqMk", duration: 242 },
-  { title: "Beat Theme", artist: "Sweet William", album: "Beat Theme", year: 2021, country: "Japan", note: "ビートが主役の表題曲", meta: "表題曲、2021年", url: "https://open.spotify.com/track/7HjR3zGjP56nnhj2dJxkBd", duration: 215 },
-  { title: "Waltz For Life Will Born", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "ジャズ・ワルツ", meta: "生まれる命のワルツ", url: "https://open.spotify.com/track/6coAgeZQCltMaK46O4eCGQ", duration: 291 },
-  { title: "からかひ", artist: "Sweet William, Ichiko Aoba", album: "からかひ", year: 2018, country: "Japan", note: "青葉市子との共作", meta: "青葉市子と、2018年", url: "https://open.spotify.com/track/2FRXvyA5CJGnqFpH7f27Qn", duration: 242 },
-  { title: "Ribbon In the Sea", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "Nujabes制作", meta: "Nujabes制作、2008年", url: "https://open.spotify.com/track/5qcSDCBD2dymKZ81IRgZQn", duration: 264 },
-  { title: "Walkin", artist: "Sweet William", album: "Jasmine Instrumentals", year: 2019, country: "Japan", note: "インスト版の追加曲", meta: "歩くビート、2019年", url: "https://open.spotify.com/track/5wSPiGcjOITIWQ9nu9LMY9", duration: 169 },
-  { title: "Soul Of Freedom feat. Cise Starr", artist: "Uyama Hiroto, Cise Starr", album: "freedom of the son", year: 2014, country: "Japan", note: "6年ぶりの2作目から", meta: "自由の魂、2014年", url: "https://open.spotify.com/track/3oQqC98i1EhNRcXqIMoWQD", duration: 302 },
-  { title: "Gloria", artist: "Sweet William", album: "Beat Theme", year: 2021, country: "Japan", note: "ジャジーなピアノの締め", meta: "ピアノの締め", url: "https://open.spotify.com/track/6alxkctz5kA8DN4Qh8sszK", duration: 217 },
-  { title: "Walk In The Sunset", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "夕景の長尺", meta: "夕日を歩く、2008年", url: "https://open.spotify.com/track/3QY0phoYpRrmPyb5BH6deU", duration: 315 }
+  { title: "81Summer", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "デビュー作の入口", meta: "太陽の息子、2008年", url: "https://open.spotify.com/track/7BTaTzwmOpQ2LMcoUiBqMk", duration: 242, plays: 0, playDays: 0, loved: false },
+  { title: "Beat Theme", artist: "Sweet William", album: "Beat Theme", year: 2021, country: "Japan", note: "ビートが主役の表題曲", meta: "表題曲、2021年", url: "https://open.spotify.com/track/7HjR3zGjP56nnhj2dJxkBd", duration: 215, plays: 0, playDays: 0, loved: false },
+  { title: "Waltz For Life Will Born", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "ジャズ・ワルツ", meta: "生まれる命のワルツ", url: "https://open.spotify.com/track/6coAgeZQCltMaK46O4eCGQ", duration: 291, plays: 0, playDays: 0, loved: false },
+  { title: "からかひ", artist: "Sweet William, Ichiko Aoba", album: "からかひ", year: 2018, country: "Japan", note: "青葉市子との共作", meta: "青葉市子と、2018年", url: "https://open.spotify.com/track/2FRXvyA5CJGnqFpH7f27Qn", duration: 242, plays: 0, playDays: 0, loved: true },
+  { title: "Ribbon In the Sea", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "Nujabes制作", meta: "Nujabes制作、2008年", url: "https://open.spotify.com/track/5qcSDCBD2dymKZ81IRgZQn", duration: 264, plays: 0, playDays: 0, loved: false },
+  { title: "Walkin", artist: "Sweet William", album: "Jasmine Instrumentals", year: 2019, country: "Japan", note: "インスト版の追加曲", meta: "歩くビート、2019年", url: "https://open.spotify.com/track/5wSPiGcjOITIWQ9nu9LMY9", duration: 169, plays: 0, playDays: 0, loved: false },
+  { title: "Soul Of Freedom feat. Cise Starr", artist: "Uyama Hiroto, Cise Starr", album: "freedom of the son", year: 2014, country: "Japan", note: "6年ぶりの2作目から", meta: "自由の魂、2014年", url: "https://open.spotify.com/track/3oQqC98i1EhNRcXqIMoWQD", duration: 302, plays: 0, playDays: 0, loved: true },
+  { title: "Gloria", artist: "Sweet William", album: "Beat Theme", year: 2021, country: "Japan", note: "ジャジーなピアノの締め", meta: "ピアノの締め", url: "https://open.spotify.com/track/6alxkctz5kA8DN4Qh8sszK", duration: 217, plays: 0, playDays: 0, loved: false },
+  { title: "Walk In The Sunset", artist: "Uyama Hiroto", album: "a son of the sun", year: 2008, country: "Japan", note: "夕景の長尺", meta: "夕日を歩く、2008年", url: "https://open.spotify.com/track/3QY0phoYpRrmPyb5BH6deU", duration: 315, plays: 0, playDays: 0, loved: false }
  ],
  more: {
   title: "生演奏のジャズと、サンプリングの甘さのあいだ",
