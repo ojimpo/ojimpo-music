@@ -332,7 +332,7 @@ window.OJIMPO_ISSUES = [
   { title: "KAGUYA", artist: "@onefive", album: "KAGUYA", year: 2024, country: "Japan", note: "作詞・共作曲", meta: "ヒップホップ×EDM", url: "https://open.spotify.com/track/3LRvA2TuKAPaViyqNZgn0L", duration: 234, plays: 0, playDays: 0, loved: false },
   { title: "0.0000%", artist: "7co", album: "0.0000%", year: 2025, country: "Japan", note: "作詞・共作曲", meta: "中国で1位になった曲", url: "https://open.spotify.com/track/6tJmPnHeCidKixJ7VEdGgy", duration: 156, plays: 4, playDays: 2, loved: true, lastPlayAt: 1797481528 },
   { title: "sayonara radio", artist: "7co, oceanfromtheblue", album: "sayonara radio", year: 2026, country: "Japan", note: "韓国R&Bシンガーと共演", meta: "韓国R&Bとの共演", url: "https://open.spotify.com/track/5tTT9ClnbfuVRhGUMd3EIa", duration: 236, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797390185 },
-  { title: "エクレアボーイ", artist: "7co", album: "エクレアボーイ", year: 2026, country: "Japan", note: "作詞・共作曲", meta: "酔っ払いのラブソング", url: "https://open.spotify.com/track/6DBEAEnL4qp0qtDetTqmqA", duration: 171, plays: 7, playDays: 2, loved: true, lastPlayAt: 1797583826 }
+  { title: "エクレアボーイ", artist: "7co", album: "エクレアボーイ", year: 2026, country: "Japan", note: "作詞・共作曲", meta: "酔っ払いのラブソング", url: "https://open.spotify.com/track/6DBEAEnL4qp0qtDetTqmqA", duration: 171, plays: 9, playDays: 3, loved: true, lastPlayAt: 1797770463 }
  ],
  more: {
   title: "夢破れて、作る側へ。それから歌う側へ",
@@ -761,7 +761,7 @@ tracks: [
 { url: "https://open.spotify.com/track/01Wc6RiaghdtkpJXV9WmAj", duration: 251, title: "見知らぬ糸", artist: "SPITZ", year: 2026, country: "Japan", album: "見知らぬ糸", note: "出発のアンカー", meta: "出発のアンカー", plays: 2, playDays: 2, loved: false, lastPlayAt: 1797413873},
 { url: "https://open.spotify.com/track/6oSMcbm3LKdqMr1oJH0SqU", duration: 156, title: "ジャージ", artist: "サバシスター", year: 2022, country: "Japan", album: "鯖ノ壱", note: "ブランデー戦記の隣", meta: "ブランデーの隣", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797026784},
 { url: "https://open.spotify.com/track/6QlBJnSLWIZ6eFSWYevBW6", duration: 210, title: "サラダボウル", artist: "Aooo", year: 2024, country: "Japan", album: "Aooo", note: "ブランデー戦記の近傍", meta: "ブランデーの近傍", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797026941},
-{ url: "https://open.spotify.com/track/2NiM0Zoxu0knDbJOARicU1", duration: 264, title: "tryna", artist: "Laura day romance", year: 2026, country: "Japan", album: "tryna/地下鉄", note: "今いちばん熱い", meta: "今いちばん熱い", plays: 26, playDays: 8, loved: true, lastPlayAt: 1797749089},
+{ url: "https://open.spotify.com/track/2NiM0Zoxu0knDbJOARicU1", duration: 264, title: "tryna", artist: "Laura day romance", year: 2026, country: "Japan", album: "tryna/地下鉄", note: "今いちばん熱い", meta: "今いちばん熱い", plays: 27, playDays: 8, loved: true, lastPlayAt: 1797771445},
 { url: "https://open.spotify.com/track/2gBHfUuzqb4JP662SOIX7O", duration: 228, title: "Nurse!", artist: "bar italia", year: 2023, country: "UK", album: "Tracey Denim", note: "Double Virgoの隣", meta: "海外の新規枠", plays: 2, playDays: 2, loved: true, lastPlayAt: 1797201179},
 { url: "https://open.spotify.com/track/09ttHg3ZNVgDlYBZa1ZBw0", duration: 221, title: "Starburster", artist: "Fontaines D.C.", year: 2024, country: "Ireland", album: "Romance", note: "高速の推進力", meta: "高速の推進力", plays: 2, playDays: 2, loved: true, lastPlayAt: 1797201888},
 { url: "https://open.spotify.com/track/7b5ZmnRg42LXGAprG0q9hs", duration: 228, title: "オシャレ大作戦", artist: "ネクライトーキー", year: 2018, country: "Japan", album: "ONE!", note: "ブランデー戦記の近傍", meta: "ブランデーの近傍", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797027867},
@@ -1052,7 +1052,7 @@ url: "https://open.spotify.com/playlist/5C0Rjhe2OAp52nOTpbCJJp",
 lead: "Laura day romanceの「車輪」と米津玄師の「春が灯り」。今日配信の2曲に、夜の長尺、中東の歌の交換、Q-Tipの客演を添えて、7曲で一週間をめぐる。",
 tracks: [
 { url: "https://open.spotify.com/track/2NiM0Zoxu0knDbJOARicU1",
-duration: 264, title: "tryna", artist: "Laura day romance", year: null, country: "Japan", note: "「車輪」の参考音源", meta: "「車輪」の参考音源", plays: 43, playDays: 11, loved: true, lastPlayAt: 1797749089},
+duration: 264, title: "tryna", artist: "Laura day romance", year: null, country: "Japan", note: "「車輪」の参考音源", meta: "「車輪」の参考音源", plays: 44, playDays: 11, loved: true, lastPlayAt: 1797771445},
 { url: "https://open.spotify.com/track/59hVbgr8rfYkDbHfr8RcGI",
 duration: 152, title: "IRIS OUT", artist: "米津玄師", year: 2025, country: "Japan", note: "「春が灯り」の参考音源", meta: "「春が灯り」の参考音源", plays: 4, playDays: 3, loved: false, lastPlayAt: 1797491407},
 { url: "https://open.spotify.com/track/43EeCJAnw8N3iDOlWdqAa3",
