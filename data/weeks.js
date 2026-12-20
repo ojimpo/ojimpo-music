@@ -7,5 +7,6 @@
  * 番外編・リクエスト（kind:"extra" / "request"）は、テーマと関係あるものだけ号データに inThemes:true を
  * 付けると Themes にも入る。付けなければ Catalog のみ（散歩用など）。 */
 window.OJIMPO_WEEKS = [
+  { week: "2026-12-21", theme: "ビートが景色を作る週" },
   { week: "2026-12-14", theme: "海外を、好きなものを足がかりに掘る週" }
 ];

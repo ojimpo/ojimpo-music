@@ -29,6 +29,52 @@
  */
 window.OJIMPO_ISSUES = [
 {
+ date: "2026-12-21",
+ bgSharp: true,
+ ornament: "assets/art/motif-2026-12-21.png",
+ kind: "intro",
+ title: "声の前に、景色がある",
+ art: "assets/covers/art-2026-12-21.png",
+ jacket: "assets/covers/jacket-2026-12-21.jpg",
+ bg: {
+  wide: "assets/bg/bg-2026-12-21-wide.jpg",
+  tall: "assets/bg/bg-2026-12-21-tall.jpg"
+ },
+ url: "https://open.spotify.com/playlist/09WcJntojyhN6TTv3g60ZH",
+ lead: "今週のテーマは「ビートが景色を作る週」。7秒のドラムブレイクから808、サンプルの雪崩まで、声が乗る前に景色ができている9曲で開く。",
+ tracks: [
+  { title: "Amen Brother", artist: "The Winstons", album: "Color Him Father", year: 1969, country: "USA", note: "7秒のブレイク", meta: "7秒が世界を変えた", url: "https://open.spotify.com/track/32Rf95ZT8gxisQMK6xAhba", duration: 157 },
+  { title: "Funky Drummer", artist: "James Brown", year: 1970, country: "USA", note: "クライドのドラム", meta: "ドラムが主役、1970年", url: "https://open.spotify.com/track/0M1qMQORBCpkDxWngawXJp", duration: 334 },
+  { title: "Planet Rock", artist: "Afrika Bambaataa, The Soulsonic Force", album: "Planet Rock", year: 1982, country: "USA", note: "TR-808とKraftwerk", meta: "808が景色を作る", url: "https://open.spotify.com/track/4FupIlegZgvXUuK79qcoKW", duration: 320 },
+  { title: "Rockit", artist: "Herbie Hancock", album: "Future Shock", year: 1983, country: "USA", note: "スクラッチが主役", meta: "ターンテーブルが楽器", url: "https://open.spotify.com/track/2nWHzbBWBOePUvAImQv2So", duration: 328 },
+  { title: "Human Behaviour", artist: "Björk", album: "Debut", year: 1993, country: "Iceland", note: "ジョビンのサンプル", meta: "動物の目で人間を見る", url: "https://open.spotify.com/track/6MYYN85MjM7TARWshRwjyW", duration: 252 },
+  { title: "Midnight In A Perfect World", artist: "DJ Shadow", album: "Endtroducing.....", year: 1996, country: "USA", note: "サンプルだけの夜", meta: "サンプルで作る真夜中", url: "https://open.spotify.com/track/1a9maLxqpx3cxjY1lTj62B", duration: 298 },
+  { title: "Great Five Lakes", artist: "Buffalo Daughter", album: "New Rock", year: 1998, country: "Japan", note: "ロックとビートの接合", meta: "五大湖、1998年", url: "https://open.spotify.com/track/11Td0ikpKUcSBM5ob5DOGr", duration: 341 },
+  { title: "Archangel", artist: "Burial", album: "Untrue", year: 2007, country: "UK", note: "切り刻んだR&Bの声", meta: "雨のロンドン、2007年", url: "https://open.spotify.com/track/2agb1CPPGWXqXnrKn6cx7u", duration: 238 },
+  { title: "Since I Left You", artist: "The Avalanches", album: "Since I Left You", year: 2000, country: "Australia", note: "サンプルの雪崩", meta: "別れの歌を組み替える", url: "https://open.spotify.com/track/1AAYbsAIgEJMbxgLgpjE9y", duration: 263 }
+ ],
+ more: {
+  title: "ビートが景色を作る週、入口",
+  intro: "今週のテーマは「ビートが景色を作る週」。日曜夜に3案を出した中から選ばれたもので、材料は先週の「サンプリング元によくなるビートが有名な曲ってのはディグのタネとしていいのかもしれないね」という言葉と、TR-808特集の案、そして昨日聴いたtubakiii「Walkin」への「ラップがかなり静かな感じだな／余白がある感じ」という感想。声が乗る前から景色ができている曲、余白の中で声が歩く曲、サンプリング元の景色が別の曲に移っていくところ。その入口として、1969年の7秒のドラムブレイクから2007年の雨のロンドンまで、9曲を年代順に並べた。",
+  body: [
+   "## 7秒と、ドラムが主役の5分",
+   "最初は{0}、1969年のシングル「Color Him Father」のB面。1分26秒あたりで他の楽器が止まり、ドラマー、グレゴリー・コールマンが4小節だけ一人で叩く。この7秒が後にアーメンブレイクと呼ばれ、ヒップホップからジャングル、ドラムンベースまで、数千曲にサンプリングされることになる。曲を長くするために足された、と言われる部分が、半世紀分の景色の種になった。聴くときは、その7秒の前後で空気がどう変わるかだけ追えばいい。",
+   "続く{1}は1970年、ジェームス・ブラウンが途中で「クライドに叩かせろ」と言ってドラマーのクライド・スタッブルフィールドに場を譲る曲。ここではビートが伴奏ではなく、曲の主役として前に出てくる。後にこのドラムも大量にサンプリングされるが、原曲の時点ですでに「ドラムソロが景色を作る」という構図が完成しているのが面白いところ。",
+   "## 808と、ターンテーブルが楽器になる",
+   "{2}は1982年。Kraftwerk「Trans-Europe Express」の旋律と「Numbers」のリズムを、ローランドTR-808で再演奏して作られた曲で、エレクトロというジャンルの出発点になった。先週の木曜ダイブでモータリックな反復を聴いた耳には、その機械の脈がニューヨークのダンスフロアに移った瞬間として聴こえるはず。YMOの影響も公言されている線で、東京とデュッセルドルフとブロンクスが同じビートでつながる。",
+   "{3}は1983年、ジャズピアニストのハービー・ハンコックが、ビル・ラズウェルとマイケル・ベインホーン、そしてターンテーブルのグランドミキサーDXTと組んだ曲。スクラッチが効果音ではなく、旋律を担う楽器として真ん中にいる。ビートを作る道具そのものが演奏になる、という今週のテーマのもう一つの顔。",
+   "## サンプルの上に、声が歩く",
+   "{4}は1993年、ビョークのソロデビュー作『Debut』の冒頭曲。アントニオ・カルロス・ジョビン周辺の録音「Go Down Dying」のティンパニをサンプリングした打楽器の景色の上を、動物の目から人間を見た歌詞が歩いていく。声が景色を説明するのではなく、景色の中に声が置かれている感覚が、この週の軸そのもの。",
+   "{5}は1996年、DJ Shadowの『Endtroducing.....』から。デヴィッド・アクセルロッドのピアノやフィンランドのペッカ・ポーヨラなど、他人のレコードの断片だけで真夜中の景色を組み立てた曲。ラップはないのにヒップホップで、歌はないのに旋律が歌っている。サンプリング元の景色が、まったく別の夜に移っていく実例として置いた。",
+   "## 東京の接合と、雨のロンドン",
+   "{6}は1998年、Buffalo Daughterの『New Rock』から。ドラムンベースやテクノと、ギター・ベース・ドラムのロックを接合しようとしたアルバムのシングル曲で、ペンディングにあったBuffalo Daughterのdig候補を今週の入口に使った。渋谷系の棚に置かれがちな名前だが、ここで鳴っているのはもっと荒い、ビートとロックの継ぎ目そのもの。",
+   "{7}は2007年、Burialの『Untrue』から。Ray J「One Wish」のアカペラを切り刻んでピッチを変え、別の旋律に組み直した声が、雨とレコードのノイズの中で繰り返される。声はあるのに歌い手はいない、という余白の作り方が、昨日の「静かなラップ／余白がある感じ」という感想と地続きにある。",
+   "## 締めは、別れの歌を組み替える雪崩",
+   "最後は{8}、2000年のThe Avalanches。The Main Attraction「Everyday」の「君と別れてから」という歌声を中心に、無数のサンプルを雪崩みたいに重ねて、別れの歌を明るいダンス曲に組み替えてしまった曲。ビートが景色を作る、という今週の言葉を一番素直に体現している締めとして置いた。火曜はこの中から反応のあった線を掘り、水曜は月火の煮詰まりを発散させる。まずは入口の9曲、声より先に景色ができているかどうか、耳で確かめてほしい。"
+  ]
+ }
+},
+{
  id: "2026-12-19-extra",
  date: "2026-12-19",
  bgSharp: true,
