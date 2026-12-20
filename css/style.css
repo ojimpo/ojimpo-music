@@ -3443,6 +3443,8 @@ h1 { font-family: "Archivo Expanded", var(--jp); font-weight: 700; font-size: 18
 .tmeta { display: block; margin-top: 3px; font-family: var(--jp); font-size: 11px; line-height: 1.35; color: var(--ink-3); white-space: nowrap; }
 .reactcol { display: flex; flex-direction: row; align-items: center; justify-content: flex-end; gap: 6px; align-self: center; width: 32px; }
 body.owner .reactcol { width: 92px; }
+/* 感想シート内はコメントボタンが無い分、Liked列だけに詰めて右端に寄せる（2026-12-20） */
+body.owner .fb-ctx-tracks .reactcol { width: 32px; }
 .like-btn { flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--ink-3); display: grid; place-items: center; cursor: pointer; }
 .like-btn .liked-ic, .like-btn .like-plus { display: inline-flex; width: 20px; height: 20px; }
 .like-btn .like-plus svg { width: 100%; height: 100%; display: block; }

@@ -56,14 +56,15 @@ function fbRowEl(li) {
   return ol;
 }
 /* 曲の対象表示はカタログの曲行そのものを複製して使う（フォント・体裁を完全一致させる）。
-   感想ボタンは除き、リンクは誤タップで下書きを失わないよう表示だけにする */
+   感想ボタンは除くがLikedボタンは残す（感想を書きながらLikedも付けられる。2026-12-20）。
+   リンクは誤タップで下書きを失わないよう表示だけにする */
 function fbCtxRow(id, track) {
   const issueEl = document.querySelector('.issue[data-id="' + id + '"]');
   const list = issueEl && issueEl.querySelectorAll(".tracks")[0];
   const src = list && list.children[track];
   if (!src) return null;
   const c = src.cloneNode(true);
-  c.querySelectorAll(".fb-btn, .like-btn").forEach(b => b.remove());
+  c.querySelectorAll(".fb-btn").forEach(b => b.remove());
   const a = c.querySelector("a.tl");
   if (a) { const s = document.createElement("span"); s.className = "tl"; s.innerHTML = a.innerHTML; a.replaceWith(s); }
   return fbRowEl(c);
@@ -131,19 +132,25 @@ async function likeSync() {
   }
 }
 
+async function likeToggle(lb) {
+  const sid = lb.dataset.sid, target = lb.dataset.saved !== "1";
+  likePaint(sid, target);
+  try {
+    const r = await fetch(FB_API + "/like", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ spotifyId: sid, save: target }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.ok) throw new Error("like");
+    likePaint(sid, !!j.saved);
+  } catch (_) { likePaint(sid, !target); }
+}
+/* 感想シートは feed の外にあるので、シート内のLikedボタンにも同じ処理を繋ぐ */
+fbSheet.addEventListener("click", e => {
+  const lb = e.target.closest(".like-btn");
+  if (lb && lb.dataset.sid) likeToggle(lb);
+});
+
 feed.addEventListener("click", async e => {
   const lb = e.target.closest(".like-btn");
-  if (lb && lb.dataset.sid) {
-    const sid = lb.dataset.sid, target = lb.dataset.saved !== "1";
-    likePaint(sid, target);
-    try {
-      const r = await fetch(FB_API + "/like", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ spotifyId: sid, save: target }) });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || !j.ok) throw new Error("like");
-      likePaint(sid, !!j.saved);
-    } catch (_) { likePaint(sid, !target); }
-    return;
-  }
+  if (lb && lb.dataset.sid) { likeToggle(lb); return; }
   const tb = e.target.closest(".fb-btn");
   if (tb) {
     const ol = tb.closest(".tracks"), li = tb.closest("li");
