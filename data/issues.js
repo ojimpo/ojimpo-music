@@ -641,7 +641,7 @@ window.OJIMPO_ISSUES = [
    meta: "ビートの系譜の核",
    url: "https://open.spotify.com/track/4NBzFOhtVta7Dk3mWa7jL2",
    duration: 334,
-   plays: 4, playDays: 4, loved: true, lastPlayAt: 1797680141
+   plays: 5, playDays: 5, loved: true, lastPlayAt: 1797806983
   },
   {
    title: "Up The Junction",
@@ -827,7 +827,7 @@ tracks: [
 { url: "https://open.spotify.com/track/1ZIhuqlZhs9iJGxiG66UPV", duration: 235, title: "slowboat", artist: "Homecomings", year: 2024, country: "Japan", album: "see you frail angel. sea adore you.", note: "別日リピート組", meta: "別日リピート組", plays: 2, playDays: 2, loved: false, lastPlayAt: 1797472956},
 { url: "https://open.spotify.com/track/27udJcfu06TvbbOpgfxIlw", duration: 245, title: "金木犀の夜", artist: "きのこ帝国", year: 2018, country: "Japan", album: "タイム・ラプス", note: "夜明け前の残り香", meta: "夜明け前の残り香", plays: 2, playDays: 2, loved: true, lastPlayAt: 1797497022},
 { url: "https://open.spotify.com/track/1xRYcOjkWUT0p9juSMqjcG", duration: 217, title: "Intentions", artist: "宇多田ヒカル", year: 2026, country: "Japan", album: "Intentions", note: "別日リピート組", meta: "別日リピート組", plays: 2, playDays: 2, loved: false, lastPlayAt: 1797327622},
-{ url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1", duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", note: "到着前のギア上げ", meta: "到着前のギア上げ", plays: 14, playDays: 6, loved: false, lastPlayAt: 1797683652},
+{ url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1", duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", note: "到着前のギア上げ", meta: "到着前のギア上げ", plays: 15, playDays: 7, loved: false, lastPlayAt: 1797807977},
 { url: "https://open.spotify.com/track/08WMcRBYuUEzTnbQ5v9wuq", duration: 265, title: "ら･ら･ら", artist: "大黒摩季", year: 1995, country: "Japan", album: "LA.LA.LA", note: "橋候補から", meta: "橋候補から", plays: 2, playDays: 1, loved: false, lastPlayAt: 1797034878},
 { url: "https://open.spotify.com/track/3KyXkORcoKrjWi0ig3jSef", duration: 313, title: "ひとつだけ", artist: "矢野顕子", year: 1980, country: "Japan", album: "ごはんができたよ", note: "到着の開放感", meta: "到着の開放感", plays: 1, playDays: 1, loved: false, lastPlayAt: 1797033116}
 ],
@@ -913,7 +913,7 @@ duration: 271, title: "空も飛べるはず", artist: "SPITZ", year: 1994, coun
 { url: "https://open.spotify.com/track/734EMcGt57JKYQzejY1uGQ",
 duration: 192, title: "Sad number", artist: "Laura day romance", year: 2019, country: "Japan", album: "Sad number/ランドリー", meta: "2019年のシングル", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796945637},
 { url: "https://open.spotify.com/track/1ZcyDDA4S9BQxJaVQNiKQ1",
-duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", meta: "ヘビロテ中の2022年作", plays: 18, playDays: 7, loved: false, lastPlayAt: 1797683652},
+duration: 184, title: "Musica", artist: "Brandy Senki", year: 2022, country: "Japan", album: "Musica", meta: "ヘビロテ中の2022年作", plays: 19, playDays: 8, loved: false, lastPlayAt: 1797807977},
 { url: "https://open.spotify.com/track/1KNtWqY7PTkDywG27CKYT6",
 duration: 292, title: "Cakes", artist: "Homecomings", year: 2019, country: "Japan", album: "Cakes", meta: "歩く速さに合う2019年作", plays: 1, playDays: 1, loved: true, lastPlayAt: 1796946013},
 { url: "https://open.spotify.com/track/4Q3exidwhXA6YNtEiikmtw",
