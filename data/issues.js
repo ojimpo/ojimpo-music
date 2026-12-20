@@ -43,15 +43,15 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/09WcJntojyhN6TTv3g60ZH",
  lead: "今週のテーマは「ビートが景色を作る週」。7秒のドラムブレイクから808、サンプルの雪崩まで、声が乗る前に景色ができている9曲で開く。",
  tracks: [
-  { title: "Amen Brother", artist: "The Winstons", album: "Color Him Father", year: 1969, country: "USA", note: "7秒のブレイク", meta: "7秒が世界を変えた", url: "https://open.spotify.com/track/32Rf95ZT8gxisQMK6xAhba", duration: 157 },
-  { title: "Funky Drummer", artist: "James Brown", year: 1970, country: "USA", note: "クライドのドラム", meta: "ドラムが主役、1970年", url: "https://open.spotify.com/track/0M1qMQORBCpkDxWngawXJp", duration: 334 },
-  { title: "Planet Rock", artist: "Afrika Bambaataa, The Soulsonic Force", album: "Planet Rock", year: 1982, country: "USA", note: "TR-808とKraftwerk", meta: "808が景色を作る", url: "https://open.spotify.com/track/4FupIlegZgvXUuK79qcoKW", duration: 320 },
-  { title: "Rockit", artist: "Herbie Hancock", album: "Future Shock", year: 1983, country: "USA", note: "スクラッチが主役", meta: "ターンテーブルが楽器", url: "https://open.spotify.com/track/2nWHzbBWBOePUvAImQv2So", duration: 328 },
-  { title: "Human Behaviour", artist: "Björk", album: "Debut", year: 1993, country: "Iceland", note: "ジョビンのサンプル", meta: "動物の目で人間を見る", url: "https://open.spotify.com/track/6MYYN85MjM7TARWshRwjyW", duration: 252 },
-  { title: "Midnight In A Perfect World", artist: "DJ Shadow", album: "Endtroducing.....", year: 1996, country: "USA", note: "サンプルだけの夜", meta: "サンプルで作る真夜中", url: "https://open.spotify.com/track/1a9maLxqpx3cxjY1lTj62B", duration: 298 },
-  { title: "Great Five Lakes", artist: "Buffalo Daughter", album: "New Rock", year: 1998, country: "Japan", note: "ロックとビートの接合", meta: "五大湖、1998年", url: "https://open.spotify.com/track/11Td0ikpKUcSBM5ob5DOGr", duration: 341 },
-  { title: "Archangel", artist: "Burial", album: "Untrue", year: 2007, country: "UK", note: "切り刻んだR&Bの声", meta: "雨のロンドン、2007年", url: "https://open.spotify.com/track/2agb1CPPGWXqXnrKn6cx7u", duration: 238 },
-  { title: "Since I Left You", artist: "The Avalanches", album: "Since I Left You", year: 2000, country: "Australia", note: "サンプルの雪崩", meta: "別れの歌を組み替える", url: "https://open.spotify.com/track/1AAYbsAIgEJMbxgLgpjE9y", duration: 263 }
+  { title: "Amen Brother", artist: "The Winstons", album: "Color Him Father", year: 1969, country: "USA", note: "7秒のブレイク", meta: "7秒が世界を変えた", url: "https://open.spotify.com/track/32Rf95ZT8gxisQMK6xAhba", duration: 157, plays: 0, playDays: 0, loved: false },
+  { title: "Funky Drummer", artist: "James Brown", year: 1970, country: "USA", note: "クライドのドラム", meta: "ドラムが主役、1970年", url: "https://open.spotify.com/track/0M1qMQORBCpkDxWngawXJp", duration: 334, plays: 0, playDays: 0, loved: false },
+  { title: "Planet Rock", artist: "Afrika Bambaataa, The Soulsonic Force", album: "Planet Rock", year: 1982, country: "USA", note: "TR-808とKraftwerk", meta: "808が景色を作る", url: "https://open.spotify.com/track/4FupIlegZgvXUuK79qcoKW", duration: 320, plays: 0, playDays: 0, loved: false },
+  { title: "Rockit", artist: "Herbie Hancock", album: "Future Shock", year: 1983, country: "USA", note: "スクラッチが主役", meta: "ターンテーブルが楽器", url: "https://open.spotify.com/track/2nWHzbBWBOePUvAImQv2So", duration: 328, plays: 0, playDays: 0, loved: false },
+  { title: "Human Behaviour", artist: "Björk", album: "Debut", year: 1993, country: "Iceland", note: "ジョビンのサンプル", meta: "動物の目で人間を見る", url: "https://open.spotify.com/track/6MYYN85MjM7TARWshRwjyW", duration: 252, plays: 0, playDays: 0, loved: false },
+  { title: "Midnight In A Perfect World", artist: "DJ Shadow", album: "Endtroducing.....", year: 1996, country: "USA", note: "サンプルだけの夜", meta: "サンプルで作る真夜中", url: "https://open.spotify.com/track/1a9maLxqpx3cxjY1lTj62B", duration: 298, plays: 0, playDays: 0, loved: false },
+  { title: "Great Five Lakes", artist: "Buffalo Daughter", album: "New Rock", year: 1998, country: "Japan", note: "ロックとビートの接合", meta: "五大湖、1998年", url: "https://open.spotify.com/track/11Td0ikpKUcSBM5ob5DOGr", duration: 341, plays: 0, playDays: 0, loved: false },
+  { title: "Archangel", artist: "Burial", album: "Untrue", year: 2007, country: "UK", note: "切り刻んだR&Bの声", meta: "雨のロンドン、2007年", url: "https://open.spotify.com/track/2agb1CPPGWXqXnrKn6cx7u", duration: 238, plays: 0, playDays: 0, loved: false },
+  { title: "Since I Left You", artist: "The Avalanches", album: "Since I Left You", year: 2000, country: "Australia", note: "サンプルの雪崩", meta: "別れの歌を組み替える", url: "https://open.spotify.com/track/1AAYbsAIgEJMbxgLgpjE9y", duration: 263, plays: 0, playDays: 0, loved: false }
  ],
  more: {
   title: "ビートが景色を作る週、入口",
@@ -378,7 +378,7 @@ window.OJIMPO_ISSUES = [
   { title: "KAGUYA", artist: "@onefive", album: "KAGUYA", year: 2024, country: "Japan", note: "作詞・共作曲", meta: "ヒップホップ×EDM", url: "https://open.spotify.com/track/3LRvA2TuKAPaViyqNZgn0L", duration: 234, plays: 0, playDays: 0, loved: false },
   { title: "0.0000%", artist: "7co", album: "0.0000%", year: 2025, country: "Japan", note: "作詞・共作曲", meta: "中国で1位になった曲", url: "https://open.spotify.com/track/6tJmPnHeCidKixJ7VEdGgy", duration: 156, plays: 4, playDays: 2, loved: true, lastPlayAt: 1797481528 },
   { title: "sayonara radio", artist: "7co, oceanfromtheblue", album: "sayonara radio", year: 2026, country: "Japan", note: "韓国R&Bシンガーと共演", meta: "韓国R&Bとの共演", url: "https://open.spotify.com/track/5tTT9ClnbfuVRhGUMd3EIa", duration: 236, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797390185 },
-  { title: "エクレアボーイ", artist: "7co", album: "エクレアボーイ", year: 2026, country: "Japan", note: "作詞・共作曲", meta: "酔っ払いのラブソング", url: "https://open.spotify.com/track/6DBEAEnL4qp0qtDetTqmqA", duration: 171, plays: 9, playDays: 3, loved: true, lastPlayAt: 1797770463 }
+  { title: "エクレアボーイ", artist: "7co", album: "エクレアボーイ", year: 2026, country: "Japan", note: "作詞・共作曲", meta: "酔っ払いのラブソング", url: "https://open.spotify.com/track/6DBEAEnL4qp0qtDetTqmqA", duration: 171, plays: 10, playDays: 4, loved: true, lastPlayAt: 1797778987 }
  ],
  more: {
   title: "夢破れて、作る側へ。それから歌う側へ",
