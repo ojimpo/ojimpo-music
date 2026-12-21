@@ -590,3 +590,8 @@
 - `tests/test_kind_labels.py`：`js/app.js` の `kindLabelFor` と `data/site.js` を本番コードそのまま評価し、Catalog+extra→「リクエスト」、Themes+extra→「番外編」、request→「リクエスト」の出し分けとフィルタ設定を固定
 - `tests/test_validate_data.py`：`scripts/validate_data.py` 自体の正常系・異常系（重複id、不正kind/URL/plays/meta/lead/weeks/欠落ファイル）テスト
 - `scripts/run_tests.sh` でデータ検証＋単体テスト一式を1コマンド実行可能に（9件全合格）
+
+## 2026-12-21 11:34 JST — 見た目検査 scripts/visual_check.py と正解画像 tests/golden/ を追加
+- 壊れ防止の土台づくり（第3段）。headless Chrome（`/usr/bin/google-chrome`）と Python 標準ライブラリ＋既存 Pillow で追加依存なし
+- 一時ローカル HTTP サーバでリポジトリを配信（`/api/nowplaying`・`/api/heard-live` は決定的モック）し、Themes一覧（`/themes`）、Catalog一覧（`/catalog`）、号単独（`/themes/2026-12-21`）、感想シート展開状態（`feedback-sheet`）の4画面を 1280×900 で撮影・DOM 存在検査
+- 正解画像は `tests/golden/` に保存（`--update` で意図した変更時の正解更新）。寸法一致・単色崩れ検知・平均色差・縮小画像 RMS 差分と、曲行右側固定列・Catalog の extra→リクエスト塗り替え・感想シート内 Liked 残置の DOM 不変条件を併用して全4画面合格を確認

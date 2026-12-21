@@ -1,0 +1,66 @@
+{
+  "themes": {
+    "path": "/themes",
+    "desc": "Themes一覧",
+    "width": 1280,
+    "height": 900,
+    "mean_rgb": [
+      59.38,
+      53.14,
+      48.83
+    ],
+    "stddev_rgb": [
+      48.36,
+      48.83,
+      48.23
+    ]
+  },
+  "catalog": {
+    "path": "/catalog",
+    "desc": "Catalog一覧",
+    "width": 1280,
+    "height": 900,
+    "mean_rgb": [
+      32.84,
+      41.84,
+      33.15
+    ],
+    "stddev_rgb": [
+      34.5,
+      32.74,
+      32.42
+    ]
+  },
+  "single-2026-12-21": {
+    "path": "/themes/2026-12-21",
+    "desc": "号単独 (/themes/2026-12-21)",
+    "width": 1280,
+    "height": 900,
+    "mean_rgb": [
+      44.2,
+      37.26,
+      33.05
+    ],
+    "stddev_rgb": [
+      31.58,
+      31.35,
+      31.03
+    ]
+  },
+  "feedback-sheet": {
+    "path": "/themes/2026-12-21?_visual_open_fb=2026-12-21:0",
+    "desc": "感想シート展開状態",
+    "width": 1280,
+    "height": 900,
+    "mean_rgb": [
+      21.08,
+      18.42,
+      17.68
+    ],
+    "stddev_rgb": [
+      17.46,
+      17.49,
+      17.59
+    ]
+  }
+}
