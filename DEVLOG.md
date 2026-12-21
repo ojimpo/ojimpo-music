@@ -624,3 +624,24 @@
 - 中心案として、リコメンドエンジンとコンテンツ正本を非公開リポジトリ **`musica`**（第一候補、ブランデー戦記「Musica」由来。description 候補2案を併記）へ切り出し、公開用 JSON・画像だけを allowlist 抽出して NAS 上の `content/` へエクスポート配信する構成を比較・整理
 - Cloudflare Browser Cache TTL（`max-age=14400`）への対処（`/api/manifest`＋ハッシュ付き JSON＋`/api/heard-live` 統合）、全書き手・読み手の棚卸し表、2段階移行計画（Phase 1: 聴取状況・歌詞の外出し → Phase 2: 号データ JSON 化・画像分離・`musica` 移行）、過去履歴の扱い（書き換えない方針）、直前に整備した `validate_data.py` / `deploy.sh` / `tests/` / `visual_check.py` / プレビュー `:8541` の継続活用方針、ユーザー確認事項を記載
 - `README.md` に `docs/content-separation.md` へのリンクを追加
+
+## 2026-12-21 12:15 JST — コンテンツ分離 Phase 1 を実装（聴取状況・歌詞・Discover Map を NAS content/ へ分離）
+- ユーザー最終決定（コンテンツ正本は NAS＋自動スナップショット、`musica` はエンジンだけ、`ojimpo-music` はサイトのガワのみ、過去履歴は書き換えない、Cloudflare 設定は変えない）に基づき、Phase 1（高頻度コミットの根絶）を実装
+- NAS コンテンツ置き場（`/home/kouki/docker/ojimpo-music/content/`、git 外）を新設し、以下を移行・生成：
+  - `heard.json`: 現行 `issues.js` / `feedback-data/outcomes.json`（全24号・237曲で差分0を確認済み）から移行
+  - `lyrics.json`: 現行 `data/lyrics.js`（9件）から移行し、`data/lyrics.js` は git から削除
+  - `discover-map.json`: `site/discover-map.json` から移行（公開 URL `/discover-map.json` は不変）
+  - `manifest.json`: 各公開ファイルの SHA-256 先頭8桁ハッシュ付き URL（`?v=<hash8>`）と更新時刻を案内
+- 書き手スクリプトと自動スナップショット基盤を `scripts/` へ追加：
+  - `scripts/content_snapshot.sh`: `rsync -a --link-dest`（ハードリンク方式）で `/home/kouki/docker/ojimpo-music/content-snapshots/<timestamp>/` へ世代保存（直近30世代保持、`latest` リンク）。一時ディレクトリへの復旧テストで `diff -rq` 0 差分を確認
+  - `scripts/content_lib.py`: アトミック書き出し（一時ファイル＋`fsync`＋`os.replace`）、SHA-256、`manifest.json` 再構築
+  - `scripts/update_heard.py`: `feedback-data/outcomes.json` を検証し、変更時のみ事前スナップショット→`content/heard.json`・`manifest.json` をアトミック更新（変更無し時は完全 no-op。git コミット・`?v=` 更新・`site/` コピーなし）
+  - `scripts/update_lyrics.py`: JSON 入力を検証し、変更時のみ事前スナップショット→`content/lyrics.json`・`manifest.json` をアトミック更新（同上）
+  - `scripts/validate_data.py` に `--content-dir` を追加し、`heard.json` / `lyrics.json` / `manifest.json` / `discover-map.json` を検証対象化
+- バックエンド・Docker・nginx：
+  - `feedback/app.py`: `GET /api/manifest`（`Cache-Control: no-store`、公開項目ホワイトリスト）を追加。`/api/heard-live` の正本参照を `content/heard.json` 優先（無ければ `issues.js` フォールバック、応答形式不変）へ更新
+  - `/home/kouki/docker/ojimpo-music/`（事前バックアップ作成）：`compose.yaml` で `./content:/content:ro` を本番 nginx・preview・feedback へマウント。`nginx.conf`・`nginx-preview.conf` とも `/content/`・`/discover-map.json`・`/api/manifest` を配信（プレビューの書き込み API 403 遮断は維持）し、コンテナ再ビルド・再起動して裏取り
+- フロントエンド（`js/app.js`, `js/lyric.js`, `js/owner.js`, `index.html`）：
+  - 起動時に `/api/manifest` 経由で `heard.json` / `lyrics.json` を fetch し、既存の表示構造へ流し込む。`heard.json` の値が `issues.js` 内の値より優先され、fetch 失敗時は埋め込みデータ継続（歌詞は非表示で壊れない）。Phase 2 で埋め込みを外す前提のコメントを明記
+  - `scripts/visual_check.py` で全4画面の見た目不変（`max_mean_rgb_diff: 0.0`）を確認、単体テスト18件全合格
+- ドキュメント（`AGENTS.md` / `CLAUDE.md` 同一内容、`README.md`、`docs/content-separation.md`）を Phase 1 完了状態・新手順・スナップショット復旧手順へ更新
