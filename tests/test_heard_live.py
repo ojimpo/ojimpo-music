@@ -9,6 +9,7 @@
 - 公開応答には号id・曲index・plays・lastPlayAtのみを含め、曲名・アーティスト名等の
   履歴は一切含めない。
 """
+import json
 import os
 import sys
 import tempfile
@@ -69,12 +70,15 @@ class HeardLiveTests(unittest.TestCase):
         data_dir.mkdir(parents=True, exist_ok=True)
         (data_dir / "issues.js").write_text(SAMPLE_ISSUES_JS, encoding="utf-8")
         self._orig_site_dir = fb_app.SITE_DIR
+        self._orig_content_dir = fb_app.CONTENT_DIR
         self._orig_heard = dict(fb_app._HEARD)
         fb_app.SITE_DIR = self._tmp.name
+        fb_app.CONTENT_DIR = os.path.join(self._tmp.name, "content")
         fb_app._HEARD.update(at=0.0, data=None)
 
     def tearDown(self):
         fb_app.SITE_DIR = self._orig_site_dir
+        fb_app.CONTENT_DIR = self._orig_content_dir
         fb_app._HEARD.update(self._orig_heard)
         self._tmp.cleanup()
 
@@ -156,6 +160,47 @@ class HeardLiveTests(unittest.TestCase):
         # lastPlayAt は再生開始時刻（end - dur）
         expected_start_c = int(datetime(2026, 12, 21, 5, 4, 5, tzinfo=JST).timestamp())
         self.assertEqual(rows["2"]["lastPlayAt"], expected_start_c)
+
+    def test_heard_json_overrides_issues_js_and_keeps_schema(self):
+        # content/heard.json がある場合、issues.js 内の plays より heard.json を優先すること
+        # 応答形式は {plays, lastPlayAt} のみのまま（loved / playDays 等を漏らさない）
+        cdir = Path(fb_app.CONTENT_DIR)
+        cdir.mkdir(parents=True, exist_ok=True)
+        (cdir / "heard.json").write_text(json.dumps({
+            "updatedAt": "2026-12-21T12:00:00+09:00",
+            "issues": {
+                "2026-12-21": {
+                    "0": {"plays": 3, "playDays": 2, "loved": True, "lastPlayAt": 1797819000},
+                    "3": {"plays": 0, "playDays": 0, "loved": False, "lastPlayAt": None},
+                }
+            }
+        }), encoding="utf-8")
+
+        with mock.patch.object(fb_app, "_sp_api", return_value=({"items": []}, 200)):
+            res = fb_app.fetch_heard_live()
+
+        rows = res["issues"]["2026-12-21"]
+        self.assertEqual(set(rows.keys()), {"0"})
+        self.assertEqual(rows["0"], {"plays": 3, "lastPlayAt": 1797819000})
+
+    def test_load_manifest_public_whitelist(self):
+        cdir = Path(fb_app.CONTENT_DIR)
+        cdir.mkdir(parents=True, exist_ok=True)
+        (cdir / "manifest.json").write_text(json.dumps({
+            "version": 1,
+            "updatedAt": "2026-12-21T12:00:00+09:00",
+            "heard": "/content/heard.json?v=11111111",
+            "lyrics": "/content/lyrics.json?v=22222222",
+            "discoverMap": "/discover-map.json?v=33333333",
+            "hashes": {"heard": "11111111", "lyrics": "22222222", "secret": "should-drop"},
+            "internalNote": "should-not-expose",
+        }), encoding="utf-8")
+
+        m = fb_app.load_manifest_public()
+        self.assertEqual(m["version"], 1)
+        self.assertEqual(m["heard"], "/content/heard.json?v=11111111")
+        self.assertNotIn("internalNote", m)
+        self.assertNotIn("secret", m["hashes"])
 
 
 if __name__ == "__main__":

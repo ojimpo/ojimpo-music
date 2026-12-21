@@ -39,6 +39,7 @@ ALLOWED = {e.strip() for e in os.environ.get(
     "FEEDBACK_ALLOWED_EMAILS", "kou997@gmail.com").split(",") if e.strip()}
 DATA_DIR = os.environ.get("FEEDBACK_DATA_DIR", "/data")
 SITE_DIR = os.environ.get("SITE_DIR", "/site")
+CONTENT_DIR = os.environ.get("CONTENT_DIR", "/content")
 LOG = os.path.join(DATA_DIR, "feedback.jsonl")
 GUEST_LOG = os.path.join(DATA_DIR, "guest.jsonl")
 GUEST_HITS = {}  # ip -> [timestamps]（Guest Selector のレート制限）
@@ -426,14 +427,56 @@ def _parse_issue_tracks():
     return issues
 
 
+def _load_heard_canonical():
+    """content/heard.json から聴取状況の正本（号id -> 曲index -> {plays, lastPlayAt}）を読む。
+    Phase 1（2026-12-21）移行後は issues.js の plays よりこちらを優先し、
+    ファイルが無い場合のみ None を返して issues.js 埋め込みにフォールバックする。"""
+    path = os.path.join(CONTENT_DIR, "heard.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        if isinstance(doc, dict) and isinstance(doc.get("issues"), dict):
+            return doc["issues"]
+    except OSError:
+        return None
+    except Exception as e:
+        print("heard.json load failed:", e, flush=True)
+    return None
+
+
+def load_manifest_public():
+    """content/manifest.json の公開項目のみを返す（GET /api/manifest 用）。"""
+    path = os.path.join(CONTENT_DIR, "manifest.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            raw = json.load(f)
+    except OSError:
+        return None
+    except Exception as e:
+        print("manifest.json load failed:", e, flush=True)
+        return None
+    if not isinstance(raw, dict):
+        return None
+    out = {}
+    for key in ("version", "updatedAt", "heard", "lyrics", "discoverMap"):
+        if key in raw:
+            out[key] = raw[key]
+    if isinstance(raw.get("hashes"), dict):
+        out["hashes"] = {
+            k: v for k, v in raw["hashes"].items()
+            if k in ("heard", "lyrics", "discoverMap") and isinstance(v, str)
+        }
+    return out
+
+
 def fetch_heard_live():
     """ライブ聴取判定（2026-12-21 本人承認でサーバ側URI照合へ移行）。
 
     Spotify recently-played（直近50件、played_at は再生終了時刻）を
     カタログ曲の Spotify ID と照合し、号id・曲indexごとの配信後
     （号の日付04:30 JST以降）の再生回数と最終再生開始時刻を返す。
-    正本は従来どおり heard refresh（30分ごと）が issues.js に書く plays で、
-    ここでは正本値と直近再生の大きい方を上書き表示用に返すだけ。
+    正本は content/heard.json（heard refresh が30分ごとに更新、無ければ issues.js へ
+    フォールバック）で、ここでは正本値と直近再生の大きい方を上書き表示用に返すだけ。
     recently-played は曲が終わる／止まるまで現れないため、再生途中で
     再生済みに切り替わることはない。前曲の終了時刻から明らかに
     途中で止めたと分かる再生（聴取時間が曲長に届かない）は数えない。
@@ -466,17 +509,26 @@ def fetch_heard_live():
         if prev_end is not None and x["start"] + 10 < prev_end < x["end"]:
             continue
         plays.append(x)
+    canonical = _load_heard_canonical()
     out = {}
     for iss in _parse_issue_tracks():
         cutoff = int(datetime.strptime(iss["date"] + " 04:30:00",
                                        "%Y-%m-%d %H:%M:%S")
                      .replace(tzinfo=JST).timestamp())
+        canon_issue = (canonical or {}).get(iss["id"])
         rows = {}
         for idx, tr in enumerate(iss["tracks"]):
+            c_row = canon_issue.get(str(idx)) if isinstance(canon_issue, dict) else None
+            if isinstance(c_row, dict) and isinstance(c_row.get("plays"), int) and not isinstance(c_row.get("plays"), bool):
+                base_plays = c_row["plays"]
+                base_last = c_row.get("lastPlayAt")
+            else:
+                base_plays = tr["plays"]
+                base_last = tr["lastPlayAt"]
             live = [x for x in plays
                     if x["id"] == tr["spotifyId"] and x["start"] >= cutoff]
-            count = max(tr["plays"], len(live))
-            last = tr["lastPlayAt"]
+            count = max(base_plays, len(live))
+            last = base_last
             if live:
                 last = max(last or 0, max(x["start"] for x in live))
             if count > 0:
@@ -757,6 +809,13 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path == "/api/heard-live":
             self._json(200, {"ok": True, **fetch_heard_live()})
+            return
+        if self.path == "/api/manifest":
+            m = load_manifest_public()
+            if m is None:
+                self._json(404, {"ok": False, "error": "manifest not found"})
+            else:
+                self._json(200, m)
             return
         if self.path == "/api/feedback/nowplaying":
             if not self._authed():
