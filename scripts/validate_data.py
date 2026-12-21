@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""ojimpo music のデータ検証スクリプト（標準ライブラリのみ）。
+"""ojimpo music のデータ検証スクリプト（標準ライブラリ＋Node.js のみ）。
 
-data/site.js, data/issues.js, data/weeks.js を Node.js の vm サンドボックスで
-読み込み、構造・制約・参照ファイルの実在を検査する。
-正規表現による JS パースは行わない（複数行オブジェクトでの取りこぼし防止）。
+ガワ設定 data/site.js（Node.js vm で読み込み）と、NAS コンテンツ置き場
+content/ 内の JSON（issues.json / weeks.json / heard.json / lyrics.json /
+discover-map.json / manifest.json）および参照画像ファイルの実在を検査する。
+正規表現による JS パースは行わない。
 
 使い方:
-  python3 scripts/validate_data.py                 # リポジトリルートを検証
-  python3 scripts/validate_data.py /path/to/copy   # 指定ディレクトリを検証
+  python3 scripts/validate_data.py --content-dir /home/kouki/docker/ojimpo-music/content
+  python3 scripts/validate_data.py /path/to/site --content-dir /path/to/content
+  python3 scripts/validate_data.py --site-only
 
 終了コード:
   0: 全項目合格
@@ -25,6 +27,9 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_CONTENT_DIR = Path(
+    os.environ.get("OJIMPO_CONTENT_DIR", "/home/kouki/docker/ojimpo-music/content")
+)
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SPOTIFY_TRACK_RE = re.compile(
@@ -34,26 +39,18 @@ THEME_KINDS = frozenset({"intro", "dig", "noise", "deepdive", "wrapup"})
 MAX_LEAD_LEN = 100
 MAX_META_WIDTH = 12.0
 
-_NODE_LOADER = r"""
+_NODE_SITE_LOADER = r"""
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
 const root = process.argv[1];
-const files = ["data/site.js", "data/issues.js", "data/weeks.js"];
+const rel = "data/site.js";
 const ctx = vm.createContext({ window: {} });
+const code = fs.readFileSync(path.join(root, rel), "utf8");
+vm.runInContext(code, ctx, { filename: rel, timeout: 5000 });
 
-for (const rel of files) {
-  const full = path.join(root, rel);
-  const code = fs.readFileSync(full, "utf8");
-  vm.runInContext(code, ctx, { filename: rel, timeout: 5000 });
-}
-
-process.stdout.write(JSON.stringify({
-  site: ctx.window.OJIMPO_SITE,
-  issues: ctx.window.OJIMPO_ISSUES,
-  weeks: ctx.window.OJIMPO_WEEKS,
-}));
+process.stdout.write(JSON.stringify({ site: ctx.window.OJIMPO_SITE }));
 """
 
 
@@ -69,27 +66,27 @@ def find_node():
     return None
 
 
-def load_site_data(root: Path):
-    """Node.js の vm で data/{site,issues,weeks}.js を安全に評価して辞書で返す。"""
+def load_site_config(root: Path) -> dict:
+    """Node.js の vm で data/site.js を安全に評価して返す。"""
     node = find_node()
     if not node:
         raise RuntimeError(
             "node が見つかりません（NODE_BIN または ~/.local/bin/node を確認してください）"
         )
-    for rel in ("data/site.js", "data/issues.js", "data/weeks.js"):
-        if not (root / rel).is_file():
-            raise FileNotFoundError(f"必須ファイルが見つかりません: {rel}")
+    site_js = root / "data" / "site.js"
+    if not site_js.is_file():
+        raise FileNotFoundError("必須ファイルが見つかりません: data/site.js")
 
     res = subprocess.run(
-        [node, "-e", _NODE_LOADER, str(root)],
+        [node, "-e", _NODE_SITE_LOADER, str(root)],
         capture_output=True,
         text=True,
         timeout=15,
     )
     if res.returncode != 0:
         err = (res.stderr or res.stdout).strip()
-        raise RuntimeError(f"JS の読み込みに失敗しました:\n{err}")
-    return json.loads(res.stdout)
+        raise RuntimeError(f"data/site.js の読み込みに失敗しました:\n{err}")
+    return json.loads(res.stdout).get("site")
 
 
 def is_strict_int(v):
@@ -125,62 +122,72 @@ def strip_query(rel: str) -> str:
     return rel.split("?", 1)[0].lstrip("/")
 
 
-def validate(root: Path) -> list[str]:
-    """対象ディレクトリを検証し、エラーメッセージ一覧を返す。"""
+def validate_site_obj(site) -> tuple[list[str], set[str]]:
+    """data/site.js の OJIMPO_SITE を検証し、(errors, valid_kinds) を返す。"""
     errors: list[str] = []
-    try:
-        data = load_site_data(root)
-    except Exception as e:
-        return [str(e)]
-
-    site = data.get("site")
-    issues = data.get("issues")
-    weeks = data.get("weeks")
-
-    # --- site.js ---
     valid_kinds: set[str] = set()
     if not isinstance(site, dict):
-        errors.append("data/site.js: window.OJIMPO_SITE がオブジェクトではありません")
+        return ["data/site.js: window.OJIMPO_SITE がオブジェクトではありません"], valid_kinds
+    kinds = site.get("kinds")
+    if not isinstance(kinds, list) or not kinds:
+        errors.append("data/site.js: kinds が空または配列ではありません")
     else:
-        kinds = site.get("kinds")
-        if not isinstance(kinds, list) or not kinds:
-            errors.append("data/site.js: kinds が空または配列ではありません")
-        else:
-            for idx, k in enumerate(kinds):
-                if not isinstance(k, dict) or not isinstance(k.get("key"), str) or not k["key"]:
-                    errors.append(f"data/site.js: kinds[{idx}] に有効な key がありません")
-                else:
-                    if k["key"] in valid_kinds:
-                        errors.append(f"data/site.js: kinds の key が重複しています: {k['key']}")
-                    valid_kinds.add(k["key"])
+        for idx, k in enumerate(kinds):
+            if not isinstance(k, dict) or not isinstance(k.get("key"), str) or not k["key"]:
+                errors.append(f"data/site.js: kinds[{idx}] に有効な key がありません")
+            else:
+                if k["key"] in valid_kinds:
+                    errors.append(f"data/site.js: kinds の key が重複しています: {k['key']}")
+                valid_kinds.add(k["key"])
+    return errors, valid_kinds
 
-    # --- weeks.js ---
+
+def validate_weeks_obj(weeks) -> tuple[list[str], set[str]]:
+    """weeks.json の配列を検証し、(errors, week_set) を返す。"""
+    errors: list[str] = []
     week_set: set[str] = set()
     if not isinstance(weeks, list):
-        errors.append("data/weeks.js: window.OJIMPO_WEEKS が配列ではありません")
-    else:
-        for idx, w in enumerate(weeks):
-            if not isinstance(w, dict):
-                errors.append(f"data/weeks.js: weeks[{idx}] がオブジェクトではありません")
-                continue
-            wk = w.get("week")
-            d = parse_ymd(wk)
-            if d is None:
-                errors.append(f"data/weeks.js: weeks[{idx}].week が実在する YYYY-MM-DD ではありません: {wk!r}")
-            else:
-                if d.weekday() != 0:
-                    errors.append(f"data/weeks.js: weeks[{idx}].week ({wk}) が月曜ではありません")
-                if wk in week_set:
-                    errors.append(f"data/weeks.js: week が重複しています: {wk}")
-                week_set.add(wk)
-            theme = w.get("theme")
-            if not isinstance(theme, str) or not theme.strip():
-                errors.append(f"data/weeks.js: weeks[{idx}].theme が空です")
+        return ["weeks.json: ルートが配列ではありません"], week_set
+    for idx, w in enumerate(weeks):
+        if not isinstance(w, dict):
+            errors.append(f"weeks.json: weeks[{idx}] がオブジェクトではありません")
+            continue
+        wk = w.get("week")
+        d = parse_ymd(wk)
+        if d is None:
+            errors.append(
+                f"weeks.json: weeks[{idx}].week が実在する YYYY-MM-DD ではありません: {wk!r}"
+            )
+        else:
+            if d.weekday() != 0:
+                errors.append(f"weeks.json: weeks[{idx}].week ({wk}) が月曜ではありません")
+            if wk in week_set:
+                errors.append(f"weeks.json: week が重複しています: {wk}")
+            week_set.add(wk)
+        theme = w.get("theme")
+        if not isinstance(theme, str) or not theme.strip():
+            errors.append(f"weeks.json: weeks[{idx}].theme が空です")
+    return errors, week_set
 
-    # --- issues.js ---
+
+def _asset_exists(clean_rel: str, asset_roots: list[Path]) -> bool:
+    for base in asset_roots:
+        if (base / clean_rel).is_file():
+            return True
+    return False
+
+
+def validate_issues_obj(
+    issues,
+    *,
+    valid_kinds: set[str],
+    week_set: set[str],
+    asset_roots: list[Path],
+) -> list[str]:
+    """issues.json の配列を検証し、エラーメッセージ一覧を返す。"""
+    errors: list[str] = []
     if not isinstance(issues, list):
-        errors.append("data/issues.js: window.OJIMPO_ISSUES が配列ではありません")
-        return errors
+        return ["issues.json: ルートが配列ではありません"]
 
     seen_ids: set[str] = set()
     for idx, it in enumerate(issues):
@@ -216,7 +223,7 @@ def validate(root: Path) -> list[str]:
             wk = monday_of(d)
             if wk not in week_set:
                 errors.append(
-                    f"[{label}] テーマ週の号（kind={kind}）の週 {wk} が data/weeks.js にありません"
+                    f"[{label}] テーマ週の号（kind={kind}）の週 {wk} が weeks.json にありません"
                 )
 
         # title / lead
@@ -240,7 +247,7 @@ def validate(root: Path) -> list[str]:
                 errors.append(f"[{label}] {field_name} のパスが不正です: {rel_path!r}")
                 return
             clean = strip_query(rel_path)
-            if not (root / clean).is_file():
+            if not _asset_exists(clean, asset_roots):
                 errors.append(f"[{label}] {field_name} のファイルが存在しません: {clean}")
 
         check_asset("art", it.get("art"), required=True)
@@ -289,12 +296,16 @@ def validate(root: Path) -> list[str]:
                 if "url" in tr and tr["url"] is not None:
                     u = tr["url"]
                     if not isinstance(u, str) or not SPOTIFY_TRACK_RE.match(u):
-                        errors.append(f"{tlabel}: url が Spotify track 形式ではありません: {u!r}")
+                        errors.append(
+                            f"{tlabel}: url が Spotify track 形式ではありません: {u!r}"
+                        )
 
                 if "plays" in tr and tr["plays"] is not None:
                     plays = tr["plays"]
                     if not is_strict_int(plays) or plays < 0:
-                        errors.append(f"{tlabel}: plays は 0 以上の整数である必要があります: {plays!r}")
+                        errors.append(
+                            f"{tlabel}: plays は 0 以上の整数である必要があります: {plays!r}"
+                        )
                     elif plays > 0:
                         lpa = tr.get("lastPlayAt")
                         if not is_strict_int(lpa) or lpa <= 0:
@@ -304,7 +315,9 @@ def validate(root: Path) -> list[str]:
                 if "lastPlayAt" in tr and tr["lastPlayAt"] is not None:
                     lpa = tr["lastPlayAt"]
                     if not is_strict_int(lpa) or lpa <= 0:
-                        errors.append(f"{tlabel}: lastPlayAt が正の整数ではありません: {lpa!r}")
+                        errors.append(
+                            f"{tlabel}: lastPlayAt が正の整数ではありません: {lpa!r}"
+                        )
 
                 if "meta" in tr and tr["meta"] is not None:
                     meta = tr["meta"]
@@ -371,7 +384,9 @@ def validate_heard_obj(obj, *, issues=None) -> list[str]:
             if not is_strict_int(plays) or plays < 0:
                 errors.append(f"{label}: plays は0以上の整数である必要があります: {plays!r}")
             if not is_strict_int(play_days) or play_days < 0:
-                errors.append(f"{label}: playDays は0以上の整数である必要があります: {play_days!r}")
+                errors.append(
+                    f"{label}: playDays は0以上の整数である必要があります: {play_days!r}"
+                )
             if not isinstance(loved, bool):
                 errors.append(f"{label}: loved は真偽値である必要があります: {loved!r}")
             if is_strict_int(plays) and plays > 0:
@@ -403,12 +418,69 @@ def validate_lyrics_obj(obj) -> list[str]:
     return errors
 
 
-def validate_content(content_dir: Path, *, issues=None) -> list[str]:
-    """NAS コンテンツ置き場（content/）内の heard.json / lyrics.json / manifest.json 等を検証する。"""
+def validate_content(
+    content_dir: Path,
+    *,
+    site_root: Path | None = None,
+    valid_kinds: set[str] | None = None,
+    extra_asset_roots: list[Path] | None = None,
+) -> list[str]:
+    """NAS コンテンツ置き場（content/）の JSON と参照画像を検証する。"""
     errors: list[str] = []
     if not content_dir.is_dir():
         return [f"content_dir が存在しません: {content_dir}"]
 
+    if valid_kinds is None:
+        sroot = site_root or ROOT
+        try:
+            site = load_site_config(sroot)
+            s_errs, valid_kinds = validate_site_obj(site)
+            errors.extend(s_errs)
+        except Exception as e:
+            errors.append(str(e))
+            valid_kinds = set()
+
+    # weeks.json
+    weeks_path = content_dir / "weeks.json"
+    week_set: set[str] = set()
+    if not weeks_path.is_file():
+        errors.append(f"weeks.json が見つかりません: {weeks_path}")
+    else:
+        try:
+            weeks_obj = json.loads(weeks_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            errors.append(f"weeks.json の JSON 読み込みに失敗しました: {e}")
+        else:
+            w_errs, week_set = validate_weeks_obj(weeks_obj)
+            errors.extend(w_errs)
+
+    # issues.json
+    issues_path = content_dir / "issues.json"
+    issues_obj = None
+    asset_roots = [content_dir]
+    if extra_asset_roots:
+        asset_roots.extend(extra_asset_roots)
+    if site_root is not None:
+        asset_roots.append(site_root)
+
+    if not issues_path.is_file():
+        errors.append(f"issues.json が見つかりません: {issues_path}")
+    else:
+        try:
+            issues_obj = json.loads(issues_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            errors.append(f"issues.json の JSON 読み込みに失敗しました: {e}")
+        else:
+            errors.extend(
+                validate_issues_obj(
+                    issues_obj,
+                    valid_kinds=valid_kinds,
+                    week_set=week_set,
+                    asset_roots=asset_roots,
+                )
+            )
+
+    # heard.json
     heard_path = content_dir / "heard.json"
     if not heard_path.is_file():
         errors.append(f"heard.json が見つかりません: {heard_path}")
@@ -418,8 +490,9 @@ def validate_content(content_dir: Path, *, issues=None) -> list[str]:
         except Exception as e:
             errors.append(f"heard.json の JSON 読み込みに失敗しました: {e}")
         else:
-            errors.extend(validate_heard_obj(heard_obj, issues=issues))
+            errors.extend(validate_heard_obj(heard_obj, issues=issues_obj))
 
+    # lyrics.json
     lyrics_path = content_dir / "lyrics.json"
     if not lyrics_path.is_file():
         errors.append(f"lyrics.json が見つかりません: {lyrics_path}")
@@ -431,6 +504,7 @@ def validate_content(content_dir: Path, *, issues=None) -> list[str]:
         else:
             errors.extend(validate_lyrics_obj(lyrics_obj))
 
+    # discover-map.json（あれば形式検証）
     dm_path = content_dir / "discover-map.json"
     if dm_path.is_file():
         try:
@@ -440,6 +514,7 @@ def validate_content(content_dir: Path, *, issues=None) -> list[str]:
         except Exception as e:
             errors.append(f"discover-map.json の JSON 読み込みに失敗しました: {e}")
 
+    # manifest.json
     manifest_path = content_dir / "manifest.json"
     if not manifest_path.is_file():
         errors.append(f"manifest.json が見つかりません: {manifest_path}")
@@ -455,6 +530,8 @@ def validate_content(content_dir: Path, *, issues=None) -> list[str]:
                 if not is_strict_int(m.get("version")) or m["version"] < 1:
                     errors.append(f"manifest.json: version が不正です: {m.get('version')!r}")
                 for key, prefix in (
+                    ("issues", "/content/issues.json"),
+                    ("weeks", "/content/weeks.json"),
                     ("heard", "/content/heard.json"),
                     ("lyrics", "/content/lyrics.json"),
                 ):
@@ -465,48 +542,66 @@ def validate_content(content_dir: Path, *, issues=None) -> list[str]:
                 if not isinstance(hashes, dict):
                     errors.append("manifest.json: hashes がオブジェクトではありません")
                 else:
-                    for key in ("heard", "lyrics"):
+                    for key in ("issues", "weeks", "heard", "lyrics"):
                         h = hashes.get(key)
                         if not isinstance(h, str) or not re.fullmatch(r"[0-9a-f]{8,64}", h):
                             errors.append(f"manifest.json: hashes.{key} が不正です: {h!r}")
     return errors
 
 
+def validate(root: Path, *, content_dir: Path | None = None) -> list[str]:
+    """サイト設定 data/site.js と（指定時は）content_dir を一括検証する。"""
+    try:
+        site = load_site_config(root)
+    except Exception as e:
+        return [str(e)]
+    errors, valid_kinds = validate_site_obj(site)
+    if content_dir is not None:
+        errors.extend(
+            validate_content(content_dir, site_root=root, valid_kinds=valid_kinds)
+        )
+    return errors
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
-        description="ojimpo music の data/{site,issues,weeks}.js および content/ を検証する"
+        description="ojimpo music の data/site.js および content/ を検証する"
     )
     ap.add_argument(
         "target_dir",
         nargs="?",
         default=str(ROOT),
-        help="検証対象ディレクトリ（省略時はリポジトリルート）",
+        help="サイト（data/site.js を持つディレクトリ。省略時はリポジトリルート）",
     )
     ap.add_argument(
         "--content-dir",
         default=None,
-        help="NAS content/ ディレクトリも合わせて検証する場合に指定",
+        help="NAS content/ ディレクトリ（省略時は既定ディレクトリが存在すれば自動使用）",
+    )
+    ap.add_argument(
+        "--site-only",
+        action="store_true",
+        help="data/site.js のみ検証し content/ 検証を省略する",
     )
     ap.add_argument("-q", "--quiet", action="store_true", help="合格時の出力を抑える")
     args = ap.parse_args(argv)
 
     target = Path(args.target_dir).resolve()
-    errors = validate(target)
-    if args.content_dir:
-        issues_data = None
-        try:
-            issues_data = load_site_data(target).get("issues")
-        except Exception:
-            issues_data = None
-        errors.extend(validate_content(Path(args.content_dir).resolve(), issues=issues_data))
+    cdir: Path | None = None
+    if not args.site_only:
+        if args.content_dir:
+            cdir = Path(args.content_dir).resolve()
+        elif DEFAULT_CONTENT_DIR.is_dir():
+            cdir = DEFAULT_CONTENT_DIR.resolve()
 
+    errors = validate(target, content_dir=cdir)
     if errors:
         print(f"FAIL: {len(errors)}件のエラー ({target})", file=sys.stderr)
         for e in errors:
             print(f"  - {e}", file=sys.stderr)
         return 1
     if not args.quiet:
-        extra = f" + content={Path(args.content_dir).resolve()}" if args.content_dir else ""
+        extra = f" + content={cdir}" if cdir else " (site-only)"
         print(f"OK: データ検証合格 ({target}{extra})")
     return 0
 

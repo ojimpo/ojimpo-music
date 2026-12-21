@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import content_lib  # noqa: E402
+import flow_pool  # noqa: E402
+import publish_issue  # noqa: E402
 import update_heard  # noqa: E402
 import update_lyrics  # noqa: E402
 import validate_data  # noqa: E402
@@ -195,6 +197,35 @@ class ContentScriptsTests(unittest.TestCase):
     def test_validate_content_ok_and_errors(self):
         with tempfile.TemporaryDirectory() as td:
             content_dir = Path(td)
+            for rel in ("assets/covers/c1.png", "assets/bg/w1.jpg", "assets/bg/t1.jpg"):
+                p = content_dir / rel
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(b"\x89PNG\r\n\x1a\n")
+            content_lib.atomic_write_json(
+                content_dir / "weeks.json",
+                [{"week": "2026-12-21", "theme": "テスト週"}],
+            )
+            content_lib.atomic_write_json(
+                content_dir / "issues.json",
+                [
+                    {
+                        "date": "2026-12-21",
+                        "kind": "intro",
+                        "title": "テスト号",
+                        "art": "assets/covers/c1.png",
+                        "bg": {"wide": "assets/bg/w1.jpg", "tall": "assets/bg/t1.jpg"},
+                        "lead": "短いリード。",
+                        "tracks": [
+                            {
+                                "title": "T1",
+                                "artist": "A1",
+                                "url": "https://open.spotify.com/track/1111111111111111111111",
+                            }
+                        ],
+                        "more": {"title": "解説", "intro": "概要", "body": ["本文"]},
+                    }
+                ],
+            )
             content_lib.atomic_write_json(
                 content_dir / "heard.json",
                 {
@@ -229,6 +260,150 @@ class ContentScriptsTests(unittest.TestCase):
             self.assertIn("loved は真偽値", joined)
             self.assertIn("lastPlayAt が正の整数", joined)
             self.assertIn("lyrics.json: 1件以上の配列", joined)
+
+    def test_publish_issue_merge_validate_snapshot_and_remove(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            content_dir = base / "content"
+            snap_dir = base / "snapshots"
+            staging = base / "staging"
+            content_dir.mkdir()
+            (staging / "covers").mkdir(parents=True)
+            (staging / "bg").mkdir(parents=True)
+            (staging / "covers" / "c1.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            (staging / "bg" / "w1.jpg").write_bytes(b"\xff\xd8\xff")
+            (staging / "bg" / "t1.jpg").write_bytes(b"\xff\xd8\xff")
+
+            # 初期 content を用意
+            (content_dir / "assets" / "covers").mkdir(parents=True)
+            (content_dir / "assets" / "covers" / "old.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+            content_lib.atomic_write_json(content_dir / "weeks.json", [{"week": "2026-12-21", "theme": "今週"}])
+            content_lib.atomic_write_json(
+                content_dir / "issues.json",
+                [
+                    {
+                        "date": "2026-12-21",
+                        "kind": "intro",
+                        "title": "既存号",
+                        "art": "assets/covers/old.png",
+                        "lead": "既存リード",
+                        "tracks": [
+                            {"title": "Old", "artist": "Artist", "url": "https://open.spotify.com/track/1111111111111111111111"}
+                        ],
+                        "more": {"title": "解説", "intro": "概要", "body": ["本文"]},
+                    }
+                ],
+            )
+            content_lib.atomic_write_json(content_dir / "heard.json", {"updatedAt": "2026-12-21T12:00:00+09:00", "issues": {}})
+            content_lib.atomic_write_json(content_dir / "lyrics.json", SAMPLE_LYRICS)
+            content_lib.write_manifest(content_dir)
+
+            new_issue = {
+                "id": "2026-12-28",
+                "date": "2026-12-28",
+                "kind": "intro",
+                "title": "来週の新号",
+                "art": "assets/covers/c1.png",
+                "bg": {"wide": "assets/bg/w1.jpg", "tall": "assets/bg/t1.jpg"},
+                "lead": "来週のリード文",
+                "tracks": [
+                    {"title": "New Track", "artist": "New Artist", "url": "https://open.spotify.com/track/2222222222222222222222"}
+                ],
+                "more": {"title": "解説", "intro": "概要", "body": ["本文"]},
+            }
+
+            # 週テーマ無しでテーマ週号を公開しようとすると検証ゲートで拒否され書き込まれない
+            with self.assertRaises(ValueError) as cm:
+                publish_issue.publish_issue(
+                    issue_obj=new_issue,
+                    content_dir=content_dir,
+                    snapshot_dir=snap_dir,
+                    assets_dir=staging,
+                )
+            self.assertIn("weeks.json にありません", str(cm.exception))
+            self.assertEqual(len(json.loads((content_dir / "issues.json").read_text(encoding="utf-8"))), 1)
+            self.assertFalse(snap_dir.exists())
+
+            # 週テーマ付きで公開成功：スナップショット取得・アセットコピー・manifest 更新
+            res = publish_issue.publish_issue(
+                issue_obj=new_issue,
+                weeks_to_add=[{"week": "2026-12-28", "theme": "来週のテーマ"}],
+                content_dir=content_dir,
+                snapshot_dir=snap_dir,
+                assets_dir=staging,
+            )
+            self.assertEqual(res["id"], "2026-12-28")
+            self.assertEqual(res["totalIssues"], 2)
+            self.assertIsNotNone(res["snapshot"])
+            self.assertTrue((content_dir / "assets" / "covers" / "c1.png").is_file())
+            self.assertEqual(
+                [x.get("id") or x.get("date") for x in json.loads((content_dir / "issues.json").read_text(encoding="utf-8"))],
+                ["2026-12-28", "2026-12-21"],
+            )
+
+            # 同一 id 重複は拒否される
+            with self.assertRaises(ValueError) as cm2:
+                publish_issue.publish_issue(
+                    issue_obj=new_issue,
+                    content_dir=content_dir,
+                    snapshot_dir=snap_dir,
+                )
+            self.assertIn("重複", str(cm2.exception))
+
+            # --remove 相当で安全に削除できる
+            rem = publish_issue.remove_issue(
+                issue_id="2026-12-28",
+                content_dir=content_dir,
+                snapshot_dir=snap_dir,
+            )
+            self.assertEqual(rem["totalIssues"], 1)
+            self.assertEqual(
+                [x.get("id") or x.get("date") for x in json.loads((content_dir / "issues.json").read_text(encoding="utf-8"))],
+                ["2026-12-21"],
+            )
+
+    def test_flow_pool_reads_content_json_and_heard(self):
+        with tempfile.TemporaryDirectory() as td:
+            cdir = Path(td)
+            content_lib.atomic_write_json(
+                cdir / "issues.json",
+                [
+                    {
+                        "id": "2026-12-21",
+                        "date": "2026-12-21",
+                        "kind": "intro",
+                        "title": "テスト号",
+                        "tracks": [
+                            {
+                                "title": "Song 1",
+                                "artist": "Artist 1",
+                                "album": "Alb 1",
+                                "url": "https://open.spotify.com/track/1111111111111111111111",
+                                "meta": "夜の静かなビート",
+                                "plays": 0,
+                                "loved": False,
+                            }
+                        ],
+                    }
+                ],
+            )
+            content_lib.atomic_write_json(
+                cdir / "heard.json",
+                {
+                    "issues": {
+                        "2026-12-21": {
+                            "0": {"plays": 2, "playDays": 2, "loved": True, "lastPlayAt": 1797820000}
+                        }
+                    }
+                },
+            )
+            issues = flow_pool.load_issues(cdir / "issues.json")
+            pool = flow_pool.build_pool(issues)
+            self.assertEqual(len(pool["tracks"]), 1)
+            tr = pool["tracks"][0]
+            self.assertEqual(tr["uri"], "spotify:track:1111111111111111111111")
+            # heard.json の plays=2, loved=True が優先反映: 0.25 + 0.4 + 0.35 = 1.0
+            self.assertEqual(tr["familiarity"], 1.0)
 
     def test_frontend_apply_heard_entry_priority(self):
         # 本番 js/app.js の applyHeardEntry が issues.js の値より heard.json を優先すること

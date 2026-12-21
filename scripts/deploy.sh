@@ -5,9 +5,9 @@
 #   1. 追跡ファイルの未コミット変更チェック（未追跡ファイルは無視）
 #   2. 検証ゲート（データ検査＋挙動検査、--with-visual で見た目検査も実行）
 #   3. index.html の ?v= を最新コミットハッシュへ更新してコミット・push
-#   4. site/ へ rsync コピー（--delete 禁止、discover-map.json 保持）
-#   5. chmod -R a+rX site/ と discover-map.json 実在確認
-#   6. ローカル nginx (:8540) と公開 https://music.ojimpo.com の HTTP 200 と新 ?v= の裏取り
+#   4. site/ へガワ資産を rsync コピー（--delete 禁止、content/ には一切触れない）
+#   5. chmod -R a+rX site/ と NAS content/ 必須ファイル実在確認・配信データ検証
+#   6. ローカル nginx (:8540) と公開 https://music.ojimpo.com の主要パス・画像 HTTP 200 と新 ?v= の裏取り
 #
 # 使い方:
 #   ./scripts/deploy.sh                 # 通常デプロイ
@@ -100,7 +100,7 @@ if [[ "$DO_PUSH" -eq 1 ]]; then
   git push origin main
 fi
 
-echo "==> 4. site/ へコピー（--delete 禁止、discover-map.json 保持）"
+echo "==> 4. site/ へガワ資産をコピー（--delete 禁止、content/ は変更しない）"
 rsync -a \
   --exclude='.git/' \
   --exclude='.git' \
@@ -114,13 +114,16 @@ rsync -a \
   "$ROOT/" "$SITE_DIR/"
 
 chmod -R a+rX "$SITE_DIR"
-rm -f "$SITE_DIR/data/lyrics.js"
+# Phase 1 / Phase 2 で content/ へ分離済みの旧 JS データファイルを site/ から掃除
+rm -f "$SITE_DIR/data/lyrics.js" "$SITE_DIR/data/issues.js" "$SITE_DIR/data/weeks.js"
 
-if [[ ! -f "$CONTENT_DIR/discover-map.json" ]]; then
-  echo "ERROR: $CONTENT_DIR/discover-map.json が見つかりません！" >&2
-  exit 1
-fi
-echo "   discover-map.json 存在確認 OK ($CONTENT_DIR)"
+for req in issues.json weeks.json heard.json lyrics.json manifest.json discover-map.json; do
+  if [[ ! -f "$CONTENT_DIR/$req" ]]; then
+    echo "ERROR: $CONTENT_DIR/$req が見つかりません！" >&2
+    exit 1
+  fi
+done
+echo "   content/ 必須ファイル存在確認 OK ($CONTENT_DIR)"
 
 echo "==> 5. 配信データ検証 ($SITE_DIR + $CONTENT_DIR)"
 python3 scripts/validate_data.py "$SITE_DIR" --content-dir "$CONTENT_DIR"
@@ -138,7 +141,20 @@ check_status() {
   echo "   OK ${code} ${base}${path}"
 }
 
-for p in "/" "/themes" "/catalog" "/themes/2026-12-21" "/map" "/discover-map.json" "/api/nowplaying" "/api/heard-live" "/api/manifest"; do
+for p in \
+  "/" \
+  "/themes" \
+  "/catalog" \
+  "/themes/2026-12-21" \
+  "/catalog/2026-12-19-extra" \
+  "/map" \
+  "/discover-map.json" \
+  "/api/nowplaying" \
+  "/api/heard-live" \
+  "/api/manifest" \
+  "/assets/covers/jacket-2026-12-21.jpg" \
+  "/assets/og/og-2026-12-21.png"
+do
   check_status "$LOCAL_URL" "$p"
   check_status "$PUBLIC_URL" "$p"
 done

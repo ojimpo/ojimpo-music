@@ -36,9 +36,13 @@ except ImportError:
     HAS_PIL = False
 
 ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_CONTENT_DIR = Path(
+    os.environ.get("OJIMPO_CONTENT_DIR", "/home/kouki/docker/ojimpo-music/content")
+)
 GOLDEN_DIR = ROOT / "tests" / "golden"
 VIEWPORT_W = 1280
 VIEWPORT_H = 900
+CONTENT_ASSET_PREFIXES = ("/assets/covers/", "/assets/bg/", "/assets/art/", "/assets/og/")
 
 # 許容閾値（レイアウト崩れを検知しつつ、日付表記やフォント描画差で落ちない水準）
 MAX_MEAN_RGB_DIFF = 15.0
@@ -73,7 +77,7 @@ SCENES = [
 # スライドイン遷移の途中で撮られる揺らぎを防ぐため、一時的にシートの transition を切る
 _OPEN_FB_HOOK = """<style>#fb-sheet, #fb-sheet * { transition: none !important; animation: none !important; }</style>
 <script>
-document.addEventListener("DOMContentLoaded", () => {
+(window.ojimpoReady || Promise.resolve()).then(() => {
   setTimeout(() => {
     if (typeof fbOpen === "function") fbOpen("%s", %d);
   }, 150);
@@ -96,12 +100,22 @@ def find_chrome():
 
 
 class _VisualHandler(http.server.SimpleHTTPRequestHandler):
-    """SPA ルーティングと決定的 API モックを持つ一時検証サーバ。"""
+    """SPA ルーティングと決定的 API モック、content/ 配信を持つ一時検証サーバ。"""
 
     mock_owner = False
+    content_dir: Path = DEFAULT_CONTENT_DIR
 
     def log_message(self, fmt, *args):
         pass
+
+    def translate_path(self, path):
+        clean = urlparse(path).path
+        if clean.startswith("/content/"):
+            return str(self.content_dir / clean[len("/content/"):])
+        for prefix in CONTENT_ASSET_PREFIXES:
+            if clean.startswith(prefix):
+                return str(self.content_dir / clean.lstrip("/"))
+        return super().translate_path(path)
 
     def _send_json(self, code, obj):
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -123,7 +137,16 @@ class _VisualHandler(http.server.SimpleHTTPRequestHandler):
         if path == "/api/heard-live":
             return self._send_json(200, {"ok": True, "fetchedAt": 0, "issues": {}})
         if path == "/api/manifest":
-            return self._send_json(200, {"version": 1})
+            # ランダム歌詞による見た目揺らぎを避けるため lyrics は省略し、
+            # issues / weeks / heard のみ content_dir から配信する
+            m = {
+                "version": 1,
+                "issues": "/content/issues.json",
+                "weeks": "/content/weeks.json",
+            }
+            if (self.content_dir / "heard.json").is_file():
+                m["heard"] = "/content/heard.json"
+            return self._send_json(200, m)
         if path.startswith("/api/feedback"):
             if not self.mock_owner:
                 return self._send_json(401, {"ok": False})
@@ -167,11 +190,11 @@ class _ThreadedTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
     daemon_threads = True
 
 
-def start_server(root: Path, mock_owner: bool):
+def start_server(root: Path, mock_owner: bool, content_dir: Path):
     handler = type(
         "BoundVisualHandler",
         (_VisualHandler,),
-        {"mock_owner": mock_owner},
+        {"mock_owner": mock_owner, "content_dir": content_dir},
     )
     bound = functools.partial(handler, directory=str(root))
     srv = _ThreadedTCPServer(("127.0.0.1", 0), bound)
@@ -344,6 +367,11 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="ojimpo music 見た目検査（headless Chrome）")
     ap.add_argument("--update", action="store_true", help="tests/golden/ の正解画像を更新する")
     ap.add_argument("--root", default=str(ROOT), help="配信対象ディレクトリ（省略時はリポジトリルート）")
+    ap.add_argument(
+        "--content-dir",
+        default=str(DEFAULT_CONTENT_DIR),
+        help="NAS content/ ディレクトリ（issues.json / weeks.json / assets/ を配信）",
+    )
     args = ap.parse_args(argv)
 
     chrome = find_chrome()
@@ -352,6 +380,10 @@ def main(argv=None) -> int:
         return 1
 
     root = Path(args.root).resolve()
+    content_dir = Path(args.content_dir).resolve()
+    if not (content_dir / "issues.json").is_file():
+        print(f"FAIL: content_dir に issues.json がありません: {content_dir}", file=sys.stderr)
+        return 1
     GOLDEN_DIR.mkdir(parents=True, exist_ok=True)
     diff_dir = Path(tempfile.gettempdir()) / "ojimpo-visual-actual"
     diff_dir.mkdir(parents=True, exist_ok=True)
@@ -361,7 +393,7 @@ def main(argv=None) -> int:
 
     for sc in SCENES:
         name = sc["name"]
-        srv, port = start_server(root, mock_owner=bool(sc.get("mock_owner")))
+        srv, port = start_server(root, mock_owner=bool(sc.get("mock_owner")), content_dir=content_dir)
         try:
             url = f"http://127.0.0.1:{port}{sc['path']}"
             out_png = GOLDEN_DIR / f"{name}.png" if args.update else diff_dir / f"{name}.png"
