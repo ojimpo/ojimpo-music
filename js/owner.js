@@ -335,6 +335,7 @@ function npInit() {
     document.body.classList.add("owner");
     const link = document.getElementById("admin-link");
     if (link) link.textContent = "管理者ログイン済み";
+    if (window.ojimpoReady) await window.ojimpoReady;
     const lr = await fetch(FB_API + "/list");
     if (lr.ok) { fbMine = (await lr.json()).entries || []; fbPaint(); }
     likeSync();

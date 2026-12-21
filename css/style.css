@@ -3529,6 +3529,18 @@ body.owner .like-btn:not(.saved):hover { color: var(--ink); }
 }
 .empty.show { display: block; }
 .nojs { max-width: 460px; margin: 80px auto; padding: 28px; text-align: center; color: var(--ink-2); font-family: var(--jp); font-size: 14px; }
+.load-error {
+  max-width: 460px; margin: 96px auto; padding: 28px 24px; text-align: center;
+  color: var(--ink-2); font-family: var(--jp); font-size: 14px; line-height: 1.8;
+}
+.load-error p { margin: 0 0 18px; }
+.load-error .load-retry {
+  border-radius: 0; cursor: pointer; padding: 9px 20px;
+  font-family: var(--jp); font-size: 13px; color: var(--ink);
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.24);
+}
+.load-error .load-retry:hover { background: rgba(255,255,255,.18); }
+.load-error .load-retry[disabled] { opacity: .5; cursor: default; }
 
 /* ============================================================
    Guest Selector（投稿は確認後に扱う前提。公開一覧は置かない）

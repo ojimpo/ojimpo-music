@@ -11,13 +11,21 @@ function showDisc(sl) {
 }
 function hideDisc(sl) { if (sl) sl.classList.remove("out"); }
 
-document.querySelectorAll(".sleeve").forEach(sl => {
-  const j = sl.querySelector(".jacket");
-  j.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") showDisc(sl); });
-  sl.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hideDisc(sl); });
-  j.addEventListener("focus", () => { if (j.matches(":focus-visible")) showDisc(sl); });
-  sl.addEventListener("focusout", e => { if (!sl.contains(e.relatedTarget) && !sl.matches(":hover")) hideDisc(sl); });
-});
+function bindSleeves() {
+  document.querySelectorAll(".sleeve").forEach(sl => {
+    if (sl.dataset.discBound === "1") return;
+    sl.dataset.discBound = "1";
+    const j = sl.querySelector(".jacket");
+    if (!j) return;
+    j.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") showDisc(sl); });
+    sl.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hideDisc(sl); });
+    j.addEventListener("focus", () => { if (j.matches(":focus-visible")) showDisc(sl); });
+    sl.addEventListener("focusout", e => { if (!sl.contains(e.relatedTarget) && !sl.matches(":hover")) hideDisc(sl); });
+  });
+}
+window.ojimpoBindSleeves = bindSleeves;
+bindSleeves();
+if (window.ojimpoReady) window.ojimpoReady.then(bindSleeves);
 document.addEventListener("pointerdown", e => {
   if (e.pointerType === "mouse") return;
   document.querySelectorAll(".sleeve.out").forEach(s => { if (!s.contains(e.target)) hideDisc(s); });

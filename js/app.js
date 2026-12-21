@@ -1,6 +1,7 @@
 /* ============================================================
    描画・聴取進捗の表示・フィルタ・解説の開閉
-   データは data/site.js と data/issues.js。ここには号ごとの値を書かない
+   設定は data/site.js、号・週・聴取状況は /api/manifest 経由の JSON。
+   ここには号ごとの値を書かない。
    読み込み順：util → tone → app → disc → guest（index.html）
    ============================================================ */
 const SITE = window.OJIMPO_SITE;
@@ -28,19 +29,31 @@ const ASSET_ORNAMENT = "assets/art/vinyl.png";
 // アルバム名の頭に付けるレコード盤の線画（言語に関係なく「アルバム名」と分かるように。2026-12-07 本人決定）
 const DISC = '<svg class="disc" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="6" cy="6" r="5.2"/><circle cx="6" cy="6" r="1.4"/></svg>';
 
-// 号データの正規化：省略された項目を埋める
-const ISSUES = window.OJIMPO_ISSUES.map(it => ({
-  ...it,
-  id: it.id || it.date,
-  jacket: it.jacket || null,
-  bg: it.bg || { wide: it.art, tall: it.art },
-  ornament: it.ornament || ASSET_ORNAMENT,
-  url: it.url || spotifySearch(it.title),
-  tracks: it.tracks.map(t => ({ ...t, url: t.url || spotifySearch(t.title + " " + t.artist) }))
-}));
-{
+// 号・週データは /api/manifest 経由で非同期取得する（Phase 2）
+let ISSUES = [];
+let WEEKS = [];
+let _resolveOjimpoReady = null;
+window.ojimpoReady = new Promise(resolve => { _resolveOjimpoReady = resolve; });
+
+function normalizeIssues(raw) {
+  const list = (Array.isArray(raw) ? raw : []).map(it => ({
+    ...it,
+    id: it.id || it.date,
+    jacket: it.jacket || null,
+    bg: it.bg || { wide: it.art, tall: it.art },
+    ornament: it.ornament || ASSET_ORNAMENT,
+    url: it.url || spotifySearch(it.title),
+    tracks: (Array.isArray(it.tracks) ? it.tracks : []).map(t => ({
+      ...t,
+      url: t.url || spotifySearch(t.title + " " + t.artist)
+    }))
+  }));
   const seen = new Set();
-  ISSUES.forEach(it => { if (seen.has(it.id)) console.warn("ojimpo: id が重複しています", it.id); seen.add(it.id); });
+  list.forEach(it => {
+    if (seen.has(it.id)) console.warn("ojimpo: id が重複しています", it.id);
+    seen.add(it.id);
+  });
+  return list;
 }
 
 const feed = document.getElementById("feed");
@@ -171,68 +184,78 @@ const cover = (it, lazy) => it.jacket
     })();
 
 /* ---------- 号を描く ---------- */
-ISSUES.forEach((it, i) => {
-  const [y, m, d] = it.date.split("-");
-  const el = document.createElement("article");
-  el.className = "issue";
-  el.dataset.kind = it.kind; el.dataset.date = it.date; el.dataset.id = it.id;
-  el.setAttribute("aria-labelledby", `h${i}`);
-  const lazy = i ? "lazy" : "eager";
-  el.innerHTML = `
-    <div class="bg" aria-hidden="true"><picture>
-      <source media="(orientation: portrait)" srcset="${esc(it.bg.tall)}">
-      <img${it.bgSharp ? ' class="sharp"' : ''} src="${esc(it.bg.wide)}" alt="" loading="${lazy}" decoding="async"></picture></div>
-    <div class="panel glass">
-      <div class="head">
-        <div class="meta">
-          <div class="row d"><span class="date">${y}.${m}.${d}</span></div>
-          <div class="row k"><span class="kind">${dowOf(it.date)}・${esc(KIND[it.kind] || it.kind)}</span></div>
-        </div>
-        <h2 id="h${i}"><a class="issue-link" href="/catalog/${esc(it.id)}"><span class="cnd">${esc(it.title)}</span></a></h2>
-        <img class="art-v" src="${esc(it.ornament)}" alt="" loading="${lazy}" decoding="async">
-        <p class="lead">${esc(it.lead)}</p>
-      </div>
-      <div class="inner">
-        <div class="sleeve">
-          <a class="vinyl" href="${esc(it.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-            <span class="platter" style="--gaps: ${grooveGaps(it.tracks.length)}">${label(it, i)}</span>
-            <span class="gloss"></span>
-          </a>
-          <a class="jacket cv" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.title)} を Spotify で開く">${cover(it, lazy)}</a>
-        </div>
-        <div class="info">
-          <span class="state"><i></i><span class="lbl"></span>${totalDur(it) != null ? `<span class="tot">${fmtDur(totalDur(it))}</span>` : ""}</span>
-          <div class="prog"><div class="segs" aria-hidden="true">${it.tracks.map(() => "<i></i>").join("")}</div>
-            <span class="cnt" role="status"><b class="c-n">0</b> <span class="of">/ ${it.tracks.length}</span> 曲</span></div>
-          <div class="actions">
-            <a class="open" href="${esc(it.url)}" target="_blank" rel="noopener"><span class="disc">${ICON.play}</span><span>プレイリストを開く</span></a>
-            <button class="fb-issue-btn" type="button" aria-label="この号に感想を書く">${ICON.comment}</button>
+function renderIssues() {
+  const pager = document.getElementById("pager");
+  if (pager && feed.contains(pager)) {
+    const emptyEl = document.getElementById("empty");
+    if (emptyEl) emptyEl.after(pager); else feed.after(pager);
+  }
+  feed.innerHTML = "";
+  ISSUES.forEach((it, i) => {
+    const [y, m, d] = it.date.split("-");
+    const el = document.createElement("article");
+    el.className = "issue";
+    el.dataset.kind = it.kind; el.dataset.date = it.date; el.dataset.id = it.id;
+    el.setAttribute("aria-labelledby", `h${i}`);
+    const lazy = i ? "lazy" : "eager";
+    el.innerHTML = `
+      <div class="bg" aria-hidden="true"><picture>
+        <source media="(orientation: portrait)" srcset="${esc(it.bg.tall)}">
+        <img${it.bgSharp ? ' class="sharp"' : ''} src="${esc(it.bg.wide)}" alt="" loading="${lazy}" decoding="async"></picture></div>
+      <div class="panel glass">
+        <div class="head">
+          <div class="meta">
+            <div class="row d"><span class="date">${y}.${m}.${d}</span></div>
+            <div class="row k"><span class="kind">${dowOf(it.date)}・${esc(KIND[it.kind] || it.kind)}</span></div>
           </div>
-          <ol class="tracks">${trackRows(it)}</ol>
+          <h2 id="h${i}"><a class="issue-link" href="${esc(issuePath(it))}"><span class="cnd">${esc(it.title)}</span></a></h2>
+          <img class="art-v" src="${esc(it.ornament)}" alt="" loading="${lazy}" decoding="async">
+          <p class="lead">${esc(it.lead)}</p>
         </div>
-      </div>
-      <section class="more${i === 0 ? " is-open" : ""}" aria-label="解説">
-        <button class="more-btn" type="button" aria-expanded="${i === 0}" aria-controls="m${i}">
-          <span><span class="kk">解説</span><span class="tt"><span class="cnd">${esc(it.more.title)}</span></span><span class="ex">${esc(it.more.intro)}</span></span>
-          <span class="chev" aria-hidden="true">${ICON.chev}</span>
-        </button>
-        <div class="more-body" id="m${i}"${i === 0 ? "" : " inert"}>
-          <div class="more-in">
-            <div class="essay">${it.more.body.map(p => p.startsWith("## ") ? "<h4><span class=\"cnd\">" + esc(p.slice(3)) + "</span></h4>" : "<p>" + essayLine(it, p) + "</p>").join("")}<div class="essay-end" aria-hidden="true"><img src="${esc(it.ornament)}" alt="" loading="lazy" decoding="async"></div></div>
+        <div class="inner">
+          <div class="sleeve">
+            <a class="vinyl" href="${esc(it.url)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <span class="platter" style="--gaps: ${grooveGaps(it.tracks.length)}">${label(it, i)}</span>
+              <span class="gloss"></span>
+            </a>
+            <a class="jacket cv" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.title)} を Spotify で開く">${cover(it, lazy)}</a>
+          </div>
+          <div class="info">
+            <span class="state"><i></i><span class="lbl"></span>${totalDur(it) != null ? `<span class="tot">${fmtDur(totalDur(it))}</span>` : ""}</span>
+            <div class="prog"><div class="segs" aria-hidden="true">${it.tracks.map(() => "<i></i>").join("")}</div>
+              <span class="cnt" role="status"><b class="c-n">0</b> <span class="of">/ ${it.tracks.length}</span> 曲</span></div>
+            <div class="actions">
+              <a class="open" href="${esc(it.url)}" target="_blank" rel="noopener"><span class="disc">${ICON.play}</span><span>プレイリストを開く</span></a>
+              <button class="fb-issue-btn" type="button" aria-label="この号に感想を書く">${ICON.comment}</button>
+            </div>
+            <ol class="tracks">${trackRows(it)}</ol>
           </div>
         </div>
-      </section>
-    </div>`;
-  feed.appendChild(el);
+        <section class="more${i === 0 ? " is-open" : ""}" aria-label="解説">
+          <button class="more-btn" type="button" aria-expanded="${i === 0}" aria-controls="m${i}">
+            <span><span class="kk">解説</span><span class="tt"><span class="cnd">${esc(it.more.title)}</span></span><span class="ex">${esc(it.more.intro)}</span></span>
+            <span class="chev" aria-hidden="true">${ICON.chev}</span>
+          </button>
+          <div class="more-body" id="m${i}"${i === 0 ? "" : " inert"}>
+            <div class="more-in">
+              <div class="essay">${it.more.body.map(p => p.startsWith("## ") ? "<h4><span class=\"cnd\">" + esc(p.slice(3)) + "</span></h4>" : "<p>" + essayLine(it, p) + "</p>").join("")}<div class="essay-end" aria-hidden="true"><img src="${esc(it.ornament)}" alt="" loading="lazy" decoding="async"></div></div>
+            </div>
+          </div>
+        </section>
+      </div>`;
+    feed.appendChild(el);
 
-  const im = new Image();
-  im.onload = () => tone(el, im);
-  im.src = it.jacket || it.art;
-});
+    const im = new Image();
+    im.onload = () => tone(el, im);
+    im.src = it.jacket || it.art;
+  });
+}
 
 /* ---------- 聴取進捗の表示（読み取り専用） ---------- */
 function paintHeard(el) {
-  const id = el.dataset.id, set = heardSet(id), n = set.size, tr = issueOf(id).tracks;
+  const id = el.dataset.id, it = issueOf(id);
+  if (!it) return;
+  const set = heardSet(id), n = set.size, tr = it.tracks;
   const done = n >= tr.length, part = n > 0 && !done;
   el.classList.toggle("heard", done);
   el.classList.toggle("part", part);
@@ -276,14 +299,11 @@ function paintHeard(el) {
     }
   }));
 }
-document.querySelectorAll(".issue").forEach(paintHeard);
 
-/* ---------- コンテンツマニフェスト（Phase 1: heard.json / lyrics.json を実行時取得） ----------
-   移行期の安全策として data/issues.js 埋め込みを初期表示に使い、起動時に /api/manifest
-   経由で最新の heard.json を取得して上書き適用する（heard.json が issues.js より優先）。
-   fetch 失敗時は現行の埋め込みデータで表示を継続する。
-   Phase 2 では data/issues.js・data/weeks.js の埋め込みを外し、/api/manifest からの
-   非同期初期化へ一本化する前提。 */
+/* ---------- コンテンツマニフェスト（Phase 2: issues / weeks / heard / lyrics を実行時取得） ----------
+   起動時に /api/manifest を取得し、ハッシュ付き URL から issues.json / weeks.json /
+   heard.json を並列 fetch して描画する（heard.json は issues.json 内の値より優先）。
+   fetch 失敗時は真っ白にならないようエラー表示と再試行ボタンを出す。 */
 function applyHeardEntry(track, row) {
   if (!track || !row || typeof row !== "object") return false;
   let changed = false;
@@ -324,17 +344,12 @@ function applyHeardData(heardDoc) {
   });
   return updatedIssues;
 }
-window.ojimpoManifestPromise = fetch("/api/manifest", { cache: "no-store" })
-  .then(r => (r.ok ? r.json() : null))
-  .catch(() => null);
-window.ojimpoManifestPromise.then(async m => {
-  if (!m || typeof m.heard !== "string" || !m.heard) return;
-  try {
-    const r = await fetch(m.heard);
-    if (!r.ok) return;
-    applyHeardData(await r.json());
-  } catch (_) { /* 取得失敗時は埋め込みデータ（data/issues.js）のまま継続 */ }
-});
+function fetchManifest() {
+  return fetch("/api/manifest", { cache: "no-store" })
+    .then(r => (r.ok ? r.json() : null))
+    .catch(() => null);
+}
+window.ojimpoManifestPromise = fetchManifest();
 
 /* ライブ上書きの入口（js/nowplaying.js / js/owner.js から呼ぶ）。
    配信時刻（号の日付 04:30 JST）より前の再生は数えない（配信後の再生のみ、という定義を守る） */
@@ -450,8 +465,7 @@ async function pollHeardLive() {
   }
   heardLiveTimer = setTimeout(pollHeardLive, 15000);
 }
-pollHeardLive();
-document.addEventListener("visibilitychange", () => { if (!document.hidden) pollHeardLive(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && ISSUES.length) pollHeardLive(); });
 window.ojimpoMarkLiveHeard = markLiveHeard;
 window.ojimpoMarkLiveByTitle = markLiveByTitle;
 window.ojimpoMarkLiveRecent = markLiveRecent;
@@ -488,7 +502,6 @@ document.addEventListener("pointerleave", e => {
 /* ---------- フィルタ＋ページ送り（1ページ8件・2026-12-10 本人決定） ---------- */
 const PAGE_SIZE = 8;
 let kind = "all", page = 1;
-const WEEKS = (window.OJIMPO_WEEKS || []).slice().sort((a, b) => b.week.localeCompare(a.week));
 const mondayOf = ds => {
   const d = new Date(ds + "T00:00:00Z");
   d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
@@ -506,12 +519,6 @@ const isThemeIssue = it => WEEKS.some(w =>
   mondayOf(it.date) === w.week && (!isExtraKind(it) || it.inThemes === true));
 const issuePath = it => (isThemeIssue(it) ? "/themes/" : "/catalog/") + it.id;
 const weekPath = w => "/themes/week-" + (typeof w === "string" ? w : w.week);
-/* 号タイトルのリンク先を canonical URL にそろえる（描画時点では /catalog/ 固定） */
-document.querySelectorAll(".issue").forEach(el => {
-  const it = issueOf(el.dataset.id);
-  const link = el.querySelector("a.issue-link");
-  if (it && link) link.href = issuePath(it);
-});
 
 let view = "catalog", weekIdx = 0, singleId = null, singleFrom = "/catalog";
 function applyView(push) {
@@ -639,7 +646,10 @@ function markNavActive() {
   });
   issueNav.querySelectorAll("a").forEach(a => a.classList.toggle("on", a.dataset.id === cur));
 }
-if (issueNav) {
+let paintNavTone = () => {};
+function renderIssueNav() {
+  if (!issueNav) return;
+  issueNav.innerHTML = "";
   ISSUES.forEach(it => {
     const a = document.createElement("a");
     a.href = "#"; a.dataset.kind = it.kind; a.dataset.date = it.date; a.dataset.id = it.id;
@@ -652,6 +662,8 @@ if (issueNav) {
     });
     issueNav.appendChild(a);
   });
+}
+if (issueNav) {
   let navTick = false;
   addEventListener("scroll", () => {
     if (navTick) return; navTick = true;
@@ -690,12 +702,12 @@ if (issueNav) {
       return lum / 64 / 255;
     } catch (e) { return null; }
   }
-  function paintNavTone() {
+  paintNavTone = function() {
     const L = navLuminance();
     if (L === null) return;
     const light = issueNav.classList.contains("on-light");
     issueNav.classList.toggle("on-light", light ? L > 0.44 : L > 0.56);
-  }
+  };
   addEventListener("resize", () => { alignNav(); paintNavTone(); clampNav(); });
   addEventListener("load", () => { alignNav(); paintNavTone(); });
   setTimeout(() => { alignNav(); paintNavTone(); }, 1500);
@@ -707,7 +719,6 @@ if (issueNav) {
     ro.observe(document.querySelector("header"));
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => alignNav());
-  paintNavTone();
 }
 
 /* ---------- Themes / 単独ビュー / ルーティング（2026-12-14 本人決定） ----------
@@ -730,46 +741,53 @@ function fixNpTop() {
 }
 
 /* 週見出し（帯）を各週の最初の号の前に置く */
-for (const [wi, w] of WEEKS.entries()) {
-  const items = weekItems(w);
-  const first = items.length ? feed.querySelector(`.issue[data-id="${CSS.escape(items[0].id)}"]`) : null;
-  const fri = new Date(w.week + "T00:00:00Z"); fri.setUTCDate(fri.getUTCDate() + 4);
-  const fmt = ds => ds.replaceAll("-", ".");
-  /* ピルは平日5枠を常時表示し、未発行はグレーアウト（2026-12-14 本人指示）。
-     番外編（inThemes）はあるときだけピルが出現する */
-  const slots = [["intro", 0], ["dig", 1], ["noise", 2], ["deepdive", 3], ["wrapup", 4]]
-    .map(([kind, off]) => {
-      const d = new Date(w.week + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + off);
-      const date = d.toISOString().slice(0, 10);
-      return { date, kind, it: items.find(x => x.date === date && x.kind === kind) || null };
-    });
-  const extras = items.filter(it => isExtraKind(it))
-    .map(it => ({ date: it.date, kind: it.kind, it }));
-  const pills = [...slots, ...extras]
-    .sort((a, b) => a.date.localeCompare(b.date) || (a.it && isExtraKind(a.it) ? 1 : 0) - (b.it && isExtraKind(b.it) ? 1 : 0))
-    .map(({ date, kind, it }) => {
-      const label = `${dowOf(date)}・${KIND[kind] || kind}`;
-      return it
-        ? `<a href="/themes/${esc(it.id)}" data-target="${esc(it.id)}" aria-label="${fmt(it.date)} ${esc(label)}「${esc(it.title)}」へ">${esc(label)}</a>`
-        : `<span class="wk-pill-pending" aria-disabled="true" aria-label="${fmt(date)} ${esc(label)}（未発行）">${esc(label)}</span>`;
-    }).join("");
-  const head = document.createElement("section");
-  head.className = "week-head";
-  head.dataset.week = w.week;
-  head.hidden = true;
-  const bgImg = items[0] && items[0].bg
-    ? `<div class="wk-bg" aria-hidden="true"><img${items[0].bgSharp ? ' class="sharp"' : ""} src="${esc(innerHeight > innerWidth ? items[0].bg.tall : items[0].bg.wide)}" alt=""></div>`
-    : "";
-  head.innerHTML = `${bgImg}
-    <button class="wk-arrow wk-prev" type="button" aria-label="前の週へ" ${wi >= WEEKS.length - 1 ? "disabled" : ""}>‹</button>
-    <div class="wk-main">
-      <div class="wk-range">${fmt(w.week)} — ${fmt(fri.toISOString().slice(0, 10)).slice(5)}</div>
-      <div class="wk-theme"><a class="wk-theme-link" href="${weekPath(w)}">${esc(w.theme)}</a></div>
-      <div class="wk-kinds">${pills}</div>
-      <div class="wk-pos">${WEEKS.length - wi} / ${WEEKS.length} 週</div>
-    </div>
-    <button class="wk-arrow wk-next" type="button" aria-label="次の週へ" ${wi <= 0 ? "disabled" : ""}>›</button>`;
-  if (first) feed.insertBefore(head, first); else feed.prepend(head);
+const obiRo = typeof ResizeObserver === "function" ? new ResizeObserver(sizeObiBg) : null;
+function renderWeekHeads() {
+  if (obiRo) obiRo.disconnect();
+  for (const [wi, w] of WEEKS.entries()) {
+    const items = weekItems(w);
+    const first = items.length ? feed.querySelector(`.issue[data-id="${CSS.escape(items[0].id)}"]`) : null;
+    const fri = new Date(w.week + "T00:00:00Z"); fri.setUTCDate(fri.getUTCDate() + 4);
+    const fmt = ds => ds.replaceAll("-", ".");
+    /* ピルは平日5枠を常時表示し、未発行はグレーアウト（2026-12-14 本人指示）。
+       番外編（inThemes）はあるときだけピルが出現する */
+    const slots = [["intro", 0], ["dig", 1], ["noise", 2], ["deepdive", 3], ["wrapup", 4]]
+      .map(([kind, off]) => {
+        const d = new Date(w.week + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + off);
+        const date = d.toISOString().slice(0, 10);
+        return { date, kind, it: items.find(x => x.date === date && x.kind === kind) || null };
+      });
+    const extras = items.filter(it => isExtraKind(it))
+      .map(it => ({ date: it.date, kind: it.kind, it }));
+    const pills = [...slots, ...extras]
+      .sort((a, b) => a.date.localeCompare(b.date) || (a.it && isExtraKind(a.it) ? 1 : 0) - (b.it && isExtraKind(b.it) ? 1 : 0))
+      .map(({ date, kind, it }) => {
+        const label = `${dowOf(date)}・${KIND[kind] || kind}`;
+        return it
+          ? `<a href="/themes/${esc(it.id)}" data-target="${esc(it.id)}" aria-label="${fmt(it.date)} ${esc(label)}「${esc(it.title)}」へ">${esc(label)}</a>`
+          : `<span class="wk-pill-pending" aria-disabled="true" aria-label="${fmt(date)} ${esc(label)}（未発行）">${esc(label)}</span>`;
+      }).join("");
+    const head = document.createElement("section");
+    head.className = "week-head";
+    head.dataset.week = w.week;
+    head.hidden = true;
+    const bgImg = items[0] && items[0].bg
+      ? `<div class="wk-bg" aria-hidden="true"><img${items[0].bgSharp ? ' class="sharp"' : ""} src="${esc(innerHeight > innerWidth ? items[0].bg.tall : items[0].bg.wide)}" alt=""></div>`
+      : "";
+    head.innerHTML = `${bgImg}
+      <button class="wk-arrow wk-prev" type="button" aria-label="前の週へ" ${wi >= WEEKS.length - 1 ? "disabled" : ""}>‹</button>
+      <div class="wk-main">
+        <div class="wk-range">${fmt(w.week)} — ${fmt(fri.toISOString().slice(0, 10)).slice(5)}</div>
+        <div class="wk-theme"><a class="wk-theme-link" href="${weekPath(w)}">${esc(w.theme)}</a></div>
+        <div class="wk-kinds">${pills}</div>
+        <div class="wk-pos">${WEEKS.length - wi} / ${WEEKS.length} 週</div>
+      </div>
+      <button class="wk-arrow wk-next" type="button" aria-label="次の週へ" ${wi <= 0 ? "disabled" : ""}>›</button>`;
+    if (first) feed.insertBefore(head, first); else feed.prepend(head);
+  }
+  if (obiRo) {
+    document.querySelectorAll(".week-head, .issue").forEach(el => obiRo.observe(el));
+  }
 }
 /* 帯の背景は見出しと最初の号を通して一枚（高さを見出し＋最初の号ぶんに伸ばす） */
 function sizeObiBg() {
@@ -780,14 +798,6 @@ function sizeObiBg() {
 }
 addEventListener("load", sizeObiBg);
 addEventListener("resize", sizeObiBg);
-/* 解説の開閉（アニメーション中も含む）やフォント・画像の遅延読み込みで
-   見出し／最初の号の高さが変わったら、帯の背景も下端まで追随させる。
-   wk-bg は絶対配置なので、高さを変えても見出し・号のレイアウトは動かない
-   （2026-12-14 本人指摘：Themesで解説を展開すると背景が下まで伸びない） */
-if (typeof ResizeObserver === "function") {
-  const obiRo = new ResizeObserver(sizeObiBg);
-  document.querySelectorAll(".week-head, .issue").forEach(el => obiRo.observe(el));
-}
 
 /* 単独ビューの戻るリンク */
 const backLink = document.createElement("a");
@@ -955,4 +965,65 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowRight" && weekIdx > 0) { weekIdx--; applyThemes(true); window.scrollTo({ top: 0, behavior: "auto" }); }
 });
 
-routeFromURL();
+function showLoadError() {
+  document.getElementById("empty").classList.remove("show");
+  document.getElementById("pager").hidden = true;
+  backLink.hidden = true;
+  document.querySelector(".row2").hidden = true;
+  feed.innerHTML = `<div class="load-error glass" role="alert">
+    <p>カタログデータの読み込みに失敗しました。<br>通信状況を確認してもう一度お試しください。</p>
+    <button class="load-retry" type="button">再試行</button>
+  </div>`;
+  const btn = feed.querySelector(".load-retry");
+  if (btn) {
+    btn.addEventListener("click", () => {
+      btn.disabled = true;
+      btn.textContent = "読み込み中…";
+      bootstrapContent(true);
+    });
+  }
+}
+
+async function fetchJsonStrict(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("HTTP " + r.status + " " + url);
+  return r.json();
+}
+
+async function bootstrapContent(forceReload) {
+  try {
+    if (forceReload) window.ojimpoManifestPromise = fetchManifest();
+    const manifest = await window.ojimpoManifestPromise;
+    if (!manifest || typeof manifest.issues !== "string" || typeof manifest.weeks !== "string") {
+      throw new Error("manifest missing issues/weeks");
+    }
+    const [rawIssues, rawWeeks, heardDoc] = await Promise.all([
+      fetchJsonStrict(manifest.issues),
+      fetchJsonStrict(manifest.weeks),
+      typeof manifest.heard === "string" && manifest.heard
+        ? fetch(manifest.heard).then(r => (r.ok ? r.json() : null)).catch(() => null)
+        : Promise.resolve(null),
+    ]);
+    if (!Array.isArray(rawIssues) || !Array.isArray(rawWeeks)) {
+      throw new Error("invalid content json");
+    }
+    ISSUES = normalizeIssues(rawIssues);
+    WEEKS = rawWeeks.slice().sort((a, b) => b.week.localeCompare(a.week));
+    if (heardDoc) applyHeardData(heardDoc);
+    renderIssues();
+    renderIssueNav();
+    renderWeekHeads();
+    document.querySelectorAll(".issue").forEach(paintHeard);
+    if (typeof window.ojimpoBindSleeves === "function") window.ojimpoBindSleeves();
+    routeFromURL();
+    paintNavTone();
+    paintPagerTone();
+    pollHeardLive();
+    if (_resolveOjimpoReady) { _resolveOjimpoReady(); _resolveOjimpoReady = null; }
+  } catch (e) {
+    console.error("ojimpo: content load failed", e);
+    showLoadError();
+  }
+}
+
+bootstrapContent(false);
