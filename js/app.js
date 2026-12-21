@@ -55,9 +55,11 @@ const dowOf = ds => DOW[new Date(ds + "T00:00:00Z").getUTCDay()];
 /* ライブ上書き（2026-12-16 本人要望：曲リストを見ながら聴くので未聴管理の間隔を詰めたい。
    同日本人訂正：完了してすぐに切り替わってほしいのであって、完了前に切り替わるのは気持ち悪い）。
    正本は従来どおり heard refresh（30分ごと）が issues.js に書く plays。
-   ここでは再生中バーの取得で曲の終了を検知し、完了直後だけ表示を再生済みへ切り替える。
-   途中でやめた／スキップした曲は切り替えない。ページを開く前に聴き終えた曲は
-   直近再生履歴（Last.fm直近20件、サーバ側60秒キャッシュ）で拾う。
+   2026-12-21 本人承認で判定をサーバ側URI照合へ移行：/api/heard-live を15秒間隔で引き、
+   Spotify直近再生を曲URIで照合した結果で未再生→再生済みと経過時間を上書きする。
+   タブが裏に回って観測が止まっても、復帰直後の取得で追いつく。
+   あわせて再生中バーの取得で曲の終了を検知し、完了直後にも切り替える（最速経路）。
+   途中でやめた／スキップした曲は切り替えない。
    x2バッジの回数は正本側の確定を待つ（上書きは未再生→再生済みと経過時間だけ）。 */
 const liveHeardAt = new Map(); // "号id:曲番号" -> 再生開始時刻(unix秒)
 const heardSet = id => {
@@ -339,6 +341,29 @@ function markLiveRecent(list) {
     if (r && r.playedAt && !liveRecentSuppressed(r)) markLiveByTitle(r.title, r.artist, r.playedAt);
   });
 }
+/* サーバ側URI照合の取得（15秒間隔＋タブ復帰時に即取得）。
+   返るのは号id・曲index・回数・最終再生時刻だけ。回数は表示に使わず、
+   未再生→再生済みと経過時間の上書きだけに使う（回数は正本確定待ち）。 */
+let heardLiveTimer = null;
+async function pollHeardLive() {
+  clearTimeout(heardLiveTimer);
+  if (!document.hidden) {
+    try {
+      const r = await fetch("/api/heard-live");
+      if (r.ok) {
+        const j = await r.json();
+        Object.entries(j.issues || {}).forEach(([id, rows]) => {
+          Object.entries(rows || {}).forEach(([idx, v]) => {
+            if (v && v.plays > 0) markLiveHeard(id, +idx, v.lastPlayAt || undefined);
+          });
+        });
+      }
+    } catch (_) { /* 取れない時は正本表示のまま */ }
+  }
+  heardLiveTimer = setTimeout(pollHeardLive, 15000);
+}
+pollHeardLive();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) pollHeardLive(); });
 window.ojimpoMarkLiveHeard = markLiveHeard;
 window.ojimpoMarkLiveByTitle = markLiveByTitle;
 window.ojimpoMarkLiveRecent = markLiveRecent;

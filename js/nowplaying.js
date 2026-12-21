@@ -77,7 +77,8 @@
     // 曲リストの未聴管理：完了直後にだけ再生済みへ切り替える（2026-12-16 本人訂正）。
     // 再生中の観測は js/app.js の完了検知へ渡し、直近履歴は開く前に聴き終えた曲用
     if (window.ojimpoLiveObserve) window.ojimpoLiveObserve(j);
-    if (window.ojimpoMarkLiveRecent) window.ojimpoMarkLiveRecent(j.recent);
+    // 直近履歴の文字列照合は2026-12-21に廃止（表記揺れで外れるため）。
+    // 聴き終えた曲の拾い直しは js/app.js の /api/heard-live（URI照合）が担う
   };
   window.npPaint = paint;
   // 次回取得までの待ち時間：基本15秒。曲の終わり際は完了検知のため間隔を詰め、
