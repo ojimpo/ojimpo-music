@@ -320,9 +320,161 @@ def validate(root: Path) -> list[str]:
     return errors
 
 
+def validate_heard_obj(obj, *, issues=None) -> list[str]:
+    """heard.json のデータ構造を検証する。issues が渡された場合は号id・曲index範囲も確認する。"""
+    errors: list[str] = []
+    if not isinstance(obj, dict):
+        return ["heard.json: ルートがオブジェクトではありません"]
+    updated_at = obj.get("updatedAt")
+    if updated_at is not None and (not isinstance(updated_at, str) or not updated_at.strip()):
+        errors.append(f"heard.json: updatedAt が不正です: {updated_at!r}")
+    issues_map = obj.get("issues")
+    if not isinstance(issues_map, dict):
+        errors.append("heard.json: issues がオブジェクトではありません")
+        return errors
+
+    track_counts = None
+    if isinstance(issues, list):
+        track_counts = {}
+        for it in issues:
+            if isinstance(it, dict):
+                iid = it.get("id") or it.get("date")
+                tr = it.get("tracks")
+                if isinstance(iid, str) and isinstance(tr, list):
+                    track_counts[iid] = len(tr)
+
+    for issue_id, rows in issues_map.items():
+        if not isinstance(issue_id, str) or not issue_id.strip():
+            errors.append(f"heard.json: 無効な号idキー: {issue_id!r}")
+            continue
+        if not isinstance(rows, dict):
+            errors.append(f"heard.json: [{issue_id}] がオブジェクトではありません")
+            continue
+        for idx_s, row in rows.items():
+            label = f"heard.json: [{issue_id}][{idx_s}]"
+            if not isinstance(idx_s, str) or not idx_s.isdigit():
+                errors.append(f"{label}: 曲indexキーが非負整数文字列ではありません")
+                continue
+            idx = int(idx_s)
+            if track_counts is not None and issue_id in track_counts:
+                if idx >= track_counts[issue_id]:
+                    errors.append(
+                        f"{label}: 曲index {idx} が号の曲数({track_counts[issue_id]})を超えています"
+                    )
+            if not isinstance(row, dict):
+                errors.append(f"{label}: オブジェクトではありません")
+                continue
+            plays = row.get("plays")
+            play_days = row.get("playDays")
+            loved = row.get("loved")
+            last_play_at = row.get("lastPlayAt")
+            if not is_strict_int(plays) or plays < 0:
+                errors.append(f"{label}: plays は0以上の整数である必要があります: {plays!r}")
+            if not is_strict_int(play_days) or play_days < 0:
+                errors.append(f"{label}: playDays は0以上の整数である必要があります: {play_days!r}")
+            if not isinstance(loved, bool):
+                errors.append(f"{label}: loved は真偽値である必要があります: {loved!r}")
+            if is_strict_int(plays) and plays > 0:
+                if not is_strict_int(last_play_at) or last_play_at <= 0:
+                    errors.append(
+                        f"{label}: plays={plays} ですが lastPlayAt が正の整数ではありません: {last_play_at!r}"
+                    )
+            elif last_play_at is not None:
+                if not is_strict_int(last_play_at) or last_play_at <= 0:
+                    errors.append(f"{label}: lastPlayAt が正の整数ではありません: {last_play_at!r}")
+    return errors
+
+
+def validate_lyrics_obj(obj) -> list[str]:
+    """lyrics.json のデータ構造を検証する。"""
+    errors: list[str] = []
+    if not isinstance(obj, list) or len(obj) < 1:
+        return ["lyrics.json: 1件以上の配列である必要があります"]
+    for idx, item in enumerate(obj):
+        if not isinstance(item, dict):
+            errors.append(f"lyrics.json[{idx}]: オブジェクトではありません")
+            continue
+        text = item.get("text")
+        source = item.get("source")
+        if not isinstance(text, str) or not text.strip():
+            errors.append(f"lyrics.json[{idx}]: text が空または非文字列です")
+        if not isinstance(source, str) or not source.strip():
+            errors.append(f"lyrics.json[{idx}]: source が空または非文字列です")
+    return errors
+
+
+def validate_content(content_dir: Path, *, issues=None) -> list[str]:
+    """NAS コンテンツ置き場（content/）内の heard.json / lyrics.json / manifest.json 等を検証する。"""
+    errors: list[str] = []
+    if not content_dir.is_dir():
+        return [f"content_dir が存在しません: {content_dir}"]
+
+    heard_path = content_dir / "heard.json"
+    if not heard_path.is_file():
+        errors.append(f"heard.json が見つかりません: {heard_path}")
+    else:
+        try:
+            heard_obj = json.loads(heard_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            errors.append(f"heard.json の JSON 読み込みに失敗しました: {e}")
+        else:
+            errors.extend(validate_heard_obj(heard_obj, issues=issues))
+
+    lyrics_path = content_dir / "lyrics.json"
+    if not lyrics_path.is_file():
+        errors.append(f"lyrics.json が見つかりません: {lyrics_path}")
+    else:
+        try:
+            lyrics_obj = json.loads(lyrics_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            errors.append(f"lyrics.json の JSON 読み込みに失敗しました: {e}")
+        else:
+            errors.extend(validate_lyrics_obj(lyrics_obj))
+
+    dm_path = content_dir / "discover-map.json"
+    if dm_path.is_file():
+        try:
+            dm_obj = json.loads(dm_path.read_text(encoding="utf-8"))
+            if not isinstance(dm_obj, dict):
+                errors.append("discover-map.json: ルートがオブジェクトではありません")
+        except Exception as e:
+            errors.append(f"discover-map.json の JSON 読み込みに失敗しました: {e}")
+
+    manifest_path = content_dir / "manifest.json"
+    if not manifest_path.is_file():
+        errors.append(f"manifest.json が見つかりません: {manifest_path}")
+    else:
+        try:
+            m = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            errors.append(f"manifest.json の JSON 読み込みに失敗しました: {e}")
+        else:
+            if not isinstance(m, dict):
+                errors.append("manifest.json: ルートがオブジェクトではありません")
+            else:
+                if not is_strict_int(m.get("version")) or m["version"] < 1:
+                    errors.append(f"manifest.json: version が不正です: {m.get('version')!r}")
+                for key, prefix in (
+                    ("heard", "/content/heard.json"),
+                    ("lyrics", "/content/lyrics.json"),
+                ):
+                    val = m.get(key)
+                    if not isinstance(val, str) or not val.startswith(prefix):
+                        errors.append(f"manifest.json: {key} の URL が不正です: {val!r}")
+                hashes = m.get("hashes")
+                if not isinstance(hashes, dict):
+                    errors.append("manifest.json: hashes がオブジェクトではありません")
+                else:
+                    for key in ("heard", "lyrics"):
+                        h = hashes.get(key)
+                        if not isinstance(h, str) or not re.fullmatch(r"[0-9a-f]{8,64}", h):
+                            errors.append(f"manifest.json: hashes.{key} が不正です: {h!r}")
+    return errors
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(
-        description="ojimpo music の data/{site,issues,weeks}.js を検証する"
+        description="ojimpo music の data/{site,issues,weeks}.js および content/ を検証する"
     )
     ap.add_argument(
         "target_dir",
@@ -330,18 +482,32 @@ def main(argv=None) -> int:
         default=str(ROOT),
         help="検証対象ディレクトリ（省略時はリポジトリルート）",
     )
+    ap.add_argument(
+        "--content-dir",
+        default=None,
+        help="NAS content/ ディレクトリも合わせて検証する場合に指定",
+    )
     ap.add_argument("-q", "--quiet", action="store_true", help="合格時の出力を抑える")
     args = ap.parse_args(argv)
 
     target = Path(args.target_dir).resolve()
     errors = validate(target)
+    if args.content_dir:
+        issues_data = None
+        try:
+            issues_data = load_site_data(target).get("issues")
+        except Exception:
+            issues_data = None
+        errors.extend(validate_content(Path(args.content_dir).resolve(), issues=issues_data))
+
     if errors:
         print(f"FAIL: {len(errors)}件のエラー ({target})", file=sys.stderr)
         for e in errors:
             print(f"  - {e}", file=sys.stderr)
         return 1
     if not args.quiet:
-        print(f"OK: データ検証合格 ({target})")
+        extra = f" + content={Path(args.content_dir).resolve()}" if args.content_dir else ""
+        print(f"OK: データ検証合格 ({target}{extra})")
     return 0
 
 
