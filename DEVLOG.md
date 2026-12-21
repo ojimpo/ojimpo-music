@@ -645,3 +645,20 @@
   - 起動時に `/api/manifest` 経由で `heard.json` / `lyrics.json` を fetch し、既存の表示構造へ流し込む。`heard.json` の値が `issues.js` 内の値より優先され、fetch 失敗時は埋め込みデータ継続（歌詞は非表示で壊れない）。Phase 2 で埋め込みを外す前提のコメントを明記
   - `scripts/visual_check.py` で全4画面の見た目不変（`max_mean_rgb_diff: 0.0`）を確認、単体テスト18件全合格
 - ドキュメント（`AGENTS.md` / `CLAUDE.md` 同一内容、`README.md`、`docs/content-separation.md`）を Phase 1 完了状態・新手順・スナップショット復旧手順へ更新
+
+## 2026-12-21 12:38 JST — コンテンツ分離 Phase 2 を実装（号データ JSON 化・画像分離・publish_issue.py・ojimpo/musica 切り出し）
+- Phase 1 に続き、ユーザー最終決定（コンテンツ正本は NAS＋スナップショット、`musica` はエンジン専用の private、`ojimpo-music` はガワのみ、過去履歴は書き換えない、Cloudflare 設定は変えない）の Phase 2 を完了
+- **A. 号データ JSON 化と画像分離**：
+  - `data/issues.js`（24号）・`data/weeks.js`（2週）を Node.js `vm` で `content/issues.json`・`content/weeks.json` へ変換し、`assets/{covers,bg,art,og}/`（非公開の `assets/art/raw/` と生成メタ JSON を除外、`vinyl.png` と `og.png` は URL 互換維持のため配置）を `/home/kouki/docker/ojimpo-music/content/assets/`（約 80MB）へ移行、`content/manifest.json` を `issues`・`weeks` 込みで再構築
+  - 本番 `nginx.conf`・プレビュー `nginx-preview.conf`（事前バックアップ `.bak-20261221-phase2` 作成）に `location ^~ /assets/{covers,bg,art,og}/` の `/content/assets/.../` alias と `/assets/art/raw/` 404 遮断を追加し、既存 URL・OGP 互換を完全維持
+  - `feedback/app.py` の JS 正規表現パーサを全廃し、`content/{issues,weeks,heard}.json`・`content/assets/og/` の直接 JSON 読み込みへ一本化。`/api/manifest` のホワイトリストに `issues`・`weeks` を追加。docker 側へ反映して再ビルド・再起動
+  - フロントエンド（`index.html`, `js/app.js`, `js/disc.js`, `js/owner.js`, `css/style.css`）から `data/{issues,weeks}.js` 読み込みを削除し、`/api/manifest` 経由の非同期並列取得（`issues` / `weeks` / `heard`）と `window.ojimpoReady` 連携、取得失敗時のエラー表示＋再試行 UI（`.load-error`）へ移行
+  - `scripts/{validate_data,generate_og,flow_pool,visual_check}.py`・`deploy.sh`・`run_tests.sh`・`tests/` を新構成へ対応。`data/{issues,weeks}.js`・`assets/{covers,bg,art,og}/` を git から削除（過去履歴は保持）
+  - 単体テスト 21 件全合格、見た目検査 4 画面は既存ゴールデンと `max_mean_rgb_diff: 0.0` で一致（ゴールデン更新不要）、`deploy.sh --with-visual` で本番反映し公開全12パス 200・プレビュー `:8541` の表示 200／書き込み 403／非公開 404 を裏取り
+- **B. 書き手用 `scripts/publish_issue.py` の追加と実機検証**：
+  - 1号分の号 JSON（＋任意で週テーマ・`--assets-dir`・`--generate-og`・`--dry-run`・`--remove`）を受け取り、①既存 `issues.json`/`weeks.json` マージ（id 重複・週矛盾はエラー）②`validate_data` 全検証ゲート ③書き込み前スナップショット ④アトミック書き出し＋`manifest.json` 更新 ⑤最終検証 を一括実行するスクリプトを新設
+  - ダミー号（`2026-12-21-phase2test`）で `--dry-run` → `publish` → 公開 `/api/manifest` ハッシュ切替＆`/catalog/2026-12-21-phase2test` HTTP 200・OGP 確認 → 自動取得スナップショット（`20261221-123300`）からの復旧手順を実行し、404 復帰・ハッシュ復元・本番残存ゼロを確認
+- **C. private リポジトリ `ojimpo/musica` 切り出し**：
+  - `gh repo create ojimpo/musica --private --description "Will you marry me when I get classical music?"` で作成し、NAS `~/dev/musica` へローカル作業コピーを配置（初回コミット `1994040`、17ファイル、秘密情報ゼロ確認、`isPrivate: true` を `gh repo view` で裏取り）
+  - `engine/`（`outcomes.py` は `content/issues.json` 参照、`taste_map.py` は `content/discover-map.json` アトミック書き出し＋`manifest.json` 更新へ更新済み）、`config/`、`profile/taste-profile.md`（正本は当面 NAS `feedback-data/`、musica 側はスナップショットである旨を `README.md` に明記）、`legacy/` を整理
+- **D. ドキュメント更新**：`AGENTS.md` / `CLAUDE.md`（同一内容）・`README.md`・`docs/content-separation.md`・`DEVLOG.md` を Phase 2 完了状態へ更新
