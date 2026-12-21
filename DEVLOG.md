@@ -583,3 +583,10 @@
 - 複数エージェントが同じリポジトリ・本番を触る前提での壊れ防止の土台づくり（第1段）
 - `scripts/validate_data.py`（Python標準ライブラリのみ）を実装。`data/{site,issues,weeks}.js` を Node.js の vm サンドボックスで安全に評価して検査（正規表現パース不使用）。引数で対象ディレクトリ指定可
 - 検証項目：号id重複、kind妥当性、Spotify track URL形式、plays/lastPlayAt整合性、meta全角換算12文字以内、lead100文字以内、date実在・id接頭辞、jacket/art/bg/ornament実在、weeks月曜・重複・テーマ週号の所属、title/lead/tracks/more必須。現行リポジトリ・本番site/ともに合格を確認
+
+## 2026-12-21 11:30 JST — 挙動テストスイート（tests/・scripts/run_tests.sh）を追加
+- 壊れ防止の土台づくり（第2段）。標準ライブラリ＋Node.js のみで追加依存なし
+- `tests/test_heard_live.py`：`/api/heard-live`（`feedback/app.py` の `fetch_heard_live`）を Spotify API モックで単体テスト。返却項目が号id・曲index・plays・lastPlayAt のみであること（曲名・アーティスト名等を返さないこと）、配信時刻（号の日付 04:30 JST）より前の再生と途中スキップを数えない境界判定を固定
+- `tests/test_kind_labels.py`：`js/app.js` の `kindLabelFor` と `data/site.js` を本番コードそのまま評価し、Catalog+extra→「リクエスト」、Themes+extra→「番外編」、request→「リクエスト」の出し分けとフィルタ設定を固定
+- `tests/test_validate_data.py`：`scripts/validate_data.py` 自体の正常系・異常系（重複id、不正kind/URL/plays/meta/lead/weeks/欠落ファイル）テスト
+- `scripts/run_tests.sh` でデータ検証＋単体テスト一式を1コマンド実行可能に（9件全合格）
