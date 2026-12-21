@@ -61,6 +61,12 @@
 - 挙動検査：`./scripts/run_tests.sh`（データ検査＋`python3 -m unittest discover -s tests -v`。`/api/heard-live` の応答範囲と04:30 JST・途中スキップ境界、`kindLabelFor` の出し分け、`validate_data.py` 自体の正常／異常系を固定）
 - 見た目検査：`python3 scripts/visual_check.py`（headless Chrome で `/themes`・`/catalog`・`/themes/2026-12-21`・感想シート展開状態の4画面を撮影し、正解画像 `tests/golden/` との寸法・色・縮小RMS差分および主要DOM不変条件を検証）。**意図した見た目変更のときは** `python3 scripts/visual_check.py --update` で `tests/golden/`（PNG と `baseline.json`）を更新して一緒にコミットする
 
+## Tailnet 内プレビューとバリアント試作（2026-12-21 追加）
+- URL：`http://100.85.219.71:8541/`（Tailnet IP の 8541 のみにバインド。Cloudflare Tunnel 経由の公開側には一切出ない）
+- 配信元：NAS の `ojimpo-music-preview` コンテナ（`/home/kouki/docker/ojimpo-music/compose.yaml`・`nginx-preview.conf`、uid 1000 非特権）が `/home/kouki/dev/ojimpo-music` の作業ツリーを直接・読み取り専用で配信する（試作編集がリロードで即反映。`/discover-map.json` のみ `site/discover-map.json` を ro マウント）
+- 安全境界：`.git`・`feedback/`・`scripts/`・`tests/`・`docs/`・`assets/art/raw/`・管理用 Markdown や `.env`/`.py`/`.sh` 等は nginx で 404 遮断。書き込み・認証系 API（`/api/feedback*`・`/api/guest`）は nginx で 403 遮断（本番データに一切書けない）。読み取り専用の `/api/nowplaying`・`/api/heard-live` のみ GET/HEAD で中継
+- バリアント切替：`?variant=<id>`（および左下トグル `#variant-bar`）は `js/variant.js` のホスト判定により `100.85.219.71:8541` でのみ有効。本番 `music.ojimpo.com` および `:8540` では完全に無視され、トグルも出ない。見た目上書きは `css/variants.css` に `body[data-variant="<id>"]` スコープで分離する（動作確認用ダミーとして `demo` を同梱）
+
 ## 本人フィードバック（2026-12-08 追加）
 
 - 曲ごと・号ごとの感想を本人がサイトから書ける機能。UI は js/owner.js で、Cloudflare Access で認証された時だけ感想ボタンが出る（未認証では何も出さない）。フッターの「管理者ログイン」が入口（/api/feedback/login）。

@@ -1,0 +1,79 @@
+/* ============================================================
+   Tailnet 内プレビュー専用バリアント定義
+   すべての見た目上書きは body[data-variant="..."] でスコープする。
+   本番 (music.ojimpo.com) では js/variant.js が data-variant を
+   付けないため、これらのルールは一切適用されない。
+   ============================================================ */
+
+/* --- プレビュー専用トグルUI（js/variant.js がプレビュー側でのみ生成） --- */
+#variant-bar {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(16, 17, 20, .86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, .22);
+  color: #f2f0ec;
+  font-family: var(--jp, "Noto Sans JP", sans-serif);
+  font-size: 12px;
+  line-height: 1.2;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .45);
+}
+#variant-bar .vb-tag {
+  font-family: var(--en, sans-serif);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  color: #7ee3f2;
+  padding-right: 6px;
+  border-right: 1px solid rgba(255, 255, 255, .2);
+  white-space: nowrap;
+}
+#variant-bar .vb-btn {
+  appearance: none;
+  background: transparent;
+  color: rgba(242, 240, 236, .78);
+  border: 1px solid rgba(255, 255, 255, .2);
+  padding: 4px 9px;
+  font-size: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#variant-bar .vb-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .45);
+}
+#variant-bar .vb-btn[aria-pressed="true"] {
+  background: #f2f0ec;
+  color: #141216;
+  border-color: #f2f0ec;
+  font-weight: 700;
+}
+
+/* --- ダミーバリアント: demo（切替動作確認用の試作サンプル・採用前提ではない） --- */
+body[data-variant="demo"] .panel.glass {
+  border-top: 2px solid #60d4e8;
+}
+body[data-variant="demo"] .tracks li {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  padding-left: 8px;
+  border-left: 2px solid rgba(96, 212, 232, .35);
+}
+body[data-variant="demo"] .tracks li.on .tk {
+  border-color: #60d4e8;
+  color: #8be6f5;
+}
+body[data-variant="demo"] .tracks li.on .lago {
+  color: #8be6f5;
+}
+body[data-variant="demo"] .head .kind {
+  color: #8be6f5;
+}

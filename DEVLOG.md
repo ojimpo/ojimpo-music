@@ -600,3 +600,15 @@
 - 壊れ防止の土台づくり（第4段）。検証ゲート（`scripts/run_tests.sh`、任意で `--with-visual`）→ `index.html` の `?v=` を最新コミットハッシュへ自動更新・commit・push → `site/` へ `rsync -a`（`--delete` 禁止、`discover-map.json` 保持確認）→ `chmod -R a+rX` → ローカル(:8540)と公開 `https://music.ojimpo.com` の HTTP 200＋新 `?v=` 裏取りを1本化
 - 追跡ファイルに未コミット変更があるときは止める安全側設計（既存の未追跡ファイルは妨げない）
 - `AGENTS.md` と `CLAUDE.md`（同一内容）のデプロイ手順を `./scripts/deploy.sh` 経由へ更新し、検証・見た目検査（`tests/golden/` 更新手順）も明記
+
+## 2026-12-21 11:39 JST — Tailnet 内プレビュー (:8541) とバリアント切替基盤を追加
+- 壊れ防止の土台づくり（第5段）。本番と同一のコード・実データで見た目試作を安全に確認できる Tailnet 限定プレビューを構築
+- Docker / nginx（git外 `/home/kouki/docker/ojimpo-music/`）：
+  - `compose.yaml` を `compose.yaml.bak-20261221-preview` にバックアップしたうえで、`preview` サービス（`ojimpo-music-preview`、nginx:alpine、`user: "1000:1000"`）を追加し `100.85.219.71:8541:8080` のみにバインド（本番 :8540・Cloudflare Tunnel へは非公開）
+  - `/home/kouki/dev/ojimpo-music` の作業ツリーを直接 `:ro` マウント（`/discover-map.json` のみ `site/discover-map.json` を `:ro` マウント）し、試作編集をリロードで即反映
+  - `nginx-preview.conf` を新設：`.git`・`feedback/`・`scripts/`・`tests/`・`docs/`・`assets/art/raw/`・管理用ファイル等を 404 遮断、書き込み・認証系 API（`/api/feedback*`・`/api/guest`）を 403 遮断、読み取り専用 API（`/api/nowplaying`・`/api/heard-live`）のみ GET/HEAD 中継
+- リポジトリ側：
+  - `css/variants.css`（すべての見た目上書きを `body[data-variant="..."]` でスコープ。ダミーバリアント `demo` とプレビュー専用トグル `#variant-bar` のスタイルを分離）
+  - `js/variant.js`（`100.85.219.71:8541` のみで `?variant=` と左下トグルを有効化。本番 `music.ojimpo.com` や `:8540` では完全無視）
+  - `index.html` から両ファイルを読み込み、`tests/test_variant.py` でホスト判定の単体テストを追加
+  - `AGENTS.md` / `CLAUDE.md` を同期更新
