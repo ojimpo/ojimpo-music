@@ -1,6 +1,8 @@
 """Phase 1 コンテンツ管理スクリプト（update_heard / update_lyrics / content_snapshot / validate_content）の単体テスト。"""
 import json
 import os
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -227,6 +229,42 @@ class ContentScriptsTests(unittest.TestCase):
             self.assertIn("loved は真偽値", joined)
             self.assertIn("lastPlayAt が正の整数", joined)
             self.assertIn("lyrics.json: 1件以上の配列", joined)
+
+    def test_frontend_apply_heard_entry_priority(self):
+        # 本番 js/app.js の applyHeardEntry が issues.js の値より heard.json を優先すること
+        app_src = (ROOT / "js" / "app.js").read_text(encoding="utf-8")
+        m = re.search(r"function applyHeardEntry\([\s\S]*?\n\}", app_src)
+        self.assertIsNotNone(m, "js/app.js に applyHeardEntry が見つかりません")
+        node = None
+        for c in (os.environ.get("NODE_BIN"), shutil.which("node"), str(Path.home() / ".local" / "bin" / "node")):
+            if c and os.path.isfile(c) and os.access(c, os.X_OK):
+                node = c
+                break
+        self.assertIsNotNone(node)
+        script = f"""
+{m.group(0)}
+const track = {{ plays: 1, playDays: 1, loved: false, lastPlayAt: 1700000000 }};
+const c1 = applyHeardEntry(track, {{ plays: 3, playDays: 2, loved: true, lastPlayAt: 1797820000 }});
+const afterUp = {{ ...track }};
+// heard.json で 0 / null に戻された場合も issues.js より優先して上書きする
+const c2 = applyHeardEntry(track, {{ plays: 0, playDays: 0, loved: false, lastPlayAt: null }});
+const afterZero = {{ ...track }};
+// 同一値なら changed=false
+const c3 = applyHeardEntry(track, {{ plays: 0, playDays: 0, loved: false, lastPlayAt: null }});
+process.stdout.write(JSON.stringify({{ c1, afterUp, c2, afterZero, c3 }}));
+"""
+        r = subprocess.run([node, "-e", script], capture_output=True, text=True, check=True)
+        out = json.loads(r.stdout)
+        self.assertTrue(out["c1"])
+        self.assertEqual(out["afterUp"], {"plays": 3, "playDays": 2, "loved": True, "lastPlayAt": 1797820000})
+        self.assertTrue(out["c2"])
+        self.assertEqual(out["afterZero"], {"plays": 0, "playDays": 0, "loved": False, "lastPlayAt": None})
+        self.assertFalse(out["c3"])
+
+    def test_lyrics_js_removed_from_repo_and_index(self):
+        self.assertFalse((ROOT / "data" / "lyrics.js").exists())
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("data/lyrics.js", html)
 
 
 if __name__ == "__main__":

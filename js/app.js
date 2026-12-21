@@ -241,12 +241,100 @@ function paintHeard(el) {
   el.querySelectorAll(".segs i").forEach((s, k) => s.classList.toggle("on", set.has(k)));
   // k は曲リスト内の位置
   el.querySelectorAll(".tracks").forEach(ol => ol.querySelectorAll("li").forEach((li, k) => {
+    const t = tr[k]; if (!t) return;
     li.classList.toggle("on", set.has(k));
+    const tk = li.querySelector(".tk");
+    if (tk) {
+      let badge = tk.querySelector(".pbadge");
+      if (t.plays >= 2) {
+        if (!badge) { badge = document.createElement("span"); badge.className = "pbadge"; tk.appendChild(badge); }
+        badge.textContent = "x" + t.plays;
+      } else if (badge) {
+        badge.remove();
+      }
+    }
     const at = liveHeardAt.get(id + ":" + k), lago = li.querySelector(".lago");
-    if (at && lago && !tr[k].plays) { lago.textContent = agoJa(at); lago.classList.remove("none"); }
+    if (lago) {
+      if (t.plays > 0) {
+        const latest = at && (!t.lastPlayAt || at > t.lastPlayAt) ? at : t.lastPlayAt;
+        lago.textContent = latest ? agoJa(latest) : "";
+        lago.classList.remove("none");
+      } else if (at) {
+        lago.textContent = agoJa(at);
+        lago.classList.remove("none");
+      } else {
+        lago.textContent = "未再生";
+        lago.classList.add("none");
+      }
+    }
+    const lb = li.querySelector(".like-btn");
+    if (lb && lb.dataset.liveSaved !== "1" && typeof t.loved === "boolean") {
+      lb.dataset.saved = t.loved ? "1" : "0";
+      lb.classList.toggle("saved", t.loved);
+      lb.innerHTML = t.loved ? LIKED : LIKE_PLUS;
+      lb.setAttribute("aria-label", t.loved ? "Liked済み（押すと外す）" : "Likedする");
+    }
   }));
 }
 document.querySelectorAll(".issue").forEach(paintHeard);
+
+/* ---------- コンテンツマニフェスト（Phase 1: heard.json / lyrics.json を実行時取得） ----------
+   移行期の安全策として data/issues.js 埋め込みを初期表示に使い、起動時に /api/manifest
+   経由で最新の heard.json を取得して上書き適用する（heard.json が issues.js より優先）。
+   fetch 失敗時は現行の埋め込みデータで表示を継続する。
+   Phase 2 では data/issues.js・data/weeks.js の埋め込みを外し、/api/manifest からの
+   非同期初期化へ一本化する前提。 */
+function applyHeardEntry(track, row) {
+  if (!track || !row || typeof row !== "object") return false;
+  let changed = false;
+  if (typeof row.plays === "number" && Number.isInteger(row.plays) && row.plays >= 0) {
+    if (track.plays !== row.plays) { track.plays = row.plays; changed = true; }
+  }
+  if (typeof row.playDays === "number" && Number.isInteger(row.playDays) && row.playDays >= 0) {
+    if (track.playDays !== row.playDays) { track.playDays = row.playDays; changed = true; }
+  }
+  if (typeof row.loved === "boolean") {
+    if (track.loved !== row.loved) { track.loved = row.loved; changed = true; }
+  }
+  if ("lastPlayAt" in row) {
+    const nextAt = (typeof row.lastPlayAt === "number" && row.lastPlayAt > 0) ? row.lastPlayAt : null;
+    if ((track.lastPlayAt ?? null) !== nextAt) { track.lastPlayAt = nextAt; changed = true; }
+  }
+  return changed;
+}
+function applyHeardData(heardDoc) {
+  const byIssue = heardDoc && typeof heardDoc === "object" ? heardDoc.issues : null;
+  if (!byIssue || typeof byIssue !== "object") return 0;
+  let updatedIssues = 0;
+  Object.entries(byIssue).forEach(([id, rows]) => {
+    const it = issueOf(id);
+    if (!it || !rows || typeof rows !== "object") return;
+    let touched = false;
+    Object.entries(rows).forEach(([idxStr, row]) => {
+      const k = Number(idxStr);
+      if (Number.isInteger(k) && k >= 0 && it.tracks[k]) {
+        if (applyHeardEntry(it.tracks[k], row)) touched = true;
+      }
+    });
+    if (touched) {
+      const el = document.querySelector('.issue[data-id="' + id + '"]');
+      if (el) paintHeard(el);
+      updatedIssues++;
+    }
+  });
+  return updatedIssues;
+}
+window.ojimpoManifestPromise = fetch("/api/manifest", { cache: "no-store" })
+  .then(r => (r.ok ? r.json() : null))
+  .catch(() => null);
+window.ojimpoManifestPromise.then(async m => {
+  if (!m || typeof m.heard !== "string" || !m.heard) return;
+  try {
+    const r = await fetch(m.heard);
+    if (!r.ok) return;
+    applyHeardData(await r.json());
+  } catch (_) { /* 取得失敗時は埋め込みデータ（data/issues.js）のまま継続 */ }
+});
 
 /* ライブ上書きの入口（js/nowplaying.js / js/owner.js から呼ぶ）。
    配信時刻（号の日付 04:30 JST）より前の再生は数えない（配信後の再生のみ、という定義を守る） */

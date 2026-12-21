@@ -122,6 +122,8 @@ class _VisualHandler(http.server.SimpleHTTPRequestHandler):
             return self._send_json(200, {"ok": True, "playing": False})
         if path == "/api/heard-live":
             return self._send_json(200, {"ok": True, "fetchedAt": 0, "issues": {}})
+        if path == "/api/manifest":
+            return self._send_json(200, {"version": 1})
         if path.startswith("/api/feedback"):
             if not self.mock_owner:
                 return self._send_json(401, {"ok": False})

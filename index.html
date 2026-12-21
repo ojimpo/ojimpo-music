@@ -112,11 +112,11 @@
 
 <footer><p class="foot-desc">平日の朝に届く、個人専用のAI音楽レコメンドの記録。<br>聴取履歴をもとにAIが選曲し、感想のフィードバックが次の選曲に返っていく。<br>週テーマで掘るプレイリストを公開しています。</p><div class="foot-quote"><p class="foot-lyric" id="foot-lyric" hidden><span class="fl-text"></span><span class="fl-src"></span></p></div>ojimpo music · <a class="admin-link" href="/themes">Themes</a> · <a class="admin-link" href="/catalog">Catalog</a> · <a class="admin-link" href="/map">Map</a> · <a class="admin-link" id="admin-link" href="/api/feedback/login">管理者ログイン</a></footer>
 
-<!-- 通常のスクリプトだけで構成（モジュールなし。fetch は js/owner.js と js/nowplaying.js）。ビルド不要で、index.html をそのまま開いても動く -->
+<!-- 通常のスクリプトだけで構成（モジュールなし。Phase 1 より heard.json / lyrics.json は /api/manifest 経由で fetch）。
+     Phase 2 で data/issues.js・data/weeks.js 埋め込みも外す前提 -->
 <script src="data/site.js?v=3f14418"></script>
 <script src="data/issues.js?v=3f14418"></script>
 <script src="data/weeks.js?v=3f14418"></script>
-<script src="data/lyrics.js?v=3f14418"></script>
 <script src="js/util.js?v=3f14418"></script>
 <script src="js/tone.js?v=3f14418"></script>
 <script src="js/app.js?v=3f14418"></script>

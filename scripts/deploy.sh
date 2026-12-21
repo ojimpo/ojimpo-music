@@ -17,6 +17,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SITE_DIR="${SITE_DIR:-/home/kouki/docker/ojimpo-music/site}"
+CONTENT_DIR="${CONTENT_DIR:-/home/kouki/docker/ojimpo-music/content}"
 PUBLIC_URL="${PUBLIC_URL:-https://music.ojimpo.com}"
 LOCAL_URL="${LOCAL_URL:-http://127.0.0.1:8540}"
 WITH_VISUAL=0
@@ -91,7 +92,7 @@ p.write_text(dst, encoding="utf-8")
 print(f"   index.html の ?v= を {v} に更新 ({n} 箇所)")
 PY
   git add index.html
-  git commit -m "?v=を${NEW_V}に更新"
+  git -c user.email=kou997@gmail.com -c user.name='Kouki Ojima' commit -m "?v=を${NEW_V}に更新"
 fi
 
 if [[ "$DO_PUSH" -eq 1 ]]; then
@@ -113,15 +114,16 @@ rsync -a \
   "$ROOT/" "$SITE_DIR/"
 
 chmod -R a+rX "$SITE_DIR"
+rm -f "$SITE_DIR/data/lyrics.js"
 
-if [[ ! -f "$SITE_DIR/discover-map.json" ]]; then
-  echo "ERROR: $SITE_DIR/discover-map.json が見つかりません！" >&2
+if [[ ! -f "$CONTENT_DIR/discover-map.json" ]]; then
+  echo "ERROR: $CONTENT_DIR/discover-map.json が見つかりません！" >&2
   exit 1
 fi
-echo "   discover-map.json 保持確認 OK"
+echo "   discover-map.json 存在確認 OK ($CONTENT_DIR)"
 
-echo "==> 5. 配信データ検証 ($SITE_DIR)"
-python3 scripts/validate_data.py "$SITE_DIR"
+echo "==> 5. 配信データ検証 ($SITE_DIR + $CONTENT_DIR)"
+python3 scripts/validate_data.py "$SITE_DIR" --content-dir "$CONTENT_DIR"
 
 echo "==> 6. ローカル・公開の HTTP 200 と新 ?v=${NEW_V} の裏取り"
 check_status() {
@@ -136,7 +138,7 @@ check_status() {
   echo "   OK ${code} ${base}${path}"
 }
 
-for p in "/" "/themes" "/catalog" "/map" "/api/nowplaying" "/api/heard-live"; do
+for p in "/" "/themes" "/catalog" "/themes/2026-12-21" "/map" "/discover-map.json" "/api/nowplaying" "/api/heard-live" "/api/manifest"; do
   check_status "$LOCAL_URL" "$p"
   check_status "$PUBLIC_URL" "$p"
 done

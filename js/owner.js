@@ -114,6 +114,7 @@ const LIKE_ICON = {
 };
 function likePaint(sid, saved) {
   document.querySelectorAll('.like-btn[data-sid="' + sid + '"]').forEach(b => {
+    b.dataset.liveSaved = "1";
     b.dataset.saved = saved ? "1" : "0";
     b.classList.toggle("saved", !!saved);
     b.innerHTML = saved ? LIKE_ICON.check : LIKE_ICON.plus;
