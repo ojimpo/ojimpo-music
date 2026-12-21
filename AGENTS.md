@@ -53,7 +53,13 @@
 ## デプロイ（本番反映の手順、必須）
 - **リポジトリの正本は NAS 上の `/home/kouki/dev/ojimpo-music`**（2026-12-05 本人決定）。作業はここで行い、GitHub（ojimpo/ojimpo-music）へ push して記録する。Muse の VM 側にあったコピーは廃止済みで、二重管理しない
 - 本番は NAS の nginx コンテナ（:8540）が `/home/kouki/docker/ojimpo-music/site/` を配信している。公開入口は Cloudflare Tunnel 経由の https://music.ojimpo.com 。キャッシュの実態（2026-12-07 実測）：origin の nginx（docker/ojimpo-music/nginx.conf）は data・CSS・JS・HTML に no-cache、画像に max-age=600 を返すが、Cloudflare ゾーン側の Browser Cache TTL が max-age=14400 で上書きするため、ブラウザは4時間キャッシュする（API トークンは DNS 専用でこの設定は変更不可。恒久対処は CF ダッシュボードで Browser Cache TTL を Respect Existing Headers にすること）。そのため当面は、data だけの変更（聴取状況の定期更新を含む）でも必ず ?v= を上げること。**site/ へコピーしない限り本人の画面は変わらない**（ローカルプレビューで確認して終わりにしない）
-- 手順：①変更を git commit する ②index.html の `?v=` を新しいコミットハッシュに書き換えて commit ③NAS 内でリポジトリ全体（.git と assets/art/raw を除く）を site/ へコピー ④コピー後に `chmod -R a+rX site/`（tar 経由だと 640 になり nginx が 403 を返す） ⑤NAS 上で curl して配信中の CSS/HTML に変更が含まれるか裏取りする。画像ファイルを同名のまま差し替えた場合は、data/issues.js の該当パスに ?v= を付けて版を上げる（付けないとブラウザと CDN のキャッシュで旧画像が見え続ける。2026-12-07 に実発生）
+- 通常手順（2026-12-21 一本化）：変更を git commit したあと、**`./scripts/deploy.sh` を通す**。スクリプトが ①追跡ファイルの未コミット確認 ②検証ゲート（`./scripts/run_tests.sh`：データ検査 `scripts/validate_data.py`＋単体テスト `tests/`。見た目変更時は `--with-visual` で見た目検査も実行可） ③`index.html` の `?v=` を新コミットハッシュに更新して commit＆push ④`site/` へ `rsync -a`（`--delete` 禁止、`discover-map.json` 保持を確認） ⑤`chmod -R a+rX site/` ⑥ローカル nginx(:8540) と公開 `https://music.ojimpo.com` の HTTP 200・新 `?v=` 配信の裏取り までを一括実行する。検証に落ちた場合はデプロイしない。画像ファイルを同名のまま差し替えた場合は、事前に `data/issues.js` の該当パスに `?v=` を付けて版を上げる（付けないとブラウザと CDN のキャッシュで旧画像が見え続ける。2026-12-07 に実発生）
+- 非常用の手作業手順（スクリプトが使えないときのみ）：①変更を git commit ②`index.html` の `?v=` を新コミットハッシュに書き換えて commit＆push ③リポジトリ全体（`.git`・`assets/art/raw`・`tests`・`docs` を除く）を `site/` へコピー（`--delete` 禁止、`site/discover-map.json` を消さない） ④`chmod -R a+rX site/`（tar 経由だと 640 になり nginx が 403 を返す） ⑤ローカルと公開を curl して HTTP 200 と新 `?v=` を裏取りする
+
+## 検証・見た目検査（2026-12-21 追加）
+- データ検査：`python3 scripts/validate_data.py [対象ディレクトリ]`（標準ライブラリ＋Node.js の vm で `data/{site,issues,weeks}.js` を検査。正規表現パース禁止）
+- 挙動検査：`./scripts/run_tests.sh`（データ検査＋`python3 -m unittest discover -s tests -v`。`/api/heard-live` の応答範囲と04:30 JST・途中スキップ境界、`kindLabelFor` の出し分け、`validate_data.py` 自体の正常／異常系を固定）
+- 見た目検査：`python3 scripts/visual_check.py`（headless Chrome で `/themes`・`/catalog`・`/themes/2026-12-21`・感想シート展開状態の4画面を撮影し、正解画像 `tests/golden/` との寸法・色・縮小RMS差分および主要DOM不変条件を検証）。**意図した見た目変更のときは** `python3 scripts/visual_check.py --update` で `tests/golden/`（PNG と `baseline.json`）を更新して一緒にコミットする
 
 ## 本人フィードバック（2026-12-08 追加）
 

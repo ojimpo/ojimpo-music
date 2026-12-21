@@ -595,3 +595,8 @@
 - 壊れ防止の土台づくり（第3段）。headless Chrome（`/usr/bin/google-chrome`）と Python 標準ライブラリ＋既存 Pillow で追加依存なし
 - 一時ローカル HTTP サーバでリポジトリを配信（`/api/nowplaying`・`/api/heard-live` は決定的モック）し、Themes一覧（`/themes`）、Catalog一覧（`/catalog`）、号単独（`/themes/2026-12-21`）、感想シート展開状態（`feedback-sheet`）の4画面を 1280×900 で撮影・DOM 存在検査
 - 正解画像は `tests/golden/` に保存（`--update` で意図した変更時の正解更新）。寸法一致・単色崩れ検知・平均色差・縮小画像 RMS 差分と、曲行右側固定列・Catalog の extra→リクエスト塗り替え・感想シート内 Liked 残置の DOM 不変条件を併用して全4画面合格を確認
+
+## 2026-12-21 11:36 JST — デプロイ一本化スクリプト scripts/deploy.sh を追加
+- 壊れ防止の土台づくり（第4段）。検証ゲート（`scripts/run_tests.sh`、任意で `--with-visual`）→ `index.html` の `?v=` を最新コミットハッシュへ自動更新・commit・push → `site/` へ `rsync -a`（`--delete` 禁止、`discover-map.json` 保持確認）→ `chmod -R a+rX` → ローカル(:8540)と公開 `https://music.ojimpo.com` の HTTP 200＋新 `?v=` 裏取りを1本化
+- 追跡ファイルに未コミット変更があるときは止める安全側設計（既存の未追跡ファイルは妨げない）
+- `AGENTS.md` と `CLAUDE.md`（同一内容）のデプロイ手順を `./scripts/deploy.sh` 経由へ更新し、検証・見た目検査（`tests/golden/` 更新手順）も明記
