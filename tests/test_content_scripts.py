@@ -436,10 +436,21 @@ process.stdout.write(JSON.stringify({{ c1, afterUp, c2, afterZero, c3 }}));
         self.assertEqual(out["afterZero"], {"plays": 0, "playDays": 0, "loved": False, "lastPlayAt": None})
         self.assertFalse(out["c3"])
 
-    def test_lyrics_js_removed_from_repo_and_index(self):
-        self.assertFalse((ROOT / "data" / "lyrics.js").exists())
+    def test_content_files_removed_from_repo_and_index(self):
+        for rel in (
+            "data/lyrics.js",
+            "data/issues.js",
+            "data/weeks.js",
+            "assets/covers",
+            "assets/bg",
+            "assets/art",
+            "assets/og",
+        ):
+            self.assertFalse((ROOT / rel).exists(), f"{rel} が repo に残っています")
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("data/lyrics.js", html)
+        self.assertNotIn("data/issues.js", html)
+        self.assertNotIn("data/weeks.js", html)
 
 
 if __name__ == "__main__":
