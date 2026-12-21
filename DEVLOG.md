@@ -578,3 +578,8 @@
 - 本人承認（2026-12-21）でサーバ側URI照合へ作り替え。feedback/app.py に公開 GET /api/heard-live を追加：Spotify recently-played直近50件（played_atは再生終了時刻、曲が終わるまで現れないため再生途中で切り替わらない）をカタログ曲のSpotify IDと照合し、号id・曲index・配信後（号の日付04:30 JST以降）の回数・最終再生開始時刻だけを返す（10秒キャッシュ、正本playsとの大きい方）。前曲の終了時刻から明らかに途中スキップと分かる再生は数えない。Spotifyスコープに user-read-recently-played を追加（現行トークンでも取得可を確認）
 - クライアント（js/app.js）は15秒間隔＋タブ復帰時に /api/heard-live を取得して既存のライブ上書き表示へ流す。見た目は不変、x2回数は正本確定待ちのまま。再生中バー経由の完了直後切り替えは最速経路として残し、Last.fm直近履歴の文字列照合（js/nowplaying.js 経由）は廃止
 - 正本は従来どおり heard refresh（30分ごと）が data/issues.js に書く plays。nginx（git外）に location = /api/heard-live を追加し、feedback コンテナを再ビルドして反映
+
+## 2026-12-21 11:28 JST — データ検証スクリプト scripts/validate_data.py を追加
+- 複数エージェントが同じリポジトリ・本番を触る前提での壊れ防止の土台づくり（第1段）
+- `scripts/validate_data.py`（Python標準ライブラリのみ）を実装。`data/{site,issues,weeks}.js` を Node.js の vm サンドボックスで安全に評価して検査（正規表現パース不使用）。引数で対象ディレクトリ指定可
+- 検証項目：号id重複、kind妥当性、Spotify track URL形式、plays/lastPlayAt整合性、meta全角換算12文字以内、lead100文字以内、date実在・id接頭辞、jacket/art/bg/ornament実在、weeks月曜・重複・テーマ週号の所属、title/lead/tracks/more必須。現行リポジトリ・本番site/ともに合格を確認

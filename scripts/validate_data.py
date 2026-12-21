@@ -1,0 +1,349 @@
+#!/usr/bin/env python3
+"""ojimpo music のデータ検証スクリプト（標準ライブラリのみ）。
+
+data/site.js, data/issues.js, data/weeks.js を Node.js の vm サンドボックスで
+読み込み、構造・制約・参照ファイルの実在を検査する。
+正規表現による JS パースは行わない（複数行オブジェクトでの取りこぼし防止）。
+
+使い方:
+  python3 scripts/validate_data.py                 # リポジトリルートを検証
+  python3 scripts/validate_data.py /path/to/copy   # 指定ディレクトリを検証
+
+終了コード:
+  0: 全項目合格
+  1: 1件以上の検証エラー
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import unicodedata
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+SPOTIFY_TRACK_RE = re.compile(
+    r"^https://open\.spotify\.com/track/[A-Za-z0-9]{22}(?:\?.*)?$"
+)
+THEME_KINDS = frozenset({"intro", "dig", "noise", "deepdive", "wrapup"})
+MAX_LEAD_LEN = 100
+MAX_META_WIDTH = 12.0
+
+_NODE_LOADER = r"""
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+
+const root = process.argv[1];
+const files = ["data/site.js", "data/issues.js", "data/weeks.js"];
+const ctx = vm.createContext({ window: {} });
+
+for (const rel of files) {
+  const full = path.join(root, rel);
+  const code = fs.readFileSync(full, "utf8");
+  vm.runInContext(code, ctx, { filename: rel, timeout: 5000 });
+}
+
+process.stdout.write(JSON.stringify({
+  site: ctx.window.OJIMPO_SITE,
+  issues: ctx.window.OJIMPO_ISSUES,
+  weeks: ctx.window.OJIMPO_WEEKS,
+}));
+"""
+
+
+def find_node():
+    candidates = [
+        os.environ.get("NODE_BIN"),
+        shutil.which("node"),
+        str(Path.home() / ".local" / "bin" / "node"),
+    ]
+    for c in candidates:
+        if c and os.path.isfile(c) and os.access(c, os.X_OK):
+            return c
+    return None
+
+
+def load_site_data(root: Path):
+    """Node.js の vm で data/{site,issues,weeks}.js を安全に評価して辞書で返す。"""
+    node = find_node()
+    if not node:
+        raise RuntimeError(
+            "node が見つかりません（NODE_BIN または ~/.local/bin/node を確認してください）"
+        )
+    for rel in ("data/site.js", "data/issues.js", "data/weeks.js"):
+        if not (root / rel).is_file():
+            raise FileNotFoundError(f"必須ファイルが見つかりません: {rel}")
+
+    res = subprocess.run(
+        [node, "-e", _NODE_LOADER, str(root)],
+        capture_output=True,
+        text=True,
+        timeout=15,
+    )
+    if res.returncode != 0:
+        err = (res.stderr or res.stdout).strip()
+        raise RuntimeError(f"JS の読み込みに失敗しました:\n{err}")
+    return json.loads(res.stdout)
+
+
+def is_strict_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def parse_ymd(s):
+    if not isinstance(s, str) or not DATE_RE.match(s):
+        return None
+    try:
+        return datetime.strptime(s, "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def monday_of(d: date) -> str:
+    return (d - timedelta(days=d.weekday())).strftime("%Y-%m-%d")
+
+
+def fullwidth_len(s: str) -> float:
+    """全角=1、半角=0.5 換算の表示文字数。"""
+    total = 0.0
+    for ch in s:
+        eaw = unicodedata.east_asian_width(ch)
+        if eaw in ("Na", "H"):
+            total += 0.5
+        else:
+            total += 1.0
+    return total
+
+
+def strip_query(rel: str) -> str:
+    return rel.split("?", 1)[0].lstrip("/")
+
+
+def validate(root: Path) -> list[str]:
+    """対象ディレクトリを検証し、エラーメッセージ一覧を返す。"""
+    errors: list[str] = []
+    try:
+        data = load_site_data(root)
+    except Exception as e:
+        return [str(e)]
+
+    site = data.get("site")
+    issues = data.get("issues")
+    weeks = data.get("weeks")
+
+    # --- site.js ---
+    valid_kinds: set[str] = set()
+    if not isinstance(site, dict):
+        errors.append("data/site.js: window.OJIMPO_SITE がオブジェクトではありません")
+    else:
+        kinds = site.get("kinds")
+        if not isinstance(kinds, list) or not kinds:
+            errors.append("data/site.js: kinds が空または配列ではありません")
+        else:
+            for idx, k in enumerate(kinds):
+                if not isinstance(k, dict) or not isinstance(k.get("key"), str) or not k["key"]:
+                    errors.append(f"data/site.js: kinds[{idx}] に有効な key がありません")
+                else:
+                    if k["key"] in valid_kinds:
+                        errors.append(f"data/site.js: kinds の key が重複しています: {k['key']}")
+                    valid_kinds.add(k["key"])
+
+    # --- weeks.js ---
+    week_set: set[str] = set()
+    if not isinstance(weeks, list):
+        errors.append("data/weeks.js: window.OJIMPO_WEEKS が配列ではありません")
+    else:
+        for idx, w in enumerate(weeks):
+            if not isinstance(w, dict):
+                errors.append(f"data/weeks.js: weeks[{idx}] がオブジェクトではありません")
+                continue
+            wk = w.get("week")
+            d = parse_ymd(wk)
+            if d is None:
+                errors.append(f"data/weeks.js: weeks[{idx}].week が実在する YYYY-MM-DD ではありません: {wk!r}")
+            else:
+                if d.weekday() != 0:
+                    errors.append(f"data/weeks.js: weeks[{idx}].week ({wk}) が月曜ではありません")
+                if wk in week_set:
+                    errors.append(f"data/weeks.js: week が重複しています: {wk}")
+                week_set.add(wk)
+            theme = w.get("theme")
+            if not isinstance(theme, str) or not theme.strip():
+                errors.append(f"data/weeks.js: weeks[{idx}].theme が空です")
+
+    # --- issues.js ---
+    if not isinstance(issues, list):
+        errors.append("data/issues.js: window.OJIMPO_ISSUES が配列ではありません")
+        return errors
+
+    seen_ids: set[str] = set()
+    for idx, it in enumerate(issues):
+        if not isinstance(it, dict):
+            errors.append(f"issues[{idx}]: オブジェクトではありません")
+            continue
+
+        raw_date = it.get("date")
+        raw_id = it.get("id")
+        label = raw_id or raw_date or f"index={idx}"
+
+        # date & id
+        d = parse_ymd(raw_date)
+        if d is None:
+            errors.append(f"[{label}] date が実在する YYYY-MM-DD ではありません: {raw_date!r}")
+        if raw_id is not None:
+            if not isinstance(raw_id, str) or not raw_id.strip():
+                errors.append(f"[{label}] id が空文字列または非文字列です: {raw_id!r}")
+            elif isinstance(raw_date, str) and not raw_id.startswith(raw_date):
+                errors.append(f"[{label}] id ({raw_id}) が date ({raw_date}) で始まっていません")
+
+        issue_id = raw_id if isinstance(raw_id, str) and raw_id else raw_date
+        if isinstance(issue_id, str) and issue_id:
+            if issue_id in seen_ids:
+                errors.append(f"[{issue_id}] 号 id が重複しています")
+            seen_ids.add(issue_id)
+
+        # kind & weeks membership
+        kind = it.get("kind")
+        if not isinstance(kind, str) or (valid_kinds and kind not in valid_kinds):
+            errors.append(f"[{label}] kind が data/site.js の kinds にありません: {kind!r}")
+        elif kind in THEME_KINDS and d is not None:
+            wk = monday_of(d)
+            if wk not in week_set:
+                errors.append(
+                    f"[{label}] テーマ週の号（kind={kind}）の週 {wk} が data/weeks.js にありません"
+                )
+
+        # title / lead
+        title = it.get("title")
+        if not isinstance(title, str) or not title.strip():
+            errors.append(f"[{label}] title が必須です")
+
+        lead = it.get("lead")
+        if not isinstance(lead, str) or not lead.strip():
+            errors.append(f"[{label}] lead が必須です")
+        elif len(lead) > MAX_LEAD_LEN:
+            errors.append(f"[{label}] lead が {MAX_LEAD_LEN} 文字を超えています ({len(lead)}文字)")
+
+        # asset files
+        def check_asset(field_name, rel_path, required=False):
+            if rel_path is None:
+                if required:
+                    errors.append(f"[{label}] {field_name} が必須です")
+                return
+            if not isinstance(rel_path, str) or not rel_path.strip():
+                errors.append(f"[{label}] {field_name} のパスが不正です: {rel_path!r}")
+                return
+            clean = strip_query(rel_path)
+            if not (root / clean).is_file():
+                errors.append(f"[{label}] {field_name} のファイルが存在しません: {clean}")
+
+        check_asset("art", it.get("art"), required=True)
+        if "jacket" in it and it["jacket"] is not None:
+            check_asset("jacket", it.get("jacket"))
+        if "ornament" in it and it["ornament"] is not None:
+            check_asset("ornament", it.get("ornament"))
+        if "bg" in it and it["bg"] is not None:
+            bg = it["bg"]
+            if not isinstance(bg, dict):
+                errors.append(f"[{label}] bg がオブジェクトではありません")
+            else:
+                check_asset("bg.wide", bg.get("wide"), required=True)
+                check_asset("bg.tall", bg.get("tall"), required=True)
+
+        # more
+        more = it.get("more")
+        if not isinstance(more, dict):
+            errors.append(f"[{label}] more が必須です")
+        else:
+            if not isinstance(more.get("title"), str) or not more["title"].strip():
+                errors.append(f"[{label}] more.title が必須です")
+            if not isinstance(more.get("intro"), str) or not more["intro"].strip():
+                errors.append(f"[{label}] more.intro が必須です")
+            body = more.get("body")
+            if not isinstance(body, list) or not body or not all(
+                isinstance(p, str) and p.strip() for p in body
+            ):
+                errors.append(f"[{label}] more.body は1段落以上の文字列配列が必要です")
+
+        # tracks
+        tracks = it.get("tracks")
+        if not isinstance(tracks, list) or len(tracks) < 1:
+            errors.append(f"[{label}] tracks は1曲以上必要です")
+        else:
+            for ti, tr in enumerate(tracks):
+                tlabel = f"[{label}] tracks[{ti}]"
+                if not isinstance(tr, dict):
+                    errors.append(f"{tlabel}: オブジェクトではありません")
+                    continue
+                if not isinstance(tr.get("title"), str) or not tr["title"].strip():
+                    errors.append(f"{tlabel}: title が必須です")
+                if not isinstance(tr.get("artist"), str) or not tr["artist"].strip():
+                    errors.append(f"{tlabel}: artist が必須です")
+
+                if "url" in tr and tr["url"] is not None:
+                    u = tr["url"]
+                    if not isinstance(u, str) or not SPOTIFY_TRACK_RE.match(u):
+                        errors.append(f"{tlabel}: url が Spotify track 形式ではありません: {u!r}")
+
+                if "plays" in tr and tr["plays"] is not None:
+                    plays = tr["plays"]
+                    if not is_strict_int(plays) or plays < 0:
+                        errors.append(f"{tlabel}: plays は 0 以上の整数である必要があります: {plays!r}")
+                    elif plays > 0:
+                        lpa = tr.get("lastPlayAt")
+                        if not is_strict_int(lpa) or lpa <= 0:
+                            errors.append(
+                                f"{tlabel}: plays={plays} ですが lastPlayAt が正の整数ではありません: {lpa!r}"
+                            )
+                if "lastPlayAt" in tr and tr["lastPlayAt"] is not None:
+                    lpa = tr["lastPlayAt"]
+                    if not is_strict_int(lpa) or lpa <= 0:
+                        errors.append(f"{tlabel}: lastPlayAt が正の整数ではありません: {lpa!r}")
+
+                if "meta" in tr and tr["meta"] is not None:
+                    meta = tr["meta"]
+                    if not isinstance(meta, str):
+                        errors.append(f"{tlabel}: meta が文字列ではありません: {meta!r}")
+                    else:
+                        w = fullwidth_len(meta)
+                        if w > MAX_META_WIDTH:
+                            errors.append(
+                                f"{tlabel}: meta が全角換算{MAX_META_WIDTH:g}文字を超えています ({w:g}文字): {meta!r}"
+                            )
+
+    return errors
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(
+        description="ojimpo music の data/{site,issues,weeks}.js を検証する"
+    )
+    ap.add_argument(
+        "target_dir",
+        nargs="?",
+        default=str(ROOT),
+        help="検証対象ディレクトリ（省略時はリポジトリルート）",
+    )
+    ap.add_argument("-q", "--quiet", action="store_true", help="合格時の出力を抑える")
+    args = ap.parse_args(argv)
+
+    target = Path(args.target_dir).resolve()
+    errors = validate(target)
+    if errors:
+        print(f"FAIL: {len(errors)}件のエラー ({target})", file=sys.stderr)
+        for e in errors:
+            print(f"  - {e}", file=sys.stderr)
+        return 1
+    if not args.quiet:
+        print(f"OK: データ検証合格 ({target})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
