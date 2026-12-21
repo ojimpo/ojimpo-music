@@ -63,7 +63,9 @@ scripts/
   deploy.sh                 検証ゲート付き本番デプロイスクリプト
   generate_og.py            号ごとの横長 OGP 画像生成（1200x630）
 tests/                      単体テストおよび見た目検査の正解画像（tests/golden/）
-docs/images/                README 掲載用スクリーンショット
+docs/
+  content-separation.md     コンテンツ分離 設計案（未実装・検討中）
+  images/                   README 掲載用スクリーンショット
 ```
 
 ## ドキュメントの役割分担（正本）
@@ -71,6 +73,7 @@ docs/images/                README 掲載用スクリーンショット
 - **[README.md](README.md)**（このファイル）: プロジェクト概要・構成・各種コマンドの入口
 - **[AGENTS.md](AGENTS.md)**（`CLAUDE.md` と同一内容）: デザイン確定仕様・不変条件・運用ルールの**作業者向け正本**。リポジトリや本番を触るエージェント・作業者は必ず先に読むこと
 - **[DEVLOG.md](DEVLOG.md)**: 実装・運用変更と判断経緯のタイムスタンプ付き履歴
+- **[docs/content-separation.md](docs/content-separation.md)**: コンテンツ・リコメンドエンジン分離の設計案（未実装・検討中）
 
 ## 検証・テストの実行方法
 
