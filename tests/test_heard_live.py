@@ -47,33 +47,66 @@ def _make_item(track_id: str, end_dt: datetime, dur_sec: int, name="Secret Title
     }
 
 
-SAMPLE_ISSUES_JS = f"""window.OJIMPO_ISSUES = [
-  {{
-    date: "2026-12-21",
-    kind: "intro",
-    title: "テスト号",
-    tracks: [
-      {{ title: "Track A", artist: "Artist A", url: "https://open.spotify.com/track/{TRACK_A}", plays: 0 }},
-      {{ title: "Track B", artist: "Artist B", url: "https://open.spotify.com/track/{TRACK_B}", plays: 0 }},
-      {{ title: "Track C", artist: "Artist C", url: "https://open.spotify.com/track/{TRACK_C}", plays: 0 }},
-      {{ title: "Track D", artist: "Artist D", url: "https://open.spotify.com/track/{TRACK_D}", plays: 2, lastPlayAt: 1797800000 }}
-    ]
-  }}
-];
+SAMPLE_ISSUES = [
+    {
+        "date": "2026-12-21",
+        "kind": "intro",
+        "title": "テスト号",
+        "lead": "テスト号のリード文。",
+        "art": "assets/covers/c1.png",
+        "jacket": "assets/covers/j1.jpg",
+        "tracks": [
+            {"title": "Track A", "artist": "Artist A", "url": f"https://open.spotify.com/track/{TRACK_A}", "plays": 0},
+            {"title": "Track B", "artist": "Artist B", "url": f"https://open.spotify.com/track/{TRACK_B}", "plays": 0},
+            {"title": "Track C", "artist": "Artist C", "url": f"https://open.spotify.com/track/{TRACK_C}", "plays": 0},
+            {"title": "Track D", "artist": "Artist D", "url": f"https://open.spotify.com/track/{TRACK_D}", "plays": 2, "lastPlayAt": 1797800000},
+        ],
+    },
+    {
+        "id": "2026-12-19-extra",
+        "date": "2026-12-19",
+        "kind": "request",
+        "title": "リクエスト号",
+        "lead": "リクエスト号のリード文。",
+        "art": "assets/covers/c2.png",
+        "tracks": [
+            {"title": "Track E", "artist": "Artist E", "url": "https://open.spotify.com/track/5555555555555555555555", "plays": 0},
+        ],
+    },
+]
+
+SAMPLE_WEEKS = [
+    {"week": "2026-12-21", "theme": "テスト週テーマ"},
+]
+
+MINIMAL_INDEX_HTML = """<!doctype html>
+<html><head>
+<title>ojimpo music</title>
+<meta name="description" content="desc">
+<meta property="og:title" content="ojimpo music">
+<meta property="og:description" content="desc">
+<meta property="og:url" content="https://music.ojimpo.com/">
+<meta property="og:image" content="https://music.ojimpo.com/assets/og/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+</head><body></body></html>
 """
 
 
 class HeardLiveTests(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
-        data_dir = Path(self._tmp.name) / "data"
-        data_dir.mkdir(parents=True, exist_ok=True)
-        (data_dir / "issues.js").write_text(SAMPLE_ISSUES_JS, encoding="utf-8")
+        root = Path(self._tmp.name)
+        (root / "index.html").write_text(MINIMAL_INDEX_HTML, encoding="utf-8")
+        cdir = root / "content"
+        cdir.mkdir(parents=True, exist_ok=True)
+        (cdir / "issues.json").write_text(json.dumps(SAMPLE_ISSUES, ensure_ascii=False), encoding="utf-8")
+        (cdir / "weeks.json").write_text(json.dumps(SAMPLE_WEEKS, ensure_ascii=False), encoding="utf-8")
         self._orig_site_dir = fb_app.SITE_DIR
         self._orig_content_dir = fb_app.CONTENT_DIR
         self._orig_heard = dict(fb_app._HEARD)
-        fb_app.SITE_DIR = self._tmp.name
-        fb_app.CONTENT_DIR = os.path.join(self._tmp.name, "content")
+        fb_app.SITE_DIR = str(root)
+        fb_app.CONTENT_DIR = str(cdir)
         fb_app._HEARD.update(at=0.0, data=None)
 
     def tearDown(self):
@@ -189,18 +222,54 @@ class HeardLiveTests(unittest.TestCase):
         (cdir / "manifest.json").write_text(json.dumps({
             "version": 1,
             "updatedAt": "2026-12-21T12:00:00+09:00",
+            "issues": "/content/issues.json?v=aaaaaaaa",
+            "weeks": "/content/weeks.json?v=bbbbbbbb",
             "heard": "/content/heard.json?v=11111111",
             "lyrics": "/content/lyrics.json?v=22222222",
             "discoverMap": "/discover-map.json?v=33333333",
-            "hashes": {"heard": "11111111", "lyrics": "22222222", "secret": "should-drop"},
+            "hashes": {
+                "issues": "aaaaaaaa",
+                "weeks": "bbbbbbbb",
+                "heard": "11111111",
+                "lyrics": "22222222",
+                "secret": "should-drop",
+            },
             "internalNote": "should-not-expose",
         }), encoding="utf-8")
 
         m = fb_app.load_manifest_public()
         self.assertEqual(m["version"], 1)
+        self.assertEqual(m["issues"], "/content/issues.json?v=aaaaaaaa")
+        self.assertEqual(m["weeks"], "/content/weeks.json?v=bbbbbbbb")
         self.assertEqual(m["heard"], "/content/heard.json?v=11111111")
         self.assertNotIn("internalNote", m)
         self.assertNotIn("secret", m["hashes"])
+
+    def test_issue_and_week_og_read_content_json(self):
+        cdir = Path(fb_app.CONTENT_DIR)
+        og_file = cdir / "assets" / "og" / "og-2026-12-21.png"
+        og_file.parent.mkdir(parents=True, exist_ok=True)
+        og_file.write_bytes(b"\x89PNG\r\n\x1a\n")
+
+        page = fb_app.issue_og("2026-12-21")
+        self.assertIsNotNone(page)
+        self.assertIn("テスト号 — ojimpo music", page)
+        self.assertIn("https://music.ojimpo.com/themes/2026-12-21", page)
+        self.assertIn("https://music.ojimpo.com/assets/og/og-2026-12-21.png", page)
+        self.assertIn('og:image:width', page)
+
+        # og画像が無い号は jacket/art にフォールバックし、1200x630メタを外す
+        cat_page = fb_app.issue_og("2026-12-19-extra")
+        self.assertIsNotNone(cat_page)
+        self.assertIn("https://music.ojimpo.com/catalog/2026-12-19-extra", cat_page)
+        self.assertIn("https://music.ojimpo.com/assets/covers/c2.png", cat_page)
+        self.assertNotIn('og:image:width', cat_page)
+
+        wk_page = fb_app.week_og("2026-12-21")
+        self.assertIsNotNone(wk_page)
+        self.assertIn("テスト週テーマ — ojimpo music", wk_page)
+        self.assertIn("https://music.ojimpo.com/themes/week-2026-12-21", wk_page)
+        self.assertIn("https://music.ojimpo.com/assets/og/og-2026-12-21.png", wk_page)
 
 
 if __name__ == "__main__":

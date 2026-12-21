@@ -389,82 +389,74 @@ def fetch_nowplaying_public():
     _NPP.update(at=now, data=data)
     return data
 
-def _parse_issue_tracks():
-    """data/issues.js から号id・日付・曲のSpotify ID・正本plays/lastPlayAtを読む。
+_SPOTIFY_TRACK_ID_RE = re.compile(r"open\.spotify\.com/track/([A-Za-z0-9]{22})")
 
-    号の書式は時期で揺れる（曲オブジェクトが複数行の号もある）ため、
-    行頭の id/date を号の区切りとして走査する。
-    """
-    src = _site_text(os.path.join("data", "issues.js"))
-    if src is None:
+
+def _load_content_json(filename):
+    path = os.path.join(CONTENT_DIR, filename)
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except OSError:
+        return None
+    except Exception as e:
+        print(f"{filename} load failed:", e, flush=True)
+        return None
+
+
+def _parse_issue_tracks():
+    """content/issues.json から号id・日付・曲のSpotify ID・plays/lastPlayAtを読む。"""
+    raw = _load_content_json("issues.json")
+    if not isinstance(raw, list):
         return []
-    head_re = re.compile(
-        r'(?m)^[ \t]*(?:id:\s*"(?P<id>[^"]+)"\s*,\s*(?:\n[ \t]*)?)?'
-        r'date:\s*"(?P<date>\d{4}-\d{2}-\d{2})"')
-    heads = list(head_re.finditer(src))
     issues = []
-    for i, m in enumerate(heads):
-        seg = src[m.end():heads[i + 1].start() if i + 1 < len(heads) else len(src)]
-        if "tracks:" not in seg:
+    for it in raw:
+        if not isinstance(it, dict):
             continue
+        date = it.get("date")
+        if not isinstance(date, str) or not DATE_RE.match(date):
+            continue
+        issue_id = it.get("id") or date
         tracks = []
-        body = seg[seg.index("tracks:"):]
-        for tm in re.finditer(r'open\.spotify\.com/track/([A-Za-z0-9]{22})', body):
-            tail = body[tm.end():tm.end() + 400]
-            nxt = tail.find("open.spotify.com/track/")
-            if nxt >= 0:
-                tail = tail[:nxt]
-            mp = re.search(r"\bplays:\s*(\d+)", tail)
-            ml = re.search(r"\blastPlayAt:\s*(\d+)", tail)
+        for tr in it.get("tracks") or []:
+            if not isinstance(tr, dict):
+                tracks.append({"spotifyId": None, "plays": 0, "lastPlayAt": None})
+                continue
+            m = _SPOTIFY_TRACK_ID_RE.search(str(tr.get("url") or ""))
+            plays = tr.get("plays")
+            last_play_at = tr.get("lastPlayAt")
             tracks.append({
-                "spotifyId": tm.group(1),
-                "plays": int(mp.group(1)) if mp else 0,
-                "lastPlayAt": int(ml.group(1)) if ml else None,
+                "spotifyId": m.group(1) if m else None,
+                "plays": plays if isinstance(plays, int) and not isinstance(plays, bool) and plays >= 0 else 0,
+                "lastPlayAt": last_play_at if isinstance(last_play_at, int) and not isinstance(last_play_at, bool) and last_play_at > 0 else None,
             })
         if tracks:
-            issues.append({"id": m.group("id") or m.group("date"),
-                           "date": m.group("date"), "tracks": tracks})
+            issues.append({"id": issue_id, "date": date, "tracks": tracks})
     return issues
 
 
 def _load_heard_canonical():
-    """content/heard.json から聴取状況の正本（号id -> 曲index -> {plays, lastPlayAt}）を読む。
-    Phase 1（2026-12-21）移行後は issues.js の plays よりこちらを優先し、
-    ファイルが無い場合のみ None を返して issues.js 埋め込みにフォールバックする。"""
-    path = os.path.join(CONTENT_DIR, "heard.json")
-    try:
-        with open(path, encoding="utf-8") as f:
-            doc = json.load(f)
-        if isinstance(doc, dict) and isinstance(doc.get("issues"), dict):
-            return doc["issues"]
-    except OSError:
-        return None
-    except Exception as e:
-        print("heard.json load failed:", e, flush=True)
+    """content/heard.json から聴取状況の正本（号id -> 曲index -> {plays, lastPlayAt}）を読む。"""
+    doc = _load_content_json("heard.json")
+    if isinstance(doc, dict) and isinstance(doc.get("issues"), dict):
+        return doc["issues"]
     return None
 
 
 def load_manifest_public():
     """content/manifest.json の公開項目のみを返す（GET /api/manifest 用）。"""
-    path = os.path.join(CONTENT_DIR, "manifest.json")
-    try:
-        with open(path, encoding="utf-8") as f:
-            raw = json.load(f)
-    except OSError:
-        return None
-    except Exception as e:
-        print("manifest.json load failed:", e, flush=True)
-        return None
+    raw = _load_content_json("manifest.json")
     if not isinstance(raw, dict):
         return None
+    allowed_files = ("issues", "weeks", "heard", "lyrics", "discoverMap")
     out = {}
-    for key in ("version", "updatedAt", "heard", "lyrics", "discoverMap"):
+    for key in ("version", "updatedAt", *allowed_files):
         if key in raw:
             out[key] = raw[key]
     if isinstance(raw.get("hashes"), dict):
         out["hashes"] = {
             k: v for k, v in raw["hashes"].items()
-            if k in ("heard", "lyrics", "discoverMap") and isinstance(v, str)
+            if k in allowed_files and isinstance(v, str)
         }
     return out
 
@@ -475,8 +467,9 @@ def fetch_heard_live():
     Spotify recently-played（直近50件、played_at は再生終了時刻）を
     カタログ曲の Spotify ID と照合し、号id・曲indexごとの配信後
     （号の日付04:30 JST以降）の再生回数と最終再生開始時刻を返す。
-    正本は content/heard.json（heard refresh が30分ごとに更新、無ければ issues.js へ
-    フォールバック）で、ここでは正本値と直近再生の大きい方を上書き表示用に返すだけ。
+    正本は content/heard.json（heard refresh が30分ごとに更新、無ければ
+    content/issues.json の値へフォールバック）で、ここでは正本値と直近再生の
+    大きい方を上書き表示用に返すだけ。
     recently-played は曲が終わる／止まるまで現れないため、再生途中で
     再生済みに切り替わることはない。前曲の終了時刻から明らかに
     途中で止めたと分かる再生（聴取時間が曲長に届かない）は数えない。
@@ -525,8 +518,9 @@ def fetch_heard_live():
             else:
                 base_plays = tr["plays"]
                 base_last = tr["lastPlayAt"]
-            live = [x for x in plays
-                    if x["id"] == tr["spotifyId"] and x["start"] >= cutoff]
+            live = ([x for x in plays
+                     if x["id"] == tr["spotifyId"] and x["start"] >= cutoff]
+                    if tr["spotifyId"] else [])
             count = max(base_plays, len(live))
             last = base_last
             if live:
@@ -551,51 +545,45 @@ def _site_text(rel):
         return None
 
 
-def _js_string(value):
-    try:
-        return json.loads('"' + value + '"')
-    except Exception:
-        return value
-
-
 def _parse_issues():
-    """data/issues.js から号メタを読む（OGPとcanonical判定用）。"""
-    src = _site_text(os.path.join("data", "issues.js"))
-    if src is None:
+    """content/issues.json から号メタを読む（OGPとcanonical判定用）。"""
+    raw = _load_content_json("issues.json")
+    if not isinstance(raw, list):
         return []
     issues = []
-    for chunk in re.split(r"(?m)^\s*\{\s*$", src):
-        head = chunk[:3000]
-        m_date = re.search(r'date:\s*"(\d{4}-\d{2}-\d{2})"', head)
-        if not m_date:
+    for it in raw:
+        if not isinstance(it, dict):
             continue
-        def field(name):
-            m = re.search(name + r':\s*"((?:[^"\\]|\\.)*)"', head)
-            return _js_string(m.group(1)) if m else ""
-        issue_id = field("id") or m_date.group(1)
+        date = it.get("date")
+        if not isinstance(date, str) or not DATE_RE.match(date):
+            continue
+        issue_id = it.get("id") or date
         og = f"assets/og/og-{issue_id}.png"
+        has_og = os.path.isfile(os.path.join(CONTENT_DIR, og))
         issues.append({
             "id": issue_id,
-            "date": m_date.group(1),
-            "kind": field("kind"),
-            "title": field("title"),
-            "lead": field("lead"),
-            "jacket": field("jacket") or field("art"),
-            # 号ごとの横長OGP（scripts/generate_og.py で生成）。無ければジャケに落とす
-            "og": og if os.path.exists(os.path.join(SITE_DIR, og)) else "",
-            "in_themes": bool(re.search(r"inThemes:\s*true", head)),
+            "date": date,
+            "kind": str(it.get("kind") or ""),
+            "title": str(it.get("title") or ""),
+            "lead": str(it.get("lead") or ""),
+            "jacket": str(it.get("jacket") or it.get("art") or ""),
+            # 号ごとの横長OGP（scripts/generate_og.py で content/assets/og/ へ生成）。無ければジャケに落とす
+            "og": og if has_og else "",
+            "in_themes": bool(it.get("inThemes") is True),
         })
     return issues
 
 
 def _parse_weeks():
-    src = _site_text(os.path.join("data", "weeks.js"))
-    if src is None:
+    """content/weeks.json から週テーマ一覧を読む。"""
+    raw = _load_content_json("weeks.json")
+    if not isinstance(raw, list):
         return []
-    return [{"week": m.group(1), "theme": _js_string(m.group(2))}
-            for m in re.finditer(
-                r'week:\s*"(\d{4}-\d{2}-\d{2})"\s*,\s*theme:\s*"((?:[^"\\]|\\.)*)"',
-                src)]
+    weeks = []
+    for w in raw:
+        if isinstance(w, dict) and isinstance(w.get("week"), str) and isinstance(w.get("theme"), str):
+            weeks.append({"week": w["week"], "theme": w["theme"]})
+    return weeks
 
 
 def _monday_of(date):

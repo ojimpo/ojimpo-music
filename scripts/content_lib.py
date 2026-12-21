@@ -31,6 +31,8 @@ JST = timezone(timedelta(hours=9))
 # manifest.json に載せる公開コンテンツファイル定義:
 #   (manifestキー, content内ファイル名, 公開URLパス)
 MANIFEST_ENTRIES = (
+    ("issues", "issues.json", "/content/issues.json"),
+    ("weeks", "weeks.json", "/content/weeks.json"),
     ("heard", "heard.json", "/content/heard.json"),
     ("lyrics", "lyrics.json", "/content/lyrics.json"),
     ("discoverMap", "discover-map.json", "/discover-map.json"),
