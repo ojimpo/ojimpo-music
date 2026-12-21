@@ -43,7 +43,7 @@ window.OJIMPO_ISSUES = [
  url: "https://open.spotify.com/playlist/09WcJntojyhN6TTv3g60ZH",
  lead: "今週のテーマは「ビートが景色を作る週」。7秒のドラムブレイクから808、サンプルの雪崩まで、声が乗る前に景色ができている9曲で開く。",
  tracks: [
-  { title: "Amen Brother", artist: "The Winstons", album: "Color Him Father", year: 1969, country: "USA", note: "7秒のブレイク", meta: "7秒が世界を変えた", url: "https://open.spotify.com/track/32Rf95ZT8gxisQMK6xAhba", duration: 157, plays: 0, playDays: 0, loved: false },
+  { title: "Amen Brother", artist: "The Winstons", album: "Color Him Father", year: 1969, country: "USA", note: "7秒のブレイク", meta: "7秒が世界を変えた", url: "https://open.spotify.com/track/32Rf95ZT8gxisQMK6xAhba", duration: 157, plays: 1, playDays: 1, loved: false, lastPlayAt: 1797815307 },
   { title: "Funky Drummer", artist: "James Brown", year: 1970, country: "USA", note: "クライドのドラム", meta: "ドラムが主役、1970年", url: "https://open.spotify.com/track/0M1qMQORBCpkDxWngawXJp", duration: 334, plays: 0, playDays: 0, loved: false },
   { title: "Planet Rock", artist: "Afrika Bambaataa, The Soulsonic Force", album: "Planet Rock", year: 1982, country: "USA", note: "TR-808とKraftwerk", meta: "808が景色を作る", url: "https://open.spotify.com/track/4FupIlegZgvXUuK79qcoKW", duration: 320, plays: 0, playDays: 0, loved: false },
   { title: "Rockit", artist: "Herbie Hancock", album: "Future Shock", year: 1983, country: "USA", note: "スクラッチが主役", meta: "ターンテーブルが楽器", url: "https://open.spotify.com/track/2nWHzbBWBOePUvAImQv2So", duration: 328, plays: 0, playDays: 0, loved: false },
