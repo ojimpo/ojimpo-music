@@ -59,11 +59,13 @@ SPOTIFY_REDIRECT_URI = "https://music.ojimpo.com/api/feedback/spotify/callback"
 SPOTIFY_AUTH_STATE = os.path.join(DATA_DIR, "spotify-auth-state.json")
 SPOTIFY_SCOPES = ("user-library-read user-library-modify user-read-currently-playing "
                   "streaming user-read-email user-read-private "
-                  "user-read-playback-state user-modify-playback-state")  # Flow用に2026-12-17拡張
+                  "user-read-playback-state user-modify-playback-state "
+                  "user-read-recently-played")  # Flow用に2026-12-17拡張
 SPOTIFY_API = "https://api.spotify.com/v1"
 _NP = {"at": 0.0, "data": None}
 _NPP = {"at": 0.0, "data": None}
 _RECENT = {"at": 0.0, "data": []}
+_HEARD = {"at": 0.0, "data": None}
 
 
 
@@ -386,6 +388,109 @@ def fetch_nowplaying_public():
     _NPP.update(at=now, data=data)
     return data
 
+def _parse_issue_tracks():
+    """data/issues.js から号id・日付・曲のSpotify ID・正本plays/lastPlayAtを読む。
+
+    号の書式は時期で揺れる（曲オブジェクトが複数行の号もある）ため、
+    行頭の id/date を号の区切りとして走査する。
+    """
+    src = _site_text(os.path.join("data", "issues.js"))
+    if src is None:
+        return []
+    head_re = re.compile(
+        r'(?m)^[ \t]*(?:id:\s*"(?P<id>[^"]+)"\s*,\s*(?:\n[ \t]*)?)?'
+        r'date:\s*"(?P<date>\d{4}-\d{2}-\d{2})"')
+    heads = list(head_re.finditer(src))
+    issues = []
+    for i, m in enumerate(heads):
+        seg = src[m.end():heads[i + 1].start() if i + 1 < len(heads) else len(src)]
+        if "tracks:" not in seg:
+            continue
+        tracks = []
+        body = seg[seg.index("tracks:"):]
+        for tm in re.finditer(r'open\.spotify\.com/track/([A-Za-z0-9]{22})', body):
+            tail = body[tm.end():tm.end() + 400]
+            nxt = tail.find("open.spotify.com/track/")
+            if nxt >= 0:
+                tail = tail[:nxt]
+            mp = re.search(r"\bplays:\s*(\d+)", tail)
+            ml = re.search(r"\blastPlayAt:\s*(\d+)", tail)
+            tracks.append({
+                "spotifyId": tm.group(1),
+                "plays": int(mp.group(1)) if mp else 0,
+                "lastPlayAt": int(ml.group(1)) if ml else None,
+            })
+        if tracks:
+            issues.append({"id": m.group("id") or m.group("date"),
+                           "date": m.group("date"), "tracks": tracks})
+    return issues
+
+
+def fetch_heard_live():
+    """ライブ聴取判定（2026-12-21 本人承認でサーバ側URI照合へ移行）。
+
+    Spotify recently-played（直近50件、played_at は再生終了時刻）を
+    カタログ曲の Spotify ID と照合し、号id・曲indexごとの配信後
+    （号の日付04:30 JST以降）の再生回数と最終再生開始時刻を返す。
+    正本は従来どおり heard refresh（30分ごと）が issues.js に書く plays で、
+    ここでは正本値と直近再生の大きい方を上書き表示用に返すだけ。
+    recently-played は曲が終わる／止まるまで現れないため、再生途中で
+    再生済みに切り替わることはない。前曲の終了時刻から明らかに
+    途中で止めたと分かる再生（聴取時間が曲長に届かない）は数えない。
+    公開範囲は号id・曲index・回数・時刻のみ（曲名等の履歴は出さない）。
+    10秒キャッシュ、失敗時は前回値を返す。
+    """
+    now = time.time()
+    if _HEARD["data"] is not None and now - _HEARD["at"] < 10:
+        return _HEARD["data"]
+    got, st = _sp_api("GET", "/me/player/recently-played", {"limit": 50})
+    items = []
+    if st == 200 and got:
+        for it in got.get("items") or []:
+            tr = it.get("track") or {}
+            try:
+                end = int(datetime.fromisoformat(
+                    (it.get("played_at") or "").replace("Z", "+00:00")).timestamp())
+            except Exception:
+                continue
+            dur = int((tr.get("duration_ms") or 0) / 1000)
+            if tr.get("id") and dur > 0:
+                items.append({"id": tr["id"], "end": end, "dur": dur,
+                              "start": end - dur})
+    items.sort(key=lambda x: x["end"])
+    # 途中スキップ判定: 前曲の終了が「この曲を最後まで聴いた場合の開始」より
+    # 明らかに後なら、聴取時間は曲長に届いていない
+    plays = []
+    for i, x in enumerate(items):
+        prev_end = items[i - 1]["end"] if i > 0 else None
+        if prev_end is not None and x["start"] + 10 < prev_end < x["end"]:
+            continue
+        plays.append(x)
+    out = {}
+    for iss in _parse_issue_tracks():
+        cutoff = int(datetime.strptime(iss["date"] + " 04:30:00",
+                                       "%Y-%m-%d %H:%M:%S")
+                     .replace(tzinfo=JST).timestamp())
+        rows = {}
+        for idx, tr in enumerate(iss["tracks"]):
+            live = [x for x in plays
+                    if x["id"] == tr["spotifyId"] and x["start"] >= cutoff]
+            count = max(tr["plays"], len(live))
+            last = tr["lastPlayAt"]
+            if live:
+                last = max(last or 0, max(x["start"] for x in live))
+            if count > 0:
+                rows[str(idx)] = {"plays": count, "lastPlayAt": last}
+        if rows:
+            out[iss["id"]] = rows
+    data = {"fetchedAt": int(now * 1000), "issues": out}
+    if st == 200:
+        _HEARD.update(at=now, data=data)
+    elif _HEARD["data"] is not None:
+        return _HEARD["data"]
+    return data
+
+
 def _site_text(rel):
     try:
         with open(os.path.join(SITE_DIR, rel), encoding="utf-8") as f:
@@ -649,6 +754,9 @@ class Handler(BaseHTTPRequestHandler):
             return
         if self.path == "/api/nowplaying":
             self._json(200, {"ok": True, **fetch_nowplaying_public()})
+            return
+        if self.path == "/api/heard-live":
+            self._json(200, {"ok": True, **fetch_heard_live()})
             return
         if self.path == "/api/feedback/nowplaying":
             if not self._authed():
