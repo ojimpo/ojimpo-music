@@ -42,7 +42,7 @@
   │   ├─ cross_media.py / live_edges.py      │   ├─ lyrics.json                     │
   │   └─ pathfind.py / flow_pool.py          │   ├─ discover-map.json               ▼ (ガワ変更時のみ deploy.sh)
   ├─ config/ (aliases等)                     │   └─ assets/{covers,bg,art,og}/  /docker/ojimpo-music/site/
-  ├─ profile/taste-profile.md (スナップショット)├─ content-snapshots/ (直近30世代)
+  ├─ profile/taste-profile.md (正本)├─ content-snapshots/ (直近30世代)
   └─ legacy/ (旧形式アーカイブ)               │   └─ <YYYYMMDD-HHMMSS>/ (hardlink)
                                              │
 [書き手スクリプト (git コミットしない)]         │
@@ -78,7 +78,7 @@
 | **除外（非公開・不要中間物）** | `assets/art/raw/`（初期生成の作業原画）、`assets/covers/media-generation-*.json`（生成メタ JSON） | 公開 `content/` に含めず git からも削除（過去履歴のみ保持） | 公開不要・従来から `deploy.sh` 除外／プレビュー 404 遮断対象 |
 | **エンジン** | `outcomes.py`, `taste_map.py`, `similar_candidates.py`, `alias_check.py`, `cross_media.py`, `live_edges.py`, `pathfind.py`, `config/{aliases,alias-exclusions,known-artists}.json` | `ojimpo/musica`（private） | 聴取分析・好み地図・候補探索・名寄せロジック |
 | **エンジン（境界・二重配置）** | `flow_pool.py` | `ojimpo-music/scripts/flow_pool.py`（簡易フォールバック・テスト用）＋`musica/engine/flow_pool.py`（今後の高度化母体） | 現状は直近号の実曲から単純生成する試作。今後エンジン側の高度化は `musica` 側で進め、`feedback-data/flow-pool.json` へ同形式で上書きする方針 |
-| **エンジン（スナップショット）** | `profile/taste-profile.md` | **正本は当面 NAS `feedback-data/taste-profile.md`**、`musica/profile/` はスナップショット | 夜間分析が NAS `feedback-data/` を直接更新しているため、二重管理で静かにずれないよう正本を明記 |
+| **エンジン（好みプロファイル正本）** | `profile/taste-profile.md` | **`musica/profile/` が正本**（2026-12-21 本人決定）、NAS `feedback-data/taste-profile.md` は実行用コピー | 夜間分析が musica を更新してコミット・pushし、feedback-data へ実行用コピーを同期する。エンジンを共通のエンジンとして育てるのが主目的で、エンジン内容の頻繁なコミットは許容 |
 | **私的データ・秘密情報** | `feedback-data/{feedback.jsonl,guest.jsonl,flow-sessions.jsonl,outcomes*.json,taste-map.json,survey-answers.jsonl,spotify-token.json}`, `feedback/secrets.env` | NAS `feedback-data/` / `feedback/secrets.env`（git 外） | 公開 repo・公開配信（`content/`, `site/`）はもちろん、`musica` にもトークン・`secrets.env`・生ログは入れない |
 
 ---

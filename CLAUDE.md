@@ -51,7 +51,7 @@
 - 判断を保留でよいことは、選曲・構成・アンケート設計の側の前提として持つ。号のリード文・解説本文では「保留でいい」「全部を好きになる必要はない」等の念押しを原則書かない。そのつもりで書き、本文は曲と線の話に使う。アンケートの選択肢として「今は分からない」を出すのはこの限りではない
 
 ## コンテンツ分離（NAS 正本・`ojimpo-music` ガワ・`musica` エンジン、Phase 2 完了・2026-12-21）
-- **基本決定（変更不可）**：コンテンツ正本はリポジトリに入れず **NAS（`/home/kouki/docker/ojimpo-music/content/`）＋自動スナップショット** で管理する。`ojimpo-music` はサイトのガワのみ（過去履歴は書き換えない）、`ojimpo/musica`（private、ローカル NAS `~/dev/musica`）はリコメンドエンジンだけ。Cloudflare 設定は変えず、`/api/manifest`（`no-store`）＋ハッシュ付きクエリ URL（`?v=<sha256先頭8文字>`）で即時反映する
+- **基本決定（変更不可）**：コンテンツ正本はリポジトリに入れず **NAS（`/home/kouki/docker/ojimpo-music/content/`）＋自動スナップショット** で管理する。`ojimpo-music` はサイトのガワのみ（過去履歴は書き換えない）、`ojimpo/musica`（private、ローカル NAS `~/dev/musica`）はリコメンドエンジンだけ（エンジン・設定・好みプロファイル `profile/taste-profile.md` の正本。2026-12-21 本人決定で夜間同期先を musica に寄せた。NAS `feedback-data/taste-profile.md` は実行用コピー、VM `~/workspace/ojimpo-music-engine/` は同期コピーで直接編集しない）。Cloudflare 設定は変えず、`/api/manifest`（`no-store`）＋ハッシュ付きクエリ URL（`?v=<sha256先頭8文字>`）で即時反映する
 - **NAS コンテンツ置き場（`/home/kouki/docker/ojimpo-music/content/`）**：
   - `issues.json`: 全号データ配列（`data/issues.js` は git から削除済み）
   - `weeks.json`: 週テーマ配列（`data/weeks.js` は git から削除済み）
