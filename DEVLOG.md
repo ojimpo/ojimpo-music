@@ -612,3 +612,9 @@
   - `js/variant.js`（`100.85.219.71:8541` のみで `?variant=` と左下トグルを有効化。本番 `music.ojimpo.com` や `:8540` では完全無視）
   - `index.html` から両ファイルを読み込み、`tests/test_variant.py` でホスト判定の単体テストを追加
   - `AGENTS.md` / `CLAUDE.md` を同期更新
+
+## 2026-12-21 11:42 JST — README.md 全面刷新・公開画面スクリーンショット追加・ドキュメント役割整理
+- 壊れ防止の土台づくり（第6段・完了）。GitHub リモートの見え方を現状に合わせて整備
+- `README.md` を刷新：ojimpo music の概要、静的サイト＋feedback API＋定期便発行＋聴取反映の構成、最新ディレクトリ構成、検証・見た目検査（`tests/golden/` 更新手順）・統一デプロイ手順（`./scripts/deploy.sh`）、Tailnet 内プレビューとバリアントの使い方、不変条件への入口（`AGENTS.md` リンク）を記載。古い記述（Suginami Sans・Zen Kaku Gothic Antique・`kind:"listening"` 例・`heard` 配列前提・Guest Selector 未実装等）を現行仕様へ更新
+- 公開サイトの主要画面（Themes・Catalog・号単独）とプレビューの `demo` バリアント表示（URL・内部ホスト名なし）を headless Chrome で撮影し `docs/images/{themes,catalog,single,preview-variant-demo}.png` として配置・README へ掲載
+- `AGENTS.md` / `CLAUDE.md` 冒頭にドキュメント役割分担（README=概要と入口、AGENTS.md/CLAUDE.md=正本、DEVLOG=履歴）を明記して同期
