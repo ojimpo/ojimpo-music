@@ -618,3 +618,9 @@
 - `README.md` を刷新：ojimpo music の概要、静的サイト＋feedback API＋定期便発行＋聴取反映の構成、最新ディレクトリ構成、検証・見た目検査（`tests/golden/` 更新手順）・統一デプロイ手順（`./scripts/deploy.sh`）、Tailnet 内プレビューとバリアントの使い方、不変条件への入口（`AGENTS.md` リンク）を記載。古い記述（Suginami Sans・Zen Kaku Gothic Antique・`kind:"listening"` 例・`heard` 配列前提・Guest Selector 未実装等）を現行仕様へ更新
 - 公開サイトの主要画面（Themes・Catalog・号単独）とプレビューの `demo` バリアント表示（URL・内部ホスト名なし）を headless Chrome で撮影し `docs/images/{themes,catalog,single,preview-variant-demo}.png` として配置・README へ掲載
 - `AGENTS.md` / `CLAUDE.md` 冒頭にドキュメント役割分担（README=概要と入口、AGENTS.md/CLAUDE.md=正本、DEVLOG=履歴）を明記して同期
+
+## 2026-12-21 11:46 JST — コンテンツ分離の設計案を作成（設計のみ・未実装）
+- `ojimpo-music` リポジトリをサイトのガワに専念させ、コンテンツ更新・高頻度聴取更新によるコミット肥大（818〜827コミット中、聴取更新 96件超・`?v=` 更新 178件超、assets 約 90MB、`.git` 約 173〜178MB）を解消するための設計案を [docs/content-separation.md](docs/content-separation.md) にまとめた（実装・本番変更なし）
+- 中心案として、リコメンドエンジンとコンテンツ正本を非公開リポジトリ **`musica`**（第一候補、ブランデー戦記「Musica」由来。description 候補2案を併記）へ切り出し、公開用 JSON・画像だけを allowlist 抽出して NAS 上の `content/` へエクスポート配信する構成を比較・整理
+- Cloudflare Browser Cache TTL（`max-age=14400`）への対処（`/api/manifest`＋ハッシュ付き JSON＋`/api/heard-live` 統合）、全書き手・読み手の棚卸し表、2段階移行計画（Phase 1: 聴取状況・歌詞の外出し → Phase 2: 号データ JSON 化・画像分離・`musica` 移行）、過去履歴の扱い（書き換えない方針）、直前に整備した `validate_data.py` / `deploy.sh` / `tests/` / `visual_check.py` / プレビュー `:8541` の継続活用方針、ユーザー確認事項を記載
+- `README.md` に `docs/content-separation.md` へのリンクを追加
