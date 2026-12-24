@@ -3783,6 +3783,18 @@ body.owner .np-label { display: none; }
 #pager.on-light .pg-btn:hover:not(:disabled) { color: #16130d; border-color: #16130d; }
 #pager.on-light .pg-info { color: rgba(22, 19, 14, .62); }
 #pager.on-light .pg-info b { color: #16130d; }
+/* 出典（2026-12-24 本人採用、Wikipedia 式）：本文中の主張直後に真鍮色の小さい上付き番号マーカー、
+   末尾に出典リスト（小さく薄い文字、番号＋label リンク＋本文へ戻る ↑） */
+.essay sup.cite { font-size: 10px; line-height: 0; vertical-align: super; }
+.essay sup.cite a { color: #c9a86a; text-decoration: none; padding: 0 1px; }
+.essay sup.cite a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.essay-sources { margin-top: 1.6em; padding-top: .8em; border-top: 1px solid rgba(245, 244, 242, .16); font-size: 11.5px; line-height: 1.9; color: var(--ink-3); }
+.essay-sources .src-label { letter-spacing: .14em; font-size: 10.5px; }
+.essay-sources ol { list-style: none; margin: .2em 0 0; padding: 0; }
+.essay-sources .src-back { color: #c9a86a; text-decoration: none; margin-right: .45em; }
+.essay-sources .src-num { color: var(--ink-2); }
+.essay-sources .src-link { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: rgba(245, 244, 242, .35); }
+.essay-sources .src-link:hover { color: var(--ink); }
 .essay-end { text-align: center; margin-top: 1.4em; }
 .essay-end img { width: 30px; height: 30px; object-fit: contain; opacity: .85; }
 /* ページャーは最後の号のガラスの下、背景の上に浮く。bottomをvhにすると背の高い画面（PWA等）で

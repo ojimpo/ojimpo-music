@@ -90,13 +90,38 @@ document.getElementById("filters").innerHTML =
     .map((k, i) => `<button class="chip" data-kind="${esc(k.key)}" aria-pressed="${i === 0}">${esc(k.label)}</button>`).join("");
 
 /* ---------- 部品 ---------- */
-// 解説本文：{n} を、n 番目の曲名のリンク（アクセント色のマーカー＋↗）に置き換える
+// 解説本文：{n} を n 番目の曲名のリンク（アクセント色のマーカー＋↗）に、
+// [n] を出典マーカー（真鍮色の小さい上付き、末尾の出典リスト該当行へのリンク）に置き換える。
+// 出典は more.sources: [{label, url}]（1始まり、2026-12-24 本人採用の Wikipedia 式）
 function essayLine(it, text) {
-  return esc(text).split(/(\{\d+\})/).map(part => {
-    const m = /^\{(\d+)\}$/.exec(part); if (!m) return part;
-    const t = it.tracks[+m[1]]; if (!t) return "";
-    return '<a class="trk" href="' + esc(t.url) + '" target="_blank" rel="noopener" aria-label="' + esc(t.title) + " / " + esc(t.artist) + ' を開く">' + esc(t.title) + '<span class="out" aria-hidden="true">' + ICON.out + "</span></a>";
+  const srcs = (it.more && it.more.sources) || [];
+  return esc(text).split(/(\{\d+\}|\[\d+\])/).map(part => {
+    let m = /^\{(\d+)\}$/.exec(part);
+    if (m) {
+      const t = it.tracks[+m[1]]; if (!t) return "";
+      return '<a class="trk" href="' + esc(t.url) + '" target="_blank" rel="noopener" aria-label="' + esc(t.title) + " / " + esc(t.artist) + ' を開く">' + esc(t.title) + '<span class="out" aria-hidden="true">' + ICON.out + "</span></a>";
+    }
+    m = /^\[(\d+)\]$/.exec(part);
+    if (m) {
+      const n = +m[1], src = srcs[n - 1]; if (!src) return part;
+      const id = issueIdOf(it);
+      return '<sup class="cite" id="cite-' + esc(id) + "-" + n + '"><a href="#src-' + esc(id) + "-" + n + '" aria-label="出典' + n + 'へ">[' + n + "]</a></sup>";
+    }
+    return part;
   }).join("");
+}
+
+// 解説末尾の出典リスト（more.sources がある号だけ）。小さく薄い文字で、
+// 番号＋label（url へのリンク）＋本文のマーカーへ戻る ↑ リンク
+function essaySources(it) {
+  const srcs = (it.more && it.more.sources) || [];
+  if (!srcs.length) return "";
+  const id = issueIdOf(it);
+  const rows = srcs.map((src, k) => {
+    const n = k + 1;
+    return '<li id="src-' + esc(id) + "-" + n + '"><a class="src-back" href="#cite-' + esc(id) + "-" + n + '" aria-label="本文の出典' + n + 'へ戻る">↑</a><span class="src-num">' + n + '.</span> <a class="src-link" href="' + esc(src.url) + '" target="_blank" rel="noopener">' + esc(src.label) + "</a></li>";
+  }).join("");
+  return '<div class="essay-sources"><span class="src-label">出典</span><ol>' + rows + "</ol></div>";
 }
 
 // 再生時間の整形（秒→m:ss）
@@ -238,7 +263,7 @@ function renderIssues() {
           </button>
           <div class="more-body" id="m${i}"${i === 0 ? "" : " inert"}>
             <div class="more-in">
-              <div class="essay">${it.more.body.map(p => p.startsWith("## ") ? "<h4><span class=\"cnd\">" + esc(p.slice(3)) + "</span></h4>" : "<p>" + essayLine(it, p) + "</p>").join("")}<div class="essay-end" aria-hidden="true"><img src="${esc(it.ornament)}" alt="" loading="lazy" decoding="async"></div></div>
+              <div class="essay">${it.more.body.map(p => p.startsWith("## ") ? "<h4><span class=\"cnd\">" + esc(p.slice(3)) + "</span></h4>" : "<p>" + essayLine(it, p) + "</p>").join("")}${essaySources(it)}<div class="essay-end" aria-hidden="true"><img src="${esc(it.ornament)}" alt="" loading="lazy" decoding="async"></div></div>
             </div>
           </div>
         </section>
