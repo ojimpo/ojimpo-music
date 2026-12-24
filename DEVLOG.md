@@ -662,3 +662,6 @@
   - `gh repo create ojimpo/musica --private --description "Will you marry me when I get classical music?"` で作成し、NAS `~/dev/musica` へローカル作業コピーを配置（初回コミット `1994040`、17ファイル、秘密情報ゼロ確認、`isPrivate: true` を `gh repo view` で裏取り）
   - `engine/`（`outcomes.py` は `content/issues.json` 参照、`taste_map.py` は `content/discover-map.json` アトミック書き出し＋`manifest.json` 更新へ更新済み）、`config/`、`profile/taste-profile.md`（正本は当面 NAS `feedback-data/`、musica 側はスナップショットである旨を `README.md` に明記）、`legacy/` を整理
 - **D. ドキュメント更新**：`AGENTS.md` / `CLAUDE.md`（同一内容）・`README.md`・`docs/content-separation.md`・`DEVLOG.md` を Phase 2 完了状態へ更新
+
+## 2026-12-24 出典フォーマット（Wikipedia 式）
+- 解説本文の出典を、末尾に URL を生で書く形から、本文中の主張直後の番号マーカー `[n]` ＋末尾出典リスト（`more.sources: [{label, url}]`）の相互リンクへ変更（本人採用）。レンダラは js/app.js の essayLine / essaySources、CSS は .essay sup.cite / .essay-sources。validate_data.py に sources とマーカー範囲の検査を追加。既存2号（2026-12-23 noise、2026-12-24 deepdive）の出典段落を sources へ変換済み
