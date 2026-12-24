@@ -278,6 +278,27 @@ def validate_issues_obj(
             ):
                 errors.append(f"[{label}] more.body は1段落以上の文字列配列が必要です")
 
+            # sources（出典、任意。2026-12-24 Wikipedia 式）：[{label, url}] で、
+            # 本文中の [n] マーカー（1始まり）と対応する
+            sources = more.get("sources")
+            if sources is not None:
+                if not isinstance(sources, list) or not sources:
+                    errors.append(f"[{label}] more.sources は1件以上の配列が必要です")
+                else:
+                    for si, src in enumerate(sources):
+                        if not isinstance(src, dict) or not str(src.get("label", "")).strip():
+                            errors.append(f"[{label}] more.sources[{si}].label が必須です")
+                        u = src.get("url") if isinstance(src, dict) else None
+                        if not isinstance(u, str) or not u.startswith(("https://", "http://")):
+                            errors.append(f"[{label}] more.sources[{si}].url が http(s) URL ではありません: {u!r}")
+                    if isinstance(body, list):
+                        import re as _re
+                        for para in body:
+                            if isinstance(para, str):
+                                for mk in _re.findall(r"\[(\d+)\]", para):
+                                    if not (1 <= int(mk) <= len(sources)):
+                                        errors.append(f"[{label}] 本文の出典マーカー [{mk}] が more.sources の範囲外です")
+
         # tracks
         tracks = it.get("tracks")
         if not isinstance(tracks, list) or len(tracks) < 1:
