@@ -144,6 +144,7 @@ check_status() {
   echo "   OK ${code} ${base}${path}"
 }
 
+# /content/record.json は Record Tailnet内のみ公開（2026-12-27）のため公開側404が正。検査対象外
 for p in \
   "/" \
   "/themes" \
@@ -151,7 +152,6 @@ for p in \
   "/themes/2026-12-21" \
   "/catalog/2026-12-19-extra" \
   "/map" \
-  "/content/record.json" \
   "/discover-map.json" \
   "/api/nowplaying" \
   "/api/heard-live" \
