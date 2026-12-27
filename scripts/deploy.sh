@@ -151,7 +151,6 @@ for p in \
   "/themes/2026-12-21" \
   "/catalog/2026-12-19-extra" \
   "/map" \
-  "/record" \
   "/content/record.json" \
   "/discover-map.json" \
   "/api/nowplaying" \
