@@ -3912,3 +3912,52 @@ body.obi .week-head:not([hidden]) + .issue{padding-top:28px;align-items:start}
   .week-head .wk-prev{left:max(50px,calc((100% - 1080px)/2 + 10px))}
   .week-head .wk-next{right:max(50px,calc((100% - 1080px)/2 + 10px))}
 }
+
+
+/* Record（週の聴取記録、2026-12-27 本人決定。試作 index-b の見た目を踏襲） */
+.lr-fig{margin:2em 0}
+.lr-fig figcaption{font-size:12px;line-height:1.8;color:var(--ink-2);margin-bottom:14px}
+.lr-fig figcaption b{color:var(--ink)}
+.lr-run{display:flex;align-items:center;gap:12px;padding:5px 0;font-size:13px}
+.lr-when{flex:0 0 40px;text-align:right;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.lr-track{flex:0 0 34%;height:10px;background:rgba(255,255,255,.06)}
+.lr-bar{display:block;height:100%;background:var(--accent,#c9a86a)}
+.lr-label b{font-weight:700}
+.lr-days{display:flex;align-items:flex-end;gap:10px}
+.lr-day{flex:1;text-align:center;font-size:11px;color:var(--ink-2)}
+.lr-day b{display:block;font-size:12px;color:var(--ink);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.lr-col{background:var(--accent,#c9a86a);opacity:.85;margin:0 auto;width:70%}
+.lr-day.off .lr-col{opacity:.35}
+.lr-day span{display:block;margin-top:6px}
+.lr-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:1.6em 0;text-align:center}
+.lr-summary b{display:block;font-size:26px;font-weight:700}
+.lr-summary span{font-size:11px;color:var(--ink-2)}
+.lr-row{display:flex;align-items:center;gap:14px;padding:10px 4px;border-top:1px solid var(--hair)}
+.lr-art{flex:none;width:46px;height:46px;border-radius:4px;object-fit:cover;background:#26232e}
+.lr-art-none{display:grid;place-items:center}
+.lr-art-none img{width:62%;height:auto;opacity:.75}
+.lr-main{flex:1;min-width:0}
+.lr-main b,.lr-main small{display:block}
+.lr-main small{color:var(--ink-2);font-size:12px;margin-top:2px}
+.lr-num{color:var(--ink-2);font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lr-jacket-art{display:grid;place-items:center;background:#26232e}
+.lr-jacket-art img{width:64%;height:auto;object-fit:contain;opacity:.9}
+.lr-open-off{opacity:.45;pointer-events:none}
+.lr-archive{width:min(100%,64em);margin-inline:auto;padding:0 8px}
+.lr-archive>h4{font-family:var(--serif);margin-top:2em;line-height:1.5}
+@media(min-width:900px){.lr-archive{padding:0}}
+.lr-fold{border-top:1px solid var(--hair)}
+.lr-fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 4px}
+.lr-fold summary::-webkit-details-marker{display:none}
+.lr-fold summary:hover{background:rgba(255,255,255,.05)}
+.lr-fold .tt{display:block;line-height:1.45;font-family:var(--serif);font-size:17px}
+.lr-fold .chev{color:var(--ink-3);transition:transform .35s var(--ease);flex:none}
+.lr-fold[open] .chev{transform:rotate(180deg)}
+.lr-fold .lr-fold-in{padding:0 4px 18px}
+.lr-weeknav{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,64em);margin:36px auto 0;padding:18px 8px 6px;border-top:1px solid var(--hair);font-family:var(--jp);font-size:12.5px}
+.lr-weeknav a{color:var(--ink-2);text-decoration:none}
+.lr-weeknav a:hover{color:var(--ink)}
+.lr-weeknav .off{color:var(--ink-3);opacity:.55}
+.lr-weeknav small{display:block;color:var(--ink-3);font-size:11px;margin-top:2px}
+.lr-weeknav .next{text-align:right}
+@media(min-width:900px){.lr-weeknav{padding-left:0;padding-right:0}}

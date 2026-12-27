@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Record — ojimpo music</title>
+<link rel="icon" type="image/svg+xml" href="/assets/icon/wave-ring.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icon/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="ojimpo music">
+<meta name="description" content="週の聴取記録。記録プレイリストと、その週の聴き方についての記事とアーカイブ。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ojimpo music">
+<meta property="og:title" content="Record — ojimpo music">
+<meta property="og:description" content="週の聴取記録">
+<meta property="og:url" content="https://music.ojimpo.com/record">
+<meta property="og:image" content="https://music.ojimpo.com/assets/og/og.png?v=48eb7e3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=48eb7e3">
+<link rel="stylesheet" href="css/variants.css?v=48eb7e3">
+<script>
+  try {
+    if (localStorage.getItem("ojimpo-owner") !== "1") {
+      const um = document.createElement("script");
+      um.defer = true;
+      um.src = "https://a.ojimpo.com/kt7.js";
+      um.dataset.websiteId = "9ea5359c-1830-44f1-988f-f2dcb6199502";
+      um.dataset.domains = "music.ojimpo.com";
+      document.head.appendChild(um);
+    }
+  } catch (e) { /* localStorage が使えない環境では通常どおり集計する */ }
+</script>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <h1><a href="/">ojimpo music</a></h1>
+    <nav class="filters" aria-label="表示"><a class="chip" data-view="themes" href="/themes" aria-pressed="false">Themes</a><a class="chip" data-view="catalog" href="/catalog" aria-pressed="false">Catalog</a><a class="chip" href="/map" aria-pressed="false">Map</a><a class="chip" href="/record" aria-pressed="true">Record</a></nav>
+  </div>
+</header>
+
+<main id="feed"><noscript><p class="nojs glass">JavaScript を有効にしてください。</p></noscript></main>
+
+<footer><p class="foot-desc">平日の朝に届く、個人専用のAI音楽レコメンドの記録。<br>聴取履歴をもとにAIが選曲し、感想のフィードバックが次の選曲に返っていく。<br>週テーマで掘るプレイリストを公開しています。</p><div class="foot-quote"><p class="foot-lyric" id="foot-lyric" hidden><span class="fl-text"></span><span class="fl-src"></span></p></div>ojimpo music · <a class="admin-link" href="/themes">Themes</a> · <a class="admin-link" href="/catalog">Catalog</a> · <a class="admin-link" href="/map">Map</a> · <a class="admin-link" href="/record">Record</a> · <a class="admin-link" id="admin-link" href="/api/feedback/login">管理者ログイン</a></footer>
+
+<script src="data/site.js?v=48eb7e3"></script>
+<script src="js/util.js?v=48eb7e3"></script>
+<script src="js/record.js?v=48eb7e3"></script>
+<script src="js/nowplaying.js?v=48eb7e3"></script>
+<script src="js/lyric.js?v=48eb7e3"></script>
+<script src="js/variant.js?v=48eb7e3"></script>
+</body>
+</html>
