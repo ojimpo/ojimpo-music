@@ -672,3 +672,9 @@
 - データ正本は NAS `content/record.json`（schema `ojimpo-record/v1`）。manifest・validate・deploy・feedback の `/api/manifest` ホワイトリストに組み込み。nginx（git外）に `location = /record` を追加
 - 生成スクリプト `scripts/record_week.py`（集計→切り口候補→記事差し込み→記録プレイリスト12曲→アートワーク解決→公開）と手順書 `docs/record.md` を追加。一曲指名は候補表示で断定しない
 - 過去3週分（12/07週・12/14週・12/21週）を生成して公開。記録プレイリストの Spotify 発行と cron は別担当で、`playlistUrl` は未発行（null）のまま後から差し込める形にした
+
+## 2026-12-27 JST — Record を Tailnet内のみ公開に変更
+
+- 公開取り下げ後、本人が「テイルネットで公開しておいて少しずつ作ろう」と決定
+- 公開側 nginx で `/record`・`/record.html`・`/js/record.js`・`/content/record.json` を404にし、閲覧は Tailnet内プレビュー（100.85.219.71:8541）の `/record` のみ。メニューには戻さない
+- 週次cron `music-record-sunday` は復活させず、生成は手動
