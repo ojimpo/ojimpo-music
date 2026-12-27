@@ -59,8 +59,9 @@
   - `heard.json`: 号id → 曲index → `{plays, playDays, loved, lastPlayAt}`（聴取状況の正本）
   - `lyrics.json`: フッター歌詞配列 `[{text, source}, ...]`（`data/lyrics.js` は git から削除済み。fetch 失敗時は歌詞なしで壊れない）
   - `discover-map.json`: Discover Map 本体（nginx が `/discover-map.json` として配信。公開 URL 不変）
+  - `record.json`: Record（週の聴取記録）本体。生成は `scripts/record_week.py`、詳細は下記 Record 節と `docs/record.md`
   - `assets/{covers,bg,art,og}/`: ジャケット・背景・モチーフヴィネット（`vinyl.png` 含む）・横長 OGP（`og.png` 含む）。`assets/art/raw/` は非公開のため含めない。`assets/fonts/`・`assets/icon/` のみガワ資産として `ojimpo-music` に残す
-  - `manifest.json`: 各公開 JSON（`issues`, `weeks`, `heard`, `lyrics`, `discoverMap`）のハッシュ付き URL と更新時刻。`GET /api/manifest`（`feedback/app.py`、`no-store`、公開項目のみホワイトリスト出力）経由でクライアントへ案内
+  - `manifest.json`: 各公開 JSON（`issues`, `weeks`, `heard`, `lyrics`, `discoverMap`, `record`）のハッシュ付き URL と更新時刻。`GET /api/manifest`（`feedback/app.py`、`no-store`、公開項目のみホワイトリスト出力）経由でクライアントへ案内
 - **nginx / Docker（git 外 `/home/kouki/docker/ojimpo-music/`）**：`compose.yaml` で `./content:/content:ro` を本番 nginx・preview・feedback へマウント。本番 `nginx.conf`・`nginx-preview.conf` とも `/content/`・`/discover-map.json`・`/api/manifest` に加え、`/assets/covers/`・`/assets/bg/`・`/assets/art/`・`/assets/og/` を `/content/assets/.../` へ alias して既存 URL 互換（OGP 含む）を維持する。`feedback/app.py` は `content/issues.json`・`content/weeks.json`・`content/heard.json`・`content/assets/og/` を直接参照（JS 正規表現パーサ廃止）
 - **定期便発行・号追加の新手順（コミット不要・`scripts/publish_issue.py`）**：
   1. 画像を `/home/kouki/docker/ojimpo-music/content/assets/{covers,bg,art}/` へ配置（または作業ディレクトリにまとめて `--assets-dir <dir>` で渡す。`chmod 644` はスクリプト側で自動付与）
@@ -126,3 +127,9 @@
 - 本人専用：プール・トークン・セッション記録・方向指示のAPIはすべて /api/feedback/flow/*（Cloudflare Access配下）。/flow の画面シェル自体は公開だが、トークンとデータは本人認証なしに渡らない。SpotifyスコープはFlow用に streaming / user-read-email / user-read-private / user-read-playback-state / user-modify-playback-state を追加済みで、旧トークンのままでは再認可（/api/feedback/spotify/start）が必要。リダイレクトURIは既存登録のまま
 - セッション記録は feedback-data/flow-sessions.jsonl（play/skip/complete/save/pause/resume/steer、曲ごとの系統名付き。Lineageへ後から接続できる形）。方向指示は flow-steer-request.json にも書き、エンジン側のプール再生成の入口にする
 - nginx（git外）に location = /flow の rewrite が要る
+
+## Record（週の聴取記録、2026-12-27 本人決定）
+- メニュー新項目 **Record**（Themes / Catalog / Map / Record）。URL は `/record`（`record.html`＋`js/record.js`、nginx（git外）に `location = /record` の rewrite が要る）。週の記録が新しい週から上下に連なる。1週分は記録プレイリスト12曲（号ページのスリーブ＋曲リスト形式）が上、記事（切り口は週ごとにデータから自動生成）、アーカイブ折りたたみ（標準で閉じる。「アーカイブ」見出し1回だけ、各セクション明朝タイトル＋シェブロン、行に46pxアートワーク）。試作 index-b（2026-12-27）の見た目が正で、勝手に変えない
+- データ正本は NAS `content/record.json`（`{schema:"ojimpo-record/v1", weeks:[…]}`、新しい週が先。manifest キー `record`、`/api/manifest` ホワイトリスト入り）。各週に集計・記事（`article.blocks`）・記録プレイリスト曲目・アートワークURL・`playlistUrl`（**null 可＝「プレイリストは未発行」表示。Spotify発行後に後から差し込む**）を持つ
+- 生成は `scripts/record_week.py`（集計→切り口候補→記事差し込み→アーカイブ→記録プレイリスト12曲選定→アートワーク解決→検証・スナップショット・manifest更新まで）。週定義は月曜〜日曜。データ正本は scrobble-gateway SQLite（読み取り専用）と `spotify_play_contexts`（一曲指名候補: null context、gap G>60秒、G=(次played_at-次duration)-前played_at、played_at は終了時刻。**候補表示で断定しない**）。週次発行手順とデータ形式の詳細は `docs/record.md`
+- `playlistUrl` の差し込みは `python3 scripts/record_week.py set-playlist --week <月曜> --url https://open.spotify.com/playlist/<id>`（検証・スナップショット・manifest更新込み、deploy 不要）

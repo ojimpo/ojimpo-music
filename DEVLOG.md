@@ -665,3 +665,10 @@
 
 ## 2026-12-24 出典フォーマット（Wikipedia 式）
 - 解説本文の出典を、末尾に URL を生で書く形から、本文中の主張直後の番号マーカー `[n]` ＋末尾出典リスト（`more.sources: [{label, url}]`）の相互リンクへ変更（本人採用）。レンダラは js/app.js の essayLine / essaySources、CSS は .essay sup.cite / .essay-sources。validate_data.py に sources とマーカー範囲の検査を追加。既存2号（2026-12-23 noise、2026-12-24 deepdive）の出典段落を sources へ変換済み
+
+## 2026-12-27 JST — Record（週の聴取記録）を本番実装
+
+- 本人決定（2026-12-27）の形で実装：メニューに Record を追加（Themes / Catalog / Map / Record）、`/record` に週の記録が新しい週から連なる。1週分は記録プレイリスト12曲（スリーブ＋曲リスト）→記事→アーカイブ折りたたみ（標準で閉じる、行に46pxアートワーク）。試作 index-b の見た目を踏襲
+- データ正本は NAS `content/record.json`（schema `ojimpo-record/v1`）。manifest・validate・deploy・feedback の `/api/manifest` ホワイトリストに組み込み。nginx（git外）に `location = /record` を追加
+- 生成スクリプト `scripts/record_week.py`（集計→切り口候補→記事差し込み→記録プレイリスト12曲→アートワーク解決→公開）と手順書 `docs/record.md` を追加。一曲指名は候補表示で断定しない
+- 過去3週分（12/07週・12/14週・12/21週）を生成して公開。記録プレイリストの Spotify 発行と cron は別担当で、`playlistUrl` は未発行（null）のまま後から差し込める形にした
