@@ -448,7 +448,7 @@ def load_manifest_public():
     raw = _load_content_json("manifest.json")
     if not isinstance(raw, dict):
         return None
-    allowed_files = ("issues", "weeks", "heard", "lyrics", "discoverMap")
+    allowed_files = ("issues", "weeks", "heard", "lyrics", "discoverMap", "record")
     out = {}
     for key in ("version", "updatedAt", *allowed_files):
         if key in raw:

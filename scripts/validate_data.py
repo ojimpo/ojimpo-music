@@ -439,6 +439,109 @@ def validate_lyrics_obj(obj) -> list[str]:
     return errors
 
 
+SPOTIFY_PLAYLIST_RE = re.compile(
+    r"^https://open\.spotify\.com/playlist/[A-Za-z0-9]{22}(?:\?.*)?$"
+)
+
+
+def validate_record_obj(obj, *, asset_roots=None) -> list[str]:
+    """record.json（Record 週の聴取記録）を検証する。
+
+    形式: {schema: "ojimpo-record/v1", weeks: [週レコード, ...]}（新しい週が先）。
+    週レコード: week（月曜）/ date（日曜）/ title / lead / bg / ornament /
+    playlistUrl（null 可、後から差し込む）/ playlist（12曲）/
+    article.blocks / summary / daily / designationTop / archive。
+    """
+    errors: list[str] = []
+    if not isinstance(obj, dict):
+        return ["record.json: ルートがオブジェクトではありません"]
+    if obj.get("schema") != "ojimpo-record/v1":
+        errors.append(f"record.json: schema が ojimpo-record/v1 ではありません: {obj.get('schema')!r}")
+    weeks = obj.get("weeks")
+    if not isinstance(weeks, list) or not weeks:
+        return errors + ["record.json: weeks は1件以上の配列が必要です"]
+    seen = set()
+    prev_week = None
+    for idx, w in enumerate(weeks):
+        label = f"record.json: weeks[{idx}]"
+        if not isinstance(w, dict):
+            errors.append(f"{label}: オブジェクトではありません")
+            continue
+        wk = parse_ymd(w.get("week"))
+        if wk is None or wk.weekday() != 0:
+            errors.append(f"{label}.week が月曜の YYYY-MM-DD ではありません: {w.get('week')!r}")
+        else:
+            if w["week"] in seen:
+                errors.append(f"{label}.week が重複しています: {w['week']}")
+            seen.add(w["week"])
+            if prev_week is not None and w["week"] >= prev_week:
+                errors.append(f"{label}.week が降順（新しい週が先）になっていません")
+            prev_week = w["week"]
+            sun = parse_ymd(w.get("date"))
+            if sun is None or (sun - wk).days != 6:
+                errors.append(f"{label}.date が week の6日後（日曜）ではありません: {w.get('date')!r}")
+        for field in ("title", "lead"):
+            if not isinstance(w.get(field), str) or not w[field].strip():
+                errors.append(f"{label}.{field} が必須です")
+        if isinstance(w.get("lead"), str) and len(w["lead"]) > MAX_LEAD_LEN:
+            errors.append(f"{label}.lead が {MAX_LEAD_LEN} 文字を超えています ({len(w['lead'])}文字)")
+        bg = w.get("bg")
+        if bg is not None:
+            if not isinstance(bg, dict) or not bg.get("wide") or not bg.get("tall"):
+                errors.append(f"{label}.bg は wide/tall を持つオブジェクトが必要です")
+            elif asset_roots:
+                for k in ("wide", "tall"):
+                    if not _asset_exists(strip_query(bg[k]), asset_roots):
+                        errors.append(f"{label}.bg.{k} のファイルが存在しません: {bg[k]}")
+        if asset_roots and w.get("ornament"):
+            if not _asset_exists(strip_query(w["ornament"]), asset_roots):
+                errors.append(f"{label}.ornament のファイルが存在しません: {w['ornament']}")
+        purl = w.get("playlistUrl")
+        if purl is not None and not (isinstance(purl, str) and SPOTIFY_PLAYLIST_RE.match(purl)):
+            errors.append(f"{label}.playlistUrl が Spotify playlist 形式ではありません: {purl!r}")
+        playlist = w.get("playlist")
+        if not isinstance(playlist, list) or len(playlist) != 12:
+            errors.append(f"{label}.playlist は12曲必要です: {len(playlist) if isinstance(playlist, list) else playlist!r}")
+        else:
+            for ti, t in enumerate(playlist):
+                tl = f"{label}.playlist[{ti}]"
+                if not isinstance(t, dict):
+                    errors.append(f"{tl}: オブジェクトではありません")
+                    continue
+                if not str(t.get("title", "")).strip() or not str(t.get("artist", "")).strip():
+                    errors.append(f"{tl}: title/artist が必須です")
+                if t.get("url") is not None and not SPOTIFY_TRACK_RE.match(str(t["url"])):
+                    errors.append(f"{tl}.url が Spotify track 形式ではありません: {t['url']!r}")
+                if t.get("spotifyUri") is not None and not re.fullmatch(
+                        r"spotify:track:[A-Za-z0-9]{22}", str(t["spotifyUri"])):
+                    errors.append(f"{tl}.spotifyUri が不正です: {t['spotifyUri']!r}")
+        blocks = (w.get("article") or {}).get("blocks") if isinstance(w.get("article"), dict) else None
+        if not isinstance(blocks, list) or not blocks:
+            errors.append(f"{label}.article.blocks は1件以上の配列が必要です")
+        else:
+            for bi, b in enumerate(blocks):
+                if not isinstance(b, dict) or b.get("type") not in ("p", "figure"):
+                    errors.append(f"{label}.article.blocks[{bi}].type は p/figure が必要です")
+                elif b["type"] == "p" and not str(b.get("text", "")).strip():
+                    errors.append(f"{label}.article.blocks[{bi}].text が必須です")
+                elif b["type"] == "figure" and b.get("kind") not in ("designation", "daily"):
+                    errors.append(f"{label}.article.blocks[{bi}].kind は designation/daily が必要です")
+        summary = w.get("summary")
+        if not isinstance(summary, dict) or not is_strict_int(summary.get("plays")):
+            errors.append(f"{label}.summary.plays が整数ではありません")
+        daily = w.get("daily")
+        if not isinstance(daily, dict) or len(daily) != 7:
+            errors.append(f"{label}.daily は7日分必要です")
+        archive = w.get("archive")
+        if not isinstance(archive, dict):
+            errors.append(f"{label}.archive が必須です")
+        else:
+            for k in ("top_tracks", "top_artists", "albums_through", "new_artists", "returns"):
+                if not isinstance(archive.get(k), list):
+                    errors.append(f"{label}.archive.{k} が配列ではありません")
+    return errors
+
+
 def validate_content(
     content_dir: Path,
     *,
@@ -535,6 +638,18 @@ def validate_content(
         except Exception as e:
             errors.append(f"discover-map.json の JSON 読み込みに失敗しました: {e}")
 
+    # record.json（Record 週の聴取記録）
+    record_path = content_dir / "record.json"
+    if not record_path.is_file():
+        errors.append(f"record.json が見つかりません: {record_path}")
+    else:
+        try:
+            record_obj = json.loads(record_path.read_text(encoding="utf-8"))
+        except Exception as e:
+            errors.append(f"record.json の JSON 読み込みに失敗しました: {e}")
+        else:
+            errors.extend(validate_record_obj(record_obj, asset_roots=asset_roots))
+
     # manifest.json
     manifest_path = content_dir / "manifest.json"
     if not manifest_path.is_file():
@@ -555,6 +670,7 @@ def validate_content(
                     ("weeks", "/content/weeks.json"),
                     ("heard", "/content/heard.json"),
                     ("lyrics", "/content/lyrics.json"),
+                    ("record", "/content/record.json"),
                 ):
                     val = m.get(key)
                     if not isinstance(val, str) or not val.startswith(prefix):
@@ -563,7 +679,7 @@ def validate_content(
                 if not isinstance(hashes, dict):
                     errors.append("manifest.json: hashes がオブジェクトではありません")
                 else:
-                    for key in ("issues", "weeks", "heard", "lyrics"):
+                    for key in ("issues", "weeks", "heard", "lyrics", "record"):
                         h = hashes.get(key)
                         if not isinstance(h, str) or not re.fullmatch(r"[0-9a-f]{8,64}", h):
                             errors.append(f"manifest.json: hashes.{key} が不正です: {h!r}")

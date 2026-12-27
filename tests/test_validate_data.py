@@ -92,6 +92,16 @@ def _write_minimal_fixture(
     content_lib.atomic_write_json(content_dir / "issues.json", issues)
     content_lib.atomic_write_json(content_dir / "heard.json", heard)
     content_lib.atomic_write_json(content_dir / "lyrics.json", lyrics)
+    content_lib.atomic_write_json(content_dir / "record.json", {"schema": "ojimpo-record/v1", "weeks": [{
+        "week": "2026-12-21", "date": "2026-12-27", "title": "題", "lead": "リード",
+        "bg": None, "ornament": None, "playlistUrl": None,
+        "playlist": [{"artist": "A", "title": "T", "tag": "よく聴いた",
+                      "plays": 1, "days": 1, "loved": False}] * 12,
+        "article": {"blocks": [{"type": "p", "text": "本文"}]},
+        "summary": {"plays": 10},
+        "daily": {f"2026-12-{21 + i}": 1 for i in range(7)},
+        "archive": {"top_tracks": [], "top_artists": [], "albums_through": [],
+                    "new_artists": [], "returns": []}}]})
     content_lib.write_manifest(content_dir)
     return site_dir, content_dir
 

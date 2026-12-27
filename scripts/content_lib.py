@@ -36,6 +36,7 @@ MANIFEST_ENTRIES = (
     ("heard", "heard.json", "/content/heard.json"),
     ("lyrics", "lyrics.json", "/content/lyrics.json"),
     ("discoverMap", "discover-map.json", "/discover-map.json"),
+    ("record", "record.json", "/content/record.json"),
 )
 
 
