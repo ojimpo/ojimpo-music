@@ -220,7 +220,7 @@ def aggregate(db_path, monday, end_unix=None):
     for e in album_list[:4]:
         cand = Counter(r[3] for r in cur
                        if disp(r[1]) == e["artist"] and r[2] == e["album"])
-        if cand and cand.most_common(1)[0][1] >= 2:
+        if cand:
             add(e["artist"], cand.most_common(1)[0][0], "アルバム通し")
     for e in new_artists[:2]:
         add(e["artist"], e["top_track"], "新しく出会った")
